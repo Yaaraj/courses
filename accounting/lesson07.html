@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 7: מחלקות שירות</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 7: מחלקות שירות</h1>
+  <p>השיעור מבוסס על תרגול 7 (30.11.26), על הסיכום "העמסת עלויות עקיפות של מחלקות שירות על מחלקות הייצור", על לשונית 30.11 בקובץ האקסל ועל החוברת של הנושא. עד עכשיו כל העקיפות היו "של" מחלקות הייצור. כאן נלמד מה עושים עם מחלקות שלא מייצרות בכלל, כמו אחזקה, משאבי אנוש ומחשוב, ואיך מעבירים את העלויות שלהן למחלקות הייצור בשלוש שיטות.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#kinds">ייצור מול שירות</a><a href="#bases">בסיסי הקצאה</a><a href="#mutual">שירותים הדדיים</a><a href="#direct">שיטה ישירה</a><a href="#step">שיטה מדורגת</a><a href="#alg">שיטה אלגברית</a><a href="#rates">ואחר כך: תעריפים</a><a href="#lab">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לזכור בעל פה</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>מחלקת האחזקה לא מייצרת אף מוצר, אבל בלי הטכנאים שלה המכונות היו עומדות. מחלקת משאבי האנוש מגייסת את הפועלים שמייצרים. העלויות של המחלקות האלה הן חלק מהעלות האמיתית של כל מוצר. אם לא נעביר אותן למוצרים, עלות המוצר תצא נמוכה מדי, ונתמחר אותו בטעות.</p></div>
+  <p class="lead">הדרך היא בשני שלבים. קודם <b>מקצים</b> את העלויות של מחלקות השירות למחלקות הייצור. אחר כך, כמו בשיעור 4, מחשבים תעריף העמסה לכל מחלקת ייצור, שכולל עכשיו גם את החלק שהיא קיבלה ממחלקות השירות.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> לפי החוברת, השאלות הן: כמה עלויות מחלקת שירות מקצה למחלקת ייצור מסוימת, מהו סך העקיפות של מחלקת ייצור, ומהו תעריף ההעמסה, מחלקתי או מפעלי. וכל זה בשיטה הישירה, במדורגת (השאלה תגיד באיזה סדר) או באלגברית.</div>
+ </section>
+
+ <section id="kinds">
+  <h2>מחלקות ייצור ומחלקות שירות</h2>
+  <div class="two">
+   <div class="box key"><h3>מחלקות ייצור</h3><p>עוסקות בפועל בייצור המוצרים, או במתן השירות שהחברה מוכרת ללקוחות. דוגמאות מהסיכום: חיתוך, מכונאות, הרכבה, צביעה ואריזה.</p></div>
+   <div class="box good"><h3>מחלקות שירות</h3><p>לא מייצרות מוצרים ללקוחות חיצוניים. הן נותנות שירותים למחלקות הייצור ולשאר המחלקות בחברה. דוגמאות: מחשוב, אחזקה, כספים והנהלת חשבונות, משאבי אנוש, חדר אוכל, מחסן ולוגיסטיקה, אבטחה וניקיון.</p></div>
+  </div>
+  <p>כל העלויות של מחלקות השירות הן <b>עלויות עקיפות</b>. לכן עלות הייצור המלאה נראית כך, לפי הסיכום והאקסל:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>עלות הייצור</th><th>מאיפה</th></tr>
+   <tr class="cd"><td>חומרי גלם</td><td>ישירה, מחלקות ייצור</td></tr>
+   <tr class="cd"><td>שכר עבודה ישיר</td><td>ישירה, מחלקות ייצור</td></tr>
+   <tr class="cif"><td>עקיפות של מחלקות הייצור</td><td>עקיפה</td></tr>
+   <tr class="cif"><td>עקיפות של מחלקות השירות</td><td>עקיפה, <b>חדש</b> בשיעור הזה</td></tr>
+   <tr class="sum"><td>סך עלות הייצור</td><td></td></tr>
+  </table></div>
+ </section>
+
+ <section id="bases">
+  <h2>לפי מה מקצים: בסיסי הקצאה</h2>
+  <p>לפי הסיכום, בוחרים בסיס שמשקף בצורה הכי מהימנה את הקשר בין צריכת השירות לבין העלות. יש שלוש דרכים:</p>
+  <ol class="steps">
+   <li><b>זיהוי ספציפי:</b> מדידה מדויקת של הצריכה של כל מחלקה. למשל, מונה חשמל נפרד לכל מחלקה, או רישום שעות של טכנאי אחזקה בכל מחלקה.</li>
+   <li><b>קריטריון הגיוני:</b> מדד כמותי שמייצג את השימוש. משאבי אנוש או חדר אוכל לפי <b>מספר העובדים</b>, ניקיון או ארנונה לפי <b>שטח במ"ר</b>, ומחשוב לפי <b>מספר עמדות מחשב</b> או שעות מחשב.</li>
+   <li><b>אחוזים קבועים מראש:</b> מפתח חלוקה באחוזים, לפי ניסיון העבר או הערכות ההנהלה. כך זה מופיע בתרגילים 3 ו־4 בחוברת: "אחוז ההתפלגות" של כל מחלקת שירות.</li>
+  </ol>
+ </section>
+
+ <section id="mutual">
+  <h2>שירותים הדדיים</h2>
+  <p>מחלקות השירות לא משרתות רק את מחלקות הייצור. הן משרתות גם <b>זו את זו</b>. הדוגמה מהסיכום: מחלקת המחשוב מתחזקת את המחשבים של משאבי אנוש, ובמקביל משאבי אנוש מגייסת עובדים למחלקת המחשוב ומטפלת בשכר שלהם. לזה קוראים <b>שירותים הדדיים</b>.</p>
+  <p>שלוש השיטות נבדלות בדבר אחד: <b>כמה הן מתחשבות בשירותים ההדדיים</b>.</p>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 214" role="img" aria-label="שלוש השיטות: ישירה, מדורגת ואלגברית, עם אחזקה ומחשוב כמחלקות שירות וכרסום וצביעה כמחלקות ייצור"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><text x="622.7" y="18.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:700" >שיטה ישירה</text><text x="622.7" y="36.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >מתעלמים מהשירותים ההדדיים</text><rect x="648.3" y="50.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="690.3" y="74.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >אחזקה</text><rect x="513.1" y="50.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="555.1" y="74.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >מחשוב</text><rect x="648.3" y="164.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="690.3" y="188.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >כרסום</text><rect x="513.1" y="164.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="555.1" y="188.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >צביעה</text><line x1="690.3" y1="92.0" x2="690.3" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="679.5" y1="92.0" x2="565.9" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="565.9" y1="92.0" x2="679.5" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="555.1" y1="92.0" x2="555.1" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><text x="376.0" y="18.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:700" >שיטה מדורגת</text><text x="376.0" y="36.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חד־כיוונית, לפי סדר</text><rect x="401.6" y="50.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="443.6" y="74.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >אחזקה</text><rect x="266.4" y="50.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="308.4" y="74.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >מחשוב</text><rect x="401.6" y="164.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="443.6" y="188.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >כרסום</text><rect x="266.4" y="164.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="308.4" y="188.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >צביעה</text><line x1="443.6" y1="92.0" x2="443.6" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="432.8" y1="92.0" x2="319.2" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="319.2" y1="92.0" x2="432.8" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="308.4" y1="92.0" x2="308.4" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="399.6" y1="70.0" x2="354.4" y2="70.0" stroke="var(--grn)" stroke-width="2" marker-end="url(#ah)"/><text x="443.6" y="44.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700" >1</text><text x="308.4" y="44.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700" >2</text><text x="129.3" y="18.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:700" >שיטה אלגברית</text><text x="129.3" y="36.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >הדדיות מלאה, משוואות</text><rect x="154.9" y="50.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="196.9" y="74.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >אחזקה</text><rect x="19.7" y="50.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="61.7" y="74.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >מחשוב</text><rect x="154.9" y="164.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="196.9" y="188.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >כרסום</text><rect x="19.7" y="164.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="61.7" y="188.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >צביעה</text><line x1="196.9" y1="92.0" x2="196.9" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="186.1" y1="92.0" x2="72.5" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="72.5" y1="92.0" x2="186.1" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="61.7" y1="92.0" x2="61.7" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="152.9" y1="63.0" x2="107.7" y2="63.0" stroke="var(--grn)" stroke-width="2" marker-end="url(#ah)"/><line x1="105.7" y1="77.0" x2="150.9" y2="77.0" stroke="var(--grn)" stroke-width="2" marker-end="url(#ah)"/></svg><svg class="n" viewBox="0 0 380 642" role="img" aria-label="שלוש השיטות: ישירה, מדורגת ואלגברית, עם אחזקה ומחשוב כמחלקות שירות וכרסום וצביעה כמחלקות ייצור"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><text x="190.0" y="18.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:700" >שיטה ישירה</text><text x="190.0" y="36.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >מתעלמים מהשירותים ההדדיים</text><rect x="252.0" y="50.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="294.0" y="74.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >אחזקה</text><rect x="44.0" y="50.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="86.0" y="74.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >מחשוב</text><rect x="252.0" y="164.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="294.0" y="188.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >כרסום</text><rect x="44.0" y="164.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="86.0" y="188.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >צביעה</text><line x1="294.0" y1="92.0" x2="294.0" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="277.4" y1="92.0" x2="102.6" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="102.6" y1="92.0" x2="277.4" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="86.0" y1="92.0" x2="86.0" y2="160.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><text x="190.0" y="232.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:700" >שיטה מדורגת</text><text x="190.0" y="250.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חד־כיוונית, לפי סדר</text><rect x="252.0" y="264.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="294.0" y="288.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >אחזקה</text><rect x="44.0" y="264.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="86.0" y="288.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >מחשוב</text><rect x="252.0" y="378.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="294.0" y="402.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >כרסום</text><rect x="44.0" y="378.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="86.0" y="402.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >צביעה</text><line x1="294.0" y1="306.0" x2="294.0" y2="374.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="277.4" y1="306.0" x2="102.6" y2="374.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="102.6" y1="306.0" x2="277.4" y2="374.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="86.0" y1="306.0" x2="86.0" y2="374.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="250.0" y1="284.0" x2="132.0" y2="284.0" stroke="var(--grn)" stroke-width="2" marker-end="url(#ah)"/><text x="294.0" y="258.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700" >1</text><text x="86.0" y="258.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700" >2</text><text x="190.0" y="446.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:700" >שיטה אלגברית</text><text x="190.0" y="464.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >הדדיות מלאה, משוואות</text><rect x="252.0" y="478.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="294.0" y="502.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >אחזקה</text><rect x="44.0" y="478.0" width="84.0" height="40.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="86.0" y="502.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >מחשוב</text><rect x="252.0" y="592.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="294.0" y="616.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >כרסום</text><rect x="44.0" y="592.0" width="84.0" height="40.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="86.0" y="616.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >צביעה</text><line x1="294.0" y1="520.0" x2="294.0" y2="588.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="277.4" y1="520.0" x2="102.6" y2="588.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="102.6" y1="520.0" x2="277.4" y2="588.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="86.0" y1="520.0" x2="86.0" y2="588.0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="250.0" y1="491.0" x2="132.0" y2="491.0" stroke="var(--grn)" stroke-width="2" marker-end="url(#ah)"/><line x1="130.0" y1="505.0" x2="248.0" y2="505.0" stroke="var(--grn)" stroke-width="2" marker-end="url(#ah)"/></svg></div>
+  <p class="cap">דוגמה 1 בתרשים, מימין לשמאל. בשיטה הישירה כל מחלקת שירות מקצה רק למחלקות הייצור. בשיטה המדורגת אחזקה מקצה קודם (1), גם למחשוב, ואחר כך מחשוב מקצה (2) רק לייצור. בשיטה האלגברית אחזקה ומחשוב מקצות זו לזו בשני הכיוונים.</p>
+  <div class="box key"><p><b>כלל שחל על כל השיטות:</b> אין מחלקת שירות שמקצה עלויות לעצמה (תרגול 7). לכן הנתונים של מחלקת שירות על עצמה, למשל מספר העובדים של משאבי אנוש כשמקצים את משאבי אנוש, הם <b>נתוני סרק</b>. מתעלמים מהם.</p></div>
+ </section>
+
+ <section id="direct">
+  <h2>שיטה א: הישירה (התעלמות מלאה)</h2>
+  <p>מקצים את העלויות של כל מחלקת שירות <b>רק למחלקות הייצור</b>, ומתעלמים לגמרי מהשירותים שמחלקות השירות נותנות זו לזו. ההיגיון לפי הסיכום: בסוף כל העלויות יגיעו למחלקות הייצור בכל מקרה, וחישוב ביניים בין מחלקות השירות מוסיף מורכבות שלא תמיד שווה את המחיר.</p>
+  <ul class="mist">
+   <li><b>הסדר לא משנה.</b> אפשר להתחיל בכל מחלקת שירות, והתוצאה זהה.</li>
+   <li><b>המכנה כולל רק את מחלקות הייצור.</b> אם אחזקה מקצה לפי מספר עובדים, סוכמים רק את העובדים של מחלקות הייצור.</li>
+   <li><b>שימור הסך:</b> בסוף, סך העקיפות של מחלקות הייצור שווה לסך העקיפות של כל המחלקות. כך אפשר לבדוק את עצמך.</li>
+  </ul>
+  <div class="eq"><span class="h">הקצאה למחלקת ייצור</span> = <span class="h">עלות מחלקת השירות</span> × <span class="h">הבסיס של מחלקת הייצור</span> / <span class="h">סך הבסיס של מחלקות הייצור בלבד</span></div>
+  <p>מתאימה, לפי הסיכום, לעסקים קטנים ובינוניים, לחברות שבהן עלויות השירות לא מהותיות, ולחברות שצריכות תמחיר מהיר ופשוט.</p>
+ </section>
+
+ <section id="step">
+  <h2>שיטה ב: המדורגת (חד־כיוונית)</h2>
+  <p>פשרה בין הפשטות של הישירה לבין הדיוק של האלגברית. מקצים בשלבים: מתחילים במחלקת שירות אחת, ומקצים את העלויות שלה ל<b>כל</b> מי שמקבל ממנה שירות. גם למחלקות הייצור וגם למחלקות השירות <b>שעוד לא הוקצו</b>. מרגע שמחלקה הוקצתה, היא "נסגרת" ולא מקבלת יותר עלויות.</p>
+  <ul class="mist">
+   <li><b>הסדר קובע.</b> סדר אחר ייתן תוצאה אחרת. השאלה תמיד תגיד במה מתחילים.</li>
+   <li><b>המחלקה השנייה מקצה יותר:</b> העלות שלה עצמה, <b>ועוד</b> מה שקיבלה מהמחלקה שהוקצתה לפניה.</li>
+   <li><b>המכנה:</b> כל המחלקות שעוד פתוחות, חוץ מהמחלקה עצמה (נתוני סרק) וחוץ ממחלקות שכבר נסגרו.</li>
+  </ul>
+  <p>בתרגיל 1 בחוברת, למשל, אחזקה הוקצתה ראשונה לפי מספר עובדים: <span class="m">75 + 125 + 25 = 225</span>. כלומר, שתי מחלקות הייצור ועוד משאבי אנוש, בלי 40 העובדים של האחזקה עצמה. אחר כך משאבי אנוש הקצתה את העלות שלה ועוד מה שקיבלה מאחזקה, רק לשתי מחלקות הייצור.</p>
+  <p>מתאימה לחברות עם "היררכיית שירות ברורה": מחלקת שירות אחת שנותנת תשתית לכולם, אבל כמעט לא צורכת שירותים מאחרות. למשל, מחלקת אנרגיה במפעל מזון גדול.</p>
+ </section>
+
+ <section id="alg">
+  <h2>שיטה ג: האלגברית (הדדיות מלאה)</h2>
+  <div class="warn"><b>שימי לב:</b> את השיטה הזו אמורים ללמוד בכיתה ב־7.12. ההסבר כאן מבוסס על הסיכום שלו ועל הדרך המקובלת. כשתלמדי אותה בכיתה, השווי לדרך שנלמדה.</div>
+  <p>השיטה המדויקת ביותר. היא מכירה <b>בכל</b> השירותים ההדדיים, בשני הכיוונים. כדי לפתור את ה"מעגל" (אחזקה מקצה למחשוב, ומחשוב מקצה בחזרה לאחזקה) כותבים משוואות. לפי הסיכום, שני שלבים:</p>
+  <ol class="steps">
+   <li><b>העלות המעודכנת של כל מחלקת שירות:</b> העלות שלה עצמה, ועוד החלק שהיא מקבלת ממחלקות השירות האחרות. עם שתי מחלקות, M ו־C:
+    <div class="eq">M = <span class="h">עלות האחזקה</span> + <span class="h">החלק של האחזקה בשירות המחשוב</span> × C</div>
+    <div class="eq">C = <span class="h">עלות המחשוב</span> + <span class="h">החלק של המחשוב בשירות האחזקה</span> × M</div>
+    מציבים את המשוואה השנייה בראשונה, ופותרים.</li>
+   <li><b>מקצים</b> את העלויות המעודכנות לכל המחלקות שמקבלות שירות, כולל מחלקת השירות השנייה. בסוף העלויות של מחלקות השירות מתאפסות.</li>
+  </ol>
+  <ul class="mist">
+   <li><b>הסדר לא משנה,</b> כי המשוואות פותרות הכול בבת אחת.</li>
+   <li><b>רק השיטה הזו</b> נותנת את העלות הכלכלית האמיתית של הפעלת מחלקת שירות. לכן היא היחידה שמתאימה להחלטות על סגירת מחלקה או מעבר לקבלן משנה (מיקור חוץ).</li>
+   <li>כשיש יותר משתיים או שלוש מחלקות שירות, הפתרון הידני מסורבל, ופותרים במטריצות באקסל או במערכות מידע.</li>
+  </ul>
+ </section>
+
+ <section id="rates">
+  <h2>אחרי ההקצאה: תעריפים</h2>
+  <p>בתרגיל 1 בחוברת, אחרי ההקצאה, ביקשו גם תעריף העמסה מחלקתי לכל מחלקת ייצור, וגם תעריף מפעלי (לפי שעות עבודה ישירה). כתבנו באקסל שתי מסקנות:</p>
+  <div class="two">
+   <div class="box key"><h3>תעריף מחלקתי משתנה</h3><p>"בהעמסה מחלקתית התשובה לא תישאר זהה בין כל הגישות." כל שיטה נותנת סך עקיפות אחר לכל מחלקת ייצור, ולכן תעריף אחר.</p></div>
+   <div class="box good"><h3>תעריף מפעלי לא משתנה</h3><p>"בהעמסה מפעלית התשובה תישאר זהה בין כל הגישות." לוקחים את <b>סך כל</b> העקיפות של המפעל, וזה אותו סכום בכל שיטה.</p></div>
+  </div>
+  <div class="tip"><b>קיצור דרך במבחן:</b> אם שואלים רק על תעריף מפעלי, לא צריך להקצות בכלל. מחלקים את סך העקיפות של כל המחלקות, שירות וייצור, בסך הבסיס של מחלקות הייצור.</div>
+ </section>
+
+ <section id="lab">
+  <h2>מעבדה: שלוש שיטות, אותם נתונים</h2>
+  <div class="lab">
+   <p>הנתונים של דוגמה 1. הזיזי כמה עובדים יש במחלקת המחשוב, כלומר כמה שירות היא מקבלת מהאחזקה, ובחרי שיטה. בשיטה הישירה זה לא משנה כלום. ובכל שיטה, התעריף המפעלי נשאר 90 ₪.</p>
+   <div class="ctl">
+    <label for="emp">עובדים במחשוב</label><input id="emp" type="range" min="0" max="60" step="5" value="20">
+   </div>
+   <div class="ctl" role="radiogroup" aria-label="שיטה">
+    <label><input type="radio" name="mth" id="m1" checked> ישירה</label>
+    <label><input type="radio" name="mth" id="m2"> מדורגת</label>
+    <label><input type="radio" name="mth" id="m3"> אלגברית</label>
+   </div>
+   <div class="read">
+    <div><small>עקיפות כרסום</small><b class="d" id="rk"></b></div>
+    <div><small>עקיפות צביעה</small><b class="d" id="rz"></b></div>
+    <div><small>תעריף כרסום</small><b id="tk"></b></div>
+    <div><small>תעריף צביעה</small><b id="tz"></b></div>
+   </div>
+   <p id="labsay" class="cap" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: אותם נתונים, שלוש שיטות</h3>
+  <p>במפעל "גלבוע" שתי מחלקות ייצור, <b>כרסום</b> ו<b>צביעה</b>, ושתי מחלקות שירות, <b>אחזקה</b> ו<b>מחשוב</b>. אחזקה מוקצית לפי <b>מספר העובדים</b>, ומחשוב לפי <b>שעות מחשב</b>.</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th></th><th>כרסום</th><th>צביעה</th><th>אחזקה</th><th>מחשוב</th></tr>
+   <tr><td>עקיפות (₪)</td><td class="n">300,000</td><td class="n">180,000</td><td class="n">240,000</td><td class="n">90,000</td></tr>
+   <tr><td>מספר עובדים</td><td class="n">60</td><td class="n">40</td><td class="n">10</td><td class="n">20</td></tr>
+   <tr><td>שעות מחשב</td><td class="n">40</td><td class="n">60</td><td class="n">30</td><td class="n">10</td></tr>
+   <tr><td>שעות עבודה ישירה</td><td class="n">5,000</td><td class="n">4,000</td><td class="n">—</td><td class="n">—</td></tr>
+  </table></div>
+  <p>סך העקיפות של המפעל: <span class="m long">300,000 + 180,000 + 240,000 + 90,000 = 810,000</span>.</p>
+
+  <p><b>(א) שיטה ישירה.</b> רק מחלקות הייצור במכנה:</p>
+  <ul class="calc">
+   <li><b>אחזקה</b> (עובדים 60 + 40 = 100): כרסום <span class="m">240,000 × 60 / 100 = 144,000</span> וצביעה <span class="m">240,000 × 40 / 100 = 96,000</span></li>
+   <li><b>מחשוב</b> (שעות 40 + 60 = 100): כרסום <span class="m">90,000 × 40 / 100 = 36,000</span> וצביעה <span class="m">90,000 × 60 / 100 = 54,000</span></li>
+  </ul>
+  <p>סך העקיפות: כרסום <span class="m long">300,000 + 144,000 + 36,000 = 480,000</span>. צביעה <span class="m long">180,000 + 96,000 + 54,000 = 330,000</span>. ובדיקה: <span class="m">480,000 + 330,000 = 810,000</span>.</p>
+
+  <p><b>(ב) שיטה מדורגת, מתחילים באחזקה.</b></p>
+  <ul class="calc">
+   <li><b>אחזקה</b> (עובדים 60 + 40 + 20 = 120, בלי ה־10 של האחזקה עצמה): כרסום <span class="m">240,000 × 60 / 120 = 120,000</span>, צביעה <span class="m">240,000 × 40 / 120 = 80,000</span> ומחשוב <span class="m">240,000 × 20 / 120 = 40,000</span></li>
+   <li><b>מחשוב</b> מקצה עכשיו <span class="m">90,000 + 40,000 = 130,000</span>, רק לייצור (שעות 40 + 60 = 100, כי האחזקה כבר נסגרה): כרסום <span class="m">130,000 × 40 / 100 = 52,000</span> וצביעה <span class="m">130,000 × 60 / 100 = 78,000</span></li>
+  </ul>
+  <p>סך העקיפות: כרסום <span class="m long">300,000 + 120,000 + 52,000 = 472,000</span>. צביעה <span class="m long">180,000 + 80,000 + 78,000 = 338,000</span>. ושוב 810,000.</p>
+
+  <p><b>(ג) שיטה אלגברית.</b> אחזקה (M) מקצה לפי עובדים מתוך 120 (60, 40, 20), ומחשוב (C) לפי שעות מתוך 130 (40, 60, 30):</p>
+  <ol class="steps">
+   <li><b>משוואות:</b> <span class="m">M = 240,000 + 30/130 × C</span> ו־<span class="m">C = 90,000 + 20/120 × M</span>.</li>
+   <li><b>הצבה:</b> <span class="m long">M = 240,000 + 30/130 × (90,000 + M/6)</span>, כלומר <span class="m">M = 260,769.23 + 0.03846 × M</span>, ומכאן <span class="m">M = 271,200</span>. ואז <span class="m long">C = 90,000 + 271,200 / 6 = 135,200</span>.</li>
+   <li><b>הקצאת אחזקה (271,200):</b> כרסום 60/120 = 135,600. צביעה 40/120 = 90,400. מחשוב 20/120 = 45,200.</li>
+   <li><b>הקצאת מחשוב (135,200):</b> כרסום 40/130 = 41,600. צביעה 60/130 = 62,400. אחזקה 30/130 = 31,200.</li>
+   <li><b>בדיקה:</b> אחזקה <span class="m">240,000 + 31,200 − 271,200 = 0</span>. מחשוב <span class="m">90,000 + 45,200 − 135,200 = 0</span>.</li>
+   <li><b>סך העקיפות:</b> כרסום <span class="m long">300,000 + 135,600 + 41,600 = 477,200</span>. צביעה <span class="m long">180,000 + 90,400 + 62,400 = 332,800</span>.</li>
+  </ol>
+
+  <p><b>תעריפים.</b> לפי שעות עבודה ישירה:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>שיטה</th><th>כרסום (5,000 ש')</th><th>צביעה (4,000 ש')</th><th>מפעלי (9,000 ש')</th></tr>
+   <tr><td>ישירה</td><td class="n">96</td><td class="n">82.5</td><td class="n">90</td></tr>
+   <tr><td>מדורגת</td><td class="n">94.4</td><td class="n">84.5</td><td class="n">90</td></tr>
+   <tr><td>אלגברית</td><td class="n">95.44</td><td class="n">83.2</td><td class="n">90</td></tr>
+  </table></div>
+  <p>התעריף המחלקתי משתנה בין השיטות, והמפעלי תמיד <span class="m">810,000 / 9,000 = 90</span>.</p>
+  <details><summary>בדקי את עצמך: בשיטה המדורגת, מה היה קורה אילו התחלנו במחשוב?</summary>
+   <p>מחשוב (90,000) היה מוקצה לפי שעות מתוך 130 (40, 60, 30): כרסום 27,692, צביעה 41,538, ואחזקה 20,769. אחר כך אחזקה הייתה מקצה <span class="m">240,000 + 20,769 = 260,769</span> לייצור בלבד, לפי 60 ו־40: כרסום 156,462 וצביעה 104,308. סך הכול כרסום 484,154 וצביעה 325,846. תוצאה אחרת, כי בשיטה המדורגת הסדר קובע.</p>
+  </details>
+
+  <h3>דוגמה 2: הקצאה לפי אחוזים</h3>
+  <p>בחברת "אורן" שתי מחלקות ייצור, <b>חיתוך</b> ו<b>ליטוש</b>, ושתי מחלקות שירות. עלויות השירות: <b>תחזוקה</b> 150,000 ₪ ו<b>מעבדה</b> 60,000 ₪. אחוזי השירות:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>נותנת השירות</th><th>חיתוך</th><th>ליטוש</th><th>תחזוקה</th><th>מעבדה</th></tr>
+   <tr><td>תחזוקה</td><td class="n">50%</td><td class="n">30%</td><td class="n">—</td><td class="n">20%</td></tr>
+   <tr><td>מעבדה</td><td class="n">45%</td><td class="n">45%</td><td class="n">10%</td><td class="n">—</td></tr>
+  </table></div>
+  <p><b>ישירה:</b> מתעלמים מהאחוזים שהולכים למחלקת שירות, ומחלקים מחדש רק בין מחלקות הייצור.</p>
+  <ul class="calc">
+   <li><b>תחזוקה</b> (50 + 30 = 80): חיתוך <span class="m">150,000 × 50 / 80 = 93,750</span> וליטוש <span class="m">150,000 × 30 / 80 = 56,250</span></li>
+   <li><b>מעבדה</b> (45 + 45 = 90): חיתוך <span class="m">60,000 × 45 / 90 = 30,000</span> וליטוש 30,000</li>
+  </ul>
+  <p>סך ההקצאה: חיתוך 123,750 וליטוש 86,250. יחד 210,000.</p>
+  <p><b>מדורגת, מתחילים בתחזוקה:</b></p>
+  <ul class="calc">
+   <li><b>תחזוקה:</b> חיתוך <span class="m">150,000 × 50% = 75,000</span>, ליטוש <span class="m">150,000 × 30% = 45,000</span> ומעבדה <span class="m">150,000 × 20% = 30,000</span></li>
+   <li><b>מעבדה</b> מקצה <span class="m">60,000 + 30,000 = 90,000</span>, רק לייצור (45 + 45 = 90): חיתוך 45,000 וליטוש 45,000</li>
+  </ul>
+  <p>סך ההקצאה: חיתוך 120,000 וליטוש 90,000. יחד שוב 210,000. ה־10% שהמעבדה נותנת לתחזוקה הם נתון סרק, כי התחזוקה כבר נסגרה.</p>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לזכור בעל פה</h2>
+  <div class="scroll"><table class="data wrap sheet">
+   <tr><th>מה</th><th>מה לזכור</th></tr>
+   <tr><td>שירותים הדדיים</td><td>מחלקות שירות שנותנות שירות זו לזו</td></tr>
+   <tr><td>כלל לכל השיטות</td><td>מחלקה לא מקצה לעצמה. הנתונים שלה על עצמה הם נתוני סרק</td></tr>
+   <tr><td>ישירה</td><td>רק לייצור. מכנה: רק מחלקות הייצור. הסדר לא משנה</td></tr>
+   <tr><td>מדורגת</td><td>לפי סדר. הראשונה מקצה גם לשירות שעוד פתוחה. השנייה מקצה את שלה ועוד מה שקיבלה. הסדר משנה</td></tr>
+   <tr><td>אלגברית</td><td>משוואות: עלות מעודכנת = עצמית + חלק מהאחרת. הסדר לא משנה. היחידה למיקור חוץ</td></tr>
+   <tr><td>שימור הסך</td><td>סך העקיפות במחלקות הייצור בסוף = סך כל העקיפות במפעל</td></tr>
+   <tr><td>תעריף מחלקתי</td><td>משתנה בין השיטות</td></tr>
+   <tr><td>תעריף מפעלי</td><td>זהה בכל השיטות: סך כל העקיפות חלקי סך הבסיס</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>בשיטה הישירה, לכלול במכנה את מחלקת השירות האחרת.</b> במכנה רק מחלקות ייצור.</li>
+   <li><b>לכלול במכנה את מחלקת השירות עצמה.</b> מחלקה לא מקצה לעצמה, בשום שיטה.</li>
+   <li><b>בשיטה המדורגת, לשכוח להוסיף</b> למחלקה השנייה את מה שקיבלה מהראשונה.</li>
+   <li><b>בשיטה המדורגת, להחזיר עלויות למחלקה שכבר נסגרה.</b></li>
+   <li><b>להתחיל בסדר אחר</b> מזה שכתוב בשאלה.</li>
+   <li><b>לחשוב שהתעריף המפעלי משתנה בין השיטות.</b> רק המחלקתי משתנה.</li>
+   <li><b>לחשב תעריף מחלקה רק לפי העקיפות המקוריות שלה,</b> בלי מה שהיא קיבלה ממחלקות השירות.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>שאלות 1 עד 3 הן תרחיש אחד. במאפיית <b>"שקד"</b> שתי מחלקות ייצור, <b>אפייה</b> ו<b>אריזה</b>, ושתי מחלקות שירות. <b>ניקיון</b> מוקצה לפי <b>שטח במ"ר</b>, ו<b>משאבי אנוש</b> לפי <b>מספר העובדים</b>.</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th></th><th>אפייה</th><th>אריזה</th><th>ניקיון</th><th>משאבי אנוש</th></tr>
+   <tr><td>עקיפות (₪)</td><td class="n">200,000</td><td class="n">130,000</td><td class="n">72,000</td><td class="n">48,000</td></tr>
+   <tr><td>שטח (מ"ר)</td><td class="n">600</td><td class="n">300</td><td class="n">50</td><td class="n">100</td></tr>
+   <tr><td>עובדים</td><td class="n">30</td><td class="n">50</td><td class="n">20</td><td class="n">8</td></tr>
+   <tr><td>שעות עבודה ישירה</td><td class="n">4,000</td><td class="n">5,000</td><td class="n">—</td><td class="n">—</td></tr>
+  </table></div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">בשיטה הישירה, כמה מעלויות הניקיון מוקצות לאפייה?</p>
+   <label><input type="radio" name="q1">43,200 ₪</label>
+   <label><input type="radio" name="q1">48,000 ₪</label>
+   <label><input type="radio" name="q1">41,143 ₪</label>
+   <label><input type="radio" name="q1">36,000 ₪</label>
+   <label><input type="radio" name="q1">24,000 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בישירה, רק מחלקות הייצור במכנה: <span class="m long">72,000 × 600 / (600 + 300) = 48,000</span>.<ul><li>43,200: כללת במכנה גם את משאבי אנוש (1,000 מ"ר). זו השיטה המדורגת.</li><li>41,143: כללת גם את השטח של הניקיון עצמו (1,050). מחלקה לא מקצה לעצמה.</li><li>36,000: חילקת חצי־חצי.</li><li>24,000: זה החלק של האריזה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">בשיטה המדורגת, כשמתחילים בניקיון, מהו סך העקיפות של מחלקת האריזה?</p>
+   <label><input type="radio" name="q2">184,000 ₪</label>
+   <label><input type="radio" name="q2">179,200 ₪</label>
+   <label><input type="radio" name="q2">181,600 ₪</label>
+   <label><input type="radio" name="q2">186,100 ₪</label>
+   <label><input type="radio" name="q2">151,600 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">ניקיון לפי 1,000 מ"ר (600 + 300 + 100): לאריזה <span class="m">72,000 × 300 / 1,000 = 21,600</span>, ולמשאבי אנוש 7,200. משאבי אנוש מקצה <span class="m">48,000 + 7,200 = 55,200</span> לפי עובדי הייצור (30 + 50 = 80): לאריזה <span class="m">55,200 × 50 / 80 = 34,500</span>. סך הכול <span class="m long">130,000 + 21,600 + 34,500 = 186,100</span>.<ul><li>184,000: זו התשובה בשיטה הישירה.</li><li>179,200: כללת את עובדי הניקיון במכנה של משאבי אנוש. הניקיון כבר נסגר.</li><li>181,600: שכחת להוסיף למשאבי אנוש את 7,200 שקיבלה.</li><li>151,600: שכחת את ההקצאה של משאבי אנוש.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">מהו תעריף ההעמסה המפעלי של "שקד", לפי שעות עבודה ישירה, בשיטה המדורגת?</p>
+   <label><input type="radio" name="q3">50 ₪ לשעה</label>
+   <label><input type="radio" name="q3">36.67 ₪ לשעה</label>
+   <label><input type="radio" name="q3">65.98 ₪ לשעה</label>
+   <label><input type="radio" name="q3">37.22 ₪ לשעה</label>
+   <label><input type="radio" name="q3">13.33 ₪ לשעה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">התעריף המפעלי זהה בכל השיטות: <span class="m long">(200,000 + 130,000 + 72,000 + 48,000) / (4,000 + 5,000) = 450,000 / 9,000 = 50</span>.<ul><li>36.67: לקחת רק את העקיפות של מחלקות הייצור, בלי השירות.</li><li>65.98: זה התעריף המחלקתי של אפייה במדורגת.</li><li>37.22: זה התעריף המחלקתי של אריזה.</li><li>13.33: לקחת רק את עלויות השירות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">בשיטה המדורגת, הניקיון הוקצה ראשון. כמה מעלויות משאבי האנוש מוקצות בחזרה לניקיון?</p>
+   <label><input type="radio" name="q4">לפי 20 העובדים של הניקיון, מתוך 100</label>
+   <label><input type="radio" name="q4">לפי 20 העובדים של הניקיון, מתוך 108</label>
+   <label><input type="radio" name="q4">7,200 ₪, אותו סכום שהניקיון נתן</label>
+   <label><input type="radio" name="q4">מחצית מעלויות משאבי האנוש</label>
+   <label><input type="radio" name="q4">כלום. מחלקה שכבר הוקצתה נסגרת ולא מקבלת עוד עלויות</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בשיטה המדורגת, מרגע שמחלקת שירות הוקצתה, היא נסגרת ואינה מקבלת יותר עלויות.<ul><li>זה היה נכון באלגברית, לא במדורגת.</li><li>כאן נכללו גם עובדי משאבי אנוש עצמה, וזה שגוי בכל שיטה.</li><li>אין "החזר" בשיטה המדורגת.</li><li>אין לזה בסיס.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">מקצים את משאבי האנוש לפי מספר העובדים. מה עושים עם מספר העובדים של משאבי האנוש עצמה?</p>
+   <label><input type="radio" name="q5">מוסיפים אותו למכנה.</label>
+   <label><input type="radio" name="q5">מקצים לפיו חלק מהעלות בחזרה למשאבי אנוש.</label>
+   <label><input type="radio" name="q5">מתעלמים ממנו. זה נתון סרק, כי מחלקה לא מקצה לעצמה.</label>
+   <label><input type="radio" name="q5">מחלקים אותו שווה בשווה בין מחלקות הייצור.</label>
+   <label><input type="radio" name="q5">משתמשים בו רק בשיטה הישירה.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">"אין מחלקת שירות שמקצה עלויות לעצמה... ולכן תמיד גורמי הייצור של כל מחלקה עבור עצמה הם נתוני סרק" (תרגול 7).<ul><li>אם מוסיפים אותו למכנה, חלק מהעלות "נתקע" ולא מגיע לייצור.</li><li>ככה העלויות לא ייגמרו.</li><li>אין לזה בסיס.</li><li>בשום שיטה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">מה נכון לגבי השיטה הישירה?</p>
+   <label><input type="radio" name="q6">מקצים רק למחלקות הייצור. במכנה רק הנתונים של מחלקות הייצור, והסדר לא משנה.</label>
+   <label><input type="radio" name="q6">מקצים לכל המחלקות, כולל מחלקות שירות, לפי סדר קבוע.</label>
+   <label><input type="radio" name="q6">הסדר שבו מקצים את מחלקות השירות משנה את התוצאה.</label>
+   <label><input type="radio" name="q6">היא השיטה המדויקת ביותר.</label>
+   <label><input type="radio" name="q6">פותרים בה מערכת משוואות.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">מהסיכום: "אין חשיבות לסדר ההקצאה", ו"המכנה יכלול אך ורק את הנתונים של מחלקות הייצור".<ul><li>זו השיטה המדורגת.</li><li>הסדר משנה רק במדורגת.</li><li>המדויקת היא האלגברית.</li><li>משוואות הן באלגברית.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">ההנהלה שוקלת לסגור את מחלקת המחשוב ולקנות את השירות מקבלן חיצוני. איזו שיטה נותנת את העלות האמיתית של הפעלת המחלקה?</p>
+   <label><input type="radio" name="q7">השיטה הישירה</label>
+   <label><input type="radio" name="q7">השיטה המדורגת, כשמתחילים במחשוב</label>
+   <label><input type="radio" name="q7">השיטה המדורגת, כשמתחילים במחלקה האחרת</label>
+   <label><input type="radio" name="q7">השיטה האלגברית</label>
+   <label><input type="radio" name="q7">כל השיטות נותנות אותה עלות</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">"רק בשיטה האלגברית מתקבלת העלות הכלכלית האמיתית של הפעלת מחלקת שירות... ולכן זוהי השיטה היחידה שמתאימה לקבלת החלטות על סגירת מחלקה או מעבר לקבלן משנה."<ul><li>הישירה מתעלמת מהשירותים ההדדיים.</li><li>המדורגת מתחשבת רק בכיוון אחד.</li><li>גם כאן, רק כיוון אחד.</li><li>השיטות נותנות תוצאות שונות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">חברה מחשבת תעריפי העמסה אחרי הקצאת מחלקות השירות. מה קורה כשעוברים מהשיטה הישירה לשיטה המדורגת?</p>
+   <label><input type="radio" name="q8">גם התעריפים המחלקתיים וגם התעריף המפעלי משתנים.</label>
+   <label><input type="radio" name="q8">התעריפים המחלקתיים משתנים, והתעריף המפעלי נשאר זהה.</label>
+   <label><input type="radio" name="q8">התעריף המפעלי משתנה, והמחלקתיים נשארים זהים.</label>
+   <label><input type="radio" name="q8">אף תעריף לא משתנה.</label>
+   <label><input type="radio" name="q8">סך העקיפות של המפעל גדל.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">באקסל כתוב: במחלקתי התשובה לא תישאר זהה בין כל הגישות, ובמפעלי "התשובה תישאר זהה", כי לוקחים את סך העקיפות.<ul><li>המפעלי לא משתנה.</li><li>הפוך.</li><li>החלוקה בין מחלקות הייצור משתנה.</li><li>הסך נשמר בכל שיטה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">שתי מחלקות שירות: S1 עם עלות של 100,000 ₪, ו־S2 עם עלות של 40,000 ₪. S1 נותנת 20% מהשירות שלה ל־S2, ו־S2 נותנת 20% מהשירות שלה ל־S1. בשיטה האלגברית, מהי העלות המעודכנת של S1, שאותה היא מקצה?</p>
+   <label><input type="radio" name="q9">100,000 ₪</label>
+   <label><input type="radio" name="q9">108,000 ₪</label>
+   <label><input type="radio" name="q9">140,000 ₪</label>
+   <label><input type="radio" name="q9">120,000 ₪</label>
+   <label><input type="radio" name="q9">112,500 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">S1 = 100,000 + 0.2 × S2</span> ו־<span class="m">S2 = 40,000 + 0.2 × S1</span>. מציבים: <span class="m">S1 = 108,000 + 0.04 × S1</span>, ולכן <span class="m">S1 = 108,000 / 0.96 = 112,500</span>.<ul><li>100,000: זו העלות שלה לפני השירותים ההדדיים.</li><li>108,000: הוספת רק סיבוב אחד (20% מ־40,000). זה דומה למדורגת, לא לאלגברית.</li><li>140,000: חיברת את שתי המחלקות.</li><li>120,000: הוספת 20% מהעלות של S1 עצמה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">באיזו שיטה סדר ההקצאה של מחלקות השירות משנה את התוצאה?</p>
+   <label><input type="radio" name="q10">רק בשיטה הישירה</label>
+   <label><input type="radio" name="q10">רק בשיטה האלגברית</label>
+   <label><input type="radio" name="q10">רק בשיטה המדורגת</label>
+   <label><input type="radio" name="q10">בכל השיטות</label>
+   <label><input type="radio" name="q10">באף שיטה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">במדורגת יש "חשיבות מכרעת לסדר ההקצאה". בישירה ובאלגברית "אין חשיבות לסדר".<ul><li>בישירה הסדר לא משנה.</li><li>באלגברית המשוואות פותרות הכול בבת אחת.</li><li>במדורגת כן משנה.</li><li>רק במדורגת.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson06.html">→ שיעור 6: תמחיר הזמנה עם מחלקות, ואחוז הסטייה</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="review.html">פרק חזרה למבחן ←</a></p>
+ </footer>
+</div>
+
+<script>
+(function () {
+  const emp = document.getElementById('emp');
+  if (!emp) return;
+  const m1 = document.getElementById('m1'), m2 = document.getElementById('m2'), m3 = document.getElementById('m3');
+  const K0 = 300000, Z0 = 180000, M0 = 240000, C0 = 90000;   // כרסום, צביעה, אחזקה, מחשוב
+  const mK = 60, mZ = 40, cK = 40, cZ = 60, cM = 30;
+  const f = n => Math.round(n).toLocaleString('en-US');
+  const r = n => (Math.round(n * 100) / 100).toLocaleString('en-US');
+  function upd() {
+    const e = +emp.value;
+    let K, Z, say;
+    if (m1.checked) {
+      K = K0 + M0 * mK / (mK + mZ) + C0 * cK / (cK + cZ);
+      Z = Z0 + M0 * mZ / (mK + mZ) + C0 * cZ / (cK + cZ);
+      say = 'ישירה: אחזקה מוקצית רק לפי עובדי הייצור (60 ו־40), ולכן מספר העובדים במחשוב לא משפיע בכלל.';
+    } else if (m2.checked) {
+      const mt = mK + mZ + e, Cs = C0 + M0 * e / mt;
+      K = K0 + M0 * mK / mt + Cs * cK / (cK + cZ);
+      Z = Z0 + M0 * mZ / mt + Cs * cZ / (cK + cZ);
+      say = 'מדורגת, אחזקה ראשונה: המחשוב מקבל ' + f(M0 * e / mt) + ' ₪ מהאחזקה, ומקצה ' + f(Cs) + ' ₪ לייצור.';
+    } else {
+      const mt = mK + mZ + e, ct = cK + cZ + cM, a = cM / ct, b = e / mt;
+      const M = (M0 + a * C0) / (1 - a * b), C = C0 + b * M;
+      K = K0 + M * mK / mt + C * cK / ct;
+      Z = Z0 + M * mZ / mt + C * cZ / ct;
+      say = 'אלגברית: העלות המעודכנת של האחזקה היא ' + f(M) + ' ₪, ושל המחשוב ' + f(C) + ' ₪.';
+    }
+    document.getElementById('rk').textContent = f(K) + ' ₪';
+    document.getElementById('rz').textContent = f(Z) + ' ₪';
+    document.getElementById('tk').textContent = r(K / 5000) + ' ₪';
+    document.getElementById('tz').textContent = r(Z / 4000) + ' ₪';
+    say += ' סך הכול ' + f(K + Z) + ' ₪, ולכן התעריף המפעלי ' + r((K + Z) / 9000) + ' ₪ בכל שיטה.';
+    document.getElementById('labsay').textContent = say;
+  }
+  [emp, m1, m2, m3].forEach(x => { x.addEventListener('input', upd); x.addEventListener('change', upd); });
+  upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 2: חיזוי במודל קבוע</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 2: חיזוי במודל קבוע</h1>
+  <p>השיעור מבוסס על סוף הרצאה 2 ועל הרצאה 3, על המצגת "תחזיות מבוא", ועל תרגולים 2 ו־5. נלמד שלוש שיטות לחזות ביקוש <b>שאין בו מגמה</b>: ממוצע נע, ממוצע נע משוקלל והחלקה מעריכית. אחר כך נלמד איך בודקים איזו שיטה טובה יותר, בעזרת שלושה מדדי טעות.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#basics">מה זה חיזוי</a><a href="#series">ממה בנויה סדרה</a><a href="#ma">ממוצע נע</a><a href="#wma">ממוצע נע משוקלל</a><a href="#es">החלקה מעריכית</a><a href="#errors">מדדי טעות</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>בית מרקחת צריך להחליט היום כמה קופסאות של תרופה להזמין לחודש הבא. אם יזמין מעט מדי, חולים יחזרו הביתה בלי תרופה. אם יזמין יותר מדי, הקופסאות יעמדו על המדף, ואולי יפוג תוקפן. כדי להחליט, הוא צריך <b>לנחש את הביקוש</b>. אבל לא ניחוש פראי: לפי החומר בקורס, חיזוי הוא משהו קצת יותר טוב מניחוש פראי.</p></div>
+  <p class="lead">כל ההחלטות שנלמד בהמשך הקורס, כמה להזמין, מתי ובאיזו כמות לייצר, מתחילות במספר אחד: <b>התחזית</b>. אם התחזית גרועה, גם ההחלטות יהיו גרועות.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> השאלה הראשונה בשני המבחנים לדוגמה עוסקת בדיוק בזה: נתוני ביקוש של שש שנים, ושלושה מנהלים שמציעים שיטות שונות. צריך להחליט אם הצריכה מתאימה למודל קבוע או למודל עם מגמה, ולחשב את התחזית. והמבחנים די חוזרים על עצמם.</div>
+ </section>
+
+ <section id="basics">
+  <h2>מה זה חיזוי, ולאיזה טווח</h2>
+  <p><b>חיזוי</b> הוא פעולה שמנסה לנבא איך תתנהג תופעה בעתיד: מזג אוויר, גודל אוכלוסייה, מחירים, ובקורס שלנו, <b>ביקוש למוצר</b>. התחזית מאפשרת להכין מראש את מה שצריך: תוכנית ייצור, הזמנת חומרי גלם, תכנון קיבולת, ומדיניות פרסום ומחירים.</p>
+  <div class="rules">
+   <div class="box"><h3>טווח קצר: עד שלושה חודשים</h3><p>מוצרים בודדים ומסוימים. המטרה: זימון עבודה, משימות לעובדים וניהול מלאי. <b>בזה עוסק הקורס.</b></p></div>
+   <div class="box"><h3>טווח בינוני: עד שלוש שנים</h3><p>קבוצות מוצרים, כמה דגמים או סוגים. המטרה: תכנון שיווק וייצור, ותקציב.</p></div>
+   <div class="box"><h3>טווח ארוך: מעל שלוש שנים</h3><p>מוצרים חדשים ופיתוח. המטרה: תכנון מוצרים והקצאת אתרים.</p></div>
+  </div>
+  <h3>שתי גישות לחיזוי</h3>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">שיטות סובייקטיביות (איכותיות)</h3><p>מבוססות על הערכות, אינטואיציה וניסיון. עדיפות <b>כשאין מידע על העבר</b>, למשל במוצר חדש.</p><ul class="mist"><li><b>הגישה הנאיבית:</b> מה שהיה בתקופה האחרונה יהיה גם בבאה. אם המכירות במאי היו 48, המכירות ביוני תהיינה 48. לפעמים זה משתלם.</li><li><b>דעות הסגל הניהולי:</b> קבוצה קטנה של מנהלים בכירים מעריכה יחד. מהיר, אבל יש סכנה של "חשיבה קבוצתית".</li><li><b>שיטת דלפי:</b> תהליך קבוצתי שחוזר על עצמו בכמה סבבים, עם מומחים, סגל ניהולי ומשיבים. <b>מצמצמת חשיבה קבוצתית.</b></li><li><b>חוות דעת של אנשי המכירות:</b> הם מכירים את הלקוח, אבל נוטים לאופטימיות, ובונוסים מטים אותם.</li><li><b>סקר לקוחות:</b> שואלים את הלקוח מה יקנה. הבעיה: פער בין מה שאומרים למה שעושים.</li></ul></div>
+   <div class="box"><h3 style="margin-top:0">שיטות אובייקטיביות (כמותיות)</h3><p>מבוססות על מודלים מתמטיים, ומתאימות <b>כשהמצב יציב ויש נתונים מהעבר</b>. כל השיטות בשיעור הזה ובשניים הבאים הן מהסוג הזה.</p><p>שלושה עקרונות מהמצגת: תחזית לטווח קצר מדויקת יותר; תחזית צריכה לכלול הערכה של גודל הטעות האפשרית; ובודקים את השיטה לפני שמאמצים אותה.</p></div>
+  </div>
+ </section>
+
+ <section id="series">
+  <h2>ממה בנויה סדרת ביקוש</h2>
+  <p>לפני שבוחרים שיטה, <b>מסתכלים על הנתונים</b>. לחיות את הנתונים, לא סתם לחשב אותם. מציירים גרף פיזור של הביקוש לאורך הזמן, ושואלים: האם הממוצע עולה או יורד? האם הפיזור קבוע? האם יש קפיצות חריגות?</p>
+  <div class="fig"><svg viewBox="0 0 560 186" role="img" aria-label="ארבעה מרכיבים של סדרה עתית: קבוע עם רעש, מגמה, עונתיות ומחזוריות"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="425.0" y="20.0" width="125.0" height="110.0" rx="6" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.2"/><polyline points="433.0,80.0 435.7,81.6 438.4,83.2 441.2,84.6 443.9,85.7 446.6,86.6 449.4,87.2 452.1,87.4 454.8,87.3 457.5,86.9 460.2,86.2 463.0,85.4 465.7,84.4 468.4,83.3 471.1,82.3 473.9,81.4 476.6,80.6 479.3,80.1 482.1,79.8 484.8,79.7 487.5,79.9 490.2,80.3 492.9,80.9 495.7,81.6 498.4,82.4 501.1,83.2 503.9,83.9 506.6,84.4 509.3,84.7 512.0,84.7 514.8,84.5 517.5,83.9 520.2,83.0 522.9,81.9 525.6,80.6 528.4,79.1 531.1,77.6 533.8,76.1 536.5,74.6 539.3,73.4 542.0,72.4" fill="none" stroke="var(--blu)" stroke-width="2.4"/><text x="487.5" y="152.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700" >קבוע ורעש</text><rect x="288.0" y="20.0" width="125.0" height="110.0" rx="6" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.2"/><polyline points="296.0,105.0 298.7,105.2 301.4,105.3 304.2,105.2 306.9,104.9 309.6,104.4 312.4,103.5 315.1,102.2 317.8,100.6 320.5,98.7 323.2,96.4 326.0,94.0 328.7,91.4 331.4,88.7 334.1,86.0 336.9,83.4 339.6,81.0 342.3,78.8 345.1,76.9 347.8,75.3 350.5,74.1 353.2,73.2 355.9,72.6 358.7,72.4 361.4,72.3 364.1,72.4 366.9,72.6 369.6,72.8 372.3,72.9 375.0,72.8 377.8,72.5 380.5,71.9 383.2,71.0 385.9,69.7 388.6,68.0 391.4,66.1 394.1,63.8 396.8,61.4 399.6,58.7 402.3,56.1 405.0,53.4" fill="none" stroke="var(--blu)" stroke-width="2.4"/><text x="350.5" y="152.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700" >מגמה</text><rect x="151.0" y="20.0" width="125.0" height="110.0" rx="6" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.2"/><polyline points="159.0,80.0 161.7,70.0 164.4,62.2 167.2,58.3 169.9,59.1 172.6,64.4 175.3,73.2 178.1,83.4 180.8,92.9 183.5,99.6 186.2,102.0 189.0,99.6 191.7,92.9 194.4,83.4 197.2,73.2 199.9,64.4 202.6,59.1 205.3,58.3 208.1,62.2 210.8,70.0 213.5,80.0 216.2,90.0 218.9,97.8 221.7,101.7 224.4,100.9 227.1,95.6 229.9,86.8 232.6,76.6 235.3,67.1 238.0,60.4 240.8,58.0 243.5,60.4 246.2,67.1 248.9,76.6 251.6,86.8 254.4,95.6 257.1,100.9 259.8,101.7 262.6,97.8 265.3,90.0 268.0,80.0" fill="none" stroke="var(--blu)" stroke-width="2.4"/><text x="213.5" y="152.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700" >עונתיות</text><rect x="14.0" y="20.0" width="125.0" height="110.0" rx="6" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.2"/><polyline points="22.0,69.9 24.7,68.8 27.4,67.2 30.2,64.9 32.9,61.6 35.6,57.8 38.3,54.1 41.1,51.3 43.8,50.0 46.5,50.6 49.2,52.7 52.0,56.1 54.7,59.8 57.4,63.3 60.1,66.0 62.9,67.7 65.6,68.9 68.3,70.0 71.1,71.7 73.8,74.6 76.5,78.7 79.2,84.0 82.0,89.7 84.7,95.1 87.4,99.5 90.1,102.4 92.9,103.7 95.6,103.6 98.3,102.9 101.0,102.1 103.8,101.9 106.5,102.5 109.2,103.7 111.9,104.9 114.6,105.5 117.4,104.7 120.1,102.4 122.8,98.4 125.5,93.3 128.3,87.7 131.0,82.5" fill="none" stroke="var(--blu)" stroke-width="2.4"/><text x="76.5" y="152.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700" >מחזוריות</text><text x="280.0" y="176.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >בכל לוח: הזמן רץ משמאל לימין, והגובה הוא הביקוש</text></svg></div>
+  <p class="cap">ארבעת המרכיבים מהמצגת, מימין לשמאל. סדרה אמיתית יכולה לשלב כמה מהם.</p>
+  <ul class="mist">
+   <li><b>מודל קבוע בזמן:</b> הביקוש נע ברצועה קבועה סביב ממוצע, עם "רעש" אקראי. הדוגמה: גבינה צהובה במכולת. <b>זה הנושא של השיעור הזה.</b></li>
+   <li><b>מגמה:</b> הביקוש עולה או יורד לאורך זמן. השיעור הבא.</li>
+   <li><b>עונתיות:</b> דפוס שחוזר כל שנה, למשל לפני החגים. השיעור שאחריו.</li>
+   <li><b>מחזוריות:</b> גלים ארוכים, של כמה שנים.</li>
+  </ul>
+  <div class="box key"><p style="margin:0"><b>ערכים חריגים:</b> מלחמה, קורונה או אירוע חד־פעמי יכולים להקפיץ נתון אחד. צריך לזהות אותו לפני החישוב. בשיעור הבא נראה איך מתקנים נתון חריג.</p></div>
+  <h3>כמה תקופות לקחת אחורה?</h3>
+  <p>לפי החומר בקורס, זה תלוי עד כמה הנתונים הישנים עדיין <b>רלוונטיים</b>. במוצר טכנולוגי, כמו טלפון חכם או מנויים לבינה מלאכותית, העולם משתנה מהר, ולכן לוקחים מעט תקופות. במוצר בסיס, כמו נסיעות ברכבת או גבינת קוטג', אפשר לקחת הרבה.</p>
+ </section>
+
+ <section id="ma">
+  <h2>ממוצע נע פשוט</h2>
+  <p class="lead">התחזית לתקופה הבאה היא <b>הממוצע של n התקופות האחרונות</b>. בכל תקופה החלון "נע" צעד אחד קדימה: הנתון הכי ישן יוצא, והחדש נכנס.</p>
+  <div class="eq">F<sub>t+1</sub> = (D<sub>t</sub> + D<sub>t−1</sub> + … + D<sub>t−n+1</sub>) / n</div>
+  <p><span class="m">D</span> הוא הביקוש בפועל, <span class="m">F</span> הוא התחזית, ו־<span class="m">n</span> הוא מספר התקופות בחלון.</p>
+  <div class="fig"><svg viewBox="0 0 560 232" role="img" aria-label="ממוצע נע של שלוש תקופות: הממוצע של תקופות 4 עד 6 הוא התחזית לתקופה 7"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="40.0" y1="200.0" x2="545.0" y2="200.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="40.0" y1="200.0" x2="40.0" y2="14.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="545.0" y="222.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >תקופה</text><text x="46.0" y="8.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >ביקוש</text><rect x="70.0" y="112.0" width="52.0" height="88.0" rx="3" fill="var(--grid)" fill-opacity="1" stroke="var(--line)" stroke-width="1.4"/><text x="96.0" y="106.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600" >240</text><text x="96.0" y="218.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >1</text><rect x="136.0" y="85.6" width="52.0" height="114.4" rx="3" fill="var(--grid)" fill-opacity="1" stroke="var(--line)" stroke-width="1.4"/><text x="162.0" y="79.6" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600" >252</text><text x="162.0" y="218.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >2</text><rect x="202.0" y="120.8" width="52.0" height="79.2" rx="3" fill="var(--grid)" fill-opacity="1" stroke="var(--line)" stroke-width="1.4"/><text x="228.0" y="114.8" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600" >236</text><text x="228.0" y="218.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >3</text><rect x="268.0" y="94.4" width="52.0" height="105.6" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="294.0" y="88.4" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600" >248</text><text x="294.0" y="218.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >4</text><rect x="334.0" y="68.0" width="52.0" height="132.0" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="360.0" y="62.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600" >260</text><text x="360.0" y="218.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >5</text><rect x="400.0" y="103.2" width="52.0" height="96.8" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="426.0" y="97.2" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600" >244</text><text x="426.0" y="218.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >6</text><rect x="466.0" y="88.5" width="52.0" height="111.5" rx="3" fill="var(--paper)" fill-opacity="1" stroke="var(--grn)" stroke-width="2"/><rect x="466.0" y="88.5" width="52" height="111.5" fill="none" stroke="var(--grn)" stroke-width="2" stroke-dasharray="5 4"/><text x="492.0" y="82.5" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700" >250.7</text><text x="492.0" y="218.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700" >7</text><rect x="262.0" y="34.0" width="200.0" height="192.0" rx="8" fill="none" fill-opacity="1" stroke="var(--mag)" stroke-width="1.6"/><text x="364.0" y="26.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700" >החלון: שלוש התקופות האחרונות</text><line x1="456.0" y1="120.0" x2="462.0" y2="120.0" stroke="var(--grn)" stroke-width="2" marker-end="url(#ah)"/></svg></div>
+  <p class="cap">בית המרקחת מהפתיחה. כדי לחזות את חודש 7, לוקחים את חודשים 4, 5 ו־6: <span class="m">(248 + 260 + 244) / 3 = 250.7</span>.</p>
+  <div class="two">
+   <div class="box good"><h3 style="margin-top:0">מתי זה עובד</h3><p>כשהביקוש יציב, בלי מגמה ובלי עונתיות, והמכירות נעות קרוב לממוצע.</p></div>
+   <div class="box"><h3 style="margin-top:0">החיסרון</h3><p>הממוצע <b>מפגר אחרי המגמה</b>. אם הביקוש עולה כל הזמן, הממוצע של העבר תמיד יהיה נמוך מדי.</p></div>
+  </div>
+  <h3>תחזית לשתי תקופות קדימה</h3>
+  <p>ראינו בהרצאה 3: כשצריך לחזות גם את התקופה שאחרי הבאה, ועוד אין לה נתון, <b>משתמשים בתחזית כאילו היא נתון שקרה</b>, ומזיזים את החלון.</p>
+  <div class="eq">F<sub>t+2</sub> = (D<sub>t−1</sub> + D<sub>t</sub> + F<sub>t+1</sub>) / 3</div>
+  <div class="box key"><p style="margin:0"><b>שימי לב להבדל בין ההרצאה לתרגול.</b> בטבלה של תרגול 2, הממוצע הנע של ימים 1 עד 3 נכתב בשורה של יום 3, והושווה לביקוש של יום 3 עצמו. במצגת, הממוצע של תקופות 1 עד 3 הוא <b>התחזית לתקופה 4</b>, ומשווים אותו לביקוש של תקופה 4. זו הדרך הנכונה לחיזוי, כי אי אפשר להשתמש בנתון שעוד לא קרה. במבחן, לכי לפי הדרך של ההרצאה.</p></div>
+  <details><summary>בדקי את עצמך: מה התחזית לחודש 7 בממוצע נע של שני חודשים?</summary><p><span class="m">(260 + 244) / 2 = 252</span>. קצת שונה מהממוצע של שלושה חודשים, 250.7, כי החלון קצר יותר ו"מגיב" יותר לחודשים האחרונים.</p></details>
+ </section>
+
+ <section id="wma">
+  <h2>ממוצע נע משוקלל</h2>
+  <p class="lead">בממוצע נע פשוט כל תקופה בחלון מקבלת אותו משקל. בממוצע נע משוקלל נותנים <b>משקל גבוה יותר לתקופות שדומות יותר לתקופה שחוזים</b>, ובדרך כלל אלה התקופות האחרונות.</p>
+  <h3>השיטה: "אחוז הפחתה"</h3>
+  <p>התקופה האחרונה מקבלת משקל 1. כל תקופה שהולכים אחורה מקבלת משקל <b>נמוך יותר באחוז ההפחתה</b>. עם הפחתה של 10%, המשקלים הם 1, 0.9, 0.8 וכן הלאה. בסוף <b>מחלקים בסכום המשקלים</b>.</p>
+  <div class="eq">F<sub>t+1</sub> = (1·D<sub>t</sub> + 0.9·D<sub>t−1</sub> + 0.8·D<sub>t−2</sub>) / (1 + 0.9 + 0.8)</div>
+  <p>זה בדיוק אחוז ההפחתה מהרצאה 3: 10%, כלומר 0.9, 0.8. כך גם בטבלה במצגת: התחזית לשנת 2020 בממוצע של שלוש שנים היא <span class="m long">(1·3070 + 0.9·2850 + 0.8·2475) / 2.7 ≈ 2820</span>.</p>
+  <div class="box key"><p style="margin:0"><b>דרך שנייה, שהזכרנו בשיעור:</b> אפשר לבחור משקלים שסכומם 1, למשל 0.5, 0.3 ו־0.2. אז לא צריך אפילו לחלק במכנה, כי המכנה הוא 1. בתרגול 2 השתמשנו בדיוק במשקלים האלה. בשתי הדרכים המשקל הגבוה הולך לתקופה האחרונה. המשקלים שרירותיים, ובמבחן כנראה ייתנו אותם כנתון.</p></div>
+  <details><summary>בדקי את עצמך: חשבי את התחזית לחודש 7 בבית המרקחת, ממוצע נע משוקלל של שלושה חודשים עם הפחתה של 10%.</summary><p><span class="m long">(1·244 + 0.9·260 + 0.8·248) / 2.7 = (244 + 234 + 198.4) / 2.7 = 676.4 / 2.7 ≈ 250.5</span>. החודש האחרון, 244, הוא הנמוך מבין השלושה ומקבל את המשקל הגבוה, ולכן התחזית קצת נמוכה מהממוצע הפשוט, 250.7.</p></details>
+ </section>
+
+ <section id="es">
+  <h2>החלקה מעריכית</h2>
+  <p class="lead">התחזית החדשה היא <b>שילוב של שני דברים</b>: מה שקרה באמת בתקופה האחרונה, ומה שחזינו לה.</p>
+  <div class="eq">F<sub>t+1</sub> = α·D<sub>t</sub> + (1 − α)·F<sub>t</sub> &nbsp;&nbsp;&nbsp; 0 &lt; α ≤ 1</div>
+  <p><span class="m">α</span> (אלפא) נקרא <b>מקדם ההחלקה</b>. הוא המשקל של הביקוש האחרון, והמשלים שלו, <span class="m">1 − α</span>, הוא המשקל של התחזית הקודמת.</p>
+  <h3>למה זה נקרא "מעריכית"?</h3>
+  <p>קוראים לזה "רקורסיה": התחזית הקודמת <span class="m">F<sub>t</sub></span> חושבה בעצמה מהביקוש ומהתחזית שלפניה, וכך הלאה אחורה. לכן <span class="m">F<sub>t</sub></span> מכילה בתוכה את כל ההיסטוריה. כל תקופה ישנה מקבלת משקל שקטן פי <span class="m">(1 − α)</span> בכל צעד אחורה, כלומר יורד <b>באופן מעריכי</b>.</p>
+  <div class="fig"><svg viewBox="0 0 560 292" role="img" aria-label="המשקל של כל תקופה בעבר בהחלקה מעריכית, עבור אלפא 0.2 ועבור אלפא 0.6"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><text x="548.0" y="40.0" text-anchor="end" style="fill:var(--blu);font-size:15px;font-weight:700" >α = 0.2</text><rect x="435.0" y="82.0" width="40.0" height="28.0" rx="2" fill="var(--blu)" fill-opacity="0.8" stroke="var(--blu)" stroke-width="1"/><text x="455.0" y="77.0" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.20</text><rect x="380.0" y="87.6" width="40.0" height="22.4" rx="2" fill="var(--blu)" fill-opacity="0.8" stroke="var(--blu)" stroke-width="1"/><text x="400.0" y="82.6" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.16</text><rect x="325.0" y="92.1" width="40.0" height="17.9" rx="2" fill="var(--blu)" fill-opacity="0.8" stroke="var(--blu)" stroke-width="1"/><text x="345.0" y="87.1" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.13</text><rect x="270.0" y="95.7" width="40.0" height="14.3" rx="2" fill="var(--blu)" fill-opacity="0.8" stroke="var(--blu)" stroke-width="1"/><text x="290.0" y="90.7" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.10</text><rect x="215.0" y="98.5" width="40.0" height="11.5" rx="2" fill="var(--blu)" fill-opacity="0.8" stroke="var(--blu)" stroke-width="1"/><text x="235.0" y="93.5" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.08</text><rect x="160.0" y="100.8" width="40.0" height="9.2" rx="2" fill="var(--blu)" fill-opacity="0.8" stroke="var(--blu)" stroke-width="1"/><text x="180.0" y="95.8" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.07</text><rect x="105.0" y="102.7" width="40.0" height="7.3" rx="2" fill="var(--blu)" fill-opacity="0.8" stroke="var(--blu)" stroke-width="1"/><text x="125.0" y="97.7" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.05</text><rect x="50.0" y="104.1" width="40.0" height="5.9" rx="2" fill="var(--blu)" fill-opacity="0.8" stroke="var(--blu)" stroke-width="1"/><text x="70.0" y="99.1" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.04</text><line x1="30.0" y1="110.0" x2="520.0" y2="110.0" stroke="var(--line)" stroke-width="1.2"/><text x="548.0" y="170.0" text-anchor="end" style="fill:var(--mag);font-size:15px;font-weight:700" >α = 0.6</text><rect x="435.0" y="156.0" width="40.0" height="84.0" rx="2" fill="var(--mag)" fill-opacity="0.8" stroke="var(--mag)" stroke-width="1"/><text x="455.0" y="151.0" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.60</text><text x="455.0" y="258.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >אחרונה</text><rect x="380.0" y="206.4" width="40.0" height="33.6" rx="2" fill="var(--mag)" fill-opacity="0.8" stroke="var(--mag)" stroke-width="1"/><text x="400.0" y="201.4" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.24</text><text x="400.0" y="258.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1 אחורה</text><rect x="325.0" y="226.6" width="40.0" height="13.4" rx="2" fill="var(--mag)" fill-opacity="0.8" stroke="var(--mag)" stroke-width="1"/><text x="345.0" y="221.6" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.10</text><text x="345.0" y="258.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >2 אחורה</text><rect x="270.0" y="234.6" width="40.0" height="5.4" rx="2" fill="var(--mag)" fill-opacity="0.8" stroke="var(--mag)" stroke-width="1"/><text x="290.0" y="229.6" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.04</text><text x="290.0" y="258.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >3 אחורה</text><rect x="215.0" y="237.8" width="40.0" height="2.2" rx="2" fill="var(--mag)" fill-opacity="0.8" stroke="var(--mag)" stroke-width="1"/><text x="235.0" y="232.8" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.02</text><text x="235.0" y="258.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >4 אחורה</text><rect x="160.0" y="239.1" width="40.0" height="0.9" rx="2" fill="var(--mag)" fill-opacity="0.8" stroke="var(--mag)" stroke-width="1"/><text x="180.0" y="234.1" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.01</text><text x="180.0" y="258.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >5 אחורה</text><rect x="105.0" y="239.7" width="40.0" height="0.3" rx="2" fill="var(--mag)" fill-opacity="0.8" stroke="var(--mag)" stroke-width="1"/><text x="125.0" y="234.7" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.00</text><text x="125.0" y="258.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >6 אחורה</text><rect x="50.0" y="239.9" width="40.0" height="0.1" rx="2" fill="var(--mag)" fill-opacity="0.8" stroke="var(--mag)" stroke-width="1"/><text x="70.0" y="234.9" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:400" >0.00</text><text x="70.0" y="258.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >7 אחורה</text><line x1="30.0" y1="240.0" x2="520.0" y2="240.0" stroke="var(--line)" stroke-width="1.2"/><text x="280.0" y="282.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:600" >ככל שאלפא גדולה יותר, המשקל מתרכז בתקופות האחרונות</text></svg></div>
+  <p class="cap">קוראים מימין לשמאל: מהתקופה האחרונה אחורה. עם אלפא 0.6 כמעט כל המשקל בשתיים־שלוש התקופות האחרונות.</p>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">איך מתחילים</h3><p>לתקופה הראשונה אין תחזית קודמת. אנחנו חייבים להתחיל ממשהו, ולכן במצגת ובהרצאה <b>התחזית הראשונה שווה לביקוש הראשון</b>. בשאלת מבחן, אם נותנים ערך התחלה, משתמשים בו.</p></div>
+   <div class="box"><h3 style="margin-top:0">מה עושה אלפא</h3><p>אלפא גדולה: "מאמינים יותר בשנה האחרונה", והתחזית מגיבה מהר לשינויים. אלפא קטנה: התחזית חלקה ויציבה, ולא נבהלת מרעש. <b>כש־α = 1, זו הגישה הנאיבית</b>, אותה תוצאה כמו ממוצע נע של תקופה אחת.</p></div>
+  </div>
+  <div class="box key"><p style="margin:0"><b>מה ראינו במצגת:</b> בנתוני גיוס חרדים לצה"ל בין 2013 ל־2019, טעות התחזית ירדה ככל שאלפא עלתה, וה"נאיבית" (α = 1) יצאה הכי מדויקת. המצגת שואלת: "האם זה כלל קבוע?". התשובה: לא. זה קרה כי <b>בנתונים האלה הייתה מגמת עלייה</b>, ולכן השנה האחרונה הייתה הכי רלוונטית. החלקה מעריכית היא שיטה <b>למודל קבוע</b>. למגמה יש שיטות אחרות, בשיעור הבא.</p></div>
+  <div class="box"><p style="margin:0"><b>המלכודת, לפי החומר בקורס.</b> בכל צעד מציבים את <b>התחזית שחישבת בצעד הקודם</b>, לא ביקוש ישן. <span class="m">D<sub>t</sub></span> ו־<span class="m">F<sub>t</sub></span> הם תמיד של <b>אותה</b> תקופה, והתוצאה היא התחזית לתקופה הבאה. ובניגוד לרגרסיה, אין כאן נוסחה שמציבים בה מספר תקופה: אי אפשר לקפוץ לתקופה 10 בלי לעבור דרך כל התקופות שלפניה.</p></div>
+  <div class="box"><p style="margin:0"><b>מה שואלים על אלפא.</b> לפי החומר בקורס, במבחן אלפא <b>נתונה</b>, לא מחשבים אותה. לפעמים שואלים מה יקרה אם אלפא תעלה או תרד, או נותנים שתי אלפות ושואלים איזו נותנת תחזית טובה יותר. אז מחשבים מדד טעות לכל אחת ומשווים.</p></div>
+  <div class="box"><p style="margin:0"><b>אם את לומדת מהשקפים של תרגול 2:</b> יש טעות בשקף ההחלקה המעריכית. בדקי כל חישוב מול הנוסחה שכאן.</p></div>
+  <details><summary>בדקי את עצמך: α = 0.3, הביקוש האחרון 46, והתחזית לתקופה האחרונה הייתה 50. מה התחזית הבאה?</summary><p><span class="m long">0.3·46 + 0.7·50 = 13.8 + 35 = 48.8</span>. התחזית זזה רק 30% מהדרך לכיוון הביקוש האמיתי.</p></details>
+ </section>
+
+ <section id="errors">
+  <h2>מדדי טעות: איזו שיטה טובה יותר?</h2>
+  <p class="lead">לא ניתן להצביע מראש על שיטה עדיפה. לכן מריצים כמה שיטות על נתוני העבר, מודדים כמה כל אחת טעתה, ו<b>בוחרים את זו עם הטעות הקטנה ביותר</b>.</p>
+  <p>הטעות בכל תקופה היא ההפרש בין מה שקרה למה שחזינו: <span class="m">D<sub>t</sub> − F<sub>t</sub></span>. משווים רק תקופות שיש להן גם ביקוש וגם תחזית.</p>
+  <div class="rules">
+   <div class="box"><h3>סטייה מוחלטת ממוצעת</h3><div class="eq">MAD = Σ|D<sub>t</sub> − F<sub>t</sub>| / n</div><p>הממוצע של הטעויות בערך מוחלט. הערך המוחלט מונע מטעויות חיוביות ושליליות לקזז זו את זו. <b>באותן יחידות של הביקוש</b>, ולכן הכי קל להבין.</p></div>
+   <div class="box"><h3>ממוצע ריבועי הטעויות</h3><div class="eq">MSE = Σ(D<sub>t</sub> − F<sub>t</sub>)² / n</div><p>העלאה בריבוע <b>מענישה יותר טעויות גדולות</b>: טעות של 10 שווה 100, וטעות של 2 שווה רק 4. יתרון נוסף: קל לגזור אותו. נשתמש בזה בשיעור הבא, ברגרסיה.</p></div>
+   <div class="box"><h3>טעות יחסית ממוצעת</h3><div class="eq">MAPE = Σ(|D<sub>t</sub> − F<sub>t</sub>| / D<sub>t</sub>) / n</div><p>כל טעות ביחס לביקוש באותה תקופה. מאפשר להשוות בין סדרות בגדלים שונים. כשמשאירים אותו כשבר עשרוני, למשל 0.12, הוא נקרא גם <span class="m">MRD</span>, וכשכופלים ב־100 הוא 12%.</p></div>
+  </div>
+  <div class="box key"><p style="margin:0"><b>לפי איזה מדד לבחור?</b> בדרך כלל השאלה אומרת. אם לא: <span class="m">MAD</span> הוא הנפוץ והפשוט. <span class="m">MSE</span> כשטעות גדולה אחת מזיקה במיוחד. ושימי לב: שיטה יכולה לנצח לפי מדד אחד ולהפסיד לפי אחר. במצגת, ממוצע נע משוקלל של שתי תקופות קיבל את הטעות היחסית הנמוכה ביותר, 0.12, אבל את הסטייה המוחלטת הגבוהה ביותר.</p></div>
+  <p>בתרגול 2 הוזכרו גם שני מדדים עם סימן, בלי ערך מוחלט: <b>שגיאה ממוצעת</b> ו<b>שגיאה אחוזית ממוצעת</b>. הם מראים אם השיטה <b>מטה</b> את התחזית כל הזמן למעלה או למטה. אנחנו לא משתמשים בהם, "בגלל החיסרון הגדול", שהטעויות מתקזזות.</p>
+  <div class="box"><p style="margin:0"><b>מה נוסף בתרגול.</b> <span class="m">MSE</span> "מאוד רגיש לחריגים": טעות של 10 הופכת ל־100. <span class="m">MRD</span> היא הטעות היחסית <b>בלי</b> כפל ב־100. במבחן כנראה יבקשו לחשב מדד אחד, או סדרה קצרה. ואם המדדים לא מסכימים: <span class="m">MAD</span> ו־<span class="m">MSE</span> בדרך כלל מסכימים, ו־<span class="m">MRD</span> עלול לצאת אחרת. אז בוחרים לפי רוב המדדים ומנמקים.</p></div>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: שלוש שיטות על אותם נתונים</h2>
+  <p>שמונה תקופות של ביקוש. שלוש השיטות חוזות כל תקופה מתוך מה שהיה לפניה, ובטבלה מתחת מחושבות הטעויות שלהן, על אותן תקופות בדיוק.</p>
+  <p>נסי: (1) שימי את המגמה על 0 והזיזי את אלפא. איזו אלפא מנצחת? (2) הוסיפי מגמה של 15 ליחידה, וחזרי על זה. מה קרה ל"אלפא הטובה"? (3) עם מגמה, האם ממוצע נע ארוך עוזר או מזיק?</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="flab" viewBox="0 0 560 260" role="img" aria-label="גרף הביקוש בפועל ושלוש התחזיות לאורך שמונה תקופות"></svg></div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>ביקוש בפועל</span><span><i style="background:var(--blu)"></i>ממוצע נע</span><span><i style="background:var(--grn)"></i>ממוצע נע משוקלל</span><span><i style="background:var(--mag)"></i>החלקה מעריכית</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="fn">תקופות בחלון n</label><input type="range" id="fn" min="2" max="4" step="1" value="3"><output for="fn"></output>
+     <label for="fp">אחוז הפחתה</label><input type="range" id="fp" min="0" max="30" step="5" value="10"><output for="fp"></output>
+     <label for="fa">אלפא α</label><input type="range" id="fa" min="0.1" max="1" step="0.1" value="0.3"><output for="fa"></output>
+     <label for="ft">מגמה ליחידת זמן</label><input type="range" id="ft" min="0" max="20" step="5" value="0"><output for="ft"></output>
+    </div>
+    <div class="scroll"><table class="data" id="ftab"></table></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: ממוצע נע, לתקופה אחת ולשתיים</h3>
+  <p class="q">הביקוש החודשי לתרופה בבית מרקחת, בקופסאות, בחודשים 1 עד 6: 240, 252, 236, 248, 260, 244. חשבי בממוצע נע של שלושה חודשים את התחזית לחודש 7 ולחודש 8.</p>
+  <ol class="steps">
+   <li><b>חודש 7:</b> שלושת החודשים האחרונים הם 4, 5 ו־6.<div class="eq">F<sub>7</sub> = (248 + 260 + 244) / 3 = 752 / 3 ≈ <span class="ok">250.67</span></div></li>
+   <li><b>חודש 8:</b> אין עדיין נתון לחודש 7, ולכן משתמשים בתחזית שלו כאילו קרתה. החלון זז לחודשים 5, 6 ו־7.<div class="eq">F<sub>8</sub> = (260 + 244 + 250.67) / 3 = 754.67 / 3 ≈ <span class="ok">251.56</span></div></li>
+   <li><b>בדיקת הגיון:</b> שתי התחזיות קרובות לממוצע של כל הנתונים (246.7) ולטווח שבו הם נעים, 236 עד 260. מתאים למודל קבוע.</li>
+  </ol>
+
+  <h3>דוגמה 2: החלקה מעריכית ומדדי טעות</h3>
+  <p class="q">ביקוש יומי ללחמניות במאפייה, בחמישה ימים: 50, 46, 54, 52, 48. חזי בהחלקה מעריכית עם <span class="m">α = 0.3</span>, כשהתחזית ליום 1 שווה לביקוש של יום 1. חשבי את התחזית ליום 6, ואת שלושת מדדי הטעות.</p>
+  <ol class="steps">
+   <li><b>התחלה:</b> <span class="m">F<sub>1</sub> = 50</span>. גם <span class="m">F<sub>2</sub> = 0.3·50 + 0.7·50 = 50</span>, כי שילבנו 50 עם 50.</li>
+   <li><b>ממשיכים תקופה אחרי תקופה</b>, וכל תחזית נכנסת לחישוב הבא:<div class="eq">F<sub>3</sub> = 0.3·46 + 0.7·50 = 48.8<br>F<sub>4</sub> = 0.3·54 + 0.7·48.8 = 50.36<br>F<sub>5</sub> = 0.3·52 + 0.7·50.36 = 50.852<br>F<sub>6</sub> = 0.3·48 + 0.7·50.852 ≈ <span class="ok">50.00</span></div></li>
+   <li><b>טבלת הטעויות</b>, לימים 2 עד 5 (ביום 1 התחזית הועתקה מהביקוש, ולכן הוא לא נספר):
+    <div class="scroll"><table class="data">
+     <tr><th>יום</th><th>ביקוש</th><th>תחזית</th><th>טעות מוחלטת</th><th>בריבוע</th><th>יחסית</th></tr>
+     <tr><td>2</td><td>46</td><td>50</td><td>4</td><td>16</td><td>0.087</td></tr>
+     <tr><td>3</td><td>54</td><td>48.8</td><td>5.2</td><td>27.04</td><td>0.096</td></tr>
+     <tr><td>4</td><td>52</td><td>50.36</td><td>1.64</td><td>2.69</td><td>0.032</td></tr>
+     <tr><td>5</td><td>48</td><td>50.852</td><td>2.852</td><td>8.13</td><td>0.059</td></tr>
+    </table></div></li>
+   <li><b>ממצעים כל עמודה</b>, על ארבעה ימים:<div class="eq">MAD = 13.692 / 4 ≈ <span class="ok">3.42</span> , &nbsp; MSE = 53.86 / 4 ≈ <span class="ok">13.47</span> , &nbsp; MRD = 0.274 / 4 ≈ <span class="ok">0.069</span></div><p>כלומר בממוצע התחזית טעתה בכ־3.4 לחמניות, שהן כ־7% מהביקוש.</p></li>
+  </ol>
+
+  <h3>דוגמה 3: שאלה בסגנון המבחן</h3>
+  <p class="q">הביקוש לחומר חיטוי, ביחידות, בשנים 2019 עד 2024: 412, 396, 425, 401, 418, 404. מנהל הייצור טוען שהצריכה מתאימה למודל קבוע, ומציע ממוצע נע משוקלל של שלוש תקופות עם הפחתה של 8% מהתקופה האחרונה אחורה. מנהלת הכספים מציעה ממוצע נע פשוט של שתי תקופות. מנהל השיווק טוען שיש מגמה ברורה, ומציע קו ישר שמתחיל בראשית הצירים ומגיע ל־350 בתקופה 5. מה אופי הצריכה ומה התחזית ל־2025?</p>
+  <ol class="steps">
+   <li><b>קודם מסתכלים על הנתונים.</b> הביקוש קופץ למעלה ולמטה בין 396 ל־425, בלי כיוון. אין מגמה, ולכן זה <b>מודל קבוע</b>. הקו של מנהל השיווק נותן <span class="m">(350/5)·7 = 490</span> ב־2025, רחוק מאוד מכל מה שהיה. הוא לא מתאים.</li>
+   <li><b>ממוצע נע משוקלל:</b> 2025 היא תקופה 7. המשקלים: 1 ל־2024, 0.92 ל־2023, 0.84 ל־2022.<div class="eq">F = (1·404 + 0.92·418 + 0.84·401) / (1 + 0.92 + 0.84) = (404 + 384.56 + 336.84) / 2.76 ≈ <span class="ok">407.75</span></div></li>
+   <li><b>ממוצע נע פשוט של שתיים:</b><div class="eq">F = (418 + 404) / 2 = <span class="ok">411</span></div></li>
+   <li><b>שתי שיטות קבועות נותנות שתי תשובות.</b> איך בוחרים? כמו בשיעור: בודקים על העבר. מחשבים את התחזית של כל שיטה לשנים 2022 עד 2024, ואת הסטייה המוחלטת הממוצעת:
+    <div class="scroll"><table class="data">
+     <tr><th>שנה</th><th>ביקוש</th><th>פשוט, שתיים</th><th>טעות</th><th>משוקלל, שלוש</th><th>טעות</th></tr>
+     <tr><td>2022</td><td>401</td><td>410.5</td><td>9.5</td><td>411.38</td><td>10.38</td></tr>
+     <tr><td>2023</td><td>418</td><td>413</td><td>5</td><td>407.48</td><td>10.52</td></tr>
+     <tr><td>2024</td><td>404</td><td>409.5</td><td>5.5</td><td>414.46</td><td>10.46</td></tr>
+     <tr><th colspan="2">MAD</th><th colspan="2">6.67</th><th colspan="2">10.45</th></tr>
+    </table></div>
+    <p>הממוצע הפשוט טעה פחות, ולכן התשובה: <b>מודל קבוע, תחזית של כ־411</b>.</p></li>
+  </ol>
+  <div class="box key"><p style="margin:0"><b>מה זה אומר על המבחן לדוגמה 1:</b> שתי התשובות של המודל הקבוע, לפי שתי השיטות, מופיעות שם כאפשרויות (103 ו־101). אין מפתח תשובות רשמי, אבל השוואת הטעות על העבר, כמו בשיעור, מצביעה על הממוצע הפשוט, 103. ויש עוד רמז: בשאלות של אותו מבחן שבדקנו עד הסוף (רגרסיה והולט, בשיעור 3), התשובה הנכונה היא תמיד הראשונה ברשימה, וגם כאן 103 היא הראשונה. במבחן האמיתי הסדר יהיה מעורבב, אז כדאי לברר מראש לפי מה בוחרים.</p></div>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>ממוצע נע</td><td><span class="m">F<sub>t+1</sub> = (D<sub>t</sub> + … + D<sub>t−n+1</sub>) / n</span>. לשתי תקופות קדימה: התחזית נכנסת לחלון כנתון.</td></tr>
+   <tr><td>ממוצע נע משוקלל</td><td>הפחתה p: משקלים <span class="m">1, 1−p, 1−2p</span> מהאחרונה אחורה. מחלקים בסכום המשקלים.</td></tr>
+   <tr><td>החלקה מעריכית</td><td><span class="m">F<sub>t+1</sub> = αD<sub>t</sub> + (1−α)F<sub>t</sub></span>. התחלה: <span class="m">F<sub>1</sub> = D<sub>1</sub></span>. <span class="m">α = 1</span> היא הנאיבית.</td></tr>
+   <tr><td>מדדי טעות</td><td><span class="m long">MAD = Σ|D−F|/n , MSE = Σ(D−F)²/n , MRD = Σ(|D−F|/D)/n</span>. בוחרים את הקטן.</td></tr>
+   <tr><td>שאלה 1 במבחן</td><td>מסתכלים: יש מגמה? אם לא, מודל קבוע. קו מהראשית: שיפוע = ערך / מספר התקופה.</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לכלול בחלון את התקופה שחוזים.</b> התחזית לתקופה 7 בנויה רק מתקופות שלפניה.</li>
+   <li><b>להפוך את המשקלים.</b> המשקל 1 שייך ל<b>תקופה האחרונה</b>, והמשקלים קטנים ככל שהולכים אחורה.</li>
+   <li><b>לשכוח לחלק בסכום המשקלים.</b> רק כשסכום המשקלים הוא 1 אפשר לוותר על החלוקה.</li>
+   <li><b>להחליף בין α ל־1 − α.</b> אלפא כופלת את <b>הביקוש בפועל</b>, והמשלים כופל את התחזית הקודמת.</li>
+   <li><b>לחלק במספר הלא נכון במדדי הטעות.</b> מחלקים במספר התקופות שיש להן גם תחזית וגם ביקוש, לא בכל התקופות.</li>
+   <li><b>לשכוח ערך מוחלט ב־MAD.</b> בלי ערך מוחלט, טעויות חיוביות ושליליות מתקזזות, ושיטה גרועה נראית מצוינת.</li>
+   <li><b>לבחור את המדד הגדול.</b> בוחרים את השיטה עם הטעות <b>הקטנה</b>.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">הביקוש בארבע התקופות האחרונות: 30, 34, 29, 33. מה התחזית לתקופה הבאה בממוצע נע של שלוש תקופות?</p>
+   <label><input type="radio" name="q1">32</label>
+   <label><input type="radio" name="q1">31</label>
+   <label><input type="radio" name="q1">31.5</label>
+   <label><input type="radio" name="q1">33</label>
+   <label><input type="radio" name="q1">96</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">(34 + 29 + 33) / 3 = 32</span>: שלוש התקופות <b>האחרונות</b>.<ul><li>31: לקחת את שלוש התקופות הראשונות.</li><li>31.5: ממוצע של כל ארבע התקופות.</li><li>33: הגישה הנאיבית, רק התקופה האחרונה.</li><li>96: הסכום, בלי חלוקה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">הביקוש בארבע התקופות האחרונות: 100, 110, 120, 140. מה התחזית לתקופה הבאה בממוצע נע משוקלל של שלוש תקופות, עם הפחתה של 20% מהתקופה האחרונה אחורה?</p>
+   <label><input type="radio" name="q2">123.33</label>
+   <label><input type="radio" name="q2">120.83</label>
+   <label><input type="radio" name="q2">302</label>
+   <label><input type="radio" name="q2">125.83</label>
+   <label><input type="radio" name="q2">140</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">משקלים 1, 0.8, 0.6: <span class="m long">(140 + 0.8·120 + 0.6·110) / 2.4 = 302 / 2.4 ≈ 125.83</span>.<ul><li>123.33: ממוצע פשוט, בלי משקלים.</li><li>120.83: הפכת את המשקלים, ונתת 1 לתקופה הישנה.</li><li>302: שכחת לחלק בסכום המשקלים.</li><li>140: הגישה הנאיבית.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">בהחלקה מעריכית עם α = 0.4, התחזית לתקופה האחרונה הייתה 84, והביקוש בפועל היה 90. מה התחזית לתקופה הבאה?</p>
+   <label><input type="radio" name="q3">87.6</label>
+   <label><input type="radio" name="q3">86.4</label>
+   <label><input type="radio" name="q3">36</label>
+   <label><input type="radio" name="q3">90</label>
+   <label><input type="radio" name="q3">84</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">0.4·90 + 0.6·84 = 36 + 50.4 = 86.4</span>.<ul><li>87.6: החלפת בין α ל־1 − α, ונתת 0.6 לביקוש.</li><li>36: רק החלק הראשון של הנוסחה.</li><li>90: הגישה הנאיבית, כאילו α = 1.</li><li>84: התחזית הקודמת, כאילו α = 0.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">באיזה ערך של α ההחלקה המעריכית נותנת בדיוק את התחזית של הגישה הנאיבית?</p>
+   <label><input type="radio" name="q4">α = 0</label>
+   <label><input type="radio" name="q4">α = 0.5</label>
+   <label><input type="radio" name="q4">α = 0.1</label>
+   <label><input type="radio" name="q4">באף ערך</label>
+   <label><input type="radio" name="q4">α = 1</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">עם <span class="m">α = 1</span> הנוסחה היא <span class="m">F<sub>t+1</sub> = D<sub>t</sub></span>: מה שהיה הוא מה שיהיה. זו גם התוצאה של ממוצע נע עם <span class="m">n = 1</span>.<ul><li>α = 0: התחזית לא משתנה לעולם, ונשארת התחזית הראשונה.</li><li>0.5 ו־0.1: משלבות את התחזית הקודמת.</li><li>באף ערך: ראינו בהרצאה ש־α = 1 נותנת בדיוק את הנאיבית.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">בארבע תקופות הביקוש היה 20, 25, 22, 19, והתחזיות היו 22, 21, 24, 20. מה הסטייה המוחלטת הממוצעת (MAD)?</p>
+   <label><input type="radio" name="q5">6.25</label>
+   <label><input type="radio" name="q5">0.25</label>
+   <label><input type="radio" name="q5">2.25</label>
+   <label><input type="radio" name="q5">9</label>
+   <label><input type="radio" name="q5">3</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הטעויות המוחלטות: 2, 4, 2, 1. סכומן 9, וחלקי 4: <span class="m">2.25</span>.<ul><li>6.25: זה MSE, ממוצע הריבועים (4, 16, 4, 1).</li><li>0.25: בלי ערך מוחלט, הטעויות התקזזו.</li><li>9: הסכום, בלי חלוקה.</li><li>3: חילקת ב־3 במקום ב־4.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">מנהלת רוצה מדד שיעניש במיוחד שיטה שטועה מדי פעם טעות גדולה מאוד. באיזה מדד כדאי לה לבחור?</p>
+   <label><input type="radio" name="q6">ממוצע ריבועי הטעויות (MSE)</label>
+   <label><input type="radio" name="q6">סטייה מוחלטת ממוצעת (MAD)</label>
+   <label><input type="radio" name="q6">טעות יחסית ממוצעת (MAPE)</label>
+   <label><input type="radio" name="q6">שגיאה ממוצעת עם סימן</label>
+   <label><input type="radio" name="q6">אין הבדל, כל המדדים בוחרים תמיד אותה שיטה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">העלאה בריבוע מגדילה טעות גדולה הרבה יותר מטעות קטנה: 10 הופך ל־100, 2 הופך ל־4.<ul><li>MAD ו־MAPE: כל טעות נספרת לפי גודלה, בלי "עונש" נוסף.</li><li>שגיאה עם סימן: טעויות מתקזזות, והיא בודקת הטיה, לא גודל.</li><li>אין הבדל: לא נכון. במצגת, שיטות שונות ניצחו לפי מדדים שונים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">לשיטת חיזוי מסוימת יצא MRD = 0.15. מה המשמעות?</p>
+   <label><input type="radio" name="q7">התחזית טועה בממוצע ב־0.15 יחידות</label>
+   <label><input type="radio" name="q7">התחזית טועה בממוצע ב־15 יחידות</label>
+   <label><input type="radio" name="q7">ממוצע ריבועי הטעויות הוא 0.15</label>
+   <label><input type="radio" name="q7">התחזית טועה בממוצע בכ־15% מהביקוש</label>
+   <label><input type="radio" name="q7">התחזית מדויקת ב־15% מהתקופות</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">זה ממוצע הטעויות <b>היחסיות</b>, כשבר עשרוני. 0.15 הם 15%.<ul><li>0.15 יחידות ו־15 יחידות: זה הפירוש של MAD, ביחידות הביקוש.</li><li>ריבועי הטעויות: זה MSE.</li><li>15% מהתקופות: המדד לא סופר תקופות מדויקות, הוא ממצע את גודל הטעות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">איזו שיטה מצמצמת את בעיית ה"חשיבה הקבוצתית"?</p>
+   <label><input type="radio" name="q8">דעות הסגל הניהולי</label>
+   <label><input type="radio" name="q8">שיטת דלפי</label>
+   <label><input type="radio" name="q8">חוות דעת של אנשי המכירות</label>
+   <label><input type="radio" name="q8">הגישה הנאיבית</label>
+   <label><input type="radio" name="q8">סקר לקוחות</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בשיטת דלפי התהליך חוזר בכמה סבבים, עם שלושה סוגי משתתפים, ולפי המצגת הוא "מצמצם חשיבה קבוצתית".<ul><li>סגל ניהולי: דווקא בו קיימת הסכנה של חשיבה קבוצתית.</li><li>אנשי מכירות: הבעיה שלהם היא אופטימיות והטיה בגלל בונוסים.</li><li>נאיבית: לא קבוצתית בכלל.</li><li>סקר לקוחות: הבעיה שלו היא הפער בין מה שאומרים למה שעושים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">לביקוש יש מגמת עלייה חזקה. מה יקרה לתחזית בממוצע נע פשוט של חמש תקופות?</p>
+   <label><input type="radio" name="q9">היא תהיה מדויקת, כי חמש תקופות מבטלות את הרעש</label>
+   <label><input type="radio" name="q9">היא תהיה גבוהה מדי</label>
+   <label><input type="radio" name="q9">היא תהיה נמוכה מדי, כי היא מפגרת אחרי המגמה</label>
+   <label><input type="radio" name="q9">היא תהיה שווה לביקוש האחרון</label>
+   <label><input type="radio" name="q9">אי אפשר לחשב ממוצע נע כשיש מגמה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הממוצע של העבר תמיד נמוך מהתקופה האחרונה כשהביקוש עולה. זה החיסרון שבמצגת: "מפגרת אחרי המגמה הכללית".<ul><li>מדויקת: ביטול רעש לא עוזר מול מגמה.</li><li>גבוהה מדי: זה היה קורה במגמת ירידה.</li><li>שווה לביקוש האחרון: זו הגישה הנאיבית.</li><li>אי אפשר לחשב: אפשר, היא פשוט לא מתאימה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">הביקוש: 70, 74, 66, 72. בממוצע נע של שלוש תקופות, מה התחזית לתקופה השישית, כלומר שתי תקופות קדימה?</p>
+   <label><input type="radio" name="q10">70.67</label>
+   <label><input type="radio" name="q10">70.5</label>
+   <label><input type="radio" name="q10">72</label>
+   <label><input type="radio" name="q10">69</label>
+   <label><input type="radio" name="q10">69.56</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">קודם <span class="m long">F<sub>5</sub> = (74 + 66 + 72) / 3 = 70.67</span>. אחר כך התחזית נכנסת לחלון: <span class="m long">F<sub>6</sub> = (66 + 72 + 70.67) / 3 ≈ 69.56</span>.<ul><li>70.67: זו התחזית לתקופה 5, לא ל־6.</li><li>70.5: ממוצע של כל ארבע התקופות.</li><li>72: הגישה הנאיבית.</li><li>69: חלון של שתי התקופות האחרונות בלבד, <span class="m">(66 + 72) / 2</span>, בלי התחזית.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson01.html">→ שיעור 1: מהו ניהול הייצור</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson03.html">שיעור 3: חיזוי עם מגמה ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- forecasting lab ----------
+(function(){
+  const svg=document.getElementById('flab'); if(!svg) return;
+  const ids=['fn','fp','fa','ft'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const noise=[0,9,-7,5,-10,8,-4,6];
+  const f2=v=>(Math.round(v*100)/100).toString();
+  function draw(){
+    ids.forEach(i=>{const o=document.querySelector(`output[for=${i}]`); o.textContent=i==='fp'?el[i].value+'%':el[i].value;});
+    const n=+el.fn.value, p=+el.fp.value/100, a=+el.fa.value, tr=+el.ft.value;
+    const D=noise.map((e,i)=>100+tr*i+e), T=D.length;
+    const sma=[], wma=[], es=[];
+    for(let t=0;t<=T;t++){
+      if(t>=n){const win=D.slice(t-n,t).reverse();
+        sma[t]=win.reduce((s,v)=>s+v,0)/n;
+        let sw=0,sv=0; win.forEach((v,k)=>{const w=1-p*k; sw+=w; sv+=w*v;}); wma[t]=sv/sw;}
+      es[t]= t===0? D[0] : a*D[t-1]+(1-a)*es[t-1];
+    }
+    // metrics on common periods t=n..T-1
+    const M=F=>{let ab=0,sq=0,rel=0,k=0; for(let t=n;t<T;t++){const e=Math.abs(D[t]-F[t]); ab+=e; sq+=e*e; rel+=e/D[t]; k++;} return [ab/k,sq/k,rel/k];};
+    const res=[['ממוצע נע',sma,'var(--blu)'],['ממוצע נע משוקלל',wma,'var(--grn)'],['החלקה מעריכית',es,'var(--mag)']].map(([nm,F,c])=>({nm,F,c,m:M(F)}));
+    // chart
+    const all=[...D,...sma.filter(x=>x!==undefined),...wma.filter(x=>x!==undefined),...es];
+    const lo=Math.floor((Math.min(...all)-10)/20)*20, hi=Math.ceil((Math.max(...all)+10)/20)*20;
+    const X=t=>60+t*(480/T), Y=v=>225-(v-lo)/(hi-lo)*200;
+    let s='';
+    for(let v=lo;v<=hi;v+=20){s+=`<line x1="55" y1="${Y(v)}" x2="545" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="48" y="${Y(v)+4}" text-anchor="end" style="fill:var(--soft);font-size:12px">${v}</text>`;}
+    for(let t=0;t<=T;t++) s+=`<text x="${X(t)}" y="246" text-anchor="middle" style="fill:${t===T?'var(--grn)':'var(--soft)'};font-size:12px;font-weight:${t===T?700:400}">${t+1}</text>`;
+    s+=`<line x1="${X(n)-24}" y1="18" x2="${X(n)-24}" y2="228" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+    s+=`<text x="${X(n)-20}" y="16" style="fill:var(--soft);font-size:12px">מכאן משווים</text>`;
+    const pl=(F,c,dash)=>{const pts=[];F.forEach((v,t)=>{if(v!==undefined)pts.push(`${X(t)},${Y(v)}`)});return `<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="2.4" ${dash?'stroke-dasharray="6 4"':''}/>`+F.map((v,t)=>v===undefined?'':`<circle cx="${X(t)}" cy="${Y(v)}" r="3.5" fill="${c}"/>`).join('');};
+    s+=pl(D.concat([undefined]),'var(--ink)',false);
+    res.forEach((r,i)=>s+=pl(r.F,r.c,i>0));
+    svg.innerHTML=s;
+    const best=k=>{const v=res.map(r=>r.m[k]);const mn=Math.min(...v);return v.map(x=>Math.abs(x-mn)<1e-9);};
+    const b=[0,1,2].map(best);
+    let h='<tr><th>שיטה</th><th>MAD</th><th>MSE</th><th>MRD</th><th>תחזית לתקופה '+(T+1)+'</th></tr>';
+    res.forEach((r,i)=>{h+=`<tr><td style="color:${r.c};font-weight:700">${r.nm}</td>`+r.m.map((x,k)=>`<td${b[k][i]?' style="font-weight:700;color:var(--grn)"':''}>${k===2?(Math.round(x*1000)/1000):f2(x)}</td>`).join('')+`<td>${f2(r.F[T])}</td></tr>`;});
+    document.getElementById('ftab').innerHTML=h;
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

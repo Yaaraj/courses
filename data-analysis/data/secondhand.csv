@@ -1,0 +1,361 @@
+item_id,category,condition,price,photos,views,messages,seller_sales,delivery,days_to_sell
+501,furniture,new,755,5,75,1,1,no,9
+502,clothing,good,35,5,30,0,3,yes,13
+503,clothing,good,145,2,61,1,18,yes,10
+504,clothing,poor,25,5,46,4,17,yes,7
+505,electronics,fair,475,7,49,3,1,no,7
+506,electronics,like new,625,5,34,2,13,yes,4
+507,clothing,good,25,0,14,0,4,yes,13
+508,electronics,good,595,4,15,0,15,yes,14
+509,furniture,good,870,5,8,1,12,yes,14
+510,clothing,like new,50,2,51,1,9,yes,10
+511,electronics,good,480,9,57,4,1,yes,6
+512,toys,good,50,4,15,2,0,no,11
+513,furniture,good,775,7,43,0,8,no,15
+514,clothing,poor,20,3,91,5,17,yes,4
+515,clothing,fair,45,5,26,2,13,yes,6
+516,clothing,good,45,1,57,0,3,yes,6
+517,books,new,20,1,67,1,5,no,2
+518,clothing,like new,75,1,26,2,21,yes,2
+519,clothing,like new,20,5,44,1,0,no,3
+520,books,good,20,0,76,3,0,yes,7
+521,books,good,15,4,63,1,13,no,2
+522,clothing,fair,45,1,10,0,0,no,9
+523,electronics,new,1565,5,50,2,3,no,6
+524,electronics,fair,375,5,47,1,49,no,4
+525,books,fair,20,5,48,2,20,yes,5
+526,furniture,fair,270,3,130,3,4,no,12
+527,furniture,poor,205,7,56,0,0,yes,10
+528,furniture,fair,520,6,65,3,5,no,10
+529,books,good,35,1,36,0,9,no,2
+530,books,good,20,0,23,0,0,yes,7
+531,furniture,fair,265,7,47,0,9,no,7
+532,toys,fair,85,2,26,4,0,yes,14
+533,clothing,good,25,5,63,5,1,yes,7
+534,clothing,fair,45,5,1014,41,0,no,5
+535,furniture,new,825,9,74,1,17,no,10
+536,furniture,fair,550,9,128,5,23,yes,3
+537,books,good,25,0,40,1,4,yes,5
+538,clothing,like new,115,3,54,1,3,yes,10
+539,electronics,like new,640,5,69,5,2,no,12
+540,furniture,like new,515,8,84,3,0,no,6
+541,electronics,like new,710,6,45,2,1,no,9
+542,toys,good,120,0,32,2,6,no,9
+543,furniture,good,745,4,54,1,10,yes,14
+544,toys,good,100,2,40,4,16,yes,3
+545,clothing,fair,75,1,17,2,4,yes,3
+546,toys,poor,15,2,54,5,9,yes,9
+547,electronics,like new,625,5,43,0,0,no,6
+548,toys,good,60,2,35,2,15,yes,5
+549,books,good,25,1,104,1,4,yes,7
+550,clothing,good,45,2,50,2,1,yes,4
+551,electronics,poor,340,4,40,3,18,no,4
+552,furniture,fair,430,4,25,1,5,no,6
+553,clothing,poor,35,5,116,7,3,no,8
+554,electronics,good,360,5,36,1,1,no,9
+555,electronics,good,760,5,10,1,4,no,18
+556,toys,good,40,0,50,2,2,yes,8
+557,furniture,good,385,9,78,3,3,no,5
+558,clothing,good,65,2,143,10,45,yes,4
+559,furniture,like new,695,8,21,1,10,no,6
+560,furniture,fair,650,5,69,2,1,yes,11
+561,furniture,good,575,3,140,2,5,yes,7
+562,toys,good,180,1,38,2,1,yes,8
+563,books,like new,20,4,125,4,11,yes,7
+564,books,poor,20,4,23,2,4,yes,3
+565,furniture,like new,585,4,20,1,9,yes,4
+566,books,poor,5,2,69,2,2,yes,9
+567,electronics,fair,650,8,31,0,0,no,6
+568,clothing,fair,40,6,394,14,13,yes,2
+569,clothing,poor,30,3,53,1,1,yes,6
+570,clothing,like new,45,4,42,2,3,yes,2
+571,toys,like new,55,2,54,1,2,yes,14
+572,clothing,like new,35,6,97,4,13,yes,4
+573,books,fair,15,1,68,2,3,yes,5
+574,books,like new,25,1,23,0,10,yes,2
+575,toys,new,75,1,20,1,32,yes,3
+576,toys,good,105,3,67,5,3,yes,13
+577,toys,good,95,1,53,1,6,no,5
+578,furniture,good,655,5,29,1,7,yes,17
+579,electronics,good,1130,7,57,4,1,no,9
+580,clothing,fair,40,1,61,2,3,yes,6
+581,electronics,poor,235,8,136,5,8,no,14
+582,electronics,good,425,8,143,3,15,no,4
+583,clothing,like new,65,2,56,0,2,yes,6
+584,furniture,good,435,2,29,2,2,no,7
+585,furniture,fair,320,6,15,0,0,yes,18
+586,books,like new,25,2,62,0,4,yes,3
+587,toys,good,50,4,70,3,3,yes,5
+588,electronics,fair,390,1,41,3,3,yes,2
+589,electronics,like new,600,10,80,2,3,yes,4
+590,toys,good,125,0,20,1,10,yes,5
+591,electronics,like new,635,3,45,2,27,no,8
+592,books,good,35,1,15,0,89,yes,9
+593,electronics,good,175,7,42,3,1,no,4
+594,electronics,fair,600,6,58,2,0,no,18
+595,books,fair,20,0,119,1,51,yes,9
+596,clothing,fair,70,3,49,1,1,yes,6
+597,electronics,good,465,6,42,2,3,yes,15
+598,clothing,fair,25,4,13,0,3,yes,3
+599,electronics,like new,785,5,128,6,1,no,3
+600,furniture,good,380,2,16,1,2,yes,5
+601,electronics,poor,205,2,58,4,0,yes,10
+602,furniture,good,230,9,74,1,5,no,3
+603,furniture,new,565,4,71,1,10,no,3
+604,toys,good,75,2,33,0,5,no,3
+605,clothing,new,45,3,105,6,0,yes,4
+606,electronics,like new,1325,7,55,1,2,no,4
+607,books,fair,5,0,56,3,7,yes,10
+608,clothing,good,55,1,21,0,3,no,3
+609,electronics,new,1330,9,45,2,3,no,9
+610,electronics,good,375,7,54,3,10,no,5
+611,electronics,fair,540,3,18,1,8,no,6
+612,toys,new,110,5,520,15,1,yes,8
+613,toys,poor,45,2,65,4,2,yes,6
+614,clothing,like new,70,5,36,0,12,no,2
+615,toys,good,105,6,50,3,11,yes,9
+616,toys,new,75,1,14,0,6,no,3
+617,electronics,like new,655,8,79,1,12,no,7
+618,electronics,poor,175,8,91,6,0,no,16
+619,clothing,good,45,2,56,4,12,yes,3
+620,electronics,fair,185,5,29,0,1,no,13
+621,furniture,poor,535,3,43,0,2,no,12
+622,clothing,poor,15,1,63,3,3,no,3
+623,books,new,15,4,59,3,0,no,5
+624,electronics,fair,315,3,40,1,0,no,11
+625,furniture,new,630,8,23,1,3,no,2
+626,books,fair,20,0,47,1,0,no,23
+627,clothing,good,35,8,118,3,2,yes,8
+628,toys,good,65,6,70,2,3,yes,3
+629,furniture,like new,405,6,44,1,2,yes,10
+630,clothing,like new,45,2,39,4,9,yes,8
+631,clothing,new,85,5,190,6,1,yes,5
+632,books,good,15,1,39,1,1,no,9
+633,clothing,like new,35,1,54,1,3,yes,3
+634,electronics,like new,315,3,19,0,3,yes,4
+635,clothing,good,110,3,65,4,3,no,3
+636,books,like new,70,2,102,4,11,yes,5
+637,electronics,good,345,3,39,0,9,yes,13
+638,furniture,fair,285,11,84,3,0,yes,21
+639,books,new,25,2,131,3,1,yes,3
+640,furniture,fair,335,4,39,2,3,yes,18
+641,furniture,fair,455,2,35,1,9,yes,26
+642,clothing,fair,25,5,166,3,8,yes,5
+643,electronics,good,645,6,60,1,5,no,2
+644,books,fair,35,0,39,2,0,yes,23
+645,furniture,like new,585,4,36,2,9,yes,7
+646,furniture,good,590,9,74,2,3,no,9
+647,furniture,like new,615,0,19,3,19,no,5
+648,clothing,like new,65,1,59,0,2,yes,3
+649,electronics,fair,180,4,80,4,4,no,7
+650,furniture,good,565,3,34,1,4,no,28
+651,furniture,new,660,5,41,3,1,no,8
+652,clothing,like new,80,3,29,3,1,yes,2
+653,electronics,good,310,9,79,3,0,no,4
+654,furniture,fair,295,2,68,2,3,no,15
+655,electronics,new,765,7,46,1,0,no,14
+656,clothing,fair,20,3,66,1,3,yes,9
+657,toys,new,75,2,29,0,6,no,6
+658,clothing,fair,30,3,43,2,5,yes,6
+659,clothing,good,60,2,18,1,2,yes,10
+660,clothing,new,365,0,16,0,83,yes,10
+661,clothing,good,45,3,31,1,4,no,5
+662,clothing,good,60,6,139,5,6,no,11
+663,electronics,good,1045,3,50,2,12,no,30
+664,electronics,poor,190,6,58,0,8,no,7
+665,electronics,like new,2355,6,53,1,0,no,12
+666,electronics,like new,1235,5,37,0,1,no,12
+667,electronics,like new,1390,5,51,4,0,no,16
+668,toys,fair,40,1,25,0,5,yes,6
+669,toys,fair,45,3,81,2,1,yes,11
+670,toys,like new,110,1,30,1,0,yes,10
+671,electronics,new,725,4,145,8,6,no,9
+672,clothing,good,35,2,65,6,1,yes,4
+673,furniture,fair,650,6,98,2,0,no,21
+674,clothing,new,55,4,68,1,9,yes,4
+675,clothing,like new,70,4,33,0,25,yes,13
+676,clothing,good,40,0,31,0,1,yes,4
+677,clothing,like new,115,4,51,0,4,no,12
+678,books,like new,45,4,57,3,8,yes,2
+679,clothing,good,50,2,33,1,8,no,4
+680,toys,good,50,1,92,5,1,yes,5
+681,furniture,new,1545,3,32,1,2,no,5
+682,furniture,Like New,785,5,31,1,6,no,5
+683,furniture,good,555,4,127,6,0,yes,16
+684,electronics,good,685,6,28,4,36,no,14
+685,furniture,new,595,10,81,4,10,no,1
+686,toys,new,130,0,48,2,1,no,12
+687,electronics,fair,150,8,29,0,1,no,6
+688,furniture,fair,130,4,36,0,9,no,7
+689,electronics,new,1090,4,37,1,3,no,6
+690,furniture,like new,380,4,60,0,0,no,12
+691,clothing,like new,50,6,47,3,8,no,2
+692,electronics,good,640,3,26,0,6,yes,12
+693,electronics,like new,540,4,60,3,10,no,3
+694,furniture,poor,305,9,140,7,8,no,9
+695,clothing,good,50,6,52,1,4,yes,4
+696,electronics,good,730,4,52,1,0,yes,15
+697,furniture,good,655,6,36,0,16,yes,6
+698,electronics,good,240,6,36,2,31,no,5
+699,books,fair,15,1,49,1,62,yes,2
+700,clothing,fair,50,3,42,1,1,yes,9
+701,furniture,fair,465,6,72,3,1,no,7
+702,toys,fair,30,0,47,3,10,yes,5
+703,electronics,new,440,5,120,5,67,no,3
+704,furniture,like new,375,10,40,0,0,no,8
+705,clothing,fair,45,3,77,3,0,no,12
+706,electronics,good,1520,3,54,2,36,yes,20
+707,clothing,like new,85,2,75,6,27,yes,2
+708,clothing,good,65,1,54,4,2,yes,5
+709,electronics,good,785,6,58,1,5,no,13
+710,toys,good,45,4,138,6,1,yes,12
+711,clothing,poor,55,3,48,3,4,yes,6
+712,books,like new,40,0,19,0,2,no,10
+713,toys,new,105,4,46,3,32,yes,3
+714,clothing,poor,25,3,58,1,0,yes,7
+715,books,poor,15,1,21,2,33,yes,4
+716,books,poor,5,1,49,3,3,yes,5
+717,toys,good,30,4,25,2,1,yes,2
+718,furniture,good,860,6,87,4,6,no,12
+719,electronics,like new,1225,8,118,8,16,no,3
+720,furniture,new,1060,12,126,4,13,yes,1
+721,toys,good,65,4,47,2,1,yes,4
+722,clothing,like new,95,1,13,1,3,no,14
+723,furniture,new,1860,10,40,0,7,no,5
+724,furniture,fair,390,4,310,17,15,yes,10
+725,toys,like new,45,2,48,0,2,yes,7
+726,books,like new,20,1,46,2,1,yes,3
+727,books,fair,10,1,39,2,3,yes,5
+728,clothing,good,75,3,57,2,1,no,8
+729,books,Like New,30,1,29,1,10,no,4
+730,electronics,like new,250,0,19,2,5,no,3
+731,electronics,like new,900,4,48,1,1,no,6
+732,electronics,fair,455,10,37,3,7,yes,4
+733,toys,like new,120,3,36,1,1,no,3
+734,furniture,fair,145,1,27,4,4,yes,8
+735,furniture,Like New,2135,3,35,2,1,yes,11
+736,books,good,25,0,710,30,3,no,5
+737,clothing,like new,80,3,49,5,9,yes,5
+738,toys,good,90,1,67,2,1,yes,14
+739,furniture,good,235,9,55,3,1,yes,7
+740,electronics,good,560,5,66,2,19,no,7
+741,books,good,15,3,48,1,32,no,3
+742,toys,good,95,1,59,0,43,yes,3
+743,electronics,fair,385,4,12,0,1,no,13
+744,clothing,good,20,2,97,3,17,yes,9
+745,toys,fair,80,5,47,2,1,yes,6
+746,clothing,like new,30,3,86,3,5,yes,4
+747,books,good,40,1,51,2,1,no,20
+748,toys,good,75,1,24,3,1,yes,10
+749,electronics,poor,350,4,36,0,4,no,10
+750,clothing,good,70,4,25,2,0,yes,11
+751,electronics,like new,620,4,57,1,1,no,5
+752,furniture,good,485,1,40,2,4,no,22
+753,electronics,poor,165,10,94,2,0,yes,4
+754,clothing,good,30,3,55,3,3,yes,10
+755,books,like new,50,1,16,1,18,yes,2
+756,electronics,good,565,7,69,4,7,yes,8
+757,books,fair,25,1,25,0,0,yes,12
+758,furniture,new,370,6,85,4,2,no,4
+759,electronics,good,605,7,80,4,5,yes,5
+760,books,like new,20,1,40,1,0,no,5
+761,electronics,good,435,10,312,10,8,no,3
+762,toys,like new,320,2,63,3,10,yes,15
+763,toys,new,90,2,70,1,2,yes,3
+764,electronics,good,455,8,57,3,2,yes,3
+765,furniture,like new,1060,10,154,5,19,no,1
+766,furniture,good,1005,5,43,2,4,no,10
+767,electronics,good,465,9,218,6,3,no,5
+768,clothing,fair,40,0,29,2,0,no,11
+769,clothing,like new,100,4,41,2,0,no,6
+770,furniture,good,680,9,38,1,6,yes,5
+771,electronics,like new,495,3,97,2,11,yes,5
+772,clothing,new,70,2,89,5,4,no,4
+773,furniture,Like New,600,3,29,1,6,no,7
+774,electronics,new,900,7,33,0,1,yes,8
+775,clothing,like new,65,2,91,1,0,no,5
+776,clothing,new,30,5,96,1,4,yes,6
+777,books,like new,15,1,82,1,4,no,1
+778,furniture,good,340,8,143,7,3,yes,9
+779,furniture,fair,100,6,59,3,0,no,1
+780,clothing,good,35,2,66,3,0,yes,3
+781,books,poor,15,2,85,1,0,yes,6
+782,clothing,like new,70,2,42,2,2,no,5
+783,electronics,like new,270,7,114,5,3,no,5
+784,books,fair,20,3,29,0,4,yes,6
+785,electronics,fair,585,3,62,8,61,yes,7
+786,toys,new,195,1,23,1,2,yes,6
+787,furniture,like new,535,3,20,1,3,no,5
+788,electronics,good,535,3,52,1,4,no,14
+789,electronics,fair,315,1,21,2,4,yes,11
+790,furniture,like new,380,3,35,2,1,no,22
+791,books,fair,5,1,47,1,5,no,3
+792,electronics,good,160,5,55,3,4,yes,8
+793,toys,good,125,2,50,2,28,yes,6
+794,clothing,new,40,2,50,3,4,yes,4
+795,toys,poor,20,2,75,3,3,no,5
+796,clothing,good,175,1,39,2,17,yes,5
+797,clothing,fair,30,2,86,3,4,yes,14
+798,toys,good,45,3,13,0,2,no,2
+799,books,new,30,2,84,5,7,yes,2
+800,clothing,good,65,4,47,2,17,no,5
+801,books,like new,30,0,27,2,3,yes,2
+802,electronics,like new,710,7,53,0,1,no,5
+803,furniture,like new,420,7,99,5,1,no,8
+804,electronics,good,435,5,36,2,9,no,4
+805,clothing,good,30,1,49,0,0,no,8
+806,books,fair,30,1,82,2,1,yes,6
+807,furniture,like new,515,5,29,4,1,no,10
+808,clothing,good,35,1,36,3,0,no,8
+809,electronics,new,675,3,45,1,12,yes,5
+810,electronics,like new,280,8,91,4,2,yes,4
+811,furniture,new,720,6,99,7,6,no,10
+812,toys,good,35,5,46,0,9,yes,4
+813,furniture,fair,325,9,96,2,1,yes,5
+814,clothing,good,55,2,58,1,0,yes,5
+815,furniture,good,395,10,99,6,8,yes,8
+816,toys,poor,35,4,114,2,17,yes,6
+817,furniture,like new,280,5,56,1,0,no,3
+818,toys,like new,70,1,20,0,16,no,3
+819,electronics,good,345,5,28,0,10,no,5
+820,toys,new,210,2,31,1,2,yes,4
+821,furniture,good,185,3,66,2,42,no,7
+822,clothing,like new,70,1,50,1,14,no,3
+823,books,like new,15,2,36,3,26,yes,4
+824,electronics,like new,805,4,57,1,1,no,5
+825,electronics,good,695,8,137,5,6,no,10
+826,books,new,25,0,24,2,0,yes,5
+827,clothing,fair,30,0,35,0,2,no,7
+828,toys,like new,90,5,81,1,2,yes,6
+829,furniture,good,225,4,117,5,8,yes,17
+830,clothing,fair,25,6,100,3,3,yes,4
+831,electronics,fair,240,5,48,1,49,yes,2
+832,books,good,75,1,15,1,3,yes,4
+833,books,good,45,2,23,0,10,yes,7
+834,furniture,fair,190,8,59,2,28,no,6
+835,furniture,fair,125,4,39,3,33,no,6
+836,books,new,75,2,46,4,11,yes,5
+837,toys,like new,210,4,49,0,5,no,4
+838,clothing,good,165,3,26,1,4,yes,9
+839,clothing,good,45,4,46,1,0,yes,15
+840,electronics,good,525,8,128,6,4,yes,11
+841,furniture,good,365,8,156,5,7,yes,4
+842,clothing,poor,10,2,92,4,32,no,4
+843,clothing,like new,35,2,115,2,1,yes,8
+844,furniture,good,475,6,60,2,3,no,9
+845,clothing,good,55,2,116,5,2,yes,5
+846,furniture,good,325,4,73,4,2,no,6
+847,electronics,good,150,5,175,6,47,yes,7
+848,furniture,good,940,6,17,0,4,no,17
+849,books,good,35,2,22,0,7,yes,8
+850,electronics,Like New,1460,4,34,2,3,no,8
+851,clothing,fair,25,1,27,3,17,yes,18
+852,clothing,new,70,2,42,1,1,yes,4
+853,furniture,poor,135,6,18,0,2,no,13
+854,books,new,30,0,60,3,25,yes,3
+855,electronics,fair,270,0,25,1,0,no,14
+856,electronics,fair,380,3,32,3,16,no,8
+857,clothing,good,50,3,78,3,4,yes,4
+858,clothing,new,90,2,81,1,2,yes,7
+859,furniture,poor,470,6,140,6,29,no,4
+860,books,fair,20,2,33,3,2,no,12

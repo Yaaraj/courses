@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 11: מומנט אינרציה של חתך מורכב, ומחברים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<style>@media(max-width:600px){li .m,p .m,td .m,.read b,.read b.m,.read b span{white-space:normal}}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 11: מומנט אינרציה של חתך מורכב, ומחברים</h1>
+  <p>השיעור האחד עשר של הקורס, לפי ההרצאה. בשיעור הקודם בנינו את <span class="m">σ = −M·y/I</span>, וידענו לחשב <span class="m">I</span> רק למלבן. כאן לומדים את <b>משפט שטיינר</b>, ואיתו מחשבים <span class="m">I</span> של כל חתך שאפשר לבנות ממלבנים: T, I, פרופיל חלול. בחלק השני מסכמים את כל סוגי המאמצים, ופותרים בעיות של <b>פינים ומחברים</b> עם מקדם ביטחון, כולל קריאה בטבלת החומרים.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#recap">איפה עצרנו</a><a href="#axis">סביב איזה ציר</a><a href="#base">מלבן סביב הבסיס</a><a href="#steiner">משפט שטיינר</a><a href="#recipe">המתכון</a><a href="#ex1">דוגמה: חתך T</a><a href="#play">מעבדה</a><a href="#types">סוגי המאמצים</a><a href="#pin">פין בגזירה כפולה</a><a href="#joint">כשל במחבר</a><a href="#table">טבלת החומרים</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">דף הנוסחאות</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <!-- ===================== recap ===================== -->
+ <section id="recap">
+  <h2>איפה עצרנו</h2>
+  <p class="lead">המאמץ מכפיפה: <span class="m">σ = −M·y/I</span>. את <span class="m">M</span> מקבלים ממהלכי המומנטים, את <span class="m">y</span> מודדים מהסיב הנייטרלי, שעובר דרך מרכז השטח, ואת <span class="m">I</span> צריך לחשב.</p>
+  <p>מומנט האינרציה הוא תכונה. השם קצת בעייתי, זה לא מומנט, זה לא משהו שפועל על החומר. זו תכונה גאומטרית של החתך, שאומרת כמה קשה לסובב אותו סביב הסיב הנייטרלי. חומר רחוק מהסיב: <span class="m">I</span> גדול. חומר קרוב: <span class="m">I</span> קטן.</p>
+  <p>ועל המבחן: כל המבחנים הקודמים, עם פתרונות, נמצאים במודל.</p>
+ </section>
+
+ <!-- ===================== axis ===================== -->
+ <section id="axis">
+  <h2>סביב איזה ציר</h2>
+  <p>אפשר לכופף קורה בשני כיוונים. <b>הסיב הנייטרלי מקביל לציר של המומנט</b>: כיפוף למעלה ולמטה נותן סיב נייטרלי אופקי, וכיפוף הצידה נותן סיב נייטרלי אנכי.</p>
+  <div class="fig"><svg viewBox="0 0 680 225" role="img" aria-label="אותו חתך T בשני כיווני כיפוף: בכיפוף למעלה ולמטה הסיב הנייטרלי אופקי וקרוב לכנף; בכיפוף הצידה הוא אנכי ובאמצע"><defs><marker id="axi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="axm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="axg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="axb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="axs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="500.0" y="22.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">כיפוף למעלה ולמטה</text><rect x="440" y="40" width="120" height="22" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><rect x="489" y="62" width="22" height="110" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><line x1="410.0" y1="82.0" x2="590.0" y2="82.0" stroke="var(--grn)" stroke-width="2" stroke-dasharray="8 5"/><text x="596.0" y="87.0" text-anchor="end" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">סיב נייטרלי</text><text x="500.0" y="214.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;direction:rtl;unicode-bidi:embed">קרוב לכנף, שם רוב השטח</text><text x="170.0" y="22.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">כיפוף הצידה</text><rect x="110" y="40" width="120" height="22" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><rect x="159" y="62" width="22" height="110" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><line x1="170.0" y1="30.0" x2="170.0" y2="190.0" stroke="var(--grn)" stroke-width="2" stroke-dasharray="8 5"/><text x="240.0" y="125.0" text-anchor="end" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">סיב נייטרלי</text><text x="170.0" y="214.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;direction:rtl;unicode-bidi:embed">באמצע, בגלל הסימטריה</text></svg></div>
+  <p class="cap">בחתך T, בכיפוף הצידה הסיב הנייטרלי בדיוק באמצע, "כי הוא סימטרי". בכיפוף למעלה ולמטה הוא קרוב לכנף, כי יש שם הרבה יותר מסה. לכל כיוון יש <span class="m">I</span> אחר.</p>
+ </section>
+
+ <!-- ===================== base ===================== -->
+ <section id="base">
+  <h2>אותו מלבן, סביב הבסיס שלו</h2>
+  <p class="lead">שאלה: מומנט האינרציה של מלבן סביב <b>הצלע התחתונה</b> שלו, גדול או קטן מזה שסביב המרכז?</p>
+  <div class="story"><p style="margin:0">דמייני מוט ארוך ביד. מחזיקים אותו באמצע ומסובבים מהר מהר. עכשיו מחזיקים אותו בקצה, כאילו הוא באורך 3 מטר: קשה הרבה יותר לסובב. החומר רחוק יותר מהציר.</p></div>
+  <p>האינטגרל זהה, רק שהגבולות מ־<span class="m">0</span> עד <span class="m">h</span>:</p>
+  <div class="eq">I<sub><span class="h">בסיס</span></sub> = ∫<sub>0</sub><sup>h</sup> y² · b dy = b · h³ / 3</div>
+  <p>פי <b>ארבעה</b> מ־<span class="m">bh³/12</span>. ומיד עולה השאלה: האם צריך לחשב אינטגרל חדש לכל ציר? לא. בשביל זה יש משפט.</p>
+ </section>
+
+ <!-- ===================== steiner ===================== -->
+ <section id="steiner">
+  <h2>משפט שטיינר</h2>
+  <div class="fig"><svg viewBox="0 0 680 280" role="img" aria-label="מלבן עם ציר שעובר דרך המרכז שלו, וציר מקביל במרחק d. משפט שטיינר: המומנט סביב הציר הרחוק שווה לזה שסביב המרכז ועוד השטח כפול d בריבוע"><defs><marker id="sti" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="stm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="stg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="stb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="sts" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="260" y="40" width="150" height="90" fill="var(--blu)" fill-opacity=".18" stroke="var(--ink)" stroke-width="1.8"/><line x1="220.0" y1="85.0" x2="450.0" y2="85.0" stroke="var(--blu)" stroke-width="1.8" stroke-dasharray="7 5"/><text x="456.0" y="90.0" text-anchor="end" style="fill:var(--blu);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">ציר דרך המרכז של החלק: I₀</text><line x1="220.0" y1="220.0" x2="450.0" y2="220.0" stroke="var(--grn)" stroke-width="2.2"/><text x="456.0" y="225.0" text-anchor="end" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">הציר שמעניין אותנו</text><line x1="240.0" y1="85.0" x2="240.0" y2="220.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="235.0" y1="85.0" x2="245.0" y2="85.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="235.0" y1="220.0" x2="245.0" y2="220.0" stroke="var(--soft)" stroke-width="1.3"/><text x="232.0" y="157.5" text-anchor="end" style="fill:var(--soft);font-size:13px">d</text><text x="335.0" y="73.0" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">A</text><text x="340.0" y="260.0" text-anchor="middle" style="fill:var(--ink);font-size:17px;font-weight:700">I = I₀ + A · d²</text></svg></div>
+  <p>נניח שאנחנו יודעים את <span class="m">I₀</span>, מומנט האינרציה של חלק סביב ציר שעובר <b>דרך המרכז שלו</b>, ורוצים את מומנט האינרציה סביב ציר מקביל, במרחק <span class="m">d</span>. נקודה בגובה <span class="m">y</span> מעל המרכז נמצאת במרחק <span class="m">d + y</span> מהציר החדש:</p>
+  <div class="eq">I = ∫ (d + y)² dA = d² ∫ dA + ∫ y² dA + 2d ∫ y dA</div>
+  <ul>
+   <li><span class="m">∫ dA = A</span>, השטח.</li>
+   <li><span class="m">∫ y² dA = I₀</span>, המומנט סביב המרכז.</li>
+   <li><span class="m">∫ y dA = 0</span>, כי <span class="m">y</span> נמדד מהמרכז. זה בדיוק התנאי משיעור 10, הסיב הנייטרלי מאזן את הפרוסה.</li>
+  </ul>
+  <div class="eq" style="font-size:20px">I = I₀ + A · d²</div>
+  <p>בדיקה על המלבן: <span class="m">bh³/12 + (bh)·(h/2)² = bh³/12 + bh³/4 = bh³/3</span> <span style="color:var(--grn);font-weight:700">✓</span></p>
+  <div class="box key"><p style="margin:0"><b>שימי לב:</b> <span class="m">I₀</span> חייב להיות סביב המרכז <b>של החלק</b>. התוספת <span class="m">A·d²</span> תמיד חיובית, ולכן מומנט האינרציה הקטן ביותר הוא סביב המרכז.</p></div>
+ </section>
+
+ <!-- ===================== recipe ===================== -->
+ <section id="recipe">
+  <h2>המתכון לחתך מורכב</h2>
+  <p class="lead">לא צריך לעשות אינטגרלים. במקום זה, שבעה שלבים, וכמעט אותן מילים כתובות בדף הנוסחאות:</p>
+  <ol class="steps">
+   <li><b>מחלקים לחלקים</b> מלבניים.</li>
+   <li><b>מחשבים שטח לכל חלק</b>: <span class="m">A₁, A₂, …</span></li>
+   <li><b>מודדים את <span class="m">y<sub>i</sub></span></b>: המרחק של מרכז כל חלק מהסיב העליון (או מכל קו ייחוס, העיקר אותו קו לכולם).</li>
+   <li><b>מיקום הסיב הנייטרלי</b>: <span class="m">y<sub>c</sub> = (A₁y₁ + A₂y₂ + …)/(A₁ + A₂ + …)</span>.</li>
+   <li><b>המרחק של כל חלק מהסיב הנייטרלי</b>: <span class="m">d<sub>i</sub> = |y<sub>c</sub> − y<sub>i</sub>|</span>.</li>
+   <li><b>מומנט האינרציה בשטיינר</b>: <span class="m">I = (I₁ + A₁d₁²) + (I₂ + A₂d₂²) + …</span>, כש־<span class="m">I<sub>i</sub> = b<sub>i</sub>h<sub>i</sub>³/12</span>.</li>
+   <li><b>מציבים</b> ב־<span class="m">σ = M·y/I</span>.</li>
+  </ol>
+  <p>בהרצאה שאלו למה לא פשוט לחבר <span class="m">I₁ + I₂</span>. התשובה: כל אחד מהם הוא סביב <b>המרכז שלו</b>, וזה לא מה שמעניין אותנו. מסובבים את כל החתך סביב הסיב הנייטרלי <b>של כולו</b>, וזה הרבה יותר קשה.</p>
+  <div class="box good"><p style="margin:0"><b>קיצור דרך:</b> חלק שהמרכז שלו בדיוק על הסיב הנייטרלי, למשל הגוף של פרופיל I סימטרי, לא צריך שטיינר: <span class="m">d = 0</span>. ושני חלקים זהים בדיוק באותו מרחק משני הצדדים, כמו שתי הכנפיים של פרופיל I, תורמים אותו דבר: מחשבים פעם אחת וכופלים בשתיים.</p></div>
+ </section>
+
+ <!-- ===================== ex1 ===================== -->
+ <section id="ex1">
+  <h2>דוגמה מלאה: חתך T</h2>
+  <p class="lead">החתך משיעור 10: כנף <span class="m">80 × 10 mm</span> למעלה, וגוף <span class="m">10 × 60 mm</span> מתחתיה. כבר מצאנו שם <span class="m">y<sub>c</sub> = 20 mm</span> מהפאה העליונה. מה <span class="m">I</span>?</p>
+  <div class="fig"><svg viewBox="0 0 680 276" role="img" aria-label="חתך T עם הסיב הנייטרלי 20 מילימטר מתחת לפאה העליונה; מרכז הכנף 15 מילימטר מעליו ומרכז הגוף 20 מילימטר מתחתיו"><defs><marker id="tti" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="ttm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="ttg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="ttb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="tts" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="200" y="30" width="240.0" height="30.0" fill="var(--blu)" fill-opacity=".22" stroke="var(--ink)" stroke-width="1.8"/><rect x="305.0" y="60.0" width="30.0" height="180.0" fill="var(--mag)" fill-opacity=".18" stroke="var(--ink)" stroke-width="1.8"/><line x1="170.0" y1="90.0" x2="470.0" y2="90.0" stroke="var(--grn)" stroke-width="2" stroke-dasharray="8 5"/><text x="476.0" y="95.0" text-anchor="end" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">סיב נייטרלי, 20 מהפאה העליונה</text><circle cx="320.0" cy="45.0" r="4.5" fill="var(--blu)"/><circle cx="320.0" cy="150.0" r="4.5" fill="var(--mag)"/><line x1="210.0" y1="45.0" x2="210.0" y2="90.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="205.0" y1="45.0" x2="215.0" y2="45.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="205.0" y1="90.0" x2="215.0" y2="90.0" stroke="var(--soft)" stroke-width="1.3"/><text x="202.0" y="72.5" text-anchor="end" style="fill:var(--soft);font-size:13px"></text><text x="204.0" y="72.5" text-anchor="end" style="fill:var(--blu);font-size:14px;font-weight:700;font-style:italic">d<tspan dy="5" font-size="12">1</tspan> = 15</text><line x1="354.0" y1="90.0" x2="354.0" y2="150.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="349.0" y1="90.0" x2="359.0" y2="90.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="349.0" y1="150.0" x2="359.0" y2="150.0" stroke="var(--soft)" stroke-width="1.3"/><text x="362.0" y="125.0" text-anchor="start" style="fill:var(--soft);font-size:13px"></text><text x="362.0" y="125.0" text-anchor="start" style="fill:var(--mag);font-size:14px;font-weight:700;font-style:italic">d<tspan dy="5" font-size="12">2</tspan> = 20</text><text x="260.0" y="50.0" text-anchor="middle" style="fill:var(--blu);font-size:14px;font-weight:700">1</text><text x="320.0" y="210.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700">2</text><text x="340.0" y="266.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">מידות במילימטרים: כנף 80 × 10, גוף 10 × 60</text></svg></div>
+  <table>
+   <tr><th>חלק</th><th><span class="m">A</span> (mm²)</th><th><span class="m">y<sub>i</sub></span> (mm)</th><th><span class="m">d = |20 − y<sub>i</sub>|</span></th><th><span class="m">I₀ = bh³/12</span></th><th><span class="m">A·d²</span></th></tr>
+   <tr><td>1: כנף</td><td>800</td><td>5</td><td>15</td><td><span class="m">80·10³/12 ≈ 6,667</span></td><td><span class="m">800·15² = 180,000</span></td></tr>
+   <tr><td>2: גוף</td><td>600</td><td>40</td><td>20</td><td><span class="m">10·60³/12 = 180,000</span></td><td><span class="m">600·20² = 240,000</span></td></tr>
+  </table>
+  <div class="eq" style="margin-top:12px">I = 6,667 + 180,000 + 180,000 + 240,000 ≈ 6.07 · 10<sup>5</sup> mm⁴</div>
+  <p>שימי לב: הכנף עצמה תורמת כמעט כלום סביב המרכז שלה, כי היא שטוחה (<span class="m">6,667</span>). אבל בגלל שהיא רחוקה מהסיב הנייטרלי, שטיינר מוסיף לה <span class="m">180,000</span>. רוב מומנט האינרציה של חתכים כאלה בא מאיברי שטיינר.</p>
+  <h3>והמאמצים</h3>
+  <p>נניח שהחתך הוא של זיז באורך <span class="m">200 mm</span>, עם <span class="m">1.5 kN</span> בקצה. בחתך ליד הקיר <span class="m">|M| = 1500 · 200 = 300,000 N·mm</span>, והקורה מתכופפת כמו עצב: למעלה מתיחה, למטה לחיצה. בחתך הזה הפאה העליונה רחוקה <span class="m">20 mm</span> מהסיב הנייטרלי, והתחתונה <span class="m">50 mm</span>:</p>
+  <div class="eq"><span class="h">למעלה:</span> σ = 300,000 · 20 / 606,667 ≈ 9.9 MPa <span class="h">(מתיחה)</span><br>
+   <span class="h">למטה:</span> σ = 300,000 · 50 / 606,667 ≈ 24.7 MPa <span class="h">(לחיצה)</span></div>
+  <p>בחתך לא סימטרי שני המאמצים לא שווים. לא משנה אם המאמץ שלילי או חיובי, קובע הערך המוחלט: המסוכן הוא הסיב <b>הרחוק</b> מהסיב הנייטרלי. בהרצאה פתרנו את אותו דבר על חתך T שתיאר שן של גלגל שיניים, גם השן הזאת היא קורה.</p>
+ </section>
+
+ <!-- ===================== play ===================== -->
+ <section id="play">
+  <h2>מעבדה: בני חתך T</h2>
+  <p>שני את המידות של הכנף ושל הגוף, וראי איפה נמצא הסיב הנייטרלי ומה מומנט האינרציה. בטבלה רואים כמה תורם כל חלק, ובכמה מזה אחראי שטיינר.</p>
+  <p>נסי: (1) <b>הגדילי את גובה הגוף.</b> <span class="m">I</span> קופץ מהר. (2) <b>הפכי את הכנף לרחבה מאוד ודקה.</b> הסיב הנייטרלי מתקרב אליה. (3) <b>גוף וכנף באותו רוחב.</b> החתך הופך למלבן, והסיב הנייטרלי באמצע.</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="tlab2" viewBox="0 0 560 300" role="img" aria-label="חתך T עם הסיב הנייטרלי, שמשתנה לפי המידות שבוחרים"></svg></div>
+    <div class="legend"><span><i style="background:var(--blu)"></i>כנף</span><span><i style="background:var(--mag)"></i>גוף</span><span><i style="background:var(--grn)"></i>סיב נייטרלי</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="fb">רוחב הכנף (מ"מ)</label><input type="range" id="fb" min="10" max="120" step="5" value="80"><output for="fb"></output>
+     <label for="ft">עובי הכנף (מ"מ)</label><input type="range" id="ft" min="5" max="40" step="1" value="10"><output for="ft"></output>
+     <label for="wb">עובי הגוף (מ"מ)</label><input type="range" id="wb" min="5" max="60" step="1" value="10"><output for="wb"></output>
+     <label for="wh">גובה הגוף (מ"מ)</label><input type="range" id="wh" min="10" max="120" step="5" value="60"><output for="wh"></output>
+    </div>
+    <div class="read" id="tread2"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ===================== types ===================== -->
+ <section id="types">
+  <h2>כל סוגי המאמצים, על דף אחד</h2>
+  <p class="lead">אין מאמץ כפיפה, אין דבר כזה. יש רק שני סוגים:</p>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">מאמץ נורמלי <span class="m">σ</span></h3><p>מתיחה או לחיצה: אלמנט החומר מתארך או מתקצר. נוצר גם מהכוח הצירי וגם מהמומנט:</p><div class="eq" style="margin:4px 0">σ = N/A − M·y/I</div></div>
+   <div class="box"><h3 style="margin-top:0">מאמץ גזירה <span class="m">τ</span></h3><p>האלמנט לא מתארך, אלא "מתעקם הצידה", כמו חפיסת קלפים שדוחפים את החלק העליון שלה. נוצר מכוח הגזירה:</p><div class="eq" style="margin:4px 0">τ ≈ V/A</div></div>
+  </div>
+  <p style="margin-top:12px"><span class="m">V/A</span> זה לא בדיוק נכון, אבל זה קרוב למציאות: זה מאמץ הגזירה <b>הממוצע</b> בחתך. יש גם מאמץ גזירה מפיתול, <span class="m">T·r/J</span>, אבל "לא לומדים את זה בקורס".</p>
+ </section>
+
+ <!-- ===================== pin ===================== -->
+ <section id="pin">
+  <h2>פין בגזירה כפולה</h2>
+  <p class="lead">מחברים בתעשייה: <b>מסמרת</b> (שמושכים או מכים בצד השני שלה), <b>בורג עם אום</b>, ו<b>בורג פח</b>. ככל שמדובר בחוזק, אפשר להתייחס אליהם אותו דבר: פין עגול שעובר דרך חורים.</p>
+  <div class="fig"><svg viewBox="0 0 700 230" role="img" aria-label="פין שמחבר לוח אמצעי לשני לוחות חיצוניים. הפין נגזר בשני מישורים, וכל מישור נושא חצי מהכוח"><defs><marker id="pni" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="pnm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="png" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="pnb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="pns" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="120" y="60" width="300" height="24" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><rect x="120" y="156" width="300" height="24" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><rect x="300" y="96" width="300" height="48" fill="var(--blu)" fill-opacity=".16" stroke="var(--ink)" stroke-width="1.6"/><rect x="352" y="48" width="26" height="144" fill="var(--mag)" fill-opacity=".25" stroke="var(--ink)" stroke-width="1.8"/><line x1="340.0" y1="90.0" x2="390.0" y2="90.0" stroke="var(--mag)" stroke-width="2.4"/><line x1="340.0" y1="150.0" x2="390.0" y2="150.0" stroke="var(--mag)" stroke-width="2.4"/><text x="430.0" y="90.0" text-anchor="end" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">מישור גזירה 1</text><text x="430.0" y="162.0" text-anchor="end" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">מישור גזירה 2</text><line x1="600.0" y1="120.0" x2="660.0" y2="120.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#pni)"/><text x="664.0" y="125.0" text-anchor="start" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">R</text><line x1="120.0" y1="72.0" x2="70.0" y2="72.0" stroke="var(--ink)" stroke-width="3" marker-end="url(#pni)"/><line x1="120.0" y1="168.0" x2="70.0" y2="168.0" stroke="var(--ink)" stroke-width="3" marker-end="url(#pni)"/><text x="64.0" y="76.0" text-anchor="end" style="fill:var(--ink);font-size:14px;font-weight:700;font-style:italic">R/2</text><text x="64.0" y="172.0" text-anchor="end" style="fill:var(--ink);font-size:14px;font-weight:700;font-style:italic">R/2</text><text x="365.0" y="214.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">הפין</text></svg></div>
+  <p>כשפין מחבר לוח אמצעי לשני לוחות חיצוניים, הוא מנסה להיחתך <b>בשני מישורים</b>. כל מישור נושא חצי מהכוח השקול <span class="m">R</span>:</p>
+  <div class="eq">V = R / 2 &nbsp; , &nbsp; τ = V / A = (R/2) / (π r²)</div>
+  <p>ואם רוצים מקדם ביטחון <span class="m">n</span> בגזירה, הדרישה היא כמו בשיעור 9, עם <span class="m">τ</span> במקום <span class="m">σ</span>:</p>
+  <div class="eq">τ · n ≤ τ<sub>y</sub></div>
+  <div class="story"><p style="margin:0">בהרצאה הפין קיבל שקול של כ־<span class="m">76 kN</span>, עם מקדם ביטחון 5 ופין מאלומיניום, ויצא רדיוס של כ־<span class="m">2.5 cm</span>. כלומר בורג בעובי של שתי זרתות וחצי יכול להחזיק 7 טון, ועוד עם מקדם ביטחון חמש.</p></div>
+  <div class="box key"><p style="margin:0"><b>מלכודת היחידות:</b> אם המאמץ המותר במגה־פסקל, כלומר ניוטון למילימטר רבוע, את הכוח חייבים להכניס <b>בניוטון</b>. <span class="m">kN × 1000</span>.</p></div>
+ </section>
+
+ <!-- ===================== joint ===================== -->
+ <section id="joint">
+  <h2>איך מחבר נכשל</h2>
+  <p class="lead">הכשלים הכי משמעותיים הם כשאנחנו מחברים שני דברים. שני כללי אצבע למיקום החורים:</p>
+  <ul>
+   <li>מהחור עד שפת הלוח: לפחות <span class="m">1.5 d</span>.</li>
+   <li>בין שני חורים: לפחות <span class="m">3 d</span>.</li>
+  </ul>
+  <p>זה לא אורים ותומים, אבל שווה לזכור. ושלושת אופני הכשל הפשוטים של לוח שנמשך דרך פין:</p>
+  <div class="fig"><svg viewBox="0 0 680 235" role="img" aria-label="שלושה אופני כשל של לוח עם פין: קריעה החוצה בגזירה, מעיכה מאחורי הפין, וקריעה לרוחב דרך החור"><defs><marker id="jmi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="jmm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="jmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="jmb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="jms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="550.0" y="30.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">קריעה החוצה (גזירה)</text><rect x="470" y="60" width="160" height="100" rx="3" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="520" cy="110" r="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="520" cy="110" r="15" fill="var(--mag)" fill-opacity=".25"/><line x1="630.0" y1="110.0" x2="675.0" y2="110.0" stroke="var(--ink)" stroke-width="3" marker-end="url(#jmi)"/><rect x="470" y="92" width="50" height="36" fill="var(--blu)" fill-opacity=".35"/><line x1="470.0" y1="92.0" x2="520.0" y2="92.0" stroke="var(--blu)" stroke-width="2.4"/><line x1="470.0" y1="128.0" x2="520.0" y2="128.0" stroke="var(--blu)" stroke-width="2.4"/><text x="550.0" y="190.0" text-anchor="middle" style="fill:var(--blu);font-size:14px;font-weight:700">τ = F / (2 · a · t)</text><text x="330.0" y="30.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">מעיכה</text><rect x="250" y="60" width="160" height="100" rx="3" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="300" cy="110" r="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="300" cy="110" r="15" fill="var(--mag)" fill-opacity=".25"/><line x1="410.0" y1="110.0" x2="455.0" y2="110.0" stroke="var(--ink)" stroke-width="3" marker-end="url(#jmi)"/><path d="M282 96 A18 18 0 0 0 282 124" fill="none" stroke="var(--blu)" stroke-width="5"/><text x="330.0" y="190.0" text-anchor="middle" style="fill:var(--blu);font-size:14px;font-weight:700">σ = F / (t · d)</text><text x="110.0" y="30.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">קריעה לרוחב</text><rect x="30" y="60" width="160" height="100" rx="3" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="80" cy="110" r="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="80" cy="110" r="15" fill="var(--mag)" fill-opacity=".25"/><line x1="190.0" y1="110.0" x2="235.0" y2="110.0" stroke="var(--ink)" stroke-width="3" marker-end="url(#jmi)"/><line x1="80.0" y1="60.0" x2="80.0" y2="92.0" stroke="var(--blu)" stroke-width="3"/><line x1="80.0" y1="128.0" x2="80.0" y2="160.0" stroke="var(--blu)" stroke-width="3"/><text x="110.0" y="190.0" text-anchor="middle" style="fill:var(--blu);font-size:14px;font-weight:700">σ = F / (w · t)</text><text x="350.0" y="222.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">מחשבים את שלושתם, והגדול ביותר ביחס למותר קובע</text></svg></div>
+  <table>
+   <tr><th>אופן הכשל</th><th>מה קורה</th><th>הנוסחה</th></tr>
+   <tr><td><b>קריעה החוצה</b></td><td>הפין "מעיף החוצה" את רצועת החומר שבינו לבין השפה. החומר נגזר בשני משטחים, למעלה ולמטה</td><td><span class="m">τ = F / (2·a·t)</span></td></tr>
+   <tr><td><b>מעיכה</b></td><td>הפין לוחץ על דופן החור ומועך אותה, "כמו פטיש"</td><td><span class="m">σ = F / (t·d)</span></td></tr>
+   <tr><td><b>קריעה לרוחב</b></td><td>הלוח נקרע לרוחב, דרך החור, בחומר שנשאר לידו</td><td><span class="m">σ = F / (w·t)</span></td></tr>
+  </table>
+  <p style="margin-top:12px"><span class="m">t</span> עובי הלוח, <span class="m">d</span> קוטר הפין, <span class="m">a</span> המרחק מהחור לשפה, ו־<span class="m">w</span> רוחב החומר שנושא את המשיכה בחתך של החור.</p>
+  <p>ואיך יודעים מה יקרה? אי אפשר לדעת בלי לחשב. מחשבים את שלושת המאמצים, משווים כל אחד למותר שלו, והגרוע ביותר הוא זה שיקרה.</p>
+ </section>
+
+ <!-- ===================== table ===================== -->
+ <section id="table">
+  <h2>טבלת החומרים</h2>
+  <p>טבלת החומרים מצורפת למבחן. כדאי לתרגם מראש כל מילה שלא מכירים. מה צריך ממנה:</p>
+  <ul>
+   <li><b>מודול האלסטיות</b>, <span class="m">E</span>: בעמודה של <span class="m">GPa</span>. כמעט לא משתנה בין טיפולים שונים של אותה מתכת.</li>
+   <li><b>מאמץ הכניעה</b> <span class="m">σ<sub>y</sub></span>, בהגדרת ה־0.2% משיעור 9, ו<b>מאמץ השבר</b> <span class="m">σ<sub>u</sub></span>, במגה־פסקל.</li>
+   <li><b>קשיות ברינל</b>: לוחצים כדור פלדה קשה לתוך החומר. גומה קטנה יותר פירושה חומר קשה יותר, ובדרך כלל גם פריך יותר.</li>
+  </ul>
+  <p>כל שורה בטבלה היא סגסוגת ו<b>טיפול</b>. למשל פלדה עם מספר סגסוגת, ש"חוסמה" בטמפרטורה מסוימת: חוממה כדי לשחרר מאמצים פנימיים, ואז קוררה מהר כדי להקשות אותה. או ערגול חם מול משיכה קרה. לכל טיפול <span class="m">σ<sub>y</sub></span> אחר. בהרצאה, לפלדה מסוימת שחוסמה ב־<span class="m">400°F</span>, יצא מהטבלה <span class="m">σ<sub>y</sub> = 648 MPa</span>.</p>
+ </section>
+
+ <!-- ===================== examples ===================== -->
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+  <p>נסי לפתור לבד לפני שאת פותחת את הפתרון.</p>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 1: פרופיל חלול</h3>
+   <div class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="פרופיל מלבני חלול: חיצוני 60 על 120 מילימטר, חלל פנימי 50 על 100. מומנט האינרציה הוא של המלבן המלא פחות של החור"><defs><marker id="hli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="hlm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="hlg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="hlb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="hls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="250" y="20" width="102.0" height="204.0" fill="var(--line)" stroke="var(--ink)" stroke-width="1.8"/><rect x="258.5" y="37.0" width="85.0" height="170.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><line x1="220.0" y1="122.0" x2="382.0" y2="122.0" stroke="var(--grn)" stroke-width="1.8" stroke-dasharray="8 5"/><line x1="250.0" y1="246.0" x2="352.0" y2="246.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="250.0" y1="241.0" x2="250.0" y2="251.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="352.0" y1="241.0" x2="352.0" y2="251.0" stroke="var(--soft)" stroke-width="1.3"/><text x="301.0" y="239.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">60</text><line x1="376.0" y1="20.0" x2="376.0" y2="224.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="371.0" y1="20.0" x2="381.0" y2="20.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="371.0" y1="224.0" x2="381.0" y2="224.0" stroke="var(--soft)" stroke-width="1.3"/><text x="384.0" y="127.0" text-anchor="start" style="fill:var(--soft);font-size:13px">120</text><text x="301.0" y="108.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">50 × 100</text><text x="422.0" y="60.0" text-anchor="end" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">מלא פחות חור:</text><text x="422.0" y="84.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">I = (60·120³ − 50·100³) / 12</text></svg></div>
+   <p>פרופיל מלבני חלול: מידות חיצוניות <span class="m">60 × 120 mm</span>, חלל פנימי <span class="m">50 × 100 mm</span>, באותו מרכז. מה מומנט האינרציה סביב הסיב הנייטרלי האופקי, ואיפה הוא?</p>
+   <details><summary>פתרון מלא</summary>
+    <p>החתך סימטרי, ולכן הסיב הנייטרלי באמצע: <span class="m">60 mm</span> מהפאה העליונה. אפשר לחלק לארבעה מלבנים ולעשות שטיינר, אבל יש דרך קצרה: <b>המלבן המלא פחות החור</b>. שניהם סביב אותו מרכז, אז אין צורך בשטיינר:</p>
+    <div class="eq">I = 60·120³/12 − 50·100³/12 = 8,640,000 − 4,166,667 ≈ 4.47 · 10<sup>6</sup> mm⁴</div>
+    <p>במבחן האמריקאי של 2024 הייתה שאלה כזו בדיוק, על פרופיל חלול אחר, עם תשובות במטר בחזקת ארבע. <span class="m">1 mm⁴ = 10<sup>−12</sup> m⁴</span>, ולכן כאן <span class="m">4.47·10<sup>−6</sup> m⁴</span>.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 2: קוטר של פין</h3>
+   <p>פין מחבר בגזירה כפולה. הכוחות עליו: <span class="m">30 kN</span> אופקי ו־<span class="m">40 kN</span> אנכי. מאמץ הכניעה בגזירה של החומר <span class="m">120 MPa</span>, ונדרש מקדם ביטחון 4. מה הקוטר המינימלי?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq">R = √(30² + 40²) = 50 kN &nbsp; , &nbsp; V = R/2 = 25 kN = 25,000 N</div>
+    <div class="eq">τ · n ≤ τ<sub>y</sub>: &nbsp; (25,000 / π r²) · 4 ≤ 120 &nbsp;⟹&nbsp; r² ≥ 265 mm² &nbsp;⟹&nbsp; r ≥ 16.3 mm</div>
+    <p>קוטר של לפחות <span class="m">32.6 mm</span>. בפועל בוחרים את המידה הסטנדרטית הבאה.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 3: מה ייכשל קודם</h3>
+   <p>לוח פלדה בעובי <span class="m">8 mm</span> נמשך בכוח של <span class="m">20 kN</span> דרך פין בקוטר <span class="m">16 mm</span>. המרחק מהחור לשפה <span class="m">24 mm</span>, ורוחב החומר שנושא את המשיכה בחתך של החור <span class="m">32 mm</span>. לפלדה <span class="m">σ<sub>y</sub> = 250 MPa</span> ו־<span class="m">τ<sub>y</sub> = 145 MPa</span>. מה מקדם הביטחון בכל אופן כשל, ומה ייכשל קודם?</p>
+   <details><summary>פתרון מלא</summary>
+    <p>קודם כל, המרחק לשפה <span class="m">24 = 1.5·16</span>: בדיוק לפי כלל האצבע.</p>
+    <div class="eq"><span class="h">קריעה החוצה:</span> τ = 20,000 / (2·24·8) ≈ 52 MPa &nbsp;⟹&nbsp; n = 145/52 ≈ 2.8<br>
+     <span class="h">מעיכה:</span> σ = 20,000 / (8·16) ≈ 156 MPa &nbsp;⟹&nbsp; n = 250/156 = 1.6<br>
+     <span class="h">קריעה לרוחב:</span> σ = 20,000 / (32·8) ≈ 78 MPa &nbsp;⟹&nbsp; n = 250/78 = 3.2</div>
+    <p><b>המעיכה קובעת</b>: מקדם הביטחון של המחבר הוא <span class="m">1.6</span>, הנמוך מהשלושה. כדי לשפר אותו, מגדילים את קוטר הפין או את עובי הלוח.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 4: כמה כבל יחזיק</h3>
+   <p>כבל פלדה בקוטר <span class="m">12 mm</span>. מטבלת החומרים <span class="m">σ<sub>y</sub> = 400 MPa</span>. נדרש מקדם ביטחון 2.5. מה המתיחות המרבית המותרת בכבל?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq">A = π · 6² ≈ 113 mm² &nbsp; , &nbsp; σ<sub><span class="h">מותר</span></sub> = 400 / 2.5 = 160 MPa<br>
+     T<sub>max</sub> = 160 · 113 ≈ 18,100 N ≈ 18.1 kN</div>
+    <p>בהרצאה הדוגמה הייתה כבל שמחזיק קורה, עם מקדם ביטחון 10, שזה באמת מאוד מאוד רדיקלי. ואחר כך צריך לבחור מקדם ביטחון לבד, לכבל שנקנה בלי מפרט, "רק שזו פלדה": גורם חומר <span class="m">1.3</span>, כי כל מה שידוע הוא מה שאמרו בחנות.</p>
+   </details>
+  </div>
+ </section>
+
+ <!-- ===================== sheet ===================== -->
+ <section id="sheet">
+  <h2>מה כתוב בדף הנוסחאות, ומה זה אומר</h2>
+  <table class="sheet">
+   <tr><th>בדף</th><th>מה זה אומר</th><th>איפה בשיעור</th></tr>
+   <tr><td>הוראות לפתרון שאלה עם מומנט אינרציה, שבעה שלבים</td><td>המתכון: חלקים, שטחים, <span class="m">y<sub>i</sub></span>, <span class="m">y<sub>c</sub></span>, <span class="m">d<sub>i</sub></span>, שטיינר, הצבה</td><td><a href="#recipe">המתכון</a></td></tr>
+   <tr><td><span class="m">I = (I₁ + A₁d₁²) + (I₂ + A₂d₂²) + …</span>, עם <span class="m">I₁ = bh³/12</span></td><td>משפט שטיינר לכל חלק, וסכום</td><td><a href="#steiner">משפט שטיינר</a></td></tr>
+   <tr><td>טבלת מומנטי אינרציה: מלבן <span class="m">bh³/12</span> ו־<span class="m">bh³/3</span> סביב הבסיס; משולש <span class="m">bh³/36</span> ו־<span class="m">bh³/12</span> סביב הבסיס, עם מרכז בגובה <span class="m">h/3</span>; עיגול <span class="m">πd⁴/64</span></td><td>אבני הבניין לחתך מורכב, כולל מוט עגול (פין, כבל)</td><td><a href="#base">מלבן סביב הבסיס</a></td></tr>
+   <tr><td><span class="m">τ = V/A</span></td><td>מאמץ הגזירה הממוצע. בגזירה כפולה <span class="m">V</span> הוא חצי מהכוח</td><td><a href="#pin">פין בגזירה כפולה</a></td></tr>
+   <tr><td><span class="m">σ · N<sub><span class="h">ביטחון</span></sub> ≤ σ<sub>y</sub></span></td><td>אותה דרישה, וגם בגזירה: <span class="m">τ · n ≤ τ<sub>y</sub></span></td><td><a href="#pin">פין</a>, <a href="#joint">מחבר</a></td></tr>
+   <tr><td>תזוזת הסיב הנייטרלי כתוצאה מתוספת כוח צירי: <span class="m">Δy = N·I / (M·A)</span></td><td>כשיש גם כוח צירי, המאמץ <span class="m">N/A − M·y/I</span> מתאפס בגובה אחר: מציבים <span class="m">σ = 0</span> ומקבלים את הגובה הזה</td><td><a href="#types">סוגי המאמצים</a></td></tr>
+  </table>
+  <p style="margin-top:12px">מה <b>לא</b> כתוב בדף: שלושת אופני הכשל של מחבר וכללי האצבע. טבלת הגורמים של מקדם הביטחון <b>כן</b> בדף, כמו בשיעור 9.</p>
+ </section>
+
+ <!-- ===================== mistakes ===================== -->
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לחבר את <span class="m">I</span> של החלקים בלי שטיינר.</b> כל <span class="m">bh³/12</span> הוא סביב המרכז של החלק, לא סביב הסיב הנייטרלי של כל החתך.</li>
+   <li><b>למדוד את <span class="m">d</span> מהפאה העליונה.</b> <span class="m">d</span> הוא המרחק ממרכז החלק <b>לסיב הנייטרלי</b>.</li>
+   <li><b>לשכוח לעלות את <span class="m">d</span> בריבוע.</b> <span class="m">A·d²</span>, לא <span class="m">A·d</span>.</li>
+   <li><b>לבדוק מאמץ רק בפאה הקרובה.</b> בחתך לא סימטרי המאמץ הגדול בפאה הרחוקה מהסיב הנייטרלי.</li>
+   <li><b>לשכוח שפין בגזירה כפולה נושא חצי בכל מישור.</b> וגם להפך: בגזירה יחידה, הכל עובר במישור אחד.</li>
+   <li><b>להשוות <span class="m">τ</span> ל־<span class="m">σ<sub>y</sub></span>.</b> מאמץ גזירה משווים למאמץ הכניעה בגזירה.</li>
+   <li><b>קילוניוטון עם מגה־פסקל.</b> מגה־פסקל זה ניוטון למילימטר רבוע. הכוח בניוטון.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== exam ===================== -->
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>המבחן הסופי אמריקאי: 12 שאלות, לכל אחת חמש תשובות. בחרי תשובה וקבלי משוב והסבר מיד.</p>
+  <div id="quiz">
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 1</div>
+    <p class="qt">פי כמה גדול מומנט האינרציה של מלבן סביב הצלע התחתונה שלו, לעומת סביב ציר דרך המרכז?</p>
+    <label><input type="radio" name="q1">אותו דבר</label>
+    <label><input type="radio" name="q1">פי 2</label>
+    <label><input type="radio" name="q1">פי 3</label>
+    <label><input type="radio" name="q1">פי 4</label>
+    <label><input type="radio" name="q1">פי 12</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">bh³/3</span> לעומת <span class="m">bh³/12</span>: פי 4. משטיינר: <span class="m">bh³/12 + bh·(h/2)² = bh³/3</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 2</div>
+    <p class="qt">מה אומר משפט שטיינר?</p>
+    <label><input type="radio" name="q2"><span class="m">I = I₀ − A·d²</span></label>
+    <label><input type="radio" name="q2"><span class="m">I = I₀ + A·d²</span>, כש־<span class="m">I₀</span> סביב ציר דרך מרכז החלק</label>
+    <label><input type="radio" name="q2"><span class="m">I = I₀ + A·d</span></label>
+    <label><input type="radio" name="q2"><span class="m">I = I₀ · d²</span></label>
+    <label><input type="radio" name="q2"><span class="m">I = A·d²</span> בלבד</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">האיבר האמצעי, <span class="m">2d∫y dA</span>, מתאפס כי <span class="m">y</span> נמדד מהמרכז. התוספת תמיד חיובית.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 3 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">בפרופיל I סימטרי, איזה חלק <b>לא</b> צריך איבר שטיינר?</p>
+    <label><input type="radio" name="q3">הכנף העליונה</label>
+    <label><input type="radio" name="q3">הכנף התחתונה</label>
+    <label><input type="radio" name="q3">שתי הכנפיים</label>
+    <label><input type="radio" name="q3">אף חלק, תמיד צריך שטיינר</label>
+    <label><input type="radio" name="q3">הגוף האמצעי, כי המרכז שלו על הסיב הנייטרלי</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">לגוף <span class="m">d = 0</span>. הכנפיים רחוקות מהסיב הנייטרלי, ולכן הן תורמות את רוב מומנט האינרציה, בעיקר דרך <span class="m">A·d²</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 4</div>
+    <p class="qt">חתך משני חלקים. חלק 1: <span class="m">I₀ = 10,000 mm⁴</span>, <span class="m">A = 600 mm²</span>, <span class="m">d = 20 mm</span>. חלק 2: <span class="m">I₀ = 90,000 mm⁴</span>, <span class="m">A = 400 mm²</span>, <span class="m">d = 30 mm</span>. מה <span class="m">I</span> של החתך?</p>
+    <label><input type="radio" name="q4"><span class="m">700,000 mm⁴</span></label>
+    <label><input type="radio" name="q4"><span class="m">100,000 mm⁴</span></label>
+    <label><input type="radio" name="q4"><span class="m">124,000 mm⁴</span></label>
+    <label><input type="radio" name="q4"><span class="m">600,000 mm⁴</span></label>
+    <label><input type="radio" name="q4"><span class="m">1,300,000 mm⁴</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">(10,000 + 600·400) + (90,000 + 400·900) = 250,000 + 450,000 = 700,000</span>. <span class="m">100,000</span> זה בלי שטיינר, ו־<span class="m">124,000</span> זה עם <span class="m">d</span> במקום <span class="m">d²</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 5</div>
+    <p class="qt">פרופיל מלבני חלול: חיצוני <span class="m">60 × 120 mm</span>, חלל פנימי <span class="m">50 × 100 mm</span>, באותו מרכז. מה <span class="m">I</span> סביב הסיב הנייטרלי האופקי?</p>
+    <label><input type="radio" name="q5"><span class="m">8.64·10<sup>6</sup> mm⁴</span></label>
+    <label><input type="radio" name="q5"><span class="m">12.8·10<sup>6</sup> mm⁴</span></label>
+    <label><input type="radio" name="q5"><span class="m">4.47·10<sup>6</sup> mm⁴</span></label>
+    <label><input type="radio" name="q5"><span class="m">1.12·10<sup>6</sup> mm⁴</span></label>
+    <label><input type="radio" name="q5"><span class="m">2.2·10<sup>3</sup> mm⁴</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">מלא פחות חור: <span class="m">(60·120³ − 50·100³)/12 ≈ 4.47·10<sup>6</sup></span>. <span class="m">8.64·10<sup>6</sup></span> זה המלא בלי להוריד את החור.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 6 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">בחתך T, הסיב הנייטרלי <span class="m">20 mm</span> מתחת לפאה העליונה, והפאה התחתונה <span class="m">50 mm</span> מתחתיו. איפה המאמץ הגדול ביותר בערך מוחלט?</p>
+    <label><input type="radio" name="q6">בסיב הנייטרלי</label>
+    <label><input type="radio" name="q6">בפאה העליונה, כי שם הכנף הרחבה</label>
+    <label><input type="radio" name="q6">שווה בשתי הפאות</label>
+    <label><input type="radio" name="q6">באמצע הגוף</label>
+    <label><input type="radio" name="q6">בפאה התחתונה, הרחוקה מהסיב הנייטרלי</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">|σ| = |M|·|y|/I</span>: הכי גדול איפה ש־<span class="m">|y|</span> הכי גדול. <span class="m">50 &gt; 20</span>, והמאמץ שם גדול פי 2.5.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 7</div>
+    <p class="qt">פין בגזירה כפולה מעביר כוח של <span class="m">R</span>. מה מאמץ הגזירה הממוצע בפין, אם שטח החתך שלו <span class="m">A</span>?</p>
+    <label><input type="radio" name="q7"><span class="m">R / A</span></label>
+    <label><input type="radio" name="q7"><span class="m">R / (2A)</span></label>
+    <label><input type="radio" name="q7"><span class="m">2R / A</span></label>
+    <label><input type="radio" name="q7"><span class="m">R / (4A)</span></label>
+    <label><input type="radio" name="q7"><span class="m">R · A</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">שני מישורי גזירה, כל אחד נושא <span class="m">R/2</span>. לכן <span class="m">τ = (R/2)/A</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 8</div>
+    <p class="qt">פין בקוטר <span class="m">d</span> לוחץ על דופן חור בלוח בעובי <span class="m">t</span>, בכוח <span class="m">F</span>. מה מאמץ המעיכה?</p>
+    <label><input type="radio" name="q8"><span class="m">F / (π d²/4)</span></label>
+    <label><input type="radio" name="q8"><span class="m">F / (2·a·t)</span></label>
+    <label><input type="radio" name="q8"><span class="m">F · t · d</span></label>
+    <label><input type="radio" name="q8"><span class="m">F / (t · d)</span></label>
+    <label><input type="radio" name="q8"><span class="m">F / (π d t)</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">שטח המגע המוקרן הוא מלבן של <span class="m">t</span> על <span class="m">d</span>. <span class="m">F/(2at)</span> זה קריעה החוצה, ו־<span class="m">F/(πd²/4)</span> זה גזירה בפין עצמו.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 9</div>
+    <p class="qt">לפי כלל האצבע מההרצאה, מה המרחק המינימלי ממרכז חור בקוטר <span class="m">d</span> עד שפת הלוח?</p>
+    <label><input type="radio" name="q9"><span class="m">1.5 d</span></label>
+    <label><input type="radio" name="q9"><span class="m">0.5 d</span></label>
+    <label><input type="radio" name="q9"><span class="m">3 d</span></label>
+    <label><input type="radio" name="q9"><span class="m">d</span></label>
+    <label><input type="radio" name="q9"><span class="m">10 d</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">1.5d</span> עד השפה, ו־<span class="m">3d</span> בין שני חורים. זה לא אורים ותומים, אבל זה הכלל.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 10 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">בטבלת החומרים, שתי שורות של אותה פלדה עם טיפולים תרמיים שונים. מה צפוי להיות שונה ביניהן?</p>
+    <label><input type="radio" name="q10">רק <span class="m">E</span></label>
+    <label><input type="radio" name="q10">שום דבר</label>
+    <label><input type="radio" name="q10"><span class="m">σ<sub>y</sub></span> ו־<span class="m">σ<sub>u</sub></span>, בעוד ש־<span class="m">E</span> כמעט זהה</label>
+    <label><input type="radio" name="q10">רק הצפיפות</label>
+    <label><input type="radio" name="q10">כולם משתנים באותו יחס</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">כמו בשיעור 9: הטיפול משנה את החוזק, את הכניעה ואת השבר, אבל לא את הקשיחות האלסטית <span class="m">E</span>.</div>
+   </div>
+
+  </div>
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson10.html">→ שיעור 10: מאמצים תחת מומנט כפיפה</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson12.html">שיעור 12: ריכוזי מאמצים ←</a></p>
+ </footer>
+</div>
+<script>
+// ---------- T-section builder ----------
+(function(){
+  const svg=document.getElementById('tlab2'); if(!svg) return;
+  const ids=['fb','ft','wb','wh'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const fmt=v=>Math.round(v).toLocaleString('en-US');
+  const sci=v=>{const e=Math.floor(Math.log10(Math.abs(v))), m=v/10**e; return `${Math.round(m*100)/100}·10<sup>${e}</sup>`;};
+  function draw(){
+    const B=+el.fb.value, T=+el.ft.value, w=+el.wb.value, H=+el.wh.value;
+    ids.forEach(i=>document.querySelector(`output[for=${i}]`).textContent=el[i].value);
+    const A1=B*T, y1=T/2, A2=w*H, y2=T+H/2;
+    const yc=(A1*y1+A2*y2)/(A1+A2);
+    const I1=B*T**3/12, I2=w*H**3/12, d1=yc-y1, d2=y2-yc;
+    const S1=A1*d1*d1, S2=A2*d2*d2, I=I1+S1+I2+S2;
+    const tot=T+H, sc=Math.min(240/tot, 300/Math.max(B,w)), cx=200, top=30;
+    let s=`<rect x="${cx-B*sc/2}" y="${top}" width="${B*sc}" height="${T*sc}" fill="var(--blu)" fill-opacity=".22" stroke="var(--ink)" stroke-width="1.6"/>`;
+    s+=`<rect x="${cx-w*sc/2}" y="${top+T*sc}" width="${w*sc}" height="${H*sc}" fill="var(--mag)" fill-opacity=".18" stroke="var(--ink)" stroke-width="1.6"/>`;
+    const yN=top+yc*sc;
+    s+=`<line x1="${cx-170}" y1="${yN}" x2="${cx+170}" y2="${yN}" stroke="var(--grn)" stroke-width="2" stroke-dasharray="8 5"/>`;
+    s+=`<text x="${cx+176}" y="${yN+5}" style="fill:var(--grn);font-weight:700;font-size:13px">y<tspan dy="4" font-size="10">c</tspan><tspan dy="-4"> = ${Math.round(yc*10)/10} mm</tspan></text>`;
+    s+=`<circle cx="${cx}" cy="${top+y1*sc}" r="3.5" fill="var(--blu)"/><circle cx="${cx}" cy="${top+y2*sc}" r="3.5" fill="var(--mag)"/>`;
+    const cmax=Math.max(yc,tot-yc);
+    s+=`<text x="${cx+176}" y="${yN+28}" style="fill:var(--soft);font-size:12px">${yc>=tot-yc?'הפאה העליונה רחוקה יותר':'הפאה התחתונה רחוקה יותר'}</text>`;
+    svg.innerHTML=s;
+    const R=(t,v)=>`<div><small>${t}</small><b class="m">${v}</b></div>`;
+    document.getElementById('tread2').innerHTML=
+      R('כנף: I₀ + A·d²',`${fmt(I1)} + ${fmt(S1)}`)+
+      R('גוף: I₀ + A·d²',`${fmt(I2)} + ${fmt(S2)}`)+
+      R('I של כל החתך',`${sci(I)} mm⁴`)+
+      R('חלק השטיינר מתוך I',`${Math.round((S1+S2)/I*100)}%`)+
+      R('המרחק לסיב הרחוק',`${Math.round(cmax*10)/10} mm`);
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות.`;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

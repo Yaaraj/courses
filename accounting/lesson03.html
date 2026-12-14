@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 3: העמסת עלויות עקיפות</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 3: העמסת עלויות עקיפות</h1>
+  <p>השיעור מבוסס על הרצאה 3 ותרגול 3 (3.11.26), על הסיכום "העמסת עלויות עקיפות", על לשונית 3.11 בקובץ האקסל ועל תרגילים 1 עד 3 בחוברת. נלמד למה אי אפשר לחכות לחשבון החשמל, איך מחשבים <b>תעריף העמסה</b>, איך <b>מעמיסים</b> עקיפות על מוצר, ומה עושים בסוף השנה כשמתגלה <b>סטייה</b> בין מה שהועמס לבין מה ששולם בפועל.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#problem">הבעיה</a><a href="#rate">תעריף העמסה</a><a href="#base">בסיס העמסה</a><a href="#applied">העמסה על מוצר</a><a href="#variance">הסטייה</a><a href="#choice">הבסיס משנה את העלות</a><a href="#lab">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לזכור בעל פה</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>עכשיו נובמבר. מפעל מוכר היום מוצר, ורוצה לדעת כמה הוא עלה. את חומר הגלם ואת שכר הפועלים הוא יודע. אבל את חשבון החשמל של נובמבר ודצמבר הוא יקבל רק בינואר. גם את חשבונות המים, הדלק והקיטור. המוצר כבר נמכר, ומישהו צריך היה לשים עליו "חתיכה" מהחשבונות האלה מראש. בלי זה המחיר לא מכסה את כל העלויות.</p></div>
+  <p class="lead">הפתרון שלומדים בשיעור הוא <b>תעריף העמסה</b>: בתחילת השנה מעריכים כמה עלויות עקיפות יהיו, מחלקים אותן ב"בסיס" כמו שעות עבודה, ומקבלים סכום קבוע לכל שעה. במהלך השנה מעמיסים לפי התעריף. בסוף השנה משווים למה ששולם בפועל. התעריף הזה הוא הבסיס של כל מה שנלמד אחר כך: תעריף מחלקתי, תמחיר הזמנה ומחלקות שירות.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> שלוש שאלות קבועות. <b>מהו תעריף ההעמסה?</b> <b>כמה עקיפות הועמסו</b> על מוצר, על הזמנה או על כל הייצור? <b>מה הסטייה</b>, והאם זו העמסת יתר או חסר? ויש גם שאלות עיוניות, למשל "מה המשמעות של סטייה חיובית".</div>
+ </section>
+
+ <section id="problem">
+  <h2>הבעיה: מה ידוע ומה לא</h2>
+  <p>בלשונית 3.11 התחלנו במיון משיעור 1, ושאלנו על כל קבוצה: האם אנחנו יודעים את הסכום שלה <b>מראש</b>?</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>קבוצה</th><th>ידוע מראש?</th><th>למה</th></tr>
+   <tr class="cd"><td><span class="pill d">ישירות</span></td><td>כן, "אין בעיה"</td><td>לפי הצריכה. יודעים כמה חומר וכמה עבודה נכנסו בכל מוצר.</td></tr>
+   <tr class="cif"><td><span class="pill if">עקיפות קבועות</span></td><td>כן, "ידוע מראש"</td><td>שכירות, ארנונה וביטוח קבועים בחוזה.</td></tr>
+   <tr class="civ"><td><span class="pill iv">עקיפות משתנות</span></td><td><b>לא</b></td><td>חשמל, מים, דלק, חומרי עזר. החשבון מגיע רק אחרי התקופה.</td></tr>
+  </table></div>
+  <p>הבעיה היא העקיפות המשתנות: אי אפשר לחזות אותן מראש, אבל הן יגיעו לחברה. אז <b>אומדים</b> אותן מראש, לפי ניסיון העבר, ניסיון הענף, הייצור הצפוי ושיקולים נוספים. לוקחים את מה שהיה בשנה שעברה.</p>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 128" role="img" aria-label="ציר הזמן של העמסת עקיפות: אומדן, תעריף, העמסה במהלך השנה, עקיפות בפועל, סטייה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="614.0" y="20.0" width="136.0" height="88.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="682.0" y="51.5" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >תחילת השנה</text><text x="682.0" y="68.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >אומדן: עקיפות צפויות</text><text x="682.0" y="86.3" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >ובסיס העמסה צפוי</text><line x1="612.0" y1="64.0" x2="597.0" y2="64.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="458.0" y="20.0" width="136.0" height="88.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="526.0" y="51.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >תעריף העמסה</text><text x="526.0" y="68.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >צפויות חלקי בסיס</text><text x="526.0" y="86.3" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >למשל 35 ₪ לשעה</text><line x1="456.0" y1="64.0" x2="441.0" y2="64.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="302.0" y="20.0" width="136.0" height="88.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="370.0" y="51.5" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:14px;font-weight:600" >במהלך השנה</text><text x="370.0" y="68.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >מעמיסים על כל מוצר:</text><text x="370.0" y="86.3" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >תעריף × בסיס בפועל</text><line x1="300.0" y1="64.0" x2="285.0" y2="64.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="146.0" y="20.0" width="136.0" height="88.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="214.0" y="51.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >סוף השנה</text><text x="214.0" y="68.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >מגיעים החשבונות:</text><text x="214.0" y="86.3" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >עקיפות בפועל</text><line x1="144.0" y1="64.0" x2="129.0" y2="64.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="-10.0" y="20.0" width="136.0" height="88.0" rx="8" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.6"/><text x="58.0" y="51.5" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:14px;font-weight:600" >סטייה</text><text x="58.0" y="68.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >שהועמסו פחות בפועל</text><text x="58.0" y="86.3" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >יתר או חסר</text></svg><svg class="n" viewBox="0 0 380 426" role="img" aria-label="ציר הזמן של העמסת עקיפות: אומדן, תעריף, העמסה במהלך השנה, עקיפות בפועל, סטייה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="40.0" y="8.0" width="300.0" height="64.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="190.0" y="36.2" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >תחילת השנה</text><text x="190.0" y="53.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >אומדן: עקיפות צפויות ובסיס העמסה צפוי</text><line x1="190.0" y1="74.0" x2="190.0" y2="91.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="40.0" y="94.0" width="300.0" height="64.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="190.0" y="122.2" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >תעריף העמסה</text><text x="190.0" y="139.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >צפויות חלקי בסיס למשל 35 ₪ לשעה</text><line x1="190.0" y1="160.0" x2="190.0" y2="177.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="40.0" y="180.0" width="300.0" height="64.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="190.0" y="208.2" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:14px;font-weight:600" >במהלך השנה</text><text x="190.0" y="225.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >מעמיסים על כל מוצר: תעריף × בסיס בפועל</text><line x1="190.0" y1="246.0" x2="190.0" y2="263.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="40.0" y="266.0" width="300.0" height="64.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="190.0" y="294.2" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >סוף השנה</text><text x="190.0" y="311.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >מגיעים החשבונות: עקיפות בפועל</text><line x1="190.0" y1="332.0" x2="190.0" y2="349.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="40.0" y="352.0" width="300.0" height="64.0" rx="8" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.6"/><text x="190.0" y="380.2" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:14px;font-weight:600" >סטייה</text><text x="190.0" y="397.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >שהועמסו פחות בפועל יתר או חסר</text></svg></div>
+  <p class="cap">כל השיעור בתרשים אחד, מימין לשמאל: אומדן בתחילת השנה, תעריף, העמסה במהלך השנה, עקיפות בפועל בסוף השנה, ולבסוף הסטייה ביניהן.</p>
+ </section>
+
+ <section id="rate">
+  <h2>תעריף העמסה</h2>
+  <p>שלושה שמות לאותו דבר: <b>תעריף העמסה</b>, <b>מקדם העמסה</b> ו<b>מפתח העמסה</b>. במבחן יכול להופיע כל אחד מהם.</p>
+  <div class="eq"><span class="h">תעריף העמסה</span> = <span class="h">סך עקיפות צפויות (משתנות + קבועות)</span> / <span class="h">בסיס העמסה צפוי</span></div>
+  <ul class="mist">
+   <li><b>במונה:</b> <b>כל</b> העקיפות הצפויות, משתנות <b>וגם</b> קבועות. החברה קובעת אותן בתחילת התקופה (שנה, רבעון, חצי שנה). הן נקראות "צפויות" כי בזמן החישוב אי אפשר לדעת בדיוק כמה יהיו.</li>
+   <li><b>במכנה:</b> הכמות ה<b>צפויה</b> של הבסיס לכל התקופה, למשל סך שעות העבודה הישירות הצפויות.</li>
+  </ul>
+  <p>איך קוראים את התוצאה? כתבנו באקסל משפט קבוע, וכדאי להגיד אותו לעצמך בכל תרגיל: <b>"על כל 1 שעת עבודה ישירה, החברה תעמיס 2 ₪ עקיפות על המוצר."</b> אם הבסיס כספי, למשל שכר עבודה ישיר, המשפט הוא: על כל 1 ₪ של שכר עבודה ישיר, החברה תעמיס 0.8 ₪ עקיפות.</p>
+  <h3>כשהבסיס הצפוי לא נתון ישירות</h3>
+  <p>בתרגילים 2 ו־3 בחוברת לא נותנים את סך השעות הצפויות. נותנים <b>כמות ייצור צפויה</b> לכל מוצר ו<b>שעות ליחידה</b>. אנו יורדים לרמת המוצר, כלומר לכמות הצפויה בייצור כפול זמן לייצור יחידה אחת. מחשבים לכל מוצר, ומחברים:</p>
+  <div class="eq"><span class="h">בסיס צפוי</span> = Σ (<span class="h">כמות צפויה</span> × <span class="h">שעות ליחידה</span>)</div>
+ </section>
+
+ <section id="base">
+  <h2>בסיס העמסה: לפי מה מחלקים?</h2>
+  <p>לפי הסיכום, בסיס העמסה הוא "משתנה תאורטי כלשהו". נהוג לבחור את <b>מה שמייצר לחברה את עיקר העלויות העקיפות</b>. דוגמאות מהסיכום:</p>
+  <div class="rules">
+   <div class="box"><h3>שעות עבודה ישירה</h3><p>כשהעבודה מפעילה את המכונות, וזה "גורם לחשמל, לבלאי, למים" (הרצאה 3).</p></div>
+   <div class="box"><h3>שעות מכונה</h3><p>במחלקה ממוכנת, שבה המכונות צורכות את רוב העקיפות.</p></div>
+   <div class="box"><h3>שכר עבודה ישיר</h3><p>בסיס כספי: כמה ₪ עקיפות על כל ₪ שכר.</p></div>
+   <div class="box"><h3>כמות או עלות של חומר גלם</h3><p>כשהטיפול בחומר הוא שיוצר את העלויות.</p></div>
+  </div>
+  <p>יש גם בסיסים אחרים, כמו שטח במ"ר. החברה יכולה לקבוע לפי שיקול דעתה.</p>
+  <div class="box key"><p><b>כלל חשוב מהסיכום:</b> אם בשאלה <b>לא מוגדר</b> בסיס העמסה, בוחרים את בסיס ההעמסה <b>הגבוה ביותר</b>. כלומר, גורם הייצור שיש ממנו הכי הרבה. בשיעור 4 נראה את זה בכל מחלקה בנפרד.</p></div>
+ </section>
+
+ <section id="applied">
+  <h2>העמסה על מוצר: "עקיפות שהועמסו"</h2>
+  <p>במהלך השנה, כל מוצר או הזמנה "מקבלים" עקיפות לפי <b>הבסיס שהם צרכו בפועל</b>, כפול התעריף שנקבע מראש:</p>
+  <div class="eq"><span class="h">עקיפות שהועמסו</span> = <span class="h">תעריף העמסה</span> × <span class="h">בסיס בפועל</span></div>
+  <p>ועלות הייצור של המוצר היא, לפי הסיכום:</p>
+  <div class="eq"><span class="h">עלות ייצור</span> = <span class="h">חומרי גלם</span> + <span class="h">שכר עבודה ישיר</span> + <span class="h">עקיפות שהועמסו</span></div>
+  <div class="tip"><b>שני סוגי תרגילים:</b> יש תרגילים שבהם נדרש לחשב את עלות הייצור, ואז נקבל נתונים של חומרי גלם ושכר עבודה ועקיפות, כמו תרגיל 1. ויש תרגילים שבהם נדרש לחשב רק את העקיפות, כמו תרגיל 2. בסוג השני מחשבים את העקיפות שהועמסו על <b>כל הייצור בפועל</b>: כמות בפועל של כל מוצר, כפול שעות ליחידה, כפול התעריף.</div>
+  <div class="warn"><b>"צפוי" או "בפועל"?</b> התעריף מחושב מנתונים <b>צפויים</b>, וההעמסה לפי הבסיס <b>בפועל</b>. בתרגילים יש שתי טבלאות, אחת לתחילת השנה ואחת לסופה, והמסיחים במבחן בנויים בדיוק על הבלבול ביניהן.</div>
+ </section>
+
+ <section id="variance">
+  <h2>הסטייה בסוף השנה</h2>
+  <p>בסוף התקופה מגיעים כל החשבונות, והחברה יודעת בוודאות בכמה הסתכמו העלויות העקיפות, הקבועות והמשתנות. עכשיו משווים:</p>
+  <div class="eq"><span class="h">סטייה</span> = <span class="h">עקיפות שהועמסו</span> − <span class="h">עקיפות בפועל</span></div>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 302" role="img" aria-label="שני המצבים מהסיכום: הועמסו 10 ובפועל 8, והועמסו 10 ובפועל 14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="16.0" y1="230.0" x2="744.0" y2="230.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="577.0" y="110.0" width="70.0" height="120.0" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="612.0" y="102.0" text-anchor="middle" style="fill:var(--c-d);font-size:15px;font-weight:700" >10</text><text x="612.0" y="248.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >הועמסו</text><rect x="493.0" y="134.0" width="70.0" height="96.0" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="528.0" y="126.0" text-anchor="middle" style="fill:var(--c-if);font-size:15px;font-weight:700" >8</text><text x="528.0" y="248.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >בפועל</text><text x="570.0" y="22.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >מצב ראשון</text><text x="570.0" y="272.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:15px;font-weight:700" >סטייה ⁦+2⁩</text><text x="570.0" y="292.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:13px;font-weight:600" >העמסת יתר, לטובה</text><rect x="197.0" y="110.0" width="70.0" height="120.0" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="232.0" y="102.0" text-anchor="middle" style="fill:var(--c-d);font-size:15px;font-weight:700" >10</text><text x="232.0" y="248.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >הועמסו</text><rect x="113.0" y="62.0" width="70.0" height="168.0" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="148.0" y="54.0" text-anchor="middle" style="fill:var(--c-if);font-size:15px;font-weight:700" >14</text><text x="148.0" y="248.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >בפועל</text><text x="190.0" y="22.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >מצב שני</text><text x="190.0" y="272.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:700" >סטייה ⁦−4⁩</text><text x="190.0" y="292.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:13px;font-weight:600" >העמסת חסר, לרעה</text></svg><svg class="n" viewBox="0 0 380 302" role="img" aria-label="שני המצבים מהסיכום: הועמסו 10 ובפועל 8, והועמסו 10 ובפועל 14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="16.0" y1="230.0" x2="364.0" y2="230.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="290.4" y="110.0" width="54.0" height="120.0" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="317.4" y="102.0" text-anchor="middle" style="fill:var(--c-d);font-size:15px;font-weight:700" >10</text><text x="317.4" y="248.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >הועמסו</text><rect x="225.6" y="134.0" width="54.0" height="96.0" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="252.6" y="126.0" text-anchor="middle" style="fill:var(--c-if);font-size:15px;font-weight:700" >8</text><text x="252.6" y="248.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >בפועל</text><text x="285.0" y="22.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >מצב ראשון</text><text x="285.0" y="272.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:15px;font-weight:700" >סטייה ⁦+2⁩</text><text x="285.0" y="292.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:13px;font-weight:600" >העמסת יתר, לטובה</text><rect x="100.4" y="110.0" width="54.0" height="120.0" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="127.4" y="102.0" text-anchor="middle" style="fill:var(--c-d);font-size:15px;font-weight:700" >10</text><text x="127.4" y="248.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >הועמסו</text><rect x="35.6" y="62.0" width="54.0" height="168.0" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="62.6" y="54.0" text-anchor="middle" style="fill:var(--c-if);font-size:15px;font-weight:700" >14</text><text x="62.6" y="248.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >בפועל</text><text x="95.0" y="22.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >מצב שני</text><text x="95.0" y="272.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:700" >סטייה ⁦−4⁩</text><text x="95.0" y="292.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:13px;font-weight:600" >העמסת חסר, לרעה</text></svg></div>
+  <p class="cap">שני המצבים מהסיכום. מימין: הועמסו 10 ובפועל 8, סטייה חיובית של 2. משמאל: הועמסו 10 ובפועל 14, סטייה שלילית של 4.</p>
+  <div class="two">
+   <div class="box good">
+    <h3>סטייה חיובית</h3>
+    <p><b>העמסת יתר</b>, סטייה <b>לטובה</b>. העמסנו על המוצרים יותר עקיפות ממה ששילמנו. כלומר, עלות הייצור בפועל הייתה <b>קטנה יותר</b> ממה שחשבנו, <b>והרווח גדל</b>.</p>
+   </div>
+   <div class="box key">
+    <h3>סטייה שלילית</h3>
+    <p><b>העמסת חסר</b>, סטייה <b>לרעה</b>. העמסנו פחות ממה ששילמנו. עלות הייצור בפועל הייתה <b>גבוהה יותר</b>, <b>והרווח קטן</b>.</p>
+   </div>
+  </div>
+  <p>לעולם תמיד תהיה סטייה. מה שחשוב הוא שהיא <b>לא תהיה מהותית</b>, לא לטובה ולא לרעה, כי המטרה היא לדעת כמה שיותר מדויק מהי עלות הייצור. המטרה היא סטייה של כמה שקלים, לא סטייה מהותית. ואם כבר יש סטייה, עדיף שתהיה חיובית, כי זה אומר שהעלות הייתה נמוכה יותר.</p>
+  <h3>ומה עושים עם הסטייה?</h3>
+  <p>לפי הסיכום יש שתי גישות. סטייה <b>לא מהותית</b> נזקפת כולה ל<b>עלות המכר</b>. סטייה <b>מהותית</b> מחולקת באופן יחסי בין <b>עלות המכר</b> לבין <b>מלאי הסגירה</b>. בהעמסת יתר מפחיתים מהם, ובהעמסת חסר מוסיפים להם. איך מחלקים בדיוק נלמד בשיעור 5, תמחיר הזמנה.</p>
+ </section>
+
+ <section id="choice">
+  <h2>הבסיס משנה את עלות המוצר</h2>
+  <p>בתרגיל 1 בחוברת חישבנו את אותו פרויקט בשלושה בסיסים שונים, וקיבלנו פעם רווח ופעמיים הפסד. אותם חומרים, אותה עבודה ואותו מחיר. רק הבחירה בבסיס השתנתה. זו הסיבה שבוחרים בסיס שבאמת "מייצר" את העלויות העקיפות. אם הבסיס לא מתאים, מוצרים מסוימים יקבלו יותר מדי עקיפות ואחרים פחות מדי, והתמחור יהיה שגוי. דוגמה 1 שבהמשך מראה את זה במספרים.</p>
+ </section>
+
+ <section id="lab">
+  <h2>מעבדה: מאיפה באה הסטייה?</h2>
+  <div class="lab">
+   <p>חברת "גלים" מדוגמה 2 קבעה בתחילת השנה תעריף של <b>35 ₪ לשעת עבודה ישירה</b>. הזיזי את השעות שעבדו בפועל ואת העקיפות שהחברה שילמה בפועל, וראי מתי יש העמסת יתר ומתי העמסת חסר.</p>
+   <div class="ctl">
+    <label for="h">שעות בפועל</label><input id="h" type="range" min="6500" max="9000" step="20" value="7860">
+    <label for="a">עקיפות בפועל</label><input id="a" type="range" min="240000" max="310000" step="500" value="281000">
+   </div>
+   <div class="read">
+    <div><small>עקיפות שהועמסו</small><b class="d" id="ra"></b></div>
+    <div><small>עקיפות בפועל</small><b class="if" id="rb"></b></div>
+    <div><small>סטייה</small><b id="rv"></b></div>
+   </div>
+   <div class="stack" aria-hidden="true" style="height:30px"><div class="sd" id="barA"></div></div>
+   <div class="stack" aria-hidden="true" style="height:30px;margin-top:4px"><div class="sif" id="barB"></div></div>
+   <p id="labsay" class="cap" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: אותו פרויקט, שלושה בסיסים</h3>
+  <p>חברת "צורן" ערכה בתחילת השנה את האומדנים הבאים (ב־₪): צריכת חומרי גלם 30,000, שכר עבודה ישיר 24,000, עלויות ייצור עקיפות 18,000, ושעות עבודה ישירה 9,000. במהלך השנה ביצעה את פרויקט "מגדל": חומרים 500 ₪, עבודה ישירה 800 ₪ ו־360 שעות עבודה ישירה. מחיר המכירה של הפרויקט 2,000 ₪. מה העלות והרווח של הפרויקט בכל בסיס?</p>
+  <p>קודם התעריף וההעמסה בכל בסיס. המונה תמיד 18,000, ורק המכנה משתנה:</p>
+  <ul class="calc">
+   <li><b>בסיס חומרי גלם (0.6 ₪ על כל ₪ חומר):</b> תעריף <span class="m">18,000 / 30,000 = 0.6</span> והעמסה <span class="m">0.6 × 500 = 300</span></li>
+   <li><b>בסיס שכר ישיר (0.75 ₪ על כל ₪ שכר):</b> תעריף <span class="m">18,000 / 24,000 = 0.75</span> והעמסה <span class="m">0.75 × 800 = 600</span></li>
+   <li><b>בסיס שעות עבודה (2 ₪ על כל שעה):</b> תעריף <span class="m">18,000 / 9,000 = 2</span> והעמסה <span class="m">2 × 360 = 720</span></li>
+  </ul>
+  <p>ועכשיו עלות הפרויקט והרווח, ב־₪:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th></th><th>חומרי גלם</th><th>שכר ישיר</th><th>שעות</th></tr>
+   <tr><td>חומרים</td><td class="n">500</td><td class="n">500</td><td class="n">500</td></tr>
+   <tr><td>עבודה ישירה</td><td class="n">800</td><td class="n">800</td><td class="n">800</td></tr>
+   <tr><td>עקיפות שהועמסו</td><td class="n">300</td><td class="n">600</td><td class="n">720</td></tr>
+   <tr class="sum"><td>עלות הפרויקט</td><td class="n">1,600</td><td class="n">1,900</td><td class="n">2,020</td></tr>
+   <tr><td>רווח (מחיר 2,000)</td><td class="n">400</td><td class="n">100</td><td class="n"><span dir="ltr">−20</span></td></tr>
+  </table></div>
+  <p>אותו פרויקט, ופעם הוא מרוויח 400 ₪ ופעם מפסיד 20 ₪. שימי לב לבסיס: בכל עמודה מכפילים את התעריף ב<b>כמות הבסיס של הפרויקט</b>. ₪ חומר, ₪ שכר או שעות, לפי העמודה.</p>
+  <details><summary>בדקי את עצמך: אם החברה הייתה מוכרת את "מגדל" ב־1,950 ₪, באיזה בסיס היה רווח?</summary>
+   <p>בבסיס חומרי גלם (עלות 1,600, רווח 350) ובבסיס שכר ישיר (עלות 1,900, רווח 50). בבסיס שעות העלות 2,020, ולכן הפסד של 70.</p>
+  </details>
+
+  <h3>דוגמה 2: תעריף, העמסה וסטייה</h3>
+  <p>חברת "גלים" מייצרת שני מוצרים, ומעמיסה עקיפות לפי <b>שעות עבודה ישירה</b>. בתחילת השנה צפתה:</p>
+  <div class="scroll"><table class="data">
+   <tr><th>מוצר</th><th>כמות צפויה</th><th>שעות ליחידה</th></tr>
+   <tr><td>שחף</td><td>3,000</td><td>1.2</td></tr>
+   <tr><td>אלבטרוס</td><td>1,600</td><td>2.5</td></tr>
+  </table></div>
+  <p>עקיפות צפויות: קבועות 190,000 ₪ ומשתנות 76,000 ₪. בסוף השנה התברר שיוצרו בפועל 2,800 שחף ו־1,800 אלבטרוס (שעות ליחידה כמתוכנן), והעקיפות בפועל היו 281,000 ₪.</p>
+  <ol class="steps">
+   <li><b>בסיס צפוי:</b> <span class="m long">3,000 × 1.2 + 1,600 × 2.5 = 3,600 + 4,000 = 7,600</span> שעות.</li>
+   <li><b>עקיפות צפויות:</b> משתנות וקבועות יחד, <span class="m">190,000 + 76,000 = 266,000</span>.</li>
+   <li><b>תעריף:</b> <span class="m">266,000 / 7,600 = 35</span>. על כל שעת עבודה ישירה, החברה תעמיס 35 ₪ עקיפות.</li>
+   <li><b>שעות בפועל:</b> <span class="m long">2,800 × 1.2 + 1,800 × 2.5 = 3,360 + 4,500 = 7,860</span>.</li>
+   <li><b>עקיפות שהועמסו:</b> <span class="m">35 × 7,860 = 275,100</span>.</li>
+   <li><b>סטייה:</b> <span class="m">275,100 − 281,000 = −5,900</span>. סטייה שלילית: <b>העמסת חסר</b>, לרעה. העלות בפועל הייתה גבוהה ב־5,900 ממה שהועמס, והרווח קטן ממה שחשבו.</li>
+  </ol>
+  <details><summary>בדקי את עצמך: ואם העקיפות בפועל היו 270,000 ₪?</summary>
+   <p><span class="m">275,100 − 270,000 = +5,100</span>. סטייה חיובית: העמסת יתר, לטובה. העלות בפועל הייתה נמוכה יותר, והרווח גדל.</p>
+  </details>
+  <details><summary>בדקי את עצמך: כמה עקיפות הועמסו על יחידה אחת של אלבטרוס?</summary>
+   <p><span class="m">2.5 × 35 = 87.5</span> ₪ ליחידה.</p>
+  </details>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לזכור בעל פה</h2>
+  <div class="scroll"><table class="data wrap sheet">
+   <tr><th>מה</th><th>מה לזכור</th></tr>
+   <tr><td>תעריף העמסה</td><td>סך העקיפות הצפויות (משתנות + קבועות) חלקי בסיס ההעמסה הצפוי. מחושב בתחילת התקופה</td></tr>
+   <tr><td>בסיס צפוי מכמה מוצרים</td><td>סכום של כמות צפויה כפול שעות ליחידה</td></tr>
+   <tr><td>עקיפות שהועמסו</td><td>התעריף כפול הבסיס <b>בפועל</b></td></tr>
+   <tr><td>עלות ייצור</td><td>חומרי גלם + שכר עבודה ישיר + עקיפות שהועמסו</td></tr>
+   <tr><td>סטייה</td><td>שהועמסו פחות בפועל</td></tr>
+   <tr><td>סטייה חיובית</td><td>העמסת יתר, לטובה: עלות בפועל קטנה יותר, הרווח גדל</td></tr>
+   <tr><td>סטייה שלילית</td><td>העמסת חסר, לרעה: עלות בפועל גבוהה יותר, הרווח קטן</td></tr>
+   <tr><td>בסיס לא מוגדר</td><td>בוחרים את הבסיס הגבוה ביותר</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לשים במונה רק את העקיפות המשתנות</b>, או רק את הקבועות. במונה יש את שתיהן.</li>
+   <li><b>להעמיס לפי הבסיס הצפוי במקום הבסיס בפועל.</b> התעריף מהצפוי, ההעמסה מהבפועל.</li>
+   <li><b>לחשב את הסטייה הפוך</b> (בפועל פחות שהועמסו), ולהתבלבל בסימן. בקורס זה תמיד שהועמסו פחות בפועל.</li>
+   <li><b>לחשוב שסטייה חיובית היא "רעה"</b> כי "העמסנו יותר מדי". דווקא סטייה חיובית היא לטובה: העלות בפועל הייתה נמוכה יותר.</li>
+   <li><b>להשוות את העקיפות בפועל לעקיפות הצפויות</b> במקום לעקיפות שהועמסו. הסטייה היא מול מה שהועמס.</li>
+   <li><b>להכפיל את התעריף במספר היחידות</b> כשהבסיס הוא שעות. קודם הופכים יחידות לשעות, ורק אז מכפילים בתעריף.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>שאלות 1 עד 4 הן תרחיש אחד. <b>חברת "תבור"</b> מעמיסה עקיפות לפי <b>שעות מכונה</b>. בתחילת השנה צפתה לייצר 4,000 יחידות של מוצר א (0.5 שעות מכונה ליחידה) ו־2,500 יחידות של מוצר ב (1.2 שעות מכונה ליחידה). העקיפות הצפויות: קבועות 150,000 ₪ ומשתנות 50,000 ₪. בפועל יוצרו 3,600 יחידות של א ו־2,800 של ב, והעקיפות בפועל היו 211,000 ₪.</p>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">מהו תעריף ההעמסה של "תבור"?</p>
+   <label><input type="radio" name="q1">30 ₪ לשעת מכונה</label>
+   <label><input type="radio" name="q1">40 ₪ לשעת מכונה</label>
+   <label><input type="radio" name="q1">10 ₪ לשעת מכונה</label>
+   <label><input type="radio" name="q1">30.77 ₪ ליחידה</label>
+   <label><input type="radio" name="q1">40.89 ₪ לשעת מכונה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בסיס צפוי: <span class="m long">4,000 × 0.5 + 2,500 × 1.2 = 2,000 + 3,000 = 5,000</span> שעות מכונה. תעריף: <span class="m long">(150,000 + 50,000) / 5,000 = 40</span>.<ul><li>30: לקחת רק את העקיפות הקבועות.</li><li>10: לקחת רק את המשתנות.</li><li>30.77: חילקת במספר היחידות (6,500). הבסיס הוא שעות מכונה.</li><li>40.89: חילקת את העקיפות <b>בפועל</b> (211,000) בשעות בפועל (5,160). התעריף מחושב מנתונים צפויים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">כמה עקיפות הועמסו במהלך השנה על כל הייצור?</p>
+   <label><input type="radio" name="q2">200,000 ₪</label>
+   <label><input type="radio" name="q2">256,000 ₪</label>
+   <label><input type="radio" name="q2">211,000 ₪</label>
+   <label><input type="radio" name="q2">206,400 ₪</label>
+   <label><input type="radio" name="q2">5,160 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">שעות מכונה בפועל: <span class="m long">3,600 × 0.5 + 2,800 × 1.2 = 1,800 + 3,360 = 5,160</span>. הועמסו: <span class="m">40 × 5,160 = 206,400</span>.<ul><li>200,000: אלה העקיפות הצפויות. הן נכנסות לתעריף, לא להעמסה.</li><li>256,000: הכפלת את התעריף ביחידות (6,400) במקום בשעות.</li><li>211,000: אלה העקיפות בפועל.</li><li>5,160: אלה שעות המכונה בפועל, בלי התעריף.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">מהי הסטייה בעקיפות של "תבור"?</p>
+   <label><input type="radio" name="q3">4,600 ₪, העמסת יתר</label>
+   <label><input type="radio" name="q3">11,000 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q3">4,600 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q3">6,400 ₪, העמסת יתר</label>
+   <label><input type="radio" name="q3">אין סטייה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">206,400 − 211,000 = −4,600</span>. סטייה שלילית: העמסת חסר.<ul><li>4,600 יתר: הסכום נכון, אבל הסימן הפוך. הועמס פחות ממה ששולם.</li><li>11,000: השווית את הבפועל לצפוי (200,000). הסטייה היא מול מה שהועמס.</li><li>6,400: השווית את מה שהועמס לצפוי.</li><li>יש סטייה, ו"לעולם תמיד תהיה סטייה".</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">מה המשמעות של הסטייה שמצאת בשאלה 3?</p>
+   <label><input type="radio" name="q4">העלות בפועל של הייצור הייתה גבוהה ממה שהועמס, ולכן הרווח בפועל נמוך ממה שחושב במהלך השנה.</label>
+   <label><input type="radio" name="q4">העלות בפועל הייתה נמוכה ממה שהועמס, ולכן הרווח גדל.</label>
+   <label><input type="radio" name="q4">החברה ייצרה פחות יחידות מהמתוכנן, ולכן הסטייה לטובה.</label>
+   <label><input type="radio" name="q4">החברה טעתה בחישוב התעריף, וצריך לחשב אותו מחדש מהנתונים בפועל.</label>
+   <label><input type="radio" name="q4">הסטייה נזקפת תמיד למלאי הסגירה.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">העמסת חסר: על המוצרים "נרשמו" פחות עקיפות ממה ששולם. העלות האמיתית גבוהה יותר, והרווח קטן.<ul><li>זה תיאור של העמסת <b>יתר</b>.</li><li>הסטייה נקבעת מההשוואה בין שהועמסו לבפועל, לא ממספר היחידות. וכאן היא לרעה.</li><li>תמיד יש סטייה. זה לא אומר שהתעריף לא נכון, והוא לא מחושב מחדש מנתונים בפועל.</li><li>סטייה לא מהותית נזקפת לעלות המכר. מהותית מחולקת בין עלות המכר למלאי הסגירה. אף פעם לא "תמיד למלאי".</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">למה החברה קובעת תעריף העמסה כבר בתחילת התקופה?</p>
+   <label><input type="radio" name="q5">כי העלויות הישירות לא ידועות עד סוף השנה.</label>
+   <label><input type="radio" name="q5">כי העלויות הקבועות משתנות במהלך השנה.</label>
+   <label><input type="radio" name="q5">כדי שלא תהיה סטייה בסוף השנה.</label>
+   <label><input type="radio" name="q5">כי כך דורשים כללי החשבונאות הפיננסית.</label>
+   <label><input type="radio" name="q5">כי העקיפות המשתנות ידועות רק בסוף התקופה, וצריך לכלול אותן בעלות המוצרים כבר בזמן הייצור.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">החשבונות של חשמל, מים ודלק מגיעים מאוחר, אבל המוצרים נמכרים כבר עכשיו. התעריף מאפשר "לזרוק" עליהם את החלק שלהם מראש.<ul><li>הישירות דווקא ידועות לפי הצריכה.</li><li>הקבועות ידועות מראש.</li><li>תעריף לא מונע סטייה. לעולם תמיד תהיה סטייה.</li><li>תמחיר הוא חשבונאות ניהולית, פנים־ארגונית.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">מה נכנס למונה של תעריף ההעמסה?</p>
+   <label><input type="radio" name="q6">כל העלויות העקיפות הצפויות, משתנות וקבועות.</label>
+   <label><input type="radio" name="q6">רק העלויות העקיפות המשתנות הצפויות.</label>
+   <label><input type="radio" name="q6">העלויות העקיפות בפועל של השנה הקודמת, בלי עדכון.</label>
+   <label><input type="radio" name="q6">כל עלויות הייצור הצפויות, כולל ישירות.</label>
+   <label><input type="radio" name="q6">רק העלויות העקיפות הקבועות, כי הן ידועות מראש.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">סך העקיפות הצפויות כולל משתנות וקבועות.<ul><li>רק משתנות: חסרות הקבועות.</li><li>השנה הקודמת יכולה לעזור באומדן, אבל במונה נמצא האומדן לשנה הנוכחית.</li><li>הישירות לא נכנסות. אותן מייחסים לפי הצריכה.</li><li>רק קבועות: חסרות המשתנות, ובשבילן בכלל צריך את התעריף.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">בשאלה נתונים לחברה שעות עבודה ישירה, שעות מכונה וכמות חומר גלם, ולא נאמר לפי איזה בסיס היא מעמיסה. לפי הסיכום, איזה בסיס בוחרים?</p>
+   <label><input type="radio" name="q7">תמיד שעות עבודה ישירה.</label>
+   <label><input type="radio" name="q7">את הבסיס הנמוך ביותר, כדי שהתעריף יהיה גבוה.</label>
+   <label><input type="radio" name="q7">את הממוצע של שלושת הבסיסים.</label>
+   <label><input type="radio" name="q7">את בסיס ההעמסה הגבוה ביותר.</label>
+   <label><input type="radio" name="q7">אי אפשר לחשב תעריף בלי בסיס נתון.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">אם לא מוגדר בסיס העמסה בנתוני השאלה, בוחרים את בסיס ההעמסה הגבוה ביותר.<ul><li>שעות עבודה הן בסיס נפוץ, אבל לא ברירת מחדל.</li><li>הכלל הפוך: הגבוה ביותר.</li><li>אין ממוצע של בסיסים.</li><li>אפשר, לפי הכלל.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">תעריף ההעמסה הוא 0.5 ₪ עקיפות לכל 1 ₪ של שכר עבודה ישיר. להזמנה מסוימת: חומרים 700 ₪, שכר עבודה ישיר 900 ₪ ו־60 שעות עבודה. מהי עלות ההזמנה?</p>
+   <label><input type="radio" name="q8">1,630 ₪</label>
+   <label><input type="radio" name="q8">1,950 ₪</label>
+   <label><input type="radio" name="q8">2,050 ₪</label>
+   <label><input type="radio" name="q8">1,600 ₪</label>
+   <label><input type="radio" name="q8">2,500 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">עקיפות: <span class="m">0.5 × 900 = 450</span>. עלות: <span class="m">700 + 900 + 450 = 2,050</span>.<ul><li>1,630: הכפלת את התעריף בשעות (60) במקום בשכר.</li><li>1,950: הכפלת את התעריף בחומרים.</li><li>1,600: שכחת את העקיפות.</li><li>2,500: הוספת את השכר פעמיים, כאילו התעריף הוא 1.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">בסוף השנה חושבה סטייה בעקיפות של <b>+8,000 ₪</b>. איזה משפט נכון?</p>
+   <label><input type="radio" name="q9">זו העמסת חסר, והרווח בפועל קטן ממה שחושב.</label>
+   <label><input type="radio" name="q9">העקיפות בפועל היו גבוהות ב־8,000 מהעקיפות שהועמסו.</label>
+   <label><input type="radio" name="q9">זו סטייה לרעה, כי העמסנו יותר מדי.</label>
+   <label><input type="radio" name="q9">העקיפות בפועל היו גבוהות ב־8,000 מהעקיפות הצפויות.</label>
+   <label><input type="radio" name="q9">זו העמסת יתר. העלות בפועל הייתה נמוכה ממה שהועמס, והרווח גדל.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">סטייה = שהועמסו פחות בפועל = +8,000. כלומר, הועמס יותר ממה ששולם: העמסת יתר, לטובה.<ul><li>חסר: זה המצב של סטייה שלילית.</li><li>הפוך: הועמסו 8,000 יותר מהבפועל.</li><li>העמסת יתר היא לטובה, לא לרעה.</li><li>הסטייה לא אומרת כלום על הצפויות. היא מול מה שהועמס.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">תעריף ההעמסה הוא 25 ₪ לשעת עבודה ישירה. בפועל עבדו 12,000 שעות, והסטייה בעקיפות הייתה העמסת חסר של 9,000 ₪. כמה היו העקיפות בפועל?</p>
+   <label><input type="radio" name="q10">291,000 ₪</label>
+   <label><input type="radio" name="q10">309,000 ₪</label>
+   <label><input type="radio" name="q10">300,000 ₪</label>
+   <label><input type="radio" name="q10">9,000 ₪</label>
+   <label><input type="radio" name="q10">312,000 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הועמסו <span class="m">25 × 12,000 = 300,000</span>. העמסת חסר פירושה שבפועל היה <b>יותר</b>: <span class="m">300,000 + 9,000 = 309,000</span>.<ul><li>291,000: הפחתת במקום להוסיף. זה היה נכון בהעמסת יתר.</li><li>300,000: אלה העקיפות שהועמסו.</li><li>9,000: זו הסטייה.</li><li>312,000: אין לסכום הזה בסיס בנתונים.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson02.html">→ שיעור 2: התנהגות עלויות כשהיקף הייצור משתנה</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson04.html">שיעור 4: תעריף העמסה מפעלי ומחלקתי ←</a></p>
+ </footer>
+</div>
+
+<script>
+(function () {
+  const h = document.getElementById('h'), a = document.getElementById('a');
+  if (!h) return;
+  const RATE = 35, MAX = 320000;
+  const f = n => Math.round(n).toLocaleString('en-US');
+  function upd() {
+    const hours = +h.value, act = +a.value, app = RATE * hours, v = app - act;
+    document.getElementById('ra').textContent = f(app) + ' ₪';
+    document.getElementById('rb').textContent = f(act) + ' ₪';
+    const rv = document.getElementById('rv');
+    rv.dir = 'ltr'; rv.textContent =(v > 0 ? '+' : v < 0 ? '−' : '') + f(Math.abs(v)) + ' ₪';
+    rv.style.color = v > 0 ? 'var(--grn)' : v < 0 ? 'var(--mag)' : 'var(--ink)';
+    const bA = document.getElementById('barA'), bB = document.getElementById('barB');
+    bA.style.width = (app / MAX * 100) + '%'; bA.textContent = 'הועמסו';
+    bB.style.width = (act / MAX * 100) + '%'; bB.textContent = 'בפועל';
+    let say = 'עבדו ' + f(hours) + ' שעות, ולכן הועמסו ⁦' + '35 × ' + f(hours) + ' = ' + f(app) + '⁩ ₪. ';
+    if (v > 0) say += 'הועמס יותר ממה ששולם: סטייה חיובית, העמסת יתר, לטובה. העלות בפועל הייתה נמוכה יותר, והרווח גדל.';
+    else if (v < 0) say += 'הועמס פחות ממה ששולם: סטייה שלילית, העמסת חסר, לרעה. העלות בפועל הייתה גבוהה יותר, והרווח קטן.';
+    else say += 'בדיוק כמו ששולם: אין סטייה. במציאות זה כמעט לא קורה.';
+    document.getElementById('labsay').textContent = say;
+  }
+  h.addEventListener('input', upd); a.addEventListener('input', upd); upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

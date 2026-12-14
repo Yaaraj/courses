@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 1: מבוא לתמחיר ומיון עלויות</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 1: מבוא לתמחיר ומיון עלויות</h1>
+  <p>השיעור מבוסס על ההרצאה והתרגול הראשונים, על הסיכום "התנהגות ומיון עלויות" ועל לשונית 19.10 בקובץ האקסל מההרצאות. נלמד <b>מה זה תמחיר</b> ובמה הוא שונה מחשבונאות פיננסית. אחר כך נלמד <b>למיין כל עלות בשתי שאלות</b>, ולחשב <b>שש עלויות ליחידה</b> שהמבחן אוהב לשאול עליהן.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#worlds">שני עולמות</a><a href="#direct">ישירה או עקיפה</a><a href="#fixed">משתנה או קבועה</a><a href="#tree">שתי השאלות יחד</a><a href="#units">שש עלויות ליחידה</a><a href="#lab">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לזכור בעל פה</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>בית קפה מוכר לך כוס קפה ב־15 ₪. כמה הכוס הזאת עלתה לו? הקפה, החלב, הכוס והמכסה עולים אולי שקל וחצי. אבל הוא גם משלם שכירות, ארנונה, חשמל ומשכורות. גם אם אף אחד לא נכנס היום, את השכירות הוא משלם. אם בעל העסק לא יודע כמה עולה לו כוס אחת, הוא לא יודע אם 15 ₪ זה מחיר טוב. הוא גם לא יודע אם כדאי לו לקבל הזמנה של 200 כוסות ב־8 ₪ לכוס.</p></div>
+  <p class="lead">הכול מתחיל בשאלה כמה זה עולה לי. לפני שמחליטים בכמה למכור, אם לקבל הצעה מלקוח או איפה לחסוך, צריך לדעת כמה עולה לייצר יחידה אחת. לזה קוראים <b>תמחיר</b>. בשביל זה צריך קודם <b>למיין</b> את כל העלויות של העסק לפי שני צירים. המיון הזה הוא, במילים פשוטות, האלף־בית של שפת התמחיר. כל שאר הקורס בנוי עליו.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> המבחן אמריקאי, שעה וחצי, בערך 20 שאלות בחמישה או שישה תרחישים. בתרחיש של מיון עלויות נותנים רשימת עלויות וכמות מיוצרת, ושואלים על העלויות ליחידה שתלמדי כאן. תרגיל 4 בחוברת התרגילים של הנושא הופיע בעבר במבחן. נפתור אותו בשיעור 2. יש גם שאלות עיוניות, כמו "איזה משפט נכון".</div>
+ </section>
+
+ <section id="worlds">
+  <h2>שני עולמות של חשבונאות</h2>
+  <p>כל חברה אוספת נתונים כספיים: כמה קנתה, כמה שילמה, כמה מכרה. אפשר להשתמש בנתונים האלה לשתי מטרות שונות מאוד.</p>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 205" role="img" aria-label="שני עולמות של חשבונאות: ניהולית פנימה, פיננסית החוצה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="300.0" y="70.0" width="160.0" height="64.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="380.0" y="98.2" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >החברה</text><text x="380.0" y="115.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >כל הנתונים הכספיים</text><line x1="460.0" y1="102.0" x2="530.0" y2="102.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="535.0" y="40.0" width="215.0" height="124.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="642.5" y="80.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >חשבונאות ניהולית</text><text x="642.5" y="98.2" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >פנימה: למנהלים</text><text x="642.5" y="115.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >כמה עולה לייצר?</text><text x="642.5" y="132.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >גמיש, בזמן אמת</text><line x1="300.0" y1="102.0" x2="230.0" y2="102.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="10.0" y="40.0" width="215.0" height="124.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--soft)" stroke-width="1.6"/><text x="117.5" y="80.9" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >חשבונאות פיננסית</text><text x="117.5" y="98.2" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >החוצה: בנק, משקיעים, מס</text><text x="117.5" y="115.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >דוחות כספיים</text><text x="117.5" y="132.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >נוקשה, פעם ברבעון או בשנה</text><text x="642.0" y="190.0" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:700" >הקורס שלנו מתחיל כאן</text></svg><svg class="n" viewBox="0 0 380 250" role="img" aria-label="שני עולמות של חשבונאות: ניהולית פנימה, פיננסית החוצה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="110.0" y="8.0" width="160.0" height="56.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="190.0" y="32.2" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >החברה</text><text x="190.0" y="49.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >כל הנתונים הכספיים</text><line x1="232.0" y1="64.0" x2="275.0" y2="100.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><line x1="148.0" y1="64.0" x2="105.0" y2="100.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="195.0" y="104.0" width="178.0" height="112.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="284.0" y="138.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >חשבונאות ניהולית</text><text x="284.0" y="156.2" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >פנימה: למנהלים</text><text x="284.0" y="173.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >כמה עולה לייצר?</text><text x="284.0" y="190.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >גמיש, בזמן אמת</text><rect x="7.0" y="104.0" width="178.0" height="112.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--soft)" stroke-width="1.6"/><text x="96.0" y="138.9" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >חשבונאות פיננסית</text><text x="96.0" y="156.2" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >החוצה: בנק, משקיעים, מס</text><text x="96.0" y="173.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >דוחות כספיים</text><text x="96.0" y="190.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >נוקשה, פעם ברבעון או בשנה</text><text x="284.0" y="238.0" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:700" >הקורס שלנו מתחיל כאן</text></svg></div>
+  <p class="cap">אותם נתונים יוצאים לשני כיוונים. החוצה, לדוחות כספיים. ופנימה, למנהלים שצריכים להחליט. התמחיר שייך לכיוון הפנימי.</p>
+  <div class="scroll"><table class="data wrap">
+   <tr><th></th><th>חשבונאות פיננסית</th><th>חשבונאות ניהולית (ותמחיר)</th></tr>
+   <tr><td><b>למי?</b></td><td>משתמשים מבחוץ: בנק, משקיעים, רשות המסים, ספקים</td><td>משתמשים מבפנים: מנהלים, מהנדסי תעשייה וניהול</td></tr>
+   <tr><td><b>כללים</b></td><td>נוקשים, לפי תקינה. כולם חייבים לדווח באותה צורה</td><td>גמישים. כל חברה בונה את המידע שהיא צריכה</td></tr>
+   <tr><td><b>מתי?</b></td><td>בתקופות קבועות: רבעון, שנה</td><td>מתי שצריך, גם בזמן אמת</td></tr>
+   <tr><td><b>השאלה</b></td><td>מה היה? (דוח על העבר)</td><td>כמה זה עולה לי, ומה כדאי לעשות?</td></tr>
+  </table></div>
+  <p>אפשר להשוות את זה לאדם פרטי. הדוח השנתי שאת מגישה למס הכנסה הוא "פיננסי": טופס קבוע לגורם חיצוני. התקציב שאת עושה לעצמך כדי להחליט אם לעבור דירה הוא "ניהולי". אף אחד לא קובע לך איך לבנות אותו.</p>
+  <div class="tip"><b>במילה אחת:</b> תמחיר הוא <b>פנים־ארגוני</b>. לא מתעסקים בכמה למכור ולא במה הרווח. מתעסקים בכמה זה עולה.</div>
+ </section>
+
+ <section id="direct">
+  <h2>הציר הראשון: ישירה או עקיפה</h2>
+  <p>הציר הראשון נקרא בסיכום "<b>עלויות המסווגות לפי היחס ליחידת העלות</b>". <b>יחידת עלות</b> היא הדבר שאנחנו רוצים לדעת כמה הוא עולה: ספל, שולחן, שתיל, הזמנה של לקוח. השאלה היא אם אפשר לחבר את העלות ישר ליחידה אחת.</p>
+  <div class="two">
+   <div class="box key">
+    <h3><span class="pill d">עלות ישירה</span></h3>
+    <p>עלות שאפשר <b>לייחס באופן מלא וישיר</b> ליחידת המוצר. יודעים בדיוק כמה היא עלתה ליחידה, "על השקל".</p>
+    <p>דוגמאות בקורס: <b>חומר גלם ישיר</b>, <b>שכר עבודה ישיר</b> של פועלי הייצור (מי שנוגע במוצר), ו<b>קבלני משנה</b>.</p>
+   </div>
+   <div class="box">
+    <h3><span class="pill if">עלות עקיפה</span></h3>
+    <p>כל עלות שהיא לא ישירה. כלומר, עלות ש<b>לא ניתן</b> לייחס ישר למוצר, <b>או שלא כדאי</b> לייחס אותה כי ההתעסקות גדולה מהתועלת.</p>
+    <p>דוגמאות: שכירות המפעל, ארנונה, ביטוח, חשמל, מים, דבק ומסמרים, שכר מנהלת החשבונות.</p>
+   </div>
+  </div>
+  <h3>"לא ניתן" ו"לא כדאי": שני סוגים של עקיפה</h3>
+  <p><b>לא ניתן:</b> חנות סלולר יודעת כמה שילמה על כל מטען, כי יש לה חשבונית. אבל כמה מחשבון החשמל החודשי "שייך" למטען אחד? אי אפשר לדעת. החשמל הוא עלות עקיפה.</p>
+  <p><b>לא כדאי:</b> נגר מייצר כיסא. הפלסטיק עלה 20 ₪ והברזלים 80 ₪. יש בו גם ארבעה מסמרים בשווי 60 אגורות. אפשר לספור אותם, אבל זה לא משנה את התמונה (100.60 ₪ במקום 100 ₪) ולוקח הרבה זמן. לכן דבק ומסמרים נקראים <b>חומרי עזר</b>, והם עלות <b>עקיפה</b>.</p>
+  <h3>קבלני משנה: למה ישיר?</h3>
+  <p>הסיפור: המכונאי במוסך מטפל במנוע. לפח הוא מזמין חבר שמתמחה בזה, משלם לו 300 ₪ על העבודה הספציפית ומעביר את העלות ללקוח. זה <b>קבלן משנה</b>: אדם שמביאים לעבודה מוגדרת, ויודעים "על האגורה" כמה שילמו לו עליה. לכן קבלני משנה הם עלות ישירה.</p>
+  <div class="warn"><b>שימי לב: "הובלות ופריקות".</b> דוגמה: סטודנט שעבד בחברה שמובילה טנקים, טנק אחד בכל משלוח. אצלו ההובלה היא ישירה. אבל בקורס ובמבחן הולכים לפי "המקרה הגנרי": הובלות ופריקות הן עלות <b>עקיפה</b> (ומשתנה).</div>
+ </section>
+
+ <section id="fixed">
+  <h2>הציר השני: משתנה או קבועה</h2>
+  <p>הציר השני נקרא בסיכום "<b>עלויות המסווגות לפי היקף הייצור</b>". השאלה היא מה קורה לסכום הכולל של העלות כשמייצרים יותר יחידות.</p>
+  <div class="two">
+   <div class="box good">
+    <h3><span class="pill iv">עלות משתנה</span></h3>
+    <p>עלות ש<b>גדלה ככל שמייצרים יותר</b>, ואם לא מייצרים בכלל, היא אפס. לא ייצרת, לא שילמת.</p>
+    <p>דוגמאות: חומרי גלם, חומרי עזר, קבלני משנה, חשמל וכוח, סולר ודלק למלגזות, מים וקיטור לייצור, הובלות, עמלות לסוכני מכירות.</p>
+   </div>
+   <div class="box">
+    <h3><span class="pill if">עלות קבועה</span></h3>
+    <p>עלות ש<b>לא מושפעת מהיקף הייצור</b>. גם אם החברה לא תייצר אף יחידה השנה, היא תשלם אותה.</p>
+    <p>דוגמאות: שכירות, ארנונה, אגרות, ביטוחים, שכר מנהלת החשבונות.</p>
+   </div>
+  </div>
+  <p>הדוגמאות: פיצרייה שסגורה בשבוע של פסח עדיין משלמת ארנונה. גם פארק מים שסגור בינואר ובפברואר משלם ארנונה. אלה עלויות קבועות. לעומת זאת, אם לא נסעת לאוניברסיטה כל הקיץ, לא שילמת על דלק. זו עלות משתנה.</p>
+  <h3>הגרפים</h3>
+  <p>שני הגרפים מהסיכום. בציר האופקי היקף הייצור, ובציר האנכי <b>סך כל העלות</b>:</p>
+  <div class="two">
+   <div class="fig"><img src="img/l1_var.png" alt="גרף: סך העלויות המשתנות עולה בקו ישר מהראשית ככל שהיקף הייצור עולה" width="719" height="330" loading="lazy"></div>
+   <div class="fig"><img src="img/l1_fixed.png" alt="גרף: סך העלויות הקבועות הוא קו אופקי בגובה 1,000 ₪, בכל היקף ייצור" width="719" height="316" loading="lazy"></div>
+  </div>
+  <p class="cap">מימין: עלות משתנה. הקו מתחיל באפס ועולה באלכסון, כי בלי ייצור אין עלות. משמאל: עלות קבועה. קו אופקי בגובה 1,000 ₪, לא משנה כמה מייצרים (הדוגמה בסיכום היא שכירות המפעל).</p>
+  <p>מה שקובע הוא <b>הסכום הכולל</b>. שימי לב שבשיעור 2 נראה שליחידה אחת זה הפוך: עלות משתנה ליחידה נשארת קבועה, ועלות קבועה ליחידה יורדת ככל שמייצרים יותר.</p>
+  <h3>וגם עלות מעורבת</h3>
+  <p>יש עלויות שחלק מהן קבוע וחלק משתנה. קוראים להן "עלויות למחצה". למשל חשבון גז או חשבון חשמל: יש תשלום קבוע כל חודש, ומעליו תשלום לפי הצריכה. בשיעור 2 נלמד איך מפרקים אותן.</p>
+  <h3>למה זה חשוב לעסק?</h3>
+  <p>עלות קבועה אי אפשר לשנות מהר. חוזה שכירות לא מבטלים מחר בבוקר, ולהעביר מפעל מדימונה לבאר שבע זו החלטה אסטרטגית. עלות משתנה אפשר לשנות "בלחיצת כפתור": להחליף ספק חומר גלם, להחליף חברת סלולר. דוגמה: פיצרייה שמחזיקה שליחים בשכר קבוע מול פיצרייה שעובדת עם חברת משלוחים ומשלמת רק על כל משלוח. במקרה הראשון העלות קבועה, ומשלמים גם כשאין הזמנות. במקרה השני העלות משתנה, וכשאין עבודה לא משלמים.</p>
+ </section>
+
+ <section id="tree">
+  <h2>שתי השאלות יחד: השיטה</h2>
+  <p>אתם עובדים אך ורק בשיטה הבאה. כל עלות ברשימה עוברת "כמו בפס ייצור" דרך שתי שאלות, תמיד בסדר הזה:</p>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 345" role="img" aria-label="עץ ההחלטה: שאלה 1 ישירה או עקיפה, שאלה 2 משתנה או קבועה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="632.0" y="118.0" width="118.0" height="54.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="691.0" y="141.2" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >עלות</text><text x="691.0" y="158.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >מהרשימה</text><line x1="632.0" y1="145.0" x2="600.0" y2="145.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="410.0" y="100.0" width="188.0" height="90.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="504.0" y="132.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >שאלה 1: יחידת העלות</text><text x="504.0" y="149.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >אפשר וגם כדאי לייחס</text><text x="504.0" y="167.3" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >אותה ליחידת מוצר?</text><line x1="470.0" y1="100.0" x2="380.0" y2="62.0" stroke="var(--c-d)" stroke-width="1.8" marker-end="url(#ah)"/><text x="440.0" y="70.0" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:15px;font-weight:700" >כן</text><rect x="215.0" y="22.0" width="165.0" height="74.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="297.5" y="46.5" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:600" >עלות ישירה</text><text x="297.5" y="63.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >ובקורס: תמיד גם משתנה</text><text x="297.5" y="81.3" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >חומר גלם, שכר ייצור</text><line x1="470.0" y1="190.0" x2="380.0" y2="232.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><text x="440.0" y="228.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >לא</text><text x="405.0" y="252.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >עקיפה</text><rect x="215.0" y="200.0" width="165.0" height="90.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="297.5" y="232.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >שאלה 2: היקף הייצור</text><text x="297.5" y="249.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >הסכום גדל כשמייצרים</text><text x="297.5" y="267.3" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >יותר יחידות?</text><line x1="215.0" y1="225.0" x2="185.0" y2="182.0" stroke="var(--c-iv)" stroke-width="1.8" marker-end="url(#ah)"/><text x="224.0" y="194.0" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:15px;font-weight:700" >כן</text><rect x="12.0" y="140.0" width="172.0" height="70.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="98.0" y="171.2" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:14px;font-weight:600" >עקיפה משתנה</text><text x="98.0" y="188.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >חשמל, הובלות, חומרי עזר</text><line x1="215.0" y1="265.0" x2="185.0" y2="296.0" stroke="var(--c-if)" stroke-width="1.8" marker-end="url(#ah)"/><text x="226.0" y="296.0" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:15px;font-weight:700" >לא</text><rect x="12.0" y="262.0" width="172.0" height="70.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="98.0" y="293.2" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:600" >עקיפה קבועה</text><text x="98.0" y="310.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >שכירות, ארנונה, ביטוח</text></svg><svg class="n" viewBox="0 0 380 402" role="img" aria-label="עץ ההחלטה: שאלה 1 ישירה או עקיפה, שאלה 2 משתנה או קבועה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="130.0" y="8.0" width="120.0" height="50.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="190.0" y="29.2" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >עלות</text><text x="190.0" y="46.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >מהרשימה</text><line x1="190.0" y1="58.0" x2="190.0" y2="82.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="85.0" y="84.0" width="210.0" height="80.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="190.0" y="111.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >שאלה 1: יחידת העלות</text><text x="190.0" y="128.9" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >אפשר וגם כדאי לייחס</text><text x="190.0" y="146.3" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >אותה ליחידת מוצר?</text><line x1="250.0" y1="164.0" x2="284.0" y2="198.0" stroke="var(--c-d)" stroke-width="1.8" marker-end="url(#ah)"/><text x="296.0" y="182.0" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:15px;font-weight:700" >כן</text><rect x="200.0" y="200.0" width="172.0" height="76.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="286.0" y="226.4" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:13px;font-weight:600" >עלות ישירה</text><text x="286.0" y="242.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >ובקורס: תמיד גם משתנה</text><text x="286.0" y="258.7" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חומר גלם, שכר ייצור</text><line x1="130.0" y1="164.0" x2="100.0" y2="198.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><text x="80.0" y="180.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >לא: עקיפה</text><rect x="8.0" y="200.0" width="180.0" height="84.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="98.0" y="230.4" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:13px;font-weight:600" >שאלה 2: היקף הייצור</text><text x="98.0" y="246.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >הסכום גדל כשמייצרים</text><text x="98.0" y="262.7" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >יותר יחידות?</text><line x1="150.0" y1="284.0" x2="255.0" y2="328.0" stroke="var(--c-iv)" stroke-width="1.8" marker-end="url(#ah)"/><text x="220.0" y="300.0" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:15px;font-weight:700" >כן</text><rect x="195.0" y="330.0" width="177.0" height="64.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="283.5" y="358.5" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:13px;font-weight:600" >עקיפה משתנה</text><text x="283.5" y="374.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חשמל, הובלות, חומרי עזר</text><line x1="70.0" y1="284.0" x2="80.0" y2="328.0" stroke="var(--c-if)" stroke-width="1.8" marker-end="url(#ah)"/><text x="52.0" y="312.0" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:15px;font-weight:700" >לא</text><rect x="8.0" y="330.0" width="177.0" height="64.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="96.5" y="358.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >עקיפה קבועה</text><text x="96.5" y="374.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >שכירות, ארנונה, ביטוח</text></svg></div>
+  <p class="cap">קוראים מימין לשמאל. שאלה 1 קודם: ישירה או עקיפה. אם עקיפה, שאלה 2: משתנה או קבועה. יוצאות שלוש קבוצות בלבד.</p>
+  <div class="box key">
+   <p><b>הכלל החשוב ביותר בשיעור:</b> בקורס, <b>כל עלות ישירה היא בהכרח משתנה</b>. במילים פשוטות: אין בכלל דבר כזה שקוראים לו עלות ישירה שהיא קבועה. אם לא מייצרים, לא קונים חומר גלם. העלויות העקיפות, לעומת זאת, <b>מתפצלות לשתיים</b>: חלקן משתנות וחלקן קבועות.</p>
+  </div>
+  <div class="warn"><b>הבדל מספרים אחרים:</b> בחלק מספרי הלימוד יש גם "עלות ישירה קבועה", למשל משכורת חודשית קבועה של עובד ייצור. בקורס הזה זה לא קיים. מיינו לפי השיטה: שלוש קבוצות בלבד.</div>
+  <p>ולכן יש בדיוק שלוש קבוצות:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>קבוצה</th><th>שתי השאלות</th><th>דוגמאות מהתרגול</th></tr>
+   <tr class="cd"><td><span class="pill d">ישירה</span></td><td>מייחסים ליחידה<br>תמיד משתנה</td><td>חומר גלם, שכר פועלי ייצור, קבלני משנה</td></tr>
+   <tr class="civ"><td><span class="pill iv">עקיפה משתנה</span></td><td>לא מייחסים<br>גדלה עם הייצור</td><td>דבק ומסמרים, שמן מכונות, דלק למלגזות, קיטור ומים, חשמל, הובלות ופריקות</td></tr>
+   <tr class="cif"><td><span class="pill if">עקיפה קבועה</span></td><td>לא מייחסים<br>לא גדלה</td><td>שכר מנהל חשבונות, שכירות מבנה המפעל, ביטוח מכונות, ארנונה</td></tr>
+  </table></div>
+  <div class="warn"><b>שם אחד, שלושה ניסוחים:</b> בתרגיל 1 של חוברת התרגילים יש פריט שנקרא "שמן למכונות" בסיכום, "חומרי עזר" בחוברת ו"צורכי משרד" בפתרון. אל תתבלבלי: בכל הניסוחים הוא <b>עקיף משתנה</b>, כמו בפתרון.</div>
+ </section>
+
+ <section id="units">
+  <h2>שש עלויות ליחידה</h2>
+  <p>אחרי המיון מסכמים כל קבוצה, ומחלקים ב<b>כמות המיוצרת</b>. כך מקבלים עלות ליחידה. יש ארבע שאלות ועוד שתי אפשרויות, ואלה כל האפשרויות שאפשר לשאול. נסמן <span class="m">Q</span> = הכמות המיוצרת.</p>
+  <div class="eq">
+   <span class="h">עלות ישירה ליחידה</span> = <span class="h">סך הישירות</span> / Q<br>
+   <span class="h">עלות עקיפה משתנה ליחידה</span> = <span class="h">סך העקיפות המשתנות</span> / Q<br>
+   <span class="h">עלות עקיפה קבועה ליחידה</span> = <span class="h">סך העקיפות הקבועות</span> / Q<br>
+   <span class="h">עלות ייצור ליחידה</span> = <span class="h">סך כל העלויות</span> / Q<br>
+   <span class="h">עלות משתנה ליחידה</span> = (<span class="h">ישירות</span> + <span class="h">עקיפות משתנות</span>) / Q<br>
+   <span class="h">עלות עקיפה ליחידה</span> = (<span class="h">עקיפות משתנות</span> + <span class="h">עקיפות קבועות</span>) / Q
+  </div>
+  <p>ומה כל אחת אומרת למנהל?</p>
+  <ul class="mist">
+   <li><b>עלות ייצור ליחידה:</b> "כמה עולה לי יחידה אחת". אם לקוח מציע מחיר גבוה ממנה, מרוויחים.</li>
+   <li><b>עלות ישירה ליחידה:</b> החלק שאפשר לשנות הכי מהר, למשל בעזרת ספק זול יותר או קבלני משנה. בדוגמה הוא היה בערך חצי מהעלות.</li>
+   <li><b>עלות עקיפה קבועה ליחידה:</b> החלק שהוא "ברזל". כל יחידה "מתחילה" עם הסכום הזה, ובטווח הקצר אי אפשר לשנות אותו.</li>
+  </ul>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 270" role="img" aria-label="עלות ספל אחד מפורקת לשלושה חלקים, עם הסכומים המשולבים"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="386.7" y="92.0" width="333.3" height="46.0" rx="4" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="553.3" y="121.0" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:15px;font-weight:700" >ישירה 35</text><rect x="310.5" y="92.0" width="76.2" height="46.0" rx="4" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="348.6" y="121.0" text-anchor="middle" style="fill:var(--c-iv);font-size:15px;font-weight:700" >8</text><rect x="120.0" y="92.0" width="190.5" height="46.0" rx="4" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="215.2" y="121.0" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:15px;font-weight:700" >עקיפה קבועה 20</text><text x="348.6" y="158.0" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:13px;font-weight:700" >עקיפה משתנה</text><line x1="120.0" y1="62.0" x2="120.0" y2="70.0" stroke="var(--ink)" stroke-width="2"/><line x1="720.0" y1="62.0" x2="720.0" y2="70.0" stroke="var(--ink)" stroke-width="2"/><line x1="120.0" y1="62.0" x2="720.0" y2="62.0" stroke="var(--ink)" stroke-width="2"/><text x="420.0" y="54.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >עלות ייצור ליחידה 63</text><line x1="310.5" y1="182.0" x2="310.5" y2="174.0" stroke="var(--c-d)" stroke-width="2"/><line x1="720.0" y1="182.0" x2="720.0" y2="174.0" stroke="var(--c-d)" stroke-width="2"/><line x1="310.5" y1="182.0" x2="720.0" y2="182.0" stroke="var(--c-d)" stroke-width="2"/><text x="515.2" y="204.0" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:15px;font-weight:700" >משתנה ליחידה 43</text><line x1="120.0" y1="232.0" x2="120.0" y2="224.0" stroke="var(--c-if)" stroke-width="2"/><line x1="386.7" y1="232.0" x2="386.7" y2="224.0" stroke="var(--c-if)" stroke-width="2"/><line x1="120.0" y1="232.0" x2="386.7" y2="232.0" stroke="var(--c-if)" stroke-width="2"/><text x="253.3" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:15px;font-weight:700" >עקיפה ליחידה 28</text><text x="720.0" y="28.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:400" >₪ ליחידה, ספל אחד מתוך 8,000</text></svg><svg class="n" viewBox="0 0 380 270" role="img" aria-label="עלות ספל אחד מפורקת לשלושה חלקים, עם הסכומים המשולבים"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="173.6" y="92.0" width="194.4" height="46.0" rx="4" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="270.8" y="121.0" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:700" >ישירה 35</text><rect x="129.1" y="92.0" width="44.4" height="46.0" rx="4" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="151.3" y="121.0" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:700" >8</text><rect x="18.0" y="92.0" width="111.1" height="46.0" rx="4" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="73.6" y="121.0" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:700" >קבועה 20</text><text x="151.3" y="158.0" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:13px;font-weight:700" >עקיפה משתנה</text><line x1="18.0" y1="62.0" x2="18.0" y2="70.0" stroke="var(--ink)" stroke-width="2"/><line x1="368.0" y1="62.0" x2="368.0" y2="70.0" stroke="var(--ink)" stroke-width="2"/><line x1="18.0" y1="62.0" x2="368.0" y2="62.0" stroke="var(--ink)" stroke-width="2"/><text x="193.0" y="54.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >עלות ייצור ליחידה 63</text><line x1="129.1" y1="182.0" x2="129.1" y2="174.0" stroke="var(--c-d)" stroke-width="2"/><line x1="368.0" y1="182.0" x2="368.0" y2="174.0" stroke="var(--c-d)" stroke-width="2"/><line x1="129.1" y1="182.0" x2="368.0" y2="182.0" stroke="var(--c-d)" stroke-width="2"/><text x="248.6" y="204.0" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:14px;font-weight:700" >משתנה ליחידה 43</text><line x1="18.0" y1="232.0" x2="18.0" y2="224.0" stroke="var(--c-if)" stroke-width="2"/><line x1="173.6" y1="232.0" x2="173.6" y2="224.0" stroke="var(--c-if)" stroke-width="2"/><line x1="18.0" y1="232.0" x2="173.6" y2="232.0" stroke="var(--c-if)" stroke-width="2"/><text x="95.8" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:14px;font-weight:700" >עקיפה ליחידה 28</text><text x="368.0" y="28.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >₪ ליחידה, ספל אחד מתוך 8,000</text></svg></div>
+  <p class="cap">ספל אחד מדוגמה 1 שבהמשך. מימין לשמאל: ישירה 35, עקיפה משתנה 8, עקיפה קבועה 20. הסוגריים מראים את שלוש העלויות המשולבות: עלות ייצור 63, משתנה 43, עקיפה 28.</p>
+  <div class="tip"><b>בדיקה מהירה:</b> ישירה + עקיפה משתנה + עקיפה קבועה = עלות ייצור ליחידה. וגם משתנה + עקיפה קבועה = עלות ייצור ליחידה. אם הסכומים לא מסתדרים, יש טעות במיון.</div>
+ </section>
+
+ <section id="lab">
+  <h2>מעבדה</h2>
+  <h3>מעבדה א: מיינו בעצמך</h3>
+  <p>לפניך שמונה עלויות של מאפייה. לכל עלות בחרי קבוצה, ותקבלי הסבר מיד.</p>
+  <ul class="sort" id="sort"></ul>
+  <p id="sortScore" class="cap" aria-live="polite"></p>
+
+  <h3>מעבדה ב: מה קורה כשמשנים את הכמות?</h3>
+  <div class="lab">
+   <p>קדרות "אדמה" מדוגמה 1: לכל ספל יש עלות ישירה של 35 ₪ ועלות עקיפה משתנה של 8 ₪. העלויות הקבועות של השנה הן 160,000 ₪. הזיזי את הכמות ואת הסכום הקבוע, ובדקי אילו מספרים זזים ואילו לא.</p>
+   <div class="ctl">
+    <label for="q">כמות מיוצרת</label><input id="q" type="range" min="2000" max="20000" step="500" value="8000">
+    <label for="f">סך העלויות הקבועות</label><input id="f" type="range" min="0" max="320000" step="10000" value="160000">
+   </div>
+   <div class="read">
+    <div><small>כמות</small><b id="oq"></b></div>
+    <div><small>סך הקבועות</small><b id="of"></b></div>
+   </div>
+   <div class="stack" aria-hidden="true"><div class="sd" id="sd"></div><div class="siv" id="siv"></div><div class="sif" id="sif"></div></div>
+   <div class="read">
+    <div><small>ישירה ליחידה</small><b class="d" id="r1"></b></div>
+    <div><small>עקיפה משתנה ליחידה</small><b class="iv" id="r2"></b></div>
+    <div><small>עקיפה קבועה ליחידה</small><b class="if" id="r3"></b></div>
+    <div><small>עלות ייצור ליחידה</small><b id="r4"></b></div>
+    <div><small>משתנה ליחידה</small><b id="r5"></b></div>
+    <div><small>עקיפה ליחידה</small><b id="r6"></b></div>
+   </div>
+   <p id="labsay" class="cap" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: קדרות "אדמה"</h3>
+  <p>קדרות "אדמה" מייצרת ספלי קרמיקה. השנה ייצרה <b>8,000 ספלים</b> והיו לה העלויות האלה (ב־₪): חומר גלם (חימר וזיגוג) 96,000. שכר פועלי ייצור 144,000. קבלן משנה שמדפיס על הספלים 40,000. חומרי עזר (מברשות, ספוגים) 8,000. חשמל לתנורי השריפה 36,000. מים לייצור 6,000. הובלות ללקוחות 14,000. שכירות הסדנה 60,000. ארנונה 18,000. ביטוח התנורים 10,000. שכר מנהלת החשבונות 72,000.</p>
+  <p><b>נדרש:</b> למיין את העלויות ולחשב את שש העלויות ליחידה.</p>
+  <ol class="steps">
+   <li><b>שאלה 1 לכל פריט: אפשר וכדאי לייחס לספל?</b> חומר הגלם, שכר הפועלים וקבלן המשנה: כן. אלה העלויות הישירות. כל השאר עקיפות. גם חומרי העזר עקיפים, כי לא כדאי לחשב כמה ספוג הלך על כל ספל.</li>
+   <li><b>שאלה 2 לכל עלות עקיפה: גדלה עם הייצור?</b> חומרי עזר, חשמל לתנורים, מים לייצור והובלות: כן, אלה עקיפות משתנות. שכירות, ארנונה, ביטוח ושכר מנהלת החשבונות: לא, אלה עקיפות קבועות. הישירות לא צריכות את שאלה 2, כי הן תמיד משתנות.</li>
+   <li><b>מסכמים כל קבוצה.</b>
+    <div class="scroll"><table class="ledger">
+     <tr><th>פריט</th><th>ישירה</th><th>עקיפה משתנה</th><th>עקיפה קבועה</th></tr>
+     <tr><td>חומר גלם</td><td class="n cd">96,000</td><td></td><td></td></tr>
+     <tr><td>שכר פועלי ייצור</td><td class="n cd">144,000</td><td></td><td></td></tr>
+     <tr><td>קבלן משנה להדפסה</td><td class="n cd">40,000</td><td></td><td></td></tr>
+     <tr><td>חומרי עזר</td><td></td><td class="n civ">8,000</td><td></td></tr>
+     <tr><td>חשמל לתנורים</td><td></td><td class="n civ">36,000</td><td></td></tr>
+     <tr><td>מים לייצור</td><td></td><td class="n civ">6,000</td><td></td></tr>
+     <tr><td>הובלות ללקוחות</td><td></td><td class="n civ">14,000</td><td></td></tr>
+     <tr><td>שכירות הסדנה</td><td></td><td></td><td class="n cif">60,000</td></tr>
+     <tr><td>ארנונה</td><td></td><td></td><td class="n cif">18,000</td></tr>
+     <tr><td>ביטוח התנורים</td><td></td><td></td><td class="n cif">10,000</td></tr>
+     <tr><td>שכר מנהלת החשבונות</td><td></td><td></td><td class="n cif">72,000</td></tr>
+     <tr class="sum"><td>סך הכול</td><td class="n">280,000</td><td class="n">64,000</td><td class="n">160,000</td></tr>
+    </table></div>
+    סך כל העלויות: <span class="m long">280,000 + 64,000 + 160,000 = 504,000</span> ₪.</li>
+   <li><b>מחלקים ב־8,000.</b>
+    <ul class="calc">
+     <li><b>ישירה ליחידה:</b> <span class="m">280,000 / 8,000 = 35</span></li>
+     <li><b>עקיפה משתנה ליחידה:</b> <span class="m">64,000 / 8,000 = 8</span></li>
+     <li><b>עקיפה קבועה ליחידה:</b> <span class="m">160,000 / 8,000 = 20</span></li>
+     <li><b>עלות ייצור ליחידה:</b> <span class="m">504,000 / 8,000 = 63</span></li>
+     <li><b>משתנה ליחידה:</b> <span class="m long">(280,000 + 64,000) / 8,000 = 43</span></li>
+     <li><b>עקיפה ליחידה:</b> <span class="m long">(64,000 + 160,000) / 8,000 = 28</span></li>
+    </ul>
+    בדיקה: <span class="m">35 + 8 + 20 = 63</span> וגם <span class="m">43 + 20 = 63</span>. מסתדר.</li>
+  </ol>
+  <details><summary>בדקי את עצמך: חנות מציעה לקנות 500 ספלים נוספים ב־50 ₪ לספל. האם המחיר מכסה את עלות הייצור ליחידה?</summary>
+   <p>לא. עלות הייצור ליחידה היא 63 ₪, ו־50 ₪ נמוך ממנה. שימי לב שהמחיר כן גבוה מהעלות ה<b>משתנה</b> ליחידה (43 ₪). מתי בכל זאת כדאי לקבל הצעה כזאת נלמד בהמשך הקורס, בנושא מודלים לקבלת החלטות.</p>
+  </details>
+  <details><summary>בדקי את עצמך: אם "אדמה" הייתה מייצרת 10,000 ספלים באותם תנאים, מה הייתה עלות הייצור ליחידה?</summary>
+   <p>הישירה ליחידה נשארת 35 והעקיפה המשתנה ליחידה נשארת 8. הסכום הכולל שלהן גדל ביחד עם הכמות. הקבועות נשארות 160,000 בסך הכול, אז ליחידה: <span class="m">160,000 / 10,000 = 16</span>. עלות ייצור ליחידה: <span class="m">35 + 8 + 16 = 59</span> ₪. זה בדיוק הנושא של שיעור 2.</p>
+  </details>
+
+  <h3>דוגמה 2: פריטים מבלבלים</h3>
+  <p>מפעל לרהיטים. לכל פריט: שאלה 1, ואחריה שאלה 2.</p>
+  <ul class="mist">
+   <li><b>ברגים ודבק לשולחנות:</b> אפשר לספור, אבל לא כדאי, כי העלות זניחה ליד העץ. לכן היא <span class="pill iv">עקיפה משתנה</span>: עקיפה, וגדלה עם הייצור.</li>
+   <li><b>נגר חיצוני שמשלמים לו על גילוף של כל שולחן:</b> קבלן משנה, יודעים כמה שילמו על כל שולחן. לכן <span class="pill d">ישירה</span>.</li>
+   <li><b>שכר מנהלת החשבונות:</b> לא קשור לשולחן מסוים, והיא מקבלת את אותה משכורת בין שייצרו 700 ובין שייצרו 1,000 שולחנות. לכן <span class="pill if">עקיפה קבועה</span>.</li>
+   <li><b>דלק למלגזה במחסן:</b> לא יורד לרמת השולחן. אבל יותר שולחנות פירושם יותר נסיעות. לכן <span class="pill iv">עקיפה משתנה</span>.</li>
+   <li><b>ביטוח המכונות:</b> משלמים אותו גם אם המכונות עומדות כל השנה. לכן <span class="pill if">עקיפה קבועה</span>.</li>
+  </ul>
+
+  <h3>דוגמה 3: חישוב הפוך</h3>
+  <p>מפעל ייצר <b>6,000 יחידות</b>. עלות הייצור ליחידה <b>50 ₪</b>, העלות הישירה ליחידה <b>22 ₪</b>, וסך העלויות העקיפות הקבועות <b>72,000 ₪</b>. מהי העלות העקיפה המשתנה ליחידה?</p>
+  <ol class="steps">
+   <li><b>מעבירים את הקבועות ליחידה:</b> <span class="m">72,000 / 6,000 = 12</span> ₪.</li>
+   <li><b>משתמשים בכך שהשלוש מצטברות לעלות הייצור:</b> <span class="m">50 = 22 + x + 12</span>.</li>
+   <li><b>פותרים:</b> <span class="m">x = 50 − 22 − 12 = 16</span> ₪ ליחידה.</li>
+  </ol>
+  <details><summary>בדקי את עצמך: מהו סך העלויות העקיפות המשתנות של השנה, ומהי העלות המשתנה ליחידה?</summary>
+   <p>סך העקיפות המשתנות: <span class="m">16 × 6,000 = 96,000</span> ₪. העלות המשתנה ליחידה היא ישירה ועוד עקיפה משתנה: <span class="m">22 + 16 = 38</span> ₪.</p>
+  </details>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לזכור בעל פה</h2>
+  <p>במבחן <b>אין דף נוסחאות</b>. דף אישי מותר רק באישור, ומחשבון מותר. לכן את הדברים האלה צריך לדעת בעל פה. הם קצרים:</p>
+  <div class="scroll"><table class="data wrap sheet">
+   <tr><th>מה</th><th>מה לזכור</th></tr>
+   <tr><td>שתי השאלות</td><td>קודם ישירה או עקיפה (יחידת העלות), ואז משתנה או קבועה (היקף הייצור)</td></tr>
+   <tr><td>הכלל</td><td>ישירה תמיד משתנה. עקיפה יכולה להיות משתנה או קבועה</td></tr>
+   <tr><td>ישירות טיפוסיות</td><td>חומר גלם, שכר פועלי ייצור, קבלני משנה</td></tr>
+   <tr><td>עקיפות משתנות טיפוסיות</td><td>חומרי עזר (דבק, מסמרים), שמן מכונות, חשמל, מים וקיטור, דלק, הובלות</td></tr>
+   <tr><td>עקיפות קבועות טיפוסיות</td><td>שכירות, ארנונה, ביטוח, אגרות, שכר מנהל חשבונות</td></tr>
+   <tr><td>שש העלויות ליחידה</td><td>כל קבוצה חלקי הכמות. משתנה = ישירה + עקיפה משתנה. עקיפה = עקיפה משתנה + עקיפה קבועה. ייצור = כולן</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לשים חומרי עזר בישירות</b> כי אפשר לספור אותם. עקיפה היא גם מה ש<b>לא כדאי</b> לייחס.</li>
+   <li><b>לחשוב שכל עלות משתנה היא ישירה.</b> חשמל לייצור משתנה, אבל עקיף. הכלל עובד רק בכיוון אחד: ישירה ← משתנה.</li>
+   <li><b>לשכוח את קבלני המשנה</b> בסכום הישירות. הם ישירים, ממש כמו חומר גלם.</li>
+   <li><b>לחלק בכמות הלא נכונה.</b> מחלקים בכמות ה<b>מיוצרת</b>, לא בכמות שנמכרה.</li>
+   <li><b>לבלבל בין "משתנה ליחידה" לבין "עקיפה משתנה ליחידה".</b> הראשונה כוללת גם את הישירות. השנייה רק את העקיפות המשתנות.</li>
+   <li><b>לחשוב שעלות קבועה ליחידה קבועה.</b> הסך קבוע. ליחידה היא יורדת כשמייצרים יותר (שיעור 2).</li>
+   <li><b>להכניס שכר של מנהלים או של עובדי משרד לשכר העבודה הישיר.</b> רק פועלי הייצור, אלה שנוגעים במוצר, הם שכר עבודה ישיר.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>שאלות 1 עד 4 הן תרחיש אחד, כמו במבחן. <b>חברת "צבע טוב"</b> ייצרה השנה <b>12,000 דליי צבע</b>. העלויות (ב־₪): חומרי גלם 180,000. שכר עובדי ייצור 120,000. קבלן משנה למילוי הדליים 36,000. חשמל לייצור 30,000. שמן ומסננים למכונות 6,000. הובלות ופריקות 24,000. שכירות המפעל 84,000. ארנונה 21,000. ביטוח 9,000. שכר מנהל המפעל 66,000.</p>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">מהי העלות הישירה ליחידה ב"צבע טוב"?</p>
+   <label><input type="radio" name="q1">25 ₪</label>
+   <label><input type="radio" name="q1">15 ₪</label>
+   <label><input type="radio" name="q1">28 ₪</label>
+   <label><input type="radio" name="q1">33 ₪</label>
+   <label><input type="radio" name="q1">48 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הישירות: חומרי גלם, שכר עובדי ייצור וקבלן משנה. <span class="m long">(180,000 + 120,000 + 36,000) / 12,000 = 336,000 / 12,000 = 28</span>.<ul><li>25: שכחת את קבלן המשנה. הוא ישיר.</li><li>15: לקחת רק את חומרי הגלם.</li><li>33: הוספת גם את העקיפות המשתנות. זו העלות המשתנה ליחידה.</li><li>48: זו עלות הייצור ליחידה, כל העלויות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">מהי העלות המשתנה ליחידה ב"צבע טוב"?</p>
+   <label><input type="radio" name="q2">33 ₪</label>
+   <label><input type="radio" name="q2">5 ₪</label>
+   <label><input type="radio" name="q2">28 ₪</label>
+   <label><input type="radio" name="q2">43 ₪</label>
+   <label><input type="radio" name="q2">48 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">משתנה = ישירות + עקיפות משתנות. העקיפות המשתנות: חשמל, שמן ומסננים, הובלות, <span class="m long">30,000 + 6,000 + 24,000 = 60,000</span>. ליחידה: <span class="m long">(336,000 + 60,000) / 12,000 = 33</span>.<ul><li>5: זו רק העקיפה המשתנה ליחידה. שכחת שהישירות גם משתנות.</li><li>28: זו רק הישירה ליחידה.</li><li>43: חיברת ישירות עם עקיפות <b>קבועות</b>.</li><li>48: זו עלות הייצור ליחידה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">מהי העלות העקיפה ליחידה ב"צבע טוב"?</p>
+   <label><input type="radio" name="q3">15 ₪</label>
+   <label><input type="radio" name="q3">5 ₪</label>
+   <label><input type="radio" name="q3">23 ₪</label>
+   <label><input type="radio" name="q3">48 ₪</label>
+   <label><input type="radio" name="q3">20 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">עקיפה = עקיפות משתנות + עקיפות קבועות. הקבועות: <span class="m long">84,000 + 21,000 + 9,000 + 66,000 = 180,000</span>. ליחידה: <span class="m long">(60,000 + 180,000) / 12,000 = 20</span>.<ul><li>15: זו רק העקיפה הקבועה ליחידה.</li><li>5: זו רק העקיפה המשתנה ליחידה.</li><li>23: הכנסת את קבלן המשנה לעקיפות. הוא ישיר.</li><li>48: זו עלות הייצור ליחידה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">מהי עלות הייצור ליחידה ב"צבע טוב"?</p>
+   <label><input type="radio" name="q4">33 ₪</label>
+   <label><input type="radio" name="q4">48 ₪</label>
+   <label><input type="radio" name="q4">45 ₪</label>
+   <label><input type="radio" name="q4">43 ₪</label>
+   <label><input type="radio" name="q4">20 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">סך כל העלויות: <span class="m long">336,000 + 60,000 + 180,000 = 576,000</span>. ליחידה: <span class="m">576,000 / 12,000 = 48</span>. בדיקה: <span class="m">28 + 5 + 15 = 48</span>.<ul><li>33: זו העלות המשתנה ליחידה. שכחת את הקבועות.</li><li>45: שכחת את קבלן המשנה.</li><li>43: שכחת את העקיפות המשתנות.</li><li>20: זו העלות העקיפה ליחידה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">איזה מהמשפטים הבאים נכון, לפי השיטה שנלמדה בקורס?</p>
+   <label><input type="radio" name="q5">כל עלות משתנה היא עלות ישירה.</label>
+   <label><input type="radio" name="q5">עלות עקיפה היא תמיד עלות קבועה.</label>
+   <label><input type="radio" name="q5">דבק ומסמרים הם עלות ישירה, כי אפשר לספור כמה נכנסו לכל מוצר.</label>
+   <label><input type="radio" name="q5">כל עלות ישירה היא עלות משתנה.</label>
+   <label><input type="radio" name="q5">שכר מנהלת החשבונות הוא עלות עקיפה משתנה.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">זה הכלל: אין עלות ישירה קבועה. אם לא מייצרים, לא צורכים אותה.<ul><li>משתנה ← ישירה: לא נכון. חשמל לייצור משתנה אבל עקיף.</li><li>עקיפה ← קבועה: לא נכון. עקיפות מתפצלות למשתנות ולקבועות.</li><li>דבק ומסמרים: אפשר לספור, אבל לא כדאי. הם חומרי עזר, עקיפים.</li><li>מנהלת חשבונות: המשכורת לא תלויה בכמות המיוצרת. היא עקיפה <b>קבועה</b>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">איך יסווג חשבון החשמל של מכונות הייצור במפעל?</p>
+   <label><input type="radio" name="q6">ישירה ומשתנה</label>
+   <label><input type="radio" name="q6">ישירה וקבועה</label>
+   <label><input type="radio" name="q6">עקיפה ומשתנה</label>
+   <label><input type="radio" name="q6">עקיפה וקבועה</label>
+   <label><input type="radio" name="q6">זו לא עלות של המפעל, ולכן לא ממיינים אותה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">שאלה 1: אי אפשר לדעת כמה חשמל הלך על יחידה אחת, ולכן החשמל עקיף. שאלה 2: יותר ייצור פירושו יותר שעות של מכונות, ולכן הוא משתנה.<ul><li>ישירה ומשתנה: אי אפשר לייחס חשמל ליחידה.</li><li>ישירה וקבועה: קבוצה כזאת לא קיימת בקורס.</li><li>עקיפה וקבועה: החשמל של המכונות כן גדל עם הייצור.</li><li>החשמל הוא עלות ייצור לכל דבר, וממיינים אותו.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">מפעל משלם ביטוח שנתי על מבנה המפעל. איך יסווג הביטוח?</p>
+   <label><input type="radio" name="q7">ישירה, כי יודעים בדיוק כמה שילמו</label>
+   <label><input type="radio" name="q7">עקיפה משתנה, כי הביטוח מתייקר כשמייצרים יותר</label>
+   <label><input type="radio" name="q7">ישירה ומשתנה</label>
+   <label><input type="radio" name="q7">עלות מעורבת, חלק קבוע וחלק משתנה</label>
+   <label><input type="radio" name="q7">עקיפה קבועה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">אי אפשר לייחס את הביטוח ליחידה, ומשלמים אותו גם אם לא מייצרים כלום.<ul><li>ישירה: יודעים כמה שילמו <b>בסך הכול</b>, אבל לא כמה עלה ליחידה. ישירה פירושה ידיעה ברמת היחידה.</li><li>עקיפה משתנה: הביטוח לא תלוי בכמות המיוצרת.</li><li>ישירה ומשתנה: אותה טעות כמו בתשובה הראשונה.</li><li>מעורבת: אין בביטוח חלק שתלוי בצריכה, כמו בחשבון גז.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">מפעל ייצר 5,000 יחידות. עלות הייצור ליחידה 70 ₪, העלות הישירה ליחידה 30 ₪, וסך העלויות העקיפות הקבועות 125,000 ₪. מהי העלות העקיפה המשתנה ליחידה?</p>
+   <label><input type="radio" name="q8">15 ₪</label>
+   <label><input type="radio" name="q8">40 ₪</label>
+   <label><input type="radio" name="q8">45 ₪</label>
+   <label><input type="radio" name="q8">25 ₪</label>
+   <label><input type="radio" name="q8">75,000 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הקבועה ליחידה: <span class="m">125,000 / 5,000 = 25</span>. ואז <span class="m">70 − 30 − 25 = 15</span>.<ul><li>40: שכחת להוריד את העקיפה הקבועה.</li><li>45: שכחת להוריד את הישירה.</li><li>25: זו העקיפה הקבועה ליחידה, לא המשתנה.</li><li>75,000: זה סך העקיפות המשתנות (<span class="m">15 × 5,000</span>). השאלה ביקשה ליחידה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">מי המשתמש העיקרי במידע שמערכת התמחיר מפיקה?</p>
+   <label><input type="radio" name="q9">רשות המסים</label>
+   <label><input type="radio" name="q9">מנהלי החברה</label>
+   <label><input type="radio" name="q9">הבנק שנותן לחברה הלוואה</label>
+   <label><input type="radio" name="q9">משקיעים בבורסה</label>
+   <label><input type="radio" name="q9">ספקים שבודקים אם לתת לחברה אשראי</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">תמחיר שייך לחשבונאות הניהולית. הוא כלי <b>פנים־ארגוני</b> שעוזר למנהלים להחליט.<ul><li>רשות המסים, הבנק, המשקיעים והספקים הם משתמשים <b>חיצוניים</b>. הם מקבלים את הדוחות הכספיים של החשבונאות הפיננסית.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">מפעל ייצר 4,000 יחידות. סך העלויות הישירות 100,000 ₪, העקיפות המשתנות 32,000 ₪ והעקיפות הקבועות 48,000 ₪. מהי העלות העקיפה ליחידה?</p>
+   <label><input type="radio" name="q10">12 ₪</label>
+   <label><input type="radio" name="q10">8 ₪</label>
+   <label><input type="radio" name="q10">33 ₪</label>
+   <label><input type="radio" name="q10">20 ₪</label>
+   <label><input type="radio" name="q10">45 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">עקיפה = משתנות + קבועות: <span class="m">(32,000 + 48,000) / 4,000 = 20</span>.<ul><li>12: לקחת רק את הקבועות.</li><li>8: לקחת רק את העקיפות המשתנות.</li><li>33: זו העלות המשתנה ליחידה, ישירות ועקיפות משתנות.</li><li>45: זו עלות הייצור ליחידה, כולל הישירות.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson02.html">שיעור 2: התנהגות עלויות כשהיקף הייצור משתנה ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- lab A: sort the bakery costs ----------
+(function(){
+  const G={d:'ישירה',iv:'עקיפה משתנה',if:'עקיפה קבועה'};
+  const items=[
+    ['קמח, שמרים וסוכר לבצק','d','חומר גלם: יודעים בדיוק כמה קמח נכנס לכל כיכר. ישירה, ולכן גם משתנה.'],
+    ['שכירות המאפייה','if','לא קשורה לכיכר מסוימת, ומשלמים אותה גם בחודש בלי אפייה. עקיפה קבועה.'],
+    ['גז לתנורים','iv','אי אפשר לדעת כמה גז הלך על כיכר אחת, אבל יותר אפייה פירושה יותר גז. עקיפה משתנה.'],
+    ['שכר האופים','d','פועלי הייצור, שנוגעים במוצר. בקורס זה שכר עבודה ישיר.'],
+    ['שקיות נייר קטנות ומדבקות','iv','אפשר לספור, אבל העלות זניחה ולא כדאי להתעסק. חומרי עזר: עקיפה משתנה.'],
+    ['ביטוח התנורים','if','משלמים אותו גם אם התנורים כבויים. עקיפה קבועה.'],
+    ['קונדיטור חיצוני שמקשט כל עוגה תמורת תשלום לעוגה','d','קבלן משנה: יודעים בדיוק כמה שילמו על כל עוגה. ישירה.'],
+    ['משלוחים לבתי קפה לפי מספר הארגזים','iv','הובלות: לא ברמת הכיכר, אבל גדלות עם הכמות. עקיפה משתנה.']
+  ];
+  const ul=document.getElementById('sort'), sc=document.getElementById('sortScore'); if(!ul) return;
+  let done=0, ok=0;
+  items.forEach(([name,ans,say])=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span><b>${name}</b></span><span class="opts"></span><p class="say"></p>`;
+    const opts=li.querySelector('.opts');
+    Object.entries(G).forEach(([k,lab])=>{
+      const b=document.createElement('button'); b.type='button'; b.textContent=lab;
+      b.addEventListener('click',()=>{
+        const first=!li.classList.contains('ok')&&!li.classList.contains('no');
+        li.classList.remove('ok','no');
+        const right=k===ans; li.classList.add(right?'ok':'no');
+        li.querySelector('.say').textContent=(right?'נכון. ':'לא בדיוק. התשובה: '+G[ans]+'. ')+say;
+        if(first){done++; if(right) ok++;
+          if(done===items.length) sc.textContent=`מיינת נכון ${ok} מתוך ${items.length} בניסיון הראשון.`;}
+      });
+      opts.appendChild(b);
+    });
+    ul.appendChild(li);
+  });
+})();
+
+// ---------- lab B: volume slider ----------
+(function(){
+  const q=document.getElementById('q'), f=document.getElementById('f'); if(!q) return;
+  const D=35, IV=8, nf=new Intl.NumberFormat('he-IL',{maximumFractionDigits:2});
+  const $=id=>document.getElementById(id);
+  function upd(){
+    const Q=+q.value, F=+f.value, IF=F/Q, tot=D+IV+IF;
+    $('oq').textContent=nf.format(Q)+' ספלים'; $('of').textContent=nf.format(F)+' ₪';
+    $('r1').textContent=nf.format(D)+' ₪'; $('r2').textContent=nf.format(IV)+' ₪';
+    $('r3').textContent=nf.format(IF)+' ₪'; $('r4').textContent=nf.format(tot)+' ₪';
+    $('r5').textContent=nf.format(D+IV)+' ₪'; $('r6').textContent=nf.format(IV+IF)+' ₪';
+    $('sd').style.flex=`${D} 1 0`; $('siv').style.flex=`${IV} 1 0`; $('sif').style.flex=`${IF} 1 0`;
+    $('sd').textContent=nf.format(D); $('siv').textContent=nf.format(IV); $('sif').textContent=IF>=3?nf.format(IF):'';
+    $('labsay').textContent = F===0
+      ? 'בלי עלויות קבועות, עלות הייצור ליחידה שווה לעלות המשתנה ליחידה, בכל כמות.'
+      : `הישירה (35) והעקיפה המשתנה (8) לא זזות כשמשנים את הכמות. רק החלק הקבוע ליחידה משתנה: ${nf.format(F)} חלקי ${nf.format(Q)} = ${nf.format(IF)} ₪.`;
+  }
+  q.addEventListener('input',upd); f.addEventListener('input',upd); upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

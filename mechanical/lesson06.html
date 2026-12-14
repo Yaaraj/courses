@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 6: מסבכים, שיטת החתכים, ותופעת התהודה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<style>@media(max-width:600px){li .m,p .m,td .m,.read b,.read b.m,.read b span{white-space:normal}}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 6: מסבכים, שיטת החתכים, ותופעת התהודה</h1>
+  <p>השיעור השישי של הקורס, לפי ההרצאה. בחלק הראשון לומדים את השיטה השנייה לפתרון מסבכים: <b>שיטת החתכים</b>. מוצאים בה את הכוח במוט אחד או שניים באמצע מסבך גדול, בלי לעבור על כל הצמתים. בחלק השני יוצאים לרגע מהסטטיקה, ומדברים על <b>תהודה</b>: למה גשר שחושב נכון לגמרי בכל זאת קרס ברוח, ומה כל מהנדסת צריכה לבדוק כדי שזה לא יקרה לה.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#recap">איפה עצרנו</a><a href="#idea">הרעיון</a><a href="#recipe">המתכון</a><a href="#ex1">דוגמה מלאה</a><a href="#tricks">שני טריקים מההרצאה</a><a href="#play">מעבדת חתכים</a><a href="#compare">צמתים או חתכים</a><a href="#res">תהודה</a><a href="#rplay">מעבדת תהודה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">דף הנוסחאות</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <!-- ===================== recap ===================== -->
+ <section id="recap">
+  <h2>איפה עצרנו</h2>
+  <p class="lead">בשיעור הקודם פתרנו מסבכים ב<b>שיטת הצמתים</b>: עוברים צומת אחרי צומת, ובכל צומת כותבים שתי משוואות, <span class="m">ΣF<sub>x</sub> = 0</span> ו־<span class="m">ΣF<sub>y</sub> = 0</span>.</p>
+  <p>תזכורת קצרה, "בשתי מילים": עוברים על הצמתים שיש בהם לכל היותר שני נעלמים, מעתיקים את הכוחות שמצאנו להמשך המוטות, וחוזרים על התהליך. ככה פותרים את <b>כל</b> המוטות.</p>
+  <p>אבל מה אם השאלה מבקשת רק שני מוטות, באמצע מסבך עם עשרים צמתים? שיטת הצמתים תחייב אותך לעבור על חצי מסבך כדי להגיע אליהם. בשביל זה יש שיטה שנייה.</p>
+
+  <div class="box key"><h3 style="margin-top:0">שאלה שעלתה בהרצאה: אם יש מוט שהכוח בו אפס, למה בכלל לבנות אותו?</h3>
+   <p style="margin:0">אולי חבל על הברזל? התשובה: מסבך כמו גשר לא נושא תמיד את אותו עומס. לפעמים מגיעה מכונית, מעמיסה בנקודה מסוימת, ואז מוטות מסוימים לא מתאמצים. ואז היא עוברת למקום אחר, ומוטות אחרים מתאמצים. מוט שהוא אפס היום יכול לשאת משאית בשבוע הבא. ובכלל, המתכנן לא יודע בדיוק איזה עומס יגיע ואיפה, ולכן הוא מעריך, מוסיף מקדם ביטחון ("נכפיל באחד וחצי"), ומתכנן לכמה מצבים. אם כל המוטות כל הזמן פועלים, משהו בדרך כלל לא בסדר.</p></div>
+ </section>
+
+ <!-- ===================== idea ===================== -->
+ <section id="idea">
+  <h2>הרעיון: כל חלק של המסבך בשיווי משקל</h2>
+  <p class="lead">אם כל המסבך עומד במקום, האם יכול להיות שחלק ממנו <b>לא</b> בשיווי משקל? התשובה: לא. אילו המשולש הזה לא היה בשיווי משקל, הוא היה זז או מסתובב. אז גם הוא בשיווי משקל.</p>
+  <p>עד עכשיו בחרנו שני סוגים של נפח בקרה: את <b>כל המבנה</b> (כדי למצוא תגובות), ו<b>צומת אחד</b> (בשיטת הצמתים). עכשיו בוחרים משהו באמצע: <b>חלק</b> מהמסבך.</p>
+  <p>איך עושים את זה? מדמיינים מסור. חותכים דרך המוט שמעניין אותנו, ויחד איתו עוד כמה מוטות, כך שהמסבך נחצה לשני חלקים. כל חלק "צף באוויר", ומה שמחזיק אותו הם הכוחות שהמוטות החתוכים הפעילו עליו. כל מוט חתוך הוא מוט שני כוחות, ולכן הכוח שלו הוא נעלם <b>אחד</b>, לאורך המוט.</p>
+  <div class="fig"><svg viewBox="0 0 720 275" role="img" aria-label="מימין: מסבך שלם עם קו חיתוך מקווקו. משמאל: החלק השמאלי לבד, עם שלושה כוחות במקום המוטות שנחתכו"><defs><marker id="idi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="idm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="idg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="idb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="ids" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="545.0" y="24.0" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;direction:rtl;unicode-bidi:embed">חותכים במסור דמיוני</text><line x1="400.0" y1="175.0" x2="472.0" y2="175.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="472.0" y1="175.0" x2="544.0" y2="175.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="544.0" y1="175.0" x2="616.0" y2="175.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="616.0" y1="175.0" x2="688.0" y2="175.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="472.0" y1="79.0" x2="544.0" y2="79.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="544.0" y1="79.0" x2="616.0" y2="79.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="472.0" y1="175.0" x2="472.0" y2="79.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="544.0" y1="175.0" x2="544.0" y2="79.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="616.0" y1="175.0" x2="616.0" y2="79.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="400.0" y1="175.0" x2="472.0" y2="79.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="688.0" y1="175.0" x2="616.0" y2="79.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="472.0" y1="79.0" x2="544.0" y2="175.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="616.0" y1="79.0" x2="544.0" y2="175.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><polyline points="508.0,57.4 510.4,127.0 505.6,194.2" fill="none" stroke="var(--mag)" stroke-width="2.6" stroke-dasharray="9 6" stroke-linecap="round"/><circle cx="400.0" cy="175.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="388.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><circle cx="472.0" cy="175.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="472.0" y="197.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><circle cx="544.0" cy="175.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="544.0" y="197.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">C</text><circle cx="616.0" cy="175.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="616.0" y="197.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">D</text><circle cx="688.0" cy="175.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="700.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">E</text><circle cx="472.0" cy="79.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="472.0" y="67.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">F</text><circle cx="544.0" cy="79.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="544.0" y="67.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">G</text><circle cx="616.0" cy="79.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="616.0" y="67.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">H</text><polygon points="387.4,194.6 412.6,194.6 400.0,175.0" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><line x1="379.4" y1="194.6" x2="420.6" y2="194.6" stroke="var(--ink)" stroke-width="2"/><line x1="383" y1="194.6" x2="376" y2="203.6" stroke="var(--soft)" stroke-width="1.3"/><line x1="392" y1="194.6" x2="385" y2="203.6" stroke="var(--soft)" stroke-width="1.3"/><line x1="401" y1="194.6" x2="394" y2="203.6" stroke="var(--soft)" stroke-width="1.3"/><line x1="410" y1="194.6" x2="403" y2="203.6" stroke="var(--soft)" stroke-width="1.3"/><line x1="419" y1="194.6" x2="412" y2="203.6" stroke="var(--soft)" stroke-width="1.3"/><circle cx="400.0" cy="175.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><polygon points="676.8,190.4 699.2,190.4 688.0,175.0" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><circle cx="681.0" cy="193.9" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="688.0" cy="193.9" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="695.0" cy="193.9" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><line x1="668.8" y1="197.4" x2="707.2" y2="197.4" stroke="var(--ink)" stroke-width="2"/><line x1="672" y1="197.4" x2="665" y2="206.4" stroke="var(--soft)" stroke-width="1.3"/><line x1="681" y1="197.4" x2="674" y2="206.4" stroke="var(--soft)" stroke-width="1.3"/><line x1="690" y1="197.4" x2="683" y2="206.4" stroke="var(--soft)" stroke-width="1.3"/><line x1="699" y1="197.4" x2="692" y2="206.4" stroke="var(--soft)" stroke-width="1.3"/><circle cx="688.0" cy="175.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="160.0" y="24.0" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;direction:rtl;unicode-bidi:embed">החלק השמאלי, לבד</text><line x1="60.0" y1="175.0" x2="132.0" y2="175.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="60.0" y1="175.0" x2="132.0" y2="79.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="132.0" y1="175.0" x2="132.0" y2="79.0" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="132.0" y1="79.0" x2="168.0" y2="79.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="172.0" y1="79.0" x2="218.0" y2="79.0" stroke="var(--blu)" stroke-width="3.2" marker-end="url(#idb)"/><text x="202.0" y="65.0" text-anchor="middle" style="fill:var(--blu);font-size:15px;font-weight:700;font-style:italic">F<tspan dy="5" font-size="12">FG</tspan></text><line x1="132.0" y1="79.0" x2="168.0" y2="127.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="170.4" y1="130.2" x2="198.0" y2="167.0" stroke="var(--blu)" stroke-width="3.2" marker-end="url(#idb)"/><text x="209.8" y="133.0" text-anchor="middle" style="fill:var(--blu);font-size:15px;font-weight:700;font-style:italic">F<tspan dy="5" font-size="12">FC</tspan></text><line x1="132.0" y1="175.0" x2="168.0" y2="175.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="172.0" y1="175.0" x2="218.0" y2="175.0" stroke="var(--blu)" stroke-width="3.2" marker-end="url(#idb)"/><text x="202.0" y="197.0" text-anchor="middle" style="fill:var(--blu);font-size:15px;font-weight:700;font-style:italic">F<tspan dy="5" font-size="12">BC</tspan></text><circle cx="60.0" cy="175.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="46.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><circle cx="132.0" cy="175.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="132.0" y="197.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><circle cx="132.0" cy="79.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="132.0" y="67.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">F</text><line x1="60.0" y1="230.0" x2="60.0" y2="185.0" stroke="var(--grn)" stroke-width="3.2" marker-end="url(#idg)"/><text x="74.0" y="223.0" text-anchor="start" style="fill:var(--grn);font-size:15px;font-weight:700;font-style:italic">A<tspan dy="5" font-size="12">y</tspan></text><text x="160.0" y="262.0" text-anchor="middle" style="fill:var(--soft);font-size:14px;direction:rtl;unicode-bidi:embed">שלושה נעלמים, שלוש משוואות</text></svg></div>
+  <p class="cap">מימין: המסבך עם קו חיתוך. משמאל: החלק השמאלי לבד. במקום שלושת המוטות החתוכים מופיעים שלושה כוחות, ויחד עם התגובה ב־<span class="m">A</span> הם מחזיקים את החלק בשיווי משקל.</p>
+  <p>ומה עם המוטות שבתוך החלק? הם לא מעניינים אותנו. כל החלק הזה הוא גוש אחד סגור. הכוחות שלהם פנימיים: כל מוט מושך את שני הצמתים שלו בכוחות הפוכים, והם מבטלים זה את זה בסכום. זה בדיוק כמו בשיעור 4, כששמנו נפח בקרה סביב כל המבנה ולא התעניינו במה שקורה בפנים.</p>
+  <div class="box good"><p style="margin:0"><b>ההבדל החשוב משיטת הצמתים:</b> חלק של מסבך הוא גוף, לא נקודה. לכן יש לו <b>שלוש</b> משוואות: <span class="m">ΣF<sub>x</sub> = 0</span>, <span class="m">ΣF<sub>y</sub> = 0</span>, ו־<span class="m">ΣM = 0</span>. בצומת משוואת המומנטים הייתה ריקה, כי כל הכוחות עוברים דרך הפין. כאן היא עובדת, והיא הכלי החזק ביותר בשיטה.</p></div>
+ </section>
+
+ <!-- ===================== recipe ===================== -->
+ <section id="recipe">
+  <h2>המתכון</h2>
+  <p class="lead">כתבנו על הלוח מתכון של שלושה שלבים, וכמעט אותן מילים מופיעות בדף הנוסחאות:</p>
+  <ol class="steps">
+   <li><b>מוצאים את התגובות בסמכים.</b> שיווי משקל של כל המסבך כגוש אחד. לא תמיד צריך את זה, אבל בדרך כלל צריך. אם מדלגים על השלב הזה, אפשר להיתקע באמצע עם שלוש משוואות וארבעה נעלמים.</li>
+   <li><b>חותכים דרך המוטות המבוקשים, כך שחלק מהמסבך יישאר צף.</b> עדיף לחתוך דרך <b>שלושה מוטות לכל היותר</b>, כי לחלק יש רק שלוש משוואות.</li>
+   <li><b>בוחרים צד, ימין או שמאל, וכותבים עליו שיווי משקל:</b> <span class="m">ΣF<sub>x</sub> = 0</span>, <span class="m">ΣF<sub>y</sub> = 0</span>, <span class="m">ΣM = 0</span>. שני הצדדים נותנים אותה תוצאה. "השאלה מה כדאי": בוחרים את הצד שפועלים עליו <b>פחות כוחות</b>.</li>
+  </ol>
+  <p>וזהו, זה כל השיטה. ועכשיו שלושה הרגלים שהופכים אותה למהירה:</p>
+  <h3>הרגל 1: מניחים שכל מוט חתוך במתיחה</h3>
+  <p>בכל מוט חתוך מציירים את החץ <b>יוצא מהחלק</b>, לעבר המוט שנחתך. זו בדיוק המוסכמה משיטת הצמתים: מוט מתוח מושך את מה שמחובר אליו. אם יוצא מספר שלילי, המוט בלחיצה. קובעים תמיד את אותו כיוון לחצים, ואם יוצא שלילי, הכוח הוא לכיוון השני.</p>
+  <h3>הרגל 2: בוחרים את נקודת המומנט בחוכמה</h3>
+  <p>אם קווי הפעולה של שני מוטות חתוכים נפגשים בנקודה, מומנט סביבה <b>מעלים את שניהם</b>. נשאר נעלם אחד, ויוצא ישר במשוואה אחת. הנקודה הזו לא חייבת להיות על החלק שבחרנו, ואפילו לא על המסבך. מספיק שהקווים נפגשים בה.</p>
+  <h3>הרגל 3: אם שני מוטות מקבילים, משתמשים בסכום כוחות</h3>
+  <p>בגשר עם מיתר עליון ומיתר תחתון אופקיים, שני המיתרים לא נפגשים אף פעם. את המוט השלישי, האלכסון, מוצאים ב־<span class="m">ΣF<sub>y</sub> = 0</span>: לשני המיתרים אין רכיב אנכי, אז רק האלכסון נכנס למשוואה.</p>
+  <div class="box key"><p style="margin:0"><b>המטרה:</b> משוואה אחת לכל נעלם. בחירה טובה של נקודות מומנט חוסכת פתרון של שלוש משוואות בשלושה נעלמים.</p></div>
+ </section>
+
+ <!-- ===================== ex1 ===================== -->
+ <section id="ex1">
+  <h2>דוגמה מלאה, שלב אחרי שלב</h2>
+  <p class="lead">מסבך עם שמונה צמתים, ציר ב־<span class="m">A</span> וגלגלים ב־<span class="m">E</span>. שלושה עומסים תלויים בצמתים התחתונים. מצאי את הכוחות במוטות <span class="m">FG</span>, <span class="m">FC</span> ו־<span class="m">BC</span>, וציייני אם כל אחד במתיחה או בלחיצה.</p>
+  <div class="fig"><svg viewBox="0 0 620 305" role="img" aria-label="מסבך עם שמונה צמתים: ציר ב־A, גלגלים ב־E, ועומסים של 8, 12 ו־16 קילוניוטון ב־B, C ו־D"><defs><marker id="x1i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="x1m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="x1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="x1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="x1s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="60.0" y1="200.0" x2="180.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="200.0" x2="300.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="300.0" y1="200.0" x2="420.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="420.0" y1="200.0" x2="540.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="40.0" x2="300.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="300.0" y1="40.0" x2="420.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="200.0" x2="180.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="300.0" y1="200.0" x2="300.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="420.0" y1="200.0" x2="420.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="60.0" y1="200.0" x2="180.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="540.0" y1="200.0" x2="420.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="40.0" x2="300.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="420.0" y1="40.0" x2="300.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><polygon points="42.0,228.0 78.0,228.0 60.0,200.0" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><line x1="34.0" y1="228.0" x2="86.0" y2="228.0" stroke="var(--ink)" stroke-width="2"/><line x1="38" y1="228.0" x2="31" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="47" y1="228.0" x2="40" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="56" y1="228.0" x2="49" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="65" y1="228.0" x2="58" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="74" y1="228.0" x2="67" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="83" y1="228.0" x2="76" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><circle cx="60.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><polygon points="524.0,222.0 556.0,222.0 540.0,200.0" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><circle cx="530.0" cy="227.0" r="5.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="540.0" cy="227.0" r="5.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="550.0" cy="227.0" r="5.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><line x1="516.0" y1="232.0" x2="564.0" y2="232.0" stroke="var(--ink)" stroke-width="2"/><line x1="520" y1="232.0" x2="513" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="529" y1="232.0" x2="522" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="538" y1="232.0" x2="531" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="547" y1="232.0" x2="540" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="556" y1="232.0" x2="549" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><circle cx="540.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><line x1="180.0" y1="210.0" x2="180.0" y2="260.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#x1i)"/><text x="189.0" y="248.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">8 kN</text><line x1="300.0" y1="210.0" x2="300.0" y2="260.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#x1i)"/><text x="309.0" y="248.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">12 kN</text><line x1="420.0" y1="210.0" x2="420.0" y2="260.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#x1i)"/><text x="429.0" y="248.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">16 kN</text><circle cx="60.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="44.0" y="192.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><circle cx="180.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="168.0" y="224.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><circle cx="300.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="288.0" y="224.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">C</text><circle cx="420.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="408.0" y="224.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">D</text><circle cx="540.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="556.0" y="192.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">E</text><circle cx="180.0" cy="40.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="180.0" y="26.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">F</text><circle cx="300.0" cy="40.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="300.0" y="26.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">G</text><circle cx="420.0" cy="40.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="420.0" y="26.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">H</text><line x1="60.0" y1="292.0" x2="540.0" y2="292.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="60.0" y1="286.0" x2="60.0" y2="298.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="180.0" y1="286.0" x2="180.0" y2="298.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="300.0" y1="286.0" x2="300.0" y2="298.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="420.0" y1="286.0" x2="420.0" y2="298.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="540.0" y1="286.0" x2="540.0" y2="298.0" stroke="var(--soft)" stroke-width="1.3"/><text x="120.0" y="284.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">3 m</text><text x="240.0" y="284.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">3 m</text><text x="360.0" y="284.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">3 m</text><text x="480.0" y="284.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">3 m</text><line x1="580.0" y1="40.0" x2="580.0" y2="200.0" stroke="var(--soft)" stroke-width="1.3"/><text x="588.0" y="125.0" text-anchor="start" style="fill:var(--soft);font-size:13px">4 m</text><line x1="428.0" y1="40.0" x2="586.0" y2="40.0" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 3"/></svg></div>
+  <p class="cap">ארבעה פאנלים של <span class="m">3 m</span>, גובה <span class="m">4 m</span>. העומסים: <span class="m">8 kN</span> ב־<span class="m">B</span>, <span class="m">12 kN</span> ב־<span class="m">C</span>, <span class="m">16 kN</span> ב־<span class="m">D</span>.</p>
+
+  <h3>שלב 1: התגובות</h3>
+  <p>מומנטים חיוביים נגד כיוון השעון. מומנט סביב <span class="m">A</span>, כדי שהתגובות ב־<span class="m">A</span> ייעלמו:</p>
+  <div class="eq">ΣM<sub>A</sub> = 0: &nbsp; E<sub>y</sub> · 12 − 8 · 3 − 12 · 6 − 16 · 9 = 0<br>
+   12 E<sub>y</sub> = 240 &nbsp;⟹&nbsp; E<sub>y</sub> = 20 kN<br>
+   ΣF<sub>y</sub> = 0: &nbsp; A<sub>y</sub> = 8 + 12 + 16 − 20 = 16 kN &nbsp; , &nbsp; ΣF<sub>x</sub> = 0: &nbsp; A<sub>x</sub> = 0</div>
+
+  <h3>שלב 2: החתך</h3>
+  <p>שלושת המוטות המבוקשים נמצאים כולם בפאנל השני, ולכן חותכים שם: קו אחד שחוצה את <span class="m">FG</span>, <span class="m">FC</span> ו־<span class="m">BC</span>, ושום מוט אחר. בצד שמאל נשארים הצמתים <span class="m">A</span>, <span class="m">B</span>, <span class="m">F</span>, ועליהם פועלים רק שני כוחות חיצוניים: <span class="m">A<sub>y</sub> = 16</span> ו־<span class="m">8 kN</span>. בצד ימין יש שלושה. לכן לוקחים את השמאלי.</p>
+  <div class="fig"><svg viewBox="0 0 470 312" role="img" aria-label="החלק השמאלי של המסבך: תגובה של 16 קילוניוטון ב־A, 8 קילוניוטון ב־B, ושלושה כוחות במוטות שנחתכו; צומת F וצומת C מסומנים כנקודות מומנט"><defs><marker id="x2i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="x2m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="x2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="x2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="x2s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="220.0" y1="25.0" x2="370.0" y2="225.0" stroke="var(--mag)" stroke-width="1.4" stroke-dasharray="4 5"/><line x1="220.0" y1="225.0" x2="370.0" y2="225.0" stroke="var(--mag)" stroke-width="1.4" stroke-dasharray="4 5"/><circle cx="370.0" cy="225.0" r="10" fill="none" stroke="var(--mag)" stroke-width="2.4"/><text x="370.0" y="255.0" text-anchor="middle" style="fill:var(--mag);font-size:15px;font-weight:700">C</text><text x="370.0" y="273.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;direction:rtl;unicode-bidi:embed">נקודת מומנט</text><line x1="70.0" y1="225.0" x2="220.0" y2="225.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="70.0" y1="225.0" x2="220.0" y2="25.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="220.0" y1="225.0" x2="220.0" y2="25.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="220.0" y1="25.0" x2="269.5" y2="25.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="273.5" y1="25.0" x2="319.5" y2="25.0" stroke="var(--blu)" stroke-width="3.2" marker-end="url(#x2b)"/><line x1="220.0" y1="25.0" x2="269.5" y2="91.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="271.9" y1="94.2" x2="299.5" y2="131.0" stroke="var(--blu)" stroke-width="3.2" marker-end="url(#x2b)"/><line x1="220.0" y1="225.0" x2="269.5" y2="225.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="273.5" y1="225.0" x2="319.5" y2="225.0" stroke="var(--blu)" stroke-width="3.2" marker-end="url(#x2b)"/><text x="335.5" y="31.0" text-anchor="start" style="fill:var(--blu);font-size:16px;font-weight:700;font-style:italic">F<tspan dy="5" font-size="12">FG</tspan></text><text x="309.5" y="131.0" text-anchor="start" style="fill:var(--blu);font-size:16px;font-weight:700;font-style:italic">F<tspan dy="5" font-size="12">FC</tspan></text><text x="303.5" y="213.0" text-anchor="middle" style="fill:var(--blu);font-size:16px;font-weight:700;font-style:italic">F<tspan dy="5" font-size="12">BC</tspan></text><circle cx="220.0" cy="25.0" r="13" fill="none" stroke="var(--mag)" stroke-width="2.4"/><circle cx="70.0" cy="225.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="54.0" y="217.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><circle cx="220.0" cy="225.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="206.0" y="249.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><circle cx="220.0" cy="25.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="202.0" y="13.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">F</text><line x1="70.0" y1="287.0" x2="70.0" y2="235.0" stroke="var(--grn)" stroke-width="3.4" marker-end="url(#x2g)"/><text x="80.0" y="281.0" text-anchor="start" style="fill:var(--grn);font-size:14px;font-weight:700">16 kN</text><line x1="220.0" y1="235.0" x2="220.0" y2="283.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#x2i)"/><text x="229.0" y="271.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">8 kN</text><text x="250.0" y="300.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">החצים מניחים מתיחה: יוצאים מהחלק, לעבר המוט שנחתך</text></svg></div>
+  <p class="cap">החלק השמאלי. המעגלים המג'נטה הם שתי נקודות המומנט: <span class="m">F</span>, שבה נפגשים <span class="m">FG</span> ו־<span class="m">FC</span>, ו־<span class="m">C</span>, שבה נפגשים הקווים של <span class="m">FC</span> ו־<span class="m">BC</span>. הצומת <span class="m">C</span> נמצא מחוץ לחלק, ובכל זאת מותר לקחת סביבו מומנט.</p>
+  <p>הכיוון של <span class="m">FC</span>: מ־<span class="m">F = (3 , 4)</span> אל <span class="m">C = (6 , 0)</span>. ההפרש <span class="m">(3 , −4)</span>, האורך <span class="m">5</span>, וקטור היחידה <span class="m">(0.6 , −0.8)</span>.</p>
+
+  <h3>שלב 3: שלוש משוואות, נעלם אחד בכל אחת</h3>
+  <p><b>מומנט סביב <span class="m">C</span>.</b> הקווים של <span class="m">FC</span> ו־<span class="m">BC</span> עוברים דרך <span class="m">C</span>, ולכן הם נעלמים. נשאר <span class="m">F<sub>FG</sub></span>: כוח אופקי ימינה, <span class="m">4 m</span> מעל <span class="m">C</span>, שמסובב עם כיוון השעון. <span class="m">A<sub>y</sub></span> כלפי מעלה, <span class="m">6 m</span> משמאל ל־<span class="m">C</span>: גם הוא עם כיוון השעון. ה־<span class="m">8 kN</span> כלפי מטה, <span class="m">3 m</span> משמאל: נגד כיוון השעון.</p>
+  <div class="eq">ΣM<sub>C</sub> = 0: &nbsp; −16 · 6 + 8 · 3 − F<sub>FG</sub> · 4 = 0 &nbsp;⟹&nbsp; F<sub>FG</sub> = −18 kN</div>
+  <p>יצא מינוס: <span class="m">FG</span> בלחיצה של <span class="m">18 kN</span>. זה הגיוני: המיתר העליון של גשר שנושא עומס כלפי מטה תמיד נדחס.</p>
+  <p><b>מומנט סביב <span class="m">F</span>.</b> עכשיו נעלמים <span class="m">FG</span> ו־<span class="m">FC</span>, שיוצאים מ־<span class="m">F</span>. ה־<span class="m">8 kN</span> ב־<span class="m">B</span>, בדיוק מתחת ל־<span class="m">F</span>, בלי זרוע. נשאר <span class="m">F<sub>BC</sub></span>: כוח ימינה, <span class="m">4 m</span> מתחת ל־<span class="m">F</span>, נגד כיוון השעון.</p>
+  <div class="eq">ΣM<sub>F</sub> = 0: &nbsp; −16 · 3 + F<sub>BC</sub> · 4 = 0 &nbsp;⟹&nbsp; F<sub>BC</sub> = 12 kN</div>
+  <p>חיובי: <span class="m">BC</span> במתיחה של <span class="m">12 kN</span>. המיתר התחתון נמתח.</p>
+  <p><b>סכום כוחות אנכי.</b> <span class="m">FG</span> ו־<span class="m">BC</span> אופקיים, ולכן רק <span class="m">FC</span> נכנס עם רכיב אנכי, <span class="m">−0.8 F<sub>FC</sub></span>:</p>
+  <div class="eq">ΣF<sub>y</sub> = 0: &nbsp; 16 − 8 − 0.8 F<sub>FC</sub> = 0 &nbsp;⟹&nbsp; F<sub>FC</sub> = 10 kN</div>
+  <p>חיובי: <span class="m">FC</span> במתיחה של <span class="m">10 kN</span>.</p>
+
+  <h3>בדיקה</h3>
+  <p>משוואה רביעית שלא השתמשנו בה, <span class="m">ΣF<sub>x</sub> = 0</span>:</p>
+  <div class="eq">F<sub>FG</sub> + F<sub>BC</sub> + 0.6 F<sub>FC</sub> = −18 + 12 + 6 = 0 &nbsp;<span class="ok">✓</span></div>
+  <p>ואפשר גם לבדוק מהצד השני. על החלק הימני פועלים <span class="m">12 kN</span> ב־<span class="m">C</span>, <span class="m">16 kN</span> ב־<span class="m">D</span>, <span class="m">E<sub>y</sub> = 20</span>, והכוח של <span class="m">FG</span> ב־<span class="m">G</span>, שמושך שמאלה. מומנט סביב <span class="m">C</span>:</p>
+  <div class="eq">20 · 6 − 16 · 3 + F<sub>FG</sub> · 4 = 0 &nbsp;⟹&nbsp; F<sub>FG</sub> = −18 kN &nbsp;<span class="ok">✓</span></div>
+  <p>אותה תוצאה, רק עם יותר כוחות בדרך. לכן בחרנו בצד שמאל.</p>
+  <div class="box good"><p style="margin:0"><b>מה לקחת מהדוגמה:</b> שלוש משוואות, ובכל אחת נעלם אחד. בלי מערכת משוואות, ובלי לעבור על הצמתים <span class="m">A</span> ו־<span class="m">B</span>. בשיטת הצמתים היינו צריכים לפתור קודם את <span class="m">A</span>, אחריו את <span class="m">B</span>, ורק אז להגיע לצמתים של המוטות האלה.</p></div>
+ </section>
+
+ <!-- ===================== tricks ===================== -->
+ <section id="tricks">
+  <h2>שני טריקים מההרצאה</h2>
+
+  <h3>טריק 1: לפעמים מותר לחתוך ארבעה מוטות</h3>
+  <p>הכלל "לא יותר משלושה" נועד לכך שיהיו מספיק משוואות. אבל ראינו דוגמה "מוזרה ממש", שחותכים בה יותר, כדי לראות שלא תמיד חותכים רק שלושה. הסוד: אם כל המוטות החתוכים, חוץ מאחד, <b>נפגשים באותה נקודה</b>, מומנט סביבה מעלים את כולם בבת אחת, ונותן ישר את האחרון.</p>
+  <div class="fig"><svg viewBox="0 0 600 300" role="img" aria-label="אותו מסבך, עם חתך עקום שעובר דרך ארבעה מוטות: FG, CG, CH ו־CD; שלושה מהם נפגשים בצומת C"><defs><marker id="foi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="fom" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="fog" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="fob" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="fos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="60.0" y1="200.0" x2="180.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="200.0" x2="300.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="300.0" y1="200.0" x2="420.0" y2="200.0" stroke="var(--mag)" stroke-width="8" stroke-linecap="round"/><line x1="420.0" y1="200.0" x2="540.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="40.0" x2="300.0" y2="40.0" stroke="var(--mag)" stroke-width="8" stroke-linecap="round"/><line x1="300.0" y1="40.0" x2="420.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="200.0" x2="180.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="300.0" y1="200.0" x2="300.0" y2="40.0" stroke="var(--mag)" stroke-width="8" stroke-linecap="round"/><line x1="420.0" y1="200.0" x2="420.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="60.0" y1="200.0" x2="180.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="540.0" y1="200.0" x2="420.0" y2="40.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="40.0" x2="300.0" y2="200.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="420.0" y1="40.0" x2="300.0" y2="200.0" stroke="var(--mag)" stroke-width="8" stroke-linecap="round"/><polygon points="42.0,228.0 78.0,228.0 60.0,200.0" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><line x1="34.0" y1="228.0" x2="86.0" y2="228.0" stroke="var(--ink)" stroke-width="2"/><line x1="38" y1="228.0" x2="31" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="47" y1="228.0" x2="40" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="56" y1="228.0" x2="49" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="65" y1="228.0" x2="58" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="74" y1="228.0" x2="67" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="83" y1="228.0" x2="76" y2="237.0" stroke="var(--soft)" stroke-width="1.3"/><circle cx="60.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><polygon points="524.0,222.0 556.0,222.0 540.0,200.0" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><circle cx="530.0" cy="227.0" r="5.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="540.0" cy="227.0" r="5.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="550.0" cy="227.0" r="5.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><line x1="516.0" y1="232.0" x2="564.0" y2="232.0" stroke="var(--ink)" stroke-width="2"/><line x1="520" y1="232.0" x2="513" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="529" y1="232.0" x2="522" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="538" y1="232.0" x2="531" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="547" y1="232.0" x2="540" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="556" y1="232.0" x2="549" y2="241.0" stroke="var(--soft)" stroke-width="1.3"/><circle cx="540.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><polyline points="240.0,4.0 264.0,80.0 300.0,120.0 352.0,148.0 360.0,184.0 356.0,236.0" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="9 6" stroke-linecap="round"/><circle cx="300.0" cy="200.0" r="15" fill="none" stroke="var(--mag)" stroke-width="2.6"/><circle cx="60.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="44.0" y="192.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><circle cx="180.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="180.0" y="226.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><circle cx="300.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="278.0" y="224.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">C</text><circle cx="420.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="420.0" y="226.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">D</text><circle cx="540.0" cy="200.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="556.0" y="192.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">E</text><circle cx="180.0" cy="40.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="180.0" y="26.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">F</text><circle cx="300.0" cy="40.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="300.0" y="26.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">G</text><circle cx="420.0" cy="40.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="420.0" y="26.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">H</text><text x="270.0" y="250.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">שלושה מוטות חתוכים נפגשים ב־C</text><text x="300.0" y="288.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">מג׳נטה: ארבעת המוטות שהחתך עובר דרכם</text></svg></div>
+  <p class="cap">אותו מסבך מהדוגמה המלאה, עם חתך עקום דרך ארבעה מוטות. <span class="m">CG</span>, <span class="m">CH</span> ו־<span class="m">CD</span> יוצאים כולם מ־<span class="m">C</span>.</p>
+  <p>החלק השמאלי עכשיו כולל גם את <span class="m">C</span>, ועליו פועלים <span class="m">A<sub>y</sub> = 16</span>, <span class="m">8 kN</span> ב־<span class="m">B</span> ו־<span class="m">12 kN</span> ב־<span class="m">C</span>. מומנט סביב <span class="m">C</span>: שלושת המוטות שיוצאים מ־<span class="m">C</span> נעלמים, וגם ה־<span class="m">12 kN</span>, שפועל ב־<span class="m">C</span> עצמו:</p>
+  <div class="eq">ΣM<sub>C</sub> = 0: &nbsp; −16 · 6 + 8 · 3 − F<sub>FG</sub> · 4 = 0 &nbsp;⟹&nbsp; F<sub>FG</sub> = −18 kN</div>
+  <p>אותה תשובה כמו קודם, כמובן. ומה עם שלושת האחרים? נשארו שלושה נעלמים ושתי משוואות. כאן עוזר צומת מיוחד מהשיעור הקודם: ב־<span class="m">G</span> נפגשים שלושה מוטות, <span class="m">FG</span> ו־<span class="m">GH</span> על קו ישר אחד, ו־<span class="m">CG</span> לבד, בלי עומס. לכן <span class="m">F<sub>CG</sub> = 0</span>. עכשיו שתי המשוואות מספיקות:</p>
+  <div class="eq">ΣF<sub>y</sub> = 0: &nbsp; 16 − 8 − 12 + 0 + 0.8 F<sub>CH</sub> = 0 &nbsp;⟹&nbsp; F<sub>CH</sub> = 5 kN<br>
+   ΣF<sub>x</sub> = 0: &nbsp; −18 + F<sub>CD</sub> + 0.6 · 5 = 0 &nbsp;⟹&nbsp; F<sub>CD</sub> = 15 kN</div>
+  <p>שני המוטות במתיחה. (הכיוון של <span class="m">CH</span> מ־<span class="m">C</span> הוא <span class="m">(0.6 , 0.8)</span>.)</p>
+  <div class="box key"><p style="margin:0"><b>ובכיוון ההפוך:</b> בהרצאה נשאלה שאלה: מה יקרה אם חותכים כך שנשאר רק צומת אחד? אתה עושה עכשיו שיטת צמתים. בחלק שהוא נקודה אחת אין משוואת מומנטים, כי אי אפשר לסובב נקודה, ולכן יש רק שתי משוואות. שיטת הצמתים היא בעצם מקרה פרטי של שיטת החתכים: מותר לחתוך כל חלק שרוצים. רק שיהיו מספיק משוואות.</p></div>
+
+  <h3>טריק 2: סימטריה</h3>
+  <p>בתחילת ההרצאה שמנו לב שמבנה מסוים סימטרי, ושזה יכול לחסוך חצי מהעבודה: מה שמופיע בצד אחד מופיע גם בשני. אם גם המבנה וגם העומסים סימטריים, המוטות שמשני צדי קו הסימטריה נושאים <b>כוחות שווים</b>. במקום לחתוך פעמיים, חותכים פעם אחת ומקבלים גם את בני הזוג.</p>
+  <p>אבל צריך לבדוק שהסימטריה אמיתית. בצד אחד יש ציר ובצד השני גלגלים, ולכן המבנה סימטרי רק אם בציר <span class="m">A<sub>x</sub> = 0</span>. אם נדע ש־<span class="m">A<sub>x</sub></span> שווה לאפס, זה יספיק. זו משוואה אחת: <span class="m">ΣF<sub>x</sub> = 0</span> על כל המבנה, ואם אין עומסים אופקיים, היא נותנת אפס מיד. הדגשנו שסימטריה של שיקוף היא לא סימטריה של הזזה: כשהוצע בכיתה ש"החלק השמאלי הוא אותו דבר כמו הימני, רק הפוך", התשובה הייתה שזה "בכלל לא סימטרי", כי העומסים לא היו מראה זה של זה.</p>
+  <div class="fig"><svg viewBox="0 0 600 325" role="img" aria-label="מסבך סימטרי עם שלושה עומסים שווים; זוגות מוטות סימטריים צבועים באותו צבע, וקו חיתוך בפאנל השני"><defs><marker id="syi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="sym" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="syg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="syb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="sys" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="70.0" y1="185.0" x2="180.0" y2="185.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="185.0" x2="290.0" y2="185.0" stroke="var(--grn)" stroke-width="8" stroke-linecap="round"/><line x1="290.0" y1="185.0" x2="400.0" y2="185.0" stroke="var(--grn)" stroke-width="8" stroke-linecap="round"/><line x1="400.0" y1="185.0" x2="510.0" y2="185.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="75.0" x2="290.0" y2="75.0" stroke="var(--blu)" stroke-width="8" stroke-linecap="round"/><line x1="290.0" y1="75.0" x2="400.0" y2="75.0" stroke="var(--blu)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="185.0" x2="180.0" y2="75.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="290.0" y1="185.0" x2="290.0" y2="75.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="400.0" y1="185.0" x2="400.0" y2="75.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="70.0" y1="185.0" x2="180.0" y2="75.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="510.0" y1="185.0" x2="400.0" y2="75.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="180.0" y1="185.0" x2="290.0" y2="75.0" stroke="var(--mag)" stroke-width="8" stroke-linecap="round"/><line x1="400.0" y1="185.0" x2="290.0" y2="75.0" stroke="var(--mag)" stroke-width="8" stroke-linecap="round"/><polygon points="52.0,213.0 88.0,213.0 70.0,185.0" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><line x1="44.0" y1="213.0" x2="96.0" y2="213.0" stroke="var(--ink)" stroke-width="2"/><line x1="48" y1="213.0" x2="41" y2="222.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="57" y1="213.0" x2="50" y2="222.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="66" y1="213.0" x2="59" y2="222.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="75" y1="213.0" x2="68" y2="222.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="84" y1="213.0" x2="77" y2="222.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="93" y1="213.0" x2="86" y2="222.0" stroke="var(--soft)" stroke-width="1.3"/><circle cx="70.0" cy="185.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><polygon points="494.0,207.0 526.0,207.0 510.0,185.0" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><circle cx="500.0" cy="212.0" r="5.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="510.0" cy="212.0" r="5.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="520.0" cy="212.0" r="5.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><line x1="486.0" y1="217.0" x2="534.0" y2="217.0" stroke="var(--ink)" stroke-width="2"/><line x1="490" y1="217.0" x2="483" y2="226.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="499" y1="217.0" x2="492" y2="226.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="508" y1="217.0" x2="501" y2="226.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="517" y1="217.0" x2="510" y2="226.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="526" y1="217.0" x2="519" y2="226.0" stroke="var(--soft)" stroke-width="1.3"/><circle cx="510.0" cy="185.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><line x1="180.0" y1="195.0" x2="180.0" y2="239.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#syi)"/><text x="189.0" y="227.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">6 kN</text><line x1="290.0" y1="195.0" x2="290.0" y2="239.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#syi)"/><text x="299.0" y="227.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">6 kN</text><line x1="400.0" y1="195.0" x2="400.0" y2="239.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#syi)"/><text x="409.0" y="227.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">6 kN</text><line x1="290.0" y1="25.5" x2="290.0" y2="289.5" stroke="var(--soft)" stroke-width="1.6" stroke-dasharray="10 4 2 4"/><text x="290.0" y="17.5" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">ציר סימטריה</text><polyline points="235.0,36.5 235.0,223.5" fill="none" stroke="var(--mag)" stroke-width="2.6" stroke-dasharray="9 6" stroke-linecap="round"/><circle cx="70.0" cy="185.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="54.0" y="177.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><circle cx="180.0" cy="185.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="168.0" y="209.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><circle cx="290.0" cy="185.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="278.0" y="209.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">C</text><circle cx="400.0" cy="185.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="388.0" y="209.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">D</text><circle cx="510.0" cy="185.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="526.0" y="177.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">E</text><circle cx="180.0" cy="75.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="180.0" y="61.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">F</text><circle cx="290.0" cy="75.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="306.0" y="63.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">G</text><circle cx="400.0" cy="75.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="400.0" y="61.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">H</text><line x1="70.0" y1="311.0" x2="510.0" y2="311.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="70.0" y1="305.0" x2="70.0" y2="317.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="180.0" y1="305.0" x2="180.0" y2="317.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="290.0" y1="305.0" x2="290.0" y2="317.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="400.0" y1="305.0" x2="400.0" y2="317.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="510.0" y1="305.0" x2="510.0" y2="317.0" stroke="var(--soft)" stroke-width="1.3"/><text x="125.0" y="303.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">2 m</text><text x="235.0" y="303.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">2 m</text><text x="345.0" y="303.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">2 m</text><text x="455.0" y="303.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">2 m</text><line x1="550.0" y1="75.0" x2="550.0" y2="185.0" stroke="var(--soft)" stroke-width="1.3"/><text x="558.0" y="135.0" text-anchor="start" style="fill:var(--soft);font-size:13px">2 m</text></svg></div>
+  <p class="cap">מסבך סימטרי עם שלושה עומסים שווים. זוגות בני אותו צבע נושאים אותו כוח. קו החיתוך המקווקו בפאנל השני מספיק כדי למצוא את כל ששת המוטות הצבעוניים. הפתרון המלא בדוגמה 2 למטה.</p>
+ </section>
+
+ <!-- ===================== play ===================== -->
+ <section id="play">
+  <h2>מעבדה: לחתוך גשר בכל מקום</h2>
+  <p>גשר עם שישה פאנלים: מיתר תחתון <span class="m">A</span> עד <span class="m">G</span>, מיתר עליון <span class="m">H</span> עד <span class="m">N</span>, ואלכסונים שיורדים לכיוון האמצע. פאנל ברוחב <span class="m">3 m</span>, גובה <span class="m">4 m</span>. בחרי איפה לחתוך, איפה להניח את העומס, ואיזה צד לקחת. במסגרת מופיעים שלושת הכוחות, ומאיזו משוואה יוצא כל אחד. המעגלים המג'נטה הם נקודות המומנט.</p>
+  <p>שלושה דברים לנסות: (1) <b>החליפי צד.</b> המספרים לא זזים, רק הכוחות החיצוניים בחלק משתנים. (2) <b>הזיזי את החתך מהקצה אל האמצע.</b> המיתרים מתאמצים יותר באמצע, והאלכסון פחות. (3) <b>שימי את העומס בצד אחד של החתך, ואחר כך בצד השני.</b> שימי לב מה קורה לאלכסון.</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="slab" viewBox="0 0 590 340" role="img" aria-label="גשר עם שישה פאנלים, קו חיתוך שאפשר להזיז, והכוחות בשלושת המוטות שנחתכו"></svg></div>
+    <div class="legend"><span><i style="background:var(--blu)"></i>מתיחה</span><span><i style="background:var(--mag)"></i>לחיצה</span><span><i style="background:var(--grn)"></i>תגובות</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="sc">איפה לחתוך</label><input type="range" id="sc" min="1" max="6" step="1" value="2"><output for="sc"></output>
+     <label for="sj">צומת העומס</label><input type="range" id="sj" min="1" max="5" step="1" value="3"><output for="sj"></output>
+     <label for="sP">גודל העומס (קילוניוטון)</label><input type="range" id="sP" min="6" max="60" step="6" value="36"><output for="sP"></output>
+     <label for="ss">הצד שלוקחים</label><input type="range" id="ss" min="0" max="1" step="1" value="0"><output for="ss"></output>
+    </div>
+    <div class="read" id="sread"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ===================== compare ===================== -->
+ <section id="compare">
+  <h2>צמתים או חתכים: מתי מה</h2>
+  <p>אם מבקשים את הכוח רק בשני מוטות מתוך כל המבנה, זה סימן לשיטת החתכים. לפעמים גם אפשר לשלב בין השיטות.</p>
+  <table>
+   <tr><th></th><th>שיטת הצמתים</th><th>שיטת החתכים</th></tr>
+   <tr><td>נפח הבקרה</td><td>צומת אחד: נקודה</td><td>חלק מהמסבך: גוף</td></tr>
+   <tr><td>משוואות</td><td>שתיים: <span class="m">ΣF<sub>x</sub> , ΣF<sub>y</sub></span></td><td>שלוש: <span class="m">ΣF<sub>x</sub> , ΣF<sub>y</sub> , ΣM</span></td></tr>
+   <tr><td>נעלמים בכל צעד</td><td>עד שניים</td><td>עד שלושה (או יותר, אם הם נפגשים בנקודה)</td></tr>
+   <tr><td>מתי מתאימה</td><td>כשצריך את <b>כל</b> המוטות, או מוט ליד הקצה</td><td>כשצריך <b>מוט או שניים</b> באמצע מסבך גדול</td></tr>
+   <tr><td>סכנה</td><td>טעות בצומת הראשון עוברת לכל ההמשך</td><td>בחירה גרועה של נקודת מומנט נותנת מערכת משוואות</td></tr>
+  </table>
+  <div class="box key" style="margin-top:14px"><p style="margin:0"><b>שילוב נפוץ:</b> חותכים, ומגלים ארבעה נעלמים. אז מחפשים צומת מיוחד, כמו ב־<span class="m">G</span> בטריק הראשון, או פותרים צומת אחד בשיטת הצמתים, ומשתמשים בתוצאה בחתך.</p></div>
+ </section>
+
+ <!-- ===================== resonance ===================== -->
+ <section id="res">
+  <h2>תהודה: כשהחישוב הסטטי לא מספיק</h2>
+  <p class="lead">"סיימנו את המסבכים". בסוף ההרצאה עברנו לנושא אחר, ש"נופל בין הכיסאות" בפרויקטים גדולים, ושכדאי שתהיי ערנית אליו: <b>תהודה</b>.</p>
+
+  <h3>גשר טקומה</h3>
+  <div class="story"><p style="margin:0">גשר תלוי ארוך במדינת וושינגטון בארצות הברית. בנובמבר 1940, ארבעה חודשים אחרי שנפתח, התחיל הגשר להתפתל ברוח: צד אחד של המסלול עלה, והשני ירד, שוב ושוב. בסרטון שראינו בשיעור רואים את העצים מסביב כמעט לא זזים: הרוח הייתה <b>יציבה</b>, ולא חזקה במיוחד. ובכל זאת, אחרי זמן קצר הגשר קרס. זה נראה כמו ג'לי. (בהרצאה ובקובץ הקישורים של הקורס כתוב 1938, אבל הגשר קרס ב־1940.)</p></div>
+  <p>החישוב של הגשר היה תקין. המתכננים עשו בדיוק מה שלמדנו: הניחו עומס של מכוניות, פתרו את המסבך, ובחרו לכל מוט חתך שעומד בכוח. אבל לא עשו שום אנליזה שהיא <b>דינמית</b>, כדי לבדוק אם המבנה יעמוד בתנודות.</p>
+
+  <h3>איך רוח קבועה יוצרת כוח שמשתנה</h3>
+  <p>ראינו סימולציה של רוח שזורמת סביב גוף ארוך. כל עוד הרוח חלשה, הזרימה מאחורי הגוף רגועה. כשמגבירים את המהירות, נוצרות מאחוריו <b>מערבולות</b> שנפרדות לסירוגין: אחת מלמעלה, אחת מלמטה, אחת מלמעלה. לתופעה הזו קוראים <b>שובל מערבולות קרמן</b>.</p>
+  <div class="fig"><svg viewBox="0 0 620 335" role="img" aria-label="רוח קבועה פוגשת את חתך הגשר; מאחוריו נוצרות מערבולות לסירוגין, והכוח על הגשר משתנה במחזוריות"><defs><marker id="kvi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="kvm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="kvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="kvb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="kvs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="20.0" y1="60.0" x2="80.0" y2="60.0" stroke="var(--soft)" stroke-width="2.2" marker-end="url(#kvs)"/><line x1="20.0" y1="100.0" x2="80.0" y2="100.0" stroke="var(--soft)" stroke-width="2.2" marker-end="url(#kvs)"/><line x1="20.0" y1="140.0" x2="80.0" y2="140.0" stroke="var(--soft)" stroke-width="2.2" marker-end="url(#kvs)"/><line x1="20.0" y1="180.0" x2="80.0" y2="180.0" stroke="var(--soft)" stroke-width="2.2" marker-end="url(#kvs)"/><text x="50.0" y="40.0" text-anchor="middle" style="fill:var(--soft);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">רוח קבועה</text><rect x="120" y="98" width="70" height="44" rx="4" fill="var(--line)" stroke="var(--ink)" stroke-width="2"/><text x="155.0" y="166.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;direction:rtl;unicode-bidi:embed">חתך הגשר</text><path d="M221.2 94.8 A20 20 0 1 1 250.0 105.3" fill="none" stroke="var(--blu)" stroke-width="2.4" marker-end="url(#kvb)"/><circle cx="240" cy="88" r="7.0" fill="none" stroke="var(--blu)" stroke-width="1.6"/><path d="M302.1 145.5 A19 19 0 1 0 329.5 135.5" fill="none" stroke="var(--blu)" stroke-width="2.4" marker-end="url(#kvb)"/><circle cx="320" cy="152" r="6.6" fill="none" stroke="var(--blu)" stroke-width="1.6"/><path d="M383.1 94.2 A18 18 0 1 1 409.0 103.6" fill="none" stroke="var(--blu)" stroke-width="2.4" marker-end="url(#kvb)"/><circle cx="400" cy="88" r="6.3" fill="none" stroke="var(--blu)" stroke-width="1.6"/><path d="M464.0 146.2 A17 17 0 1 0 488.5 137.3" fill="none" stroke="var(--blu)" stroke-width="2.4" marker-end="url(#kvb)"/><circle cx="480" cy="152" r="5.9" fill="none" stroke="var(--blu)" stroke-width="1.6"/><path d="M545.0 93.5 A16 16 0 1 1 568.0 101.9" fill="none" stroke="var(--blu)" stroke-width="2.4" marker-end="url(#kvb)"/><circle cx="560" cy="88" r="5.6" fill="none" stroke="var(--blu)" stroke-width="1.6"/><text x="400.0" y="210.0" text-anchor="middle" style="fill:var(--blu);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">מערבולות שנפרדות לסירוגין: למעלה, למטה, למעלה…</text><line x1="120.0" y1="290.0" x2="600.0" y2="290.0" stroke="var(--soft)" stroke-width="1.3"/><polyline points="120.0,290.0 124.0,283.8 128.0,277.8 132.0,272.4 136.0,267.7 140.0,264.0 144.0,261.5 148.0,260.2 152.0,260.2 156.0,261.5 160.0,264.0 164.0,267.7 168.0,272.4 172.0,277.8 176.0,283.8 180.0,290.0 184.0,296.2 188.0,302.2 192.0,307.6 196.0,312.3 200.0,316.0 204.0,318.5 208.0,319.8 212.0,319.8 216.0,318.5 220.0,316.0 224.0,312.3 228.0,307.6 232.0,302.2 236.0,296.2 240.0,290.0 244.0,283.8 248.0,277.8 252.0,272.4 256.0,267.7 260.0,264.0 264.0,261.5 268.0,260.2 272.0,260.2 276.0,261.5 280.0,264.0 284.0,267.7 288.0,272.4 292.0,277.8 296.0,283.8 300.0,290.0 304.0,296.2 308.0,302.2 312.0,307.6 316.0,312.3 320.0,316.0 324.0,318.5 328.0,319.8 332.0,319.8 336.0,318.5 340.0,316.0 344.0,312.3 348.0,307.6 352.0,302.2 356.0,296.2 360.0,290.0 364.0,283.8 368.0,277.8 372.0,272.4 376.0,267.7 380.0,264.0 384.0,261.5 388.0,260.2 392.0,260.2 396.0,261.5 400.0,264.0 404.0,267.7 408.0,272.4 412.0,277.8 416.0,283.8 420.0,290.0 424.0,296.2 428.0,302.2 432.0,307.6 436.0,312.3 440.0,316.0 444.0,318.5 448.0,319.8 452.0,319.8 456.0,318.5 460.0,316.0 464.0,312.3 468.0,307.6 472.0,302.2 476.0,296.2 480.0,290.0 484.0,283.8 488.0,277.8 492.0,272.4 496.0,267.7 500.0,264.0 504.0,261.5 508.0,260.2 512.0,260.2 516.0,261.5 520.0,264.0 524.0,267.7 528.0,272.4 532.0,277.8 536.0,283.8 540.0,290.0 544.0,296.2 548.0,302.2 552.0,307.6 556.0,312.3 560.0,316.0 564.0,318.5 568.0,319.8 572.0,319.8 576.0,318.5 580.0,316.0 584.0,312.3 588.0,307.6 592.0,302.2 596.0,296.2 600.0,290.0" fill="none" stroke="var(--mag)" stroke-width="2.6"/><text x="110.0" y="295.0" text-anchor="start" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">הכוח על הגשר</text><text x="600.0" y="312.0" text-anchor="start" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">זמן</text></svg></div>
+  <p class="cap">הרוח קבועה, אבל בכל פעם שמערבולת נפרדת, הגוף מקבל דחיפה קטנה לצד אחר. התוצאה היא כוח שעולה ויורד בקצב קבוע: יש רוח, אין רוח, יש רוח. לזה קוראים <b>עומס מחזורי</b>.</p>
+  <p>אותו דבר קורה, כשמוציאים דף נייר מחלון של מכונית נוסעת: הוא מתחיל לרפרף. ותופעות כאלה קורות לא רק בגשרים, אלא גם בכנפיים של מטוסים ובחלקים של אוניות.</p>
+
+  <h3>אופני תנודה ותדר עצמי</h3>
+  <p>לכל מבנה יש צורות שבהן "נוח" לו לרעוד. שתי דוגמאות:</p>
+  <ul>
+   <li><b>נדנדה.</b> התנודה הטבעית היא הלוך ושוב. יש גם תנודה טבעית שנייה, של פיתול: מפתלים את הנדנדה, והיא מסתובבת וחוזרת.</li>
+   <li><b>מיתר של גיטרה.</b> הוא קשור בשני הקצוות. אפשר להרעיד אותו כקשת אחת, ואפשר כשתי קשתות הפוכות עם נקודה באמצע שלא זזה. התנודה השנייה צריכה יותר אנרגיה, ונותנת צליל אחר: <b>תדר</b> אחר.</li>
+  </ul>
+  <div class="fig"><svg viewBox="0 0 720 200" role="img" aria-label="צורות תנודה: מיתר במוד 1 ובמוד 2, ונדנדה שמתנדנדת הלוך ושוב"><defs><marker id="moi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="mom" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="mog" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="mob" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="mos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="600.0" y="30.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700;direction:rtl;unicode-bidi:embed">מוד 1</text><text x="600.0" y="50.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">התדר הנמוך ביותר</text><polyline points="500.0,120.0 504.0,117.5 508.0,115.0 512.0,112.5 516.0,110.1 520.0,107.6 524.0,105.3 528.0,103.0 532.0,100.7 536.0,98.6 540.0,96.5 544.0,94.5 548.0,92.6 552.0,90.8 556.0,89.2 560.0,87.6 564.0,86.2 568.0,84.9 572.0,83.8 576.0,82.8 580.0,82.0 584.0,81.3 588.0,80.7 592.0,80.3 596.0,80.1 600.0,80.0 604.0,80.1 608.0,80.3 612.0,80.7 616.0,81.3 620.0,82.0 624.0,82.8 628.0,83.8 632.0,84.9 636.0,86.2 640.0,87.6 644.0,89.2 648.0,90.8 652.0,92.6 656.0,94.5 660.0,96.5 664.0,98.6 668.0,100.7 672.0,103.0 676.0,105.3 680.0,107.6 684.0,110.1 688.0,112.5 692.0,115.0 696.0,117.5 700.0,120.0" fill="none" stroke="var(--blu)" stroke-width="2.6"/><polyline points="500.0,120.0 504.0,122.5 508.0,125.0 512.0,127.5 516.0,129.9 520.0,132.4 524.0,134.7 528.0,137.0 532.0,139.3 536.0,141.4 540.0,143.5 544.0,145.5 548.0,147.4 552.0,149.2 556.0,150.8 560.0,152.4 564.0,153.8 568.0,155.1 572.0,156.2 576.0,157.2 580.0,158.0 584.0,158.7 588.0,159.3 592.0,159.7 596.0,159.9 600.0,160.0 604.0,159.9 608.0,159.7 612.0,159.3 616.0,158.7 620.0,158.0 624.0,157.2 628.0,156.2 632.0,155.1 636.0,153.8 640.0,152.4 644.0,150.8 648.0,149.2 652.0,147.4 656.0,145.5 660.0,143.5 664.0,141.4 668.0,139.3 672.0,137.0 676.0,134.7 680.0,132.4 684.0,129.9 688.0,127.5 692.0,125.0 696.0,122.5 700.0,120.0" fill="none" stroke="var(--soft)" stroke-width="2.6" stroke-dasharray="6 5"/><rect x="495" y="104" width="10" height="32" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.6"/><rect x="695" y="104" width="10" height="32" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.6"/><text x="360.0" y="30.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700;direction:rtl;unicode-bidi:embed">מוד 2</text><text x="360.0" y="50.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">תדר גבוה יותר</text><polyline points="260.0,120.0 264.0,115.0 268.0,110.1 272.0,105.3 276.0,100.7 280.0,96.5 284.0,92.6 288.0,89.2 292.0,86.2 296.0,83.8 300.0,82.0 304.0,80.7 308.0,80.1 312.0,80.1 316.0,80.7 320.0,82.0 324.0,83.8 328.0,86.2 332.0,89.2 336.0,92.6 340.0,96.5 344.0,100.7 348.0,105.3 352.0,110.1 356.0,115.0 360.0,120.0 364.0,125.0 368.0,129.9 372.0,134.7 376.0,139.3 380.0,143.5 384.0,147.4 388.0,150.8 392.0,153.8 396.0,156.2 400.0,158.0 404.0,159.3 408.0,159.9 412.0,159.9 416.0,159.3 420.0,158.0 424.0,156.2 428.0,153.8 432.0,150.8 436.0,147.4 440.0,143.5 444.0,139.3 448.0,134.7 452.0,129.9 456.0,125.0 460.0,120.0" fill="none" stroke="var(--blu)" stroke-width="2.6"/><polyline points="260.0,120.0 264.0,125.0 268.0,129.9 272.0,134.7 276.0,139.3 280.0,143.5 284.0,147.4 288.0,150.8 292.0,153.8 296.0,156.2 300.0,158.0 304.0,159.3 308.0,159.9 312.0,159.9 316.0,159.3 320.0,158.0 324.0,156.2 328.0,153.8 332.0,150.8 336.0,147.4 340.0,143.5 344.0,139.3 348.0,134.7 352.0,129.9 356.0,125.0 360.0,120.0 364.0,115.0 368.0,110.1 372.0,105.3 376.0,100.7 380.0,96.5 384.0,92.6 388.0,89.2 392.0,86.2 396.0,83.8 400.0,82.0 404.0,80.7 408.0,80.1 412.0,80.1 416.0,80.7 420.0,82.0 424.0,83.8 428.0,86.2 432.0,89.2 436.0,92.6 440.0,96.5 444.0,100.7 448.0,105.3 452.0,110.1 456.0,115.0 460.0,120.0" fill="none" stroke="var(--soft)" stroke-width="2.6" stroke-dasharray="6 5"/><rect x="255" y="104" width="10" height="32" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.6"/><rect x="455" y="104" width="10" height="32" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="360.0" cy="120.0" r="5" fill="var(--mag)"/><text x="360.0" y="150.0" text-anchor="middle" style="fill:var(--mag);font-size:12px;direction:rtl;unicode-bidi:embed">נקודה שלא זזה</text><text x="110.0" y="30.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700;direction:rtl;unicode-bidi:embed">נדנדה</text><text x="110.0" y="50.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">הלוך ושוב, בתדר משלה</text><line x1="70" y1="66" x2="150" y2="66" stroke="var(--ink)" stroke-width="2"/><line x1="74" y1="66" x2="67" y2="57" stroke="var(--soft)" stroke-width="1.3"/><line x1="83" y1="66" x2="76" y2="57" stroke="var(--soft)" stroke-width="1.3"/><line x1="92" y1="66" x2="85" y2="57" stroke="var(--soft)" stroke-width="1.3"/><line x1="101" y1="66" x2="94" y2="57" stroke="var(--soft)" stroke-width="1.3"/><line x1="110" y1="66" x2="103" y2="57" stroke="var(--soft)" stroke-width="1.3"/><line x1="119" y1="66" x2="112" y2="57" stroke="var(--soft)" stroke-width="1.3"/><line x1="128" y1="66" x2="121" y2="57" stroke="var(--soft)" stroke-width="1.3"/><line x1="137" y1="66" x2="130" y2="57" stroke="var(--soft)" stroke-width="1.3"/><line x1="146" y1="66" x2="139" y2="57" stroke="var(--soft)" stroke-width="1.3"/><line x1="110.0" y1="66.0" x2="110.0" y2="156.0" stroke="var(--ink)" stroke-width="2.2"/><circle cx="110.0" cy="156.0" r="9" fill="var(--line)" stroke="var(--ink)" stroke-width="2"/><line x1="110.0" y1="66.0" x2="148.0" y2="147.6" stroke="var(--soft)" stroke-width="2.2" stroke-dasharray="5 4"/><circle cx="148.0" cy="147.6" r="9" fill="none" stroke="var(--soft)" stroke-width="2"/><line x1="110.0" y1="66.0" x2="72.0" y2="147.6" stroke="var(--soft)" stroke-width="2.2" stroke-dasharray="5 4"/><circle cx="72.0" cy="147.6" r="9" fill="none" stroke="var(--soft)" stroke-width="2"/><path d="M72 172 A 98 98 0 0 0 148 172" fill="none" stroke="var(--blu)" stroke-width="2.4" marker-end="url(#mob)" marker-start="url(#mob)"/></svg></div>
+  <p class="cap">כל צורה כזו נקראת <b>אופן תנודה</b>, ובהרצאה פשוט "מוד". לכל אופן תנודה יש <b>תדר עצמי</b> משלו, ולמבנה יש אינסוף כאלה.</p>
+  <p><b>תדר</b> הוא מספר התנודות בשנייה. היחידה היא <b>הרץ</b>: <span class="m">1 Hz = 1 / s</span>, תנודה אחת בשנייה. ההפך של התדר הוא <b>זמן המחזור</b>, כמה שניות לוקחת תנודה אחת:</p>
+  <div class="eq">T = 1 / f</div>
+  <p>בגשר טקומה התנודה הייתה בתדר <span class="m">0.2 Hz</span>. כלומר <span class="m">T = 1 / 0.2 = 5 s</span>: כל חמש שניות, תנודה אחת.</p>
+
+  <h3>תהודה</h3>
+  <p>דמייני גן ילדים. מנדנדים ילד: אם נותנים לו דחיפות בקצב אקראי, תוך כדי שמסתכלים על כל האנשים מסביב, זה לא יעיל. אבל אם מחכים בדיוק לרגע שהוא חוזר, ודוחפים, ושוב מחכים, ודוחפים, כל דחיפה מוסיפה עוד קצת. התנודה גדלה וגדלה, עד שהילד נופל.</p>
+  <div class="box good"><p style="margin:0"><b>תהודה:</b> עומס מחזורי שפועל <b>בתדר העצמי</b> של המבנה, ובצורה שמתאימה לאופן התנודה שלו. כל מחזור מוסיף אנרגיה, והתנודות גדלות עד שהמבנה נשבר. בגשר טקומה היו "הרבה מזל רע": המערבולות דחפו בדיוק בצורה של אופן הפיתול של הגשר, ובדיוק בקצב שלו.</p></div>
+  <p>אותו רעיון מאחורי הסיפור על זמרת אופרה ששוברת כוס יין בקול: הכוס רועדת כמו בועת סבון. אם הצליל בדיוק בתדר העצמי שלה, התנודות גדלות עד שהיא מתנפצת.</p>
+
+  <h3>שתי נוסחאות, ושתיהן בדף הנוסחאות</h3>
+  <p>לחשב תדר עצמי של מבנה אמיתי זה "מקצוע", ועושים את זה בתוכנות. אבל לשני מבנים פשוטים יש נוסחה, ו"המון מהמבנים שאנחנו משתמשים בהם אפשר לחשוב שהם כאלה":</p>
+  <div class="fig"><svg viewBox="0 0 680 230" role="img" aria-label="משמאל: מטוטלת באורך l תחת כוח הכובד g. מימין: מסה m על קפיץ בקשיחות k"><defs><marker id="osi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="osm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="osg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="osb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="oss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="530.0" y="28.0" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;direction:rtl;unicode-bidi:embed">קפיץ ומסה</text><line x1="400" y1="80" x2="400" y2="150" stroke="var(--ink)" stroke-width="2"/><line x1="400" y1="84" x2="391" y2="91" stroke="var(--soft)" stroke-width="1.3"/><line x1="400" y1="93" x2="391" y2="100" stroke="var(--soft)" stroke-width="1.3"/><line x1="400" y1="102" x2="391" y2="109" stroke="var(--soft)" stroke-width="1.3"/><line x1="400" y1="111" x2="391" y2="118" stroke="var(--soft)" stroke-width="1.3"/><line x1="400" y1="120" x2="391" y2="127" stroke="var(--soft)" stroke-width="1.3"/><line x1="400" y1="129" x2="391" y2="136" stroke="var(--soft)" stroke-width="1.3"/><line x1="400" y1="138" x2="391" y2="145" stroke="var(--soft)" stroke-width="1.3"/><line x1="400" y1="147" x2="391" y2="154" stroke="var(--soft)" stroke-width="1.3"/><polyline points="400,115 420,115 428,100 440,130 452,100 464,130 476,100 488,130 500,100 512,130 530,115 550,115" fill="none" stroke="var(--ink)" stroke-width="2.4"/><rect x="550" y="90" width="60" height="50" rx="5" fill="var(--line)" stroke="var(--ink)" stroke-width="2"/><text x="580.0" y="121.0" text-anchor="middle" style="fill:var(--ink);font-size:18px;font-weight:700;font-style:italic">m</text><text x="475.0" y="156.0" text-anchor="middle" style="fill:var(--blu);font-size:18px;font-weight:700;font-style:italic">k</text><path d="M560 176 L 640 176" stroke="var(--blu)" stroke-width="2.4" marker-end="url(#osb)" marker-start="url(#osb)"/><text x="600.0" y="200.0" text-anchor="middle" style="fill:var(--blu);font-size:13px;direction:rtl;unicode-bidi:embed">זז הלוך ושוב</text><text x="160.0" y="28.0" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;direction:rtl;unicode-bidi:embed">מטוטלת</text><line x1="110" y1="60" x2="210" y2="60" stroke="var(--ink)" stroke-width="2"/><line x1="114" y1="60" x2="107" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="123" y1="60" x2="116" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="132" y1="60" x2="125" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="141" y1="60" x2="134" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="150" y1="60" x2="143" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="159" y1="60" x2="152" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="168" y1="60" x2="161" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="177" y1="60" x2="170" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="186" y1="60" x2="179" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="195" y1="60" x2="188" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="204" y1="60" x2="197" y2="51" stroke="var(--soft)" stroke-width="1.3"/><line x1="160.0" y1="60.0" x2="160.0" y2="190.0" stroke="var(--ink)" stroke-width="2.2"/><circle cx="160" cy="198" r="10" fill="var(--line)" stroke="var(--ink)" stroke-width="2"/><line x1="185.0" y1="60.0" x2="185.0" y2="190.0" stroke="var(--soft)" stroke-width="1.3"/><text x="193.0" y="130.0" text-anchor="start" style="fill:var(--ink);font-size:18px;font-weight:700;font-style:italic">l</text><line x1="120.0" y1="150.0" x2="120.0" y2="200.0" stroke="var(--grn)" stroke-width="3" marker-end="url(#osg)"/><text x="108.0" y="186.0" text-anchor="end" style="fill:var(--grn);font-size:17px;font-weight:700;font-style:italic">g</text></svg></div>
+  <div class="eq"><span class="h">מסה על קפיץ:</span> &nbsp; f = (1 / 2π) · √(k / m)<br><span class="h">מטוטלת:</span> &nbsp; f = (1 / 2π) · √(g / l)</div>
+  <ul>
+   <li><span class="m">k</span>: קבוע הקפיץ, כמה ניוטון צריך כדי להזיז מטר אחד, ביחידות <span class="m">N/m</span>.</li>
+   <li><span class="m">m</span>: המסה, בקילוגרם.</li>
+   <li><span class="m">g = 9.81 m/s²</span>, ו־<span class="m">l</span>: אורך המטוטלת במטרים.</li>
+   <li>התוצאה ביחידות <span class="m">1/s</span>, כלומר הרץ. בדף כתוב בדיוק כך: <span class="m">[1/sec] = [Hz]</span>.</li>
+  </ul>
+  <p>שווה לשים לב למה שהנוסחאות אומרות בלי לחשב: קפיץ <b>קשיח</b> יותר מעלה את התדר, ומסה <b>כבדה</b> יותר מורידה אותו. מכיוון שיש שורש, כדי להכפיל את התדר צריך קפיץ קשיח פי <b>ארבעה</b>. ובמטוטלת המסה לא מופיעה בכלל: ילד כבד וילד קל מתנדנדים באותו קצב על אותה נדנדה.</p>
+
+  <h3>מה מהנדסת עושה עם זה</h3>
+  <p>מה אפשר לעשות עם זה? לא הרבה. אבל הכלל פשוט: אם המבנה הולך לחוות עומס מחזורי, צריך לדאוג ש<b>התדר העצמי שלו יהיה רחוק מהתדר של העומס</b>.</p>
+  <p>הדוגמה: מכשיר תלוי מתחת למכונית. המכונית עוברת על פסים בכביש, "בום, בום, בום", כל חצי שנייה, כלומר <span class="m">2 Hz</span>. המכשיר וההחזקה שלו מתנהגים כמו קפיץ ומסה. אם התדר העצמי שלהם יוצא קרוב ל־<span class="m">2 Hz</span>, זו בעיה גדולה, ולא חשוב כמה חישובים סטטיים עשינו.</p>
+  <h3>איך מודדים את k</h3>
+  <p>מהכיתה הגיעה ההצעה הנכונה: דוחפים את החלק בכוח ידוע, ומודדים כמה הוא זז. דוחפים בכוח אחר, ומודדים שוב. הנקודות יוצאות על קו ישר, כי <span class="m">F = k · Δx</span>, והשיפוע של הקו הוא <span class="m">k</span>.</p>
+  <div class="fig"><svg viewBox="0 0 470 262" role="img" aria-label="גרף של כוח מול התארכות: שלוש מדידות על קו ישר, והשיפוע שלו הוא קבוע הקפיץ k"><defs><marker id="kti" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="ktm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="ktg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="ktb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="kts" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="70.0" y1="230.0" x2="450.0" y2="230.0" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#kts)"/><line x1="70.0" y1="230.0" x2="70.0" y2="30.0" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#kts)"/><text x="454.0" y="252.0" text-anchor="end" style="fill:var(--soft);font-size:14px">Δx (mm)</text><text x="62.0" y="34.0" text-anchor="end" style="fill:var(--soft);font-size:14px">F (N)</text><line x1="125.0" y1="230.0" x2="125.0" y2="235.0" stroke="var(--soft)" stroke-width="1.2"/><text x="125.0" y="250.0" text-anchor="middle" style="fill:var(--soft);font-size:12px">1</text><line x1="180.0" y1="230.0" x2="180.0" y2="235.0" stroke="var(--soft)" stroke-width="1.2"/><text x="180.0" y="250.0" text-anchor="middle" style="fill:var(--soft);font-size:12px">2</text><line x1="235.0" y1="230.0" x2="235.0" y2="235.0" stroke="var(--soft)" stroke-width="1.2"/><text x="235.0" y="250.0" text-anchor="middle" style="fill:var(--soft);font-size:12px">3</text><line x1="290.0" y1="230.0" x2="290.0" y2="235.0" stroke="var(--soft)" stroke-width="1.2"/><text x="290.0" y="250.0" text-anchor="middle" style="fill:var(--soft);font-size:12px">4</text><line x1="345.0" y1="230.0" x2="345.0" y2="235.0" stroke="var(--soft)" stroke-width="1.2"/><text x="345.0" y="250.0" text-anchor="middle" style="fill:var(--soft);font-size:12px">5</text><line x1="400.0" y1="230.0" x2="400.0" y2="235.0" stroke="var(--soft)" stroke-width="1.2"/><text x="400.0" y="250.0" text-anchor="middle" style="fill:var(--soft);font-size:12px">6</text><line x1="65.0" y1="175.0" x2="70.0" y2="175.0" stroke="var(--soft)" stroke-width="1.2"/><text x="61.0" y="179.0" text-anchor="end" style="fill:var(--soft);font-size:12px">10</text><line x1="65.0" y1="120.0" x2="70.0" y2="120.0" stroke="var(--soft)" stroke-width="1.2"/><text x="61.0" y="124.0" text-anchor="end" style="fill:var(--soft);font-size:12px">20</text><line x1="65.0" y1="65.0" x2="70.0" y2="65.0" stroke="var(--soft)" stroke-width="1.2"/><text x="61.0" y="69.0" text-anchor="end" style="fill:var(--soft);font-size:12px">30</text><line x1="70.0" y1="230.0" x2="427.5" y2="51.2" stroke="var(--blu)" stroke-width="2.4"/><circle cx="180.0" cy="175.0" r="5.5" fill="var(--mag)"/><circle cx="290.0" cy="120.0" r="5.5" fill="var(--mag)"/><circle cx="400.0" cy="65.0" r="5.5" fill="var(--mag)"/><line x1="180.0" y1="175.0" x2="290.0" y2="175.0" stroke="var(--ink)" stroke-width="1.6"/><line x1="290.0" y1="175.0" x2="290.0" y2="120.0" stroke="var(--ink)" stroke-width="1.6"/><text x="235.0" y="193.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700">Δx</text><text x="298.0" y="152.5" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">ΔF</text><text x="330.0" y="70.0" text-anchor="middle" style="fill:var(--blu);font-size:16px;font-weight:700">k = ΔF / Δx</text><text x="330.0" y="92.0" text-anchor="middle" style="fill:var(--blu);font-size:13px;direction:rtl;unicode-bidi:embed">השיפוע של הקו</text></svg></div>
+  <p class="cap">שלוש מדידות: <span class="m">10 N</span> הזיזו <span class="m">2 mm</span>, <span class="m">20 N</span> הזיזו <span class="m">4 mm</span>, <span class="m">30 N</span> הזיזו <span class="m">6 mm</span>. השיפוע <span class="m">10 N / 2 mm = 5 N/mm = 5000 N/m</span>. החישוב מקורב, אבל אם רואים שזה אותו סדר גודל, צריך ללכת למנהל ולהגיד לו שמשהו לא בסדר.</p>
+ </section>
+
+ <!-- ===================== rplay ===================== -->
+ <section id="rplay">
+  <h2>מעבדה: מתי מגיעה התהודה</h2>
+  <p>מסה על קפיץ, ועליה עומס מחזורי. בחרי מסה, קשיחות ותדר של העומס. הקו הירוק המקווקו הוא התדר העצמי. העקומה מראה פי כמה התנודה גדולה מזו שאותו כוח היה יוצר אילו פעל בלי להשתנות. כשהתדר של העומס מגיע לתדר העצמי, היא מזנקת.</p>
+  <p>נסי: (1) <b>הכפילי את הקשיחות פי ארבעה.</b> התדר העצמי מוכפל. (2) <b>הכפילי את המסה פי ארבעה.</b> הוא יורד לחצי. (3) <b>הציבי את הדוגמה:</b> תדר עומס של <span class="m">2 Hz</span>, ומצאי מסה וקשיחות שמביאות לתהודה.</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="rlab" viewBox="0 0 560 320" role="img" aria-label="גרף ההגברה של התנודה כפונקציה של תדר העומס, עם התדר העצמי והתדר הנוכחי מסומנים"></svg></div>
+    <div class="legend"><span><i style="background:var(--grn)"></i>תדר עצמי</span><span><i style="background:var(--mag)"></i>תדר העומס</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="rm">מסה (קילוגרם)</label><input type="range" id="rm" min="0.1" max="5" step="0.1" value="0.5"><output for="rm"></output>
+     <label for="rk">קבוע הקפיץ (ניוטון למטר)</label><input type="range" id="rk" min="500" max="20000" step="500" value="5000"><output for="rk"></output>
+     <label for="rf">תדר העומס (הרץ)</label><input type="range" id="rf" min="0" max="30" step="0.5" value="10"><output for="rf"></output>
+    </div>
+    <div class="read" id="rread"></div>
+   </div>
+  </div>
+  <p style="margin-top:10px">הגובה המדויק של השיא תלוי בכמה המבנה מאבד אנרגיה בכל תנודה, נושא שלא לומדים בקורס הזה. מה שחשוב למבחן הוא <b>איפה</b> השיא: בתדר העצמי.</p>
+ </section>
+
+ <!-- ===================== examples ===================== -->
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+  <p>נסי לפתור לבד לפני שאת פותחת את הפתרון.</p>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 1: מסבך שיוצא מקיר, בלי לחשב תגובות</h3>
+   <div class="fig"><svg viewBox="0 0 520 350" role="img" aria-label="מסבך זיז שמחובר לקיר בשני צירים, A ו־D, עם 3 קילוניוטון ב־E ו־6 קילוניוטון בקצה F, וקו חיתוך אנכי"><defs><marker id="cai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="cam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="cag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="cab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="cas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="80" y1="20" x2="80" y2="332.0" stroke="var(--ink)" stroke-width="2"/><line x1="80" y1="24" x2="71" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="33" x2="71" y2="40" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="42" x2="71" y2="49" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="51" x2="71" y2="58" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="60" x2="71" y2="67" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="69" x2="71" y2="76" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="78" x2="71" y2="85" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="87" x2="71" y2="94" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="96" x2="71" y2="103" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="105" x2="71" y2="112" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="114" x2="71" y2="121" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="123" x2="71" y2="130" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="132" x2="71" y2="139" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="141" x2="71" y2="148" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="150" x2="71" y2="157" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="159" x2="71" y2="166" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="168" x2="71" y2="175" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="177" x2="71" y2="184" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="186" x2="71" y2="193" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="195" x2="71" y2="202" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="204" x2="71" y2="211" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="213" x2="71" y2="220" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="222" x2="71" y2="229" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="231" x2="71" y2="238" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="240" x2="71" y2="247" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="249" x2="71" y2="256" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="258" x2="71" y2="265" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="267" x2="71" y2="274" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="276" x2="71" y2="283" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="285" x2="71" y2="292" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="294" x2="71" y2="301" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="303" x2="71" y2="310" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="312" x2="71" y2="319" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="321" x2="71" y2="328" stroke="var(--soft)" stroke-width="1.3"/><line x1="80" y1="330" x2="71" y2="337" stroke="var(--soft)" stroke-width="1.3"/><line x1="90.0" y1="60.0" x2="250.0" y2="60.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="250.0" y1="60.0" x2="410.0" y2="60.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="90.0" y1="300.0" x2="250.0" y2="180.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="250.0" y1="180.0" x2="410.0" y2="60.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="250.0" y1="60.0" x2="250.0" y2="180.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="90.0" y1="60.0" x2="250.0" y2="180.0" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><polygon points="80,288 80,312 90,300" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><polygon points="80,48 80,72 90,60" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><line x1="250.0" y1="6.0" x2="250.0" y2="50.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#cai)"/><text x="259.0" y="20.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">3 kN</text><line x1="410.0" y1="6.0" x2="410.0" y2="50.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#cai)"/><text x="419.0" y="20.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">6 kN</text><polyline points="170.0,20.0 170.0,310.0" fill="none" stroke="var(--mag)" stroke-width="2.6" stroke-dasharray="9 6" stroke-linecap="round"/><text x="162.0" y="24.0" text-anchor="start" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">חתך</text><circle cx="90.0" cy="300.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="106.0" y="320.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><circle cx="250.0" cy="180.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="266.0" y="202.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><circle cx="90.0" cy="60.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="106.0" y="48.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">D</text><circle cx="250.0" cy="60.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="234.0" y="50.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">E</text><circle cx="410.0" cy="60.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><text x="424.0" y="80.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">F</text><line x1="90.0" y1="338.0" x2="250.0" y2="338.0" stroke="var(--soft)" stroke-width="1.3"/><text x="170.0" y="332.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">4 m</text><line x1="250.0" y1="333.0" x2="250.0" y2="343.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="250.0" y1="338.0" x2="410.0" y2="338.0" stroke="var(--soft)" stroke-width="1.3"/><text x="330.0" y="332.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">4 m</text><line x1="410.0" y1="333.0" x2="410.0" y2="343.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="90.0" y1="333.0" x2="90.0" y2="343.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="450.0" y1="60.0" x2="450.0" y2="300.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="445.0" y1="180.0" x2="455.0" y2="180.0" stroke="var(--soft)" stroke-width="1.3"/><text x="458.0" y="125.0" text-anchor="start" style="fill:var(--soft);font-size:13px">3 m</text><line x1="445.0" y1="300.0" x2="455.0" y2="300.0" stroke="var(--soft)" stroke-width="1.3"/><text x="458.0" y="245.0" text-anchor="start" style="fill:var(--soft);font-size:13px">3 m</text><line x1="445.0" y1="60.0" x2="455.0" y2="60.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="422.0" y1="60.0" x2="450.0" y2="60.0" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 3"/><line x1="258.0" y1="180.0" x2="450.0" y2="180.0" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 3"/><line x1="98.0" y1="300.0" x2="450.0" y2="300.0" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 3"/></svg></div>
+   <p>מסבך מחובר לקיר בשני צירים, <span class="m">A = (0 , 0)</span> ו־<span class="m">D = (0 , 6)</span>. שאר הצמתים: <span class="m">B = (4 , 3)</span>, <span class="m">E = (4 , 6)</span>, <span class="m">F = (8 , 6)</span>, במטרים. ב־<span class="m">E</span> תלוי <span class="m">3 kN</span>, ובקצה <span class="m">F</span> תלוי <span class="m">6 kN</span>. מצאי את הכוחות ב־<span class="m">DE</span>, <span class="m">DB</span> ו־<span class="m">AB</span>.</p>
+   <details><summary>פתרון מלא</summary>
+    <p><b>החתך:</b> קו אנכי ב־<span class="m">x = 2</span> חוצה בדיוק את שלושת המוטות המבוקשים. כדאי לקחת את החלק <b>הימני</b> (<span class="m">E</span>, <span class="m">B</span>, <span class="m">F</span>): עליו פועלים רק שני העומסים, ואין עליו אף סמך. לכן <b>לא צריך לחשב תגובות בכלל</b>. זה מקרה ה"לא תמיד" שדיברנו עליו.</p>
+    <p><b>כיוונים:</b> <span class="m">B − A = (4 , 3)</span>, באורך <span class="m">5</span>. מ־<span class="m">B</span> אל <span class="m">A</span>: <span class="m">(−0.8 , −0.6)</span>. מ־<span class="m">B</span> אל <span class="m">D</span>: <span class="m">D − B = (−4 , 3)</span>, כלומר <span class="m">(−0.8 , 0.6)</span>. מ־<span class="m">E</span> אל <span class="m">D</span>: <span class="m">(−1 , 0)</span>. כולם במתיחה, יוצאים מהחלק.</p>
+    <p><b>מומנט סביב <span class="m">B</span></b>, שבו נפגשים <span class="m">DB</span> ו־<span class="m">AB</span>. הכוח של <span class="m">DE</span> מושך שמאלה ב־<span class="m">E</span>, <span class="m">3 m</span> מעל <span class="m">B</span>: נגד כיוון השעון. ה־<span class="m">3 kN</span> ב־<span class="m">E</span> בדיוק מעל <span class="m">B</span>, בלי זרוע. ה־<span class="m">6 kN</span>, <span class="m">4 m</span> מימין ל־<span class="m">B</span>: עם כיוון השעון.</p>
+    <div class="eq">ΣM<sub>B</sub> = 0: &nbsp; 3 F<sub>DE</sub> − 6 · 4 = 0 &nbsp;⟹&nbsp; F<sub>DE</sub> = 8 kN <span class="h">(מתיחה)</span></div>
+    <p><b>מומנט סביב <span class="m">D</span></b>, שבו נפגשים <span class="m">DE</span> ו־<span class="m">DB</span>. את <span class="m">F<sub>AB</sub></span> מפרקים לרכיבים ב־<span class="m">B</span>: רכיב אופקי <span class="m">−0.8 F<sub>AB</sub></span> (שמאלה), <span class="m">3 m</span> מתחת ל־<span class="m">D</span>; ורכיב אנכי <span class="m">−0.6 F<sub>AB</sub></span> (למטה), <span class="m">4 m</span> מימין ל־<span class="m">D</span>. שניהם מסובבים עם כיוון השעון.</p>
+    <div class="eq">ΣM<sub>D</sub> = 0: &nbsp; −0.8 F<sub>AB</sub> · 3 − 0.6 F<sub>AB</sub> · 4 − 3 · 4 − 6 · 8 = 0<br>
+     −4.8 F<sub>AB</sub> = 60 &nbsp;⟹&nbsp; F<sub>AB</sub> = −12.5 kN <span class="h">(לחיצה)</span></div>
+    <p><b>סכום כוחות אנכי:</b></p>
+    <div class="eq">ΣF<sub>y</sub> = 0: &nbsp; 0.6 F<sub>DB</sub> − 0.6 · (−12.5) − 3 − 6 = 0 &nbsp;⟹&nbsp; F<sub>DB</sub> = 2.5 kN <span class="h">(מתיחה)</span></div>
+    <p><b>בדיקה</b> ב־<span class="m">ΣF<sub>x</sub></span>: <span class="m">−8 − 0.8 · 2.5 − 0.8 · (−12.5) = −8 − 2 + 10 = 0</span> <span class="ok">✓</span></p>
+    <p>זה ההפך מהגשר: במסבך שיוצא מקיר, המיתר <b>העליון</b> נמתח, כי המשקל בקצה מנסה לכופף אותו כלפי מטה, והמיתר <b>התחתון</b> נדחס.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 2: מסבך סימטרי, חתך אחד לשישה מוטות</h3>
+   <p>המסבך הסימטרי מהאיור בטריק 2: ציר ב־<span class="m">A</span>, גלגלים ב־<span class="m">E</span>, פאנלים של <span class="m">2 m</span>, גובה <span class="m">2 m</span>, ו־<span class="m">6 kN</span> בכל אחד מהצמתים <span class="m">B</span>, <span class="m">C</span>, <span class="m">D</span>. האלכסונים הם <span class="m">BG</span> ו־<span class="m">DG</span>. מצאי את הכוחות ב־<span class="m">FG</span>, <span class="m">BG</span>, <span class="m">BC</span>, ובבני הזוג שלהם בצד השני.</p>
+   <details><summary>פתרון מלא</summary>
+    <p><b>סימטריה:</b> אין עומסים אופקיים, ולכן <span class="m">ΣF<sub>x</sub> = 0</span> נותן <span class="m">A<sub>x</sub> = 0</span>. המבנה והעומסים סימטריים, אז <span class="m">A<sub>y</sub> = E<sub>y</sub> = 18 / 2 = 9 kN</span>.</p>
+    <p><b>החתך:</b> בפאנל השני, דרך <span class="m">FG</span>, <span class="m">BG</span>, <span class="m">BC</span>. החלק השמאלי: <span class="m">A</span>, <span class="m">B</span>, <span class="m">F</span>, עם <span class="m">A<sub>y</sub> = 9</span> ו־<span class="m">6 kN</span> ב־<span class="m">B</span>. הכיוון של <span class="m">BG</span> מ־<span class="m">B</span>: <span class="m">(2 , 2) / √8 = (0.707 , 0.707)</span>.</p>
+    <p><b>מומנט סביב <span class="m">G</span> = (4 , 2)</b>, שבו נפגשים <span class="m">FG</span> ו־<span class="m">BG</span>. הנקודה מחוץ לחלק. <span class="m">A<sub>y</sub></span> במרחק <span class="m">4 m</span> משמאל, ה־<span class="m">6 kN</span> במרחק <span class="m">2 m</span>, ו־<span class="m">F<sub>BC</sub></span> ימינה, <span class="m">2 m</span> מתחת ל־<span class="m">G</span>:</p>
+    <div class="eq">ΣM<sub>G</sub> = 0: &nbsp; −9 · 4 + 6 · 2 + 2 F<sub>BC</sub> = 0 &nbsp;⟹&nbsp; F<sub>BC</sub> = 12 kN <span class="h">(מתיחה)</span></div>
+    <p><b>מומנט סביב <span class="m">B</span></b>, שממנו יוצאים <span class="m">BG</span> ו־<span class="m">BC</span>. ה־<span class="m">6 kN</span> פועל ב־<span class="m">B</span> עצמו. <span class="m">F<sub>FG</sub></span> ימינה, <span class="m">2 m</span> מעל <span class="m">B</span>: עם כיוון השעון.</p>
+    <div class="eq">ΣM<sub>B</sub> = 0: &nbsp; −9 · 2 − 2 F<sub>FG</sub> = 0 &nbsp;⟹&nbsp; F<sub>FG</sub> = −9 kN <span class="h">(לחיצה)</span></div>
+    <div class="eq">ΣF<sub>y</sub> = 0: &nbsp; 9 − 6 + 0.707 F<sub>BG</sub> = 0 &nbsp;⟹&nbsp; F<sub>BG</sub> = −3√2 ≈ −4.24 kN <span class="h">(לחיצה)</span></div>
+    <p><b>בדיקה:</b> <span class="m">ΣF<sub>x</sub> = −9 + 12 + 0.707 · (−4.24) = −9 + 12 − 3 = 0</span> <span class="ok">✓</span></p>
+    <p><b>בני הזוג:</b> לפי הסימטריה, <span class="m">F<sub>GH</sub> = −9</span>, <span class="m">F<sub>DG</sub> = −4.24</span>, <span class="m">F<sub>CD</sub> = 12</span>. שישה מוטות מחתך אחד.</p>
+    <p>שימי לב: כאן האלכסונים <b>בלחיצה</b>, ובדוגמה המלאה הם היו במתיחה. ההבדל בכיוון שלהם: שם הם ירדו לכיוון האמצע, וכאן הם עולים לכיוון האמצע.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 3: מכשיר על רכב שעובר על פסי האטה</h3>
+   <p>מכשיר במסה <span class="m">0.5 kg</span> מוחזק בתושבת מתחת לרכב. כדי למצוא את הקשיחות של התושבת דחפו אותה בשלושה כוחות, ומדדו את התזוזה: <span class="m">10 N</span> הזיזו <span class="m">2 mm</span>, <span class="m">20 N</span> הזיזו <span class="m">4 mm</span>, <span class="m">30 N</span> הזיזו <span class="m">6 mm</span>. הרכב עובר על כביש עם פסים כל <span class="m">0.5 m</span>. (א) מה התדר העצמי של המכשיר? (ב) באיזו מהירות של הרכב יש סכנת תהודה? (ג) פי כמה צריך להקשיח את התושבת, כדי שהתדר העצמי יוכפל?</p>
+   <details><summary>פתרון מלא</summary>
+    <p><b>(א)</b> השיפוע: <span class="m">k = 10 N / 0.002 m = 5000 N/m</span>. חשוב להמיר מילימטרים למטרים לפני שמציבים.</p>
+    <div class="eq">f = (1 / 2π) · √(5000 / 0.5) = (1 / 2π) · √10000 = 100 / 2π ≈ 15.9 Hz</div>
+    <p><b>(ב)</b> במהירות <span class="m">v</span>, הרכב עובר <span class="m">v</span> מטרים בשנייה, ופוגש פס כל <span class="m">0.5 m</span>. לכן מספר המכות בשנייה, תדר העומס, הוא <span class="m">v / 0.5</span>. תהודה כשהוא שווה לתדר העצמי:</p>
+    <div class="eq">v / 0.5 = 15.9 &nbsp;⟹&nbsp; v ≈ 7.96 m/s ≈ 28.6 km/h</div>
+    <p>בנסיעה של כ־<span class="m">29</span> קמ"ש על הכביש הזה, המכשיר ירעד יותר ויותר. ב־<span class="m">50</span> קמ"ש, למשל, תדר העומס הוא <span class="m">13.9 / 0.5 ≈ 27.8 Hz</span>, כמעט פי שניים מהתדר העצמי, ושם זה בטוח יותר.</p>
+    <p><b>(ג)</b> התדר תלוי ב־<span class="m">√k</span>. כדי להכפיל אותו צריך <span class="m">√(k'/k) = 2</span>, כלומר <span class="m">k' = 4k = 20000 N/m</span>: <b>פי ארבעה</b>. דרך אחרת: להקטין את המסה פי ארבעה.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 4: נדנדה בגן</h3>
+   <p>נדנדה תלויה על שרשראות באורך <span class="m">2.45 m</span>, ו־<span class="m">g = 9.81 m/s²</span>. (א) מה התדר העצמי שלה, וכל כמה שניות צריך לדחוף כדי להגדיל את התנודה? (ב) מה ישתנה אם ישב עליה ילד כבד פי שניים? (ג) ואם יקצרו את השרשראות לרבע מהאורך?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq">f = (1 / 2π) · √(9.81 / 2.45) = (1 / 2π) · √4.0 ≈ 2 / 6.28 ≈ 0.318 Hz</div>
+    <p><b>(א)</b> זמן המחזור <span class="m">T = 1 / f ≈ 3.14 s</span>. דוחפים פעם אחת כל <span class="m">3.14</span> שניות, בדיוק כשהנדנדה חוזרת. זו תהודה, בכוונה.</p>
+    <p><b>(ב)</b> כלום. המסה לא מופיעה בנוסחה של המטוטלת.</p>
+    <p><b>(ג)</b> <span class="m">l</span> נמצא במכנה שבתוך השורש. אורך קטן פי ארבעה נותן תדר גדול פי <span class="m">√4 = 2</span>: בערך <span class="m">0.64 Hz</span>, ודחיפה כל <span class="m">1.57</span> שניות.</p>
+   </details>
+  </div>
+ </section>
+
+ <!-- ===================== sheet ===================== -->
+ <section id="sheet">
+  <h2>מה כתוב בדף הנוסחאות, ומה זה אומר</h2>
+  <p>בפרק "מסבכים" בדף הנוסחאות יש שלוש שורות על שיטת החתכים. בפרק נפרד יש ציור של קפיץ ומסה ושל מטוטלת, עם שתי הנוסחאות של התדר:</p>
+  <table>
+   <tr><th>בדף</th><th>מה זה אומר</th><th>איפה בשיעור</th></tr>
+   <tr><td>מוצאים תגובות בסמכים</td><td>שיווי משקל של כל המסבך. אפשר לדלג אם בוחרים צד שאין בו סמכים</td><td><a href="#recipe">המתכון</a>, <a href="#examples">דוגמה 1</a></td></tr>
+   <tr><td>חותכים את המסבך דרך המוטות הרצויים (עדיף לחתוך דרך לא יותר מ־3 מוטות)</td><td>שלוש משוואות לחלק, ולכן עד שלושה נעלמים. יוצא מהכלל: כשכל החתוכים חוץ מאחד נפגשים בנקודה</td><td><a href="#recipe">המתכון</a>, <a href="#tricks">טריק 1</a></td></tr>
+   <tr><td>בוחרים צד ימין או שמאל של המסבך, וכותבים עליו משוואות שיווי משקל: כוחות בכיוונים <span class="m">X , Y</span> ומומנט</td><td>בוחרים את הצד עם פחות כוחות. נקודת מומנט במקום שבו נפגשים שני קווים של מוטות חתוכים</td><td><a href="#ex1">דוגמה מלאה</a></td></tr>
+   <tr><td>תהודה: ציור של קפיץ ומסה, <span class="m">f = (1/2π)√(k/m)</span>; ציור של מטוטלת, <span class="m">f = (1/2π)√(g/l)</span>; <span class="m">[1/sec] = [Hz]</span></td><td>התדר העצמי של שני המבנים הפשוטים. תהודה כשתדר העומס שווה לו</td><td><a href="#res">תהודה</a>, <a href="#examples">דוגמאות 3 ו־4</a></td></tr>
+  </table>
+  <p style="margin-top:12px">מה <b>לא</b> כתוב בדף: ש־<span class="m">T = 1/f</span>, שמניחים מתיחה ושמינוס פירושו לחיצה, ומה זו תהודה במילים. את אלה צריך לדעת בעל פה.</p>
+ </section>
+
+ <!-- ===================== mistakes ===================== -->
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לדלג על התגובות, ואז להיתקע.</b> אם בחלק שבחרת יש סמך, התגובה שלו היא נעלם נוסף. קודם מוצאים אותה מכל המבנה. זו טעות שקל מאוד ליפול בה.</li>
+   <li><b>להכניס למשוואות כוחות של מוטות שבתוך החלק.</b> הם פנימיים ומתבטלים. נכנסים רק המוטות החתוכים, העומסים והתגובות שעל החלק.</li>
+   <li><b>חץ של מוט חתוך שפונה אל החלק, ולקרוא לזה מתיחה.</b> מתיחה היא חץ שיוצא מהחלק, לעבר המוט. אם תמיד מניחים מתיחה, הסימן של התוצאה אומר הכול.</li>
+   <li><b>נקודת מומנט לא מוצלחת.</b> מומנט סביב נקודה אקראית נותן משוואה עם שלושה נעלמים. מחפשים את המקום שבו נפגשים שני קווים של מוטות חתוכים, גם אם הוא מחוץ לחלק.</li>
+   <li><b>לכתוב משוואות על שני הצדדים כדי "להשיג עוד משוואות".</b> הצד השני לא נותן מידע חדש: הוא נותן את אותה תשובה. שימושי רק לבדיקה.</li>
+   <li><b>יחידות בנוסחת התדר.</b> <span class="m">k</span> ב־<span class="m">N/m</span> ולא ב־<span class="m">N/mm</span>, ומסה בקילוגרם ולא בגרם. אחרת התדר יוצא רחוק בפי כמה עשרות.</li>
+   <li><b>לבלבל בין תדר לזמן מחזור.</b> <span class="m">0.2 Hz</span> הם לא <span class="m">0.2</span> שניות, אלא תנודה כל <span class="m">5</span> שניות.</li>
+   <li><b>להחליט שהמבנה סימטרי בלי לבדוק.</b> צריך גם מבנה סימטרי, גם עומסים סימטריים, וגם <span class="m">A<sub>x</sub> = 0</span> בציר.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== exam ===================== -->
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>המבחן הסופי אמריקאי: 12 שאלות, לכל אחת חמש תשובות. בחרי תשובה וקבלי משוב והסבר מיד.</p>
+  <div id="quiz">
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 1</div>
+    <p class="qt">במסבך של גשר עם 40 מוטות מבקשים את הכוח בשני מוטות שנמצאים באמצע הגשר. מה הדרך המהירה ביותר?</p>
+    <label><input type="radio" name="q1">שיטת הצמתים, מהצומת הראשון ועד שמגיעים למוטות</label>
+    <label><input type="radio" name="q1">שיווי משקל של כל הגשר, בלי לחתוך</label>
+    <label><input type="radio" name="q1">לפתור מערכת של 40 משוואות</label>
+    <label><input type="radio" name="q1">שיטת החתכים: חתך דרך המוטות המבוקשים, ושיווי משקל של אחד הצדדים</label>
+    <label><input type="radio" name="q1">אי אפשר לדעת בלי לפתור את כל המוטות</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">אם מבקשים רק שני מוטות, כנראה שלא צריך לעבור על כולם. חתך אחד דרך המוטות המבוקשים, ושלוש משוואות על הצד שבו פחות כוחות.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 2</div>
+    <p class="qt">למה בשיטת החתכים עדיף לחתוך דרך שלושה מוטות לכל היותר?</p>
+    <label><input type="radio" name="q2">כי מסבך מתפרק אם חותכים יותר משלושה מוטות</label>
+    <label><input type="radio" name="q2">כי לחלק שנחתך יש במישור רק שלוש משוואות שיווי משקל</label>
+    <label><input type="radio" name="q2">כי בכל צומת נפגשים שלושה מוטות</label>
+    <label><input type="radio" name="q2">כי למסבך יש רק שלוש תגובות</label>
+    <label><input type="radio" name="q2">כי כל מוט חתוך מוסיף שלושה נעלמים</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">כל מוט חתוך הוא מוט שני כוחות, כלומר נעלם אחד. לחלק יש <span class="m">ΣF<sub>x</sub></span>, <span class="m">ΣF<sub>y</sub></span> ו־<span class="m">ΣM</span>: שלוש משוואות. יותר משלושה נעלמים אפשר לפתור רק במקרים מיוחדים.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 3</div>
+    <p class="qt">חתך בגשר עם מיתרים אופקיים חוצה את המיתר העליון, אלכסון, ואת המיתר התחתון. האלכסון והמיתר העליון יוצאים מאותו צומת עליון. איך מוצאים ישר את הכוח במיתר התחתון?</p>
+    <label><input type="radio" name="q3">מומנט סביב הצומת העליון שממנו יוצאים האלכסון והמיתר העליון</label>
+    <label><input type="radio" name="q3"><span class="m">ΣF<sub>y</sub> = 0</span> על החלק</label>
+    <label><input type="radio" name="q3">מומנט סביב הסמך של החלק</label>
+    <label><input type="radio" name="q3">מומנט סביב אמצע המיתר התחתון</label>
+    <label><input type="radio" name="q3">שיטת הצמתים בצומת הקרוב לחתך</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">שני המוטות האחרים עוברים דרך הצומת העליון, ולכן הם נעלמים במשוואת המומנטים סביבו. נשאר רק המיתר התחתון. <span class="m">ΣF<sub>y</sub></span> נותן את האלכסון, לא את המיתר.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 4</div>
+    <p class="qt">גשר בגובה <span class="m">3 m</span>. על החלק השמאלי של חתך פועלים: תגובה של <span class="m">20 kN</span> כלפי מעלה, <span class="m">6 m</span> משמאל לצומת העליון <span class="m">J</span>, ועומס של <span class="m">10 kN</span> כלפי מטה, <span class="m">3 m</span> משמאל ל־<span class="m">J</span>. מה הכוח במיתר התחתון החתוך?</p>
+    <label><input type="radio" name="q4"><span class="m">30 kN</span> בלחיצה</label>
+    <label><input type="radio" name="q4"><span class="m">10 kN</span> במתיחה</label>
+    <label><input type="radio" name="q4"><span class="m">30 kN</span> במתיחה</label>
+    <label><input type="radio" name="q4"><span class="m">40 kN</span> במתיחה</label>
+    <label><input type="radio" name="q4"><span class="m">90 kN</span> במתיחה</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">מומנט סביב <span class="m">J</span>: <span class="m">−20 · 6 + 10 · 3 + 3F = 0</span>, ולכן <span class="m">F = 90 / 3 = 30 kN</span>. חיובי, כלומר מתיחה. (<span class="m">90</span> הוא המומנט, לא הכוח: שוכחים לחלק בגובה.)</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 5</div>
+    <p class="qt">הנחת שמוט חתוך במתיחה, וקיבלת <span class="m">F = −7 kN</span>. מה המסקנה?</p>
+    <label><input type="radio" name="q5">יש טעות בחישוב, כוח במוט לא יכול להיות שלילי</label>
+    <label><input type="radio" name="q5">המוט במתיחה של <span class="m">7 kN</span></label>
+    <label><input type="radio" name="q5">המוט הוא מוט אפס</label>
+    <label><input type="radio" name="q5">צריך לחזור על החישוב מהצד השני של החתך</label>
+    <label><input type="radio" name="q5">המוט בלחיצה של <span class="m">7 kN</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">מינוס פירושו שהכיוון הפוך מההנחה. הנחנו מתיחה, ולכן המוט בלחיצה.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 6 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">חתך חוצה ארבעה מוטות. מתי אפשר בכל זאת למצוא ממנו ישר את הכוח באחד מהם?</p>
+    <label><input type="radio" name="q6">אף פעם: ארבעה נעלמים ושלוש משוואות</label>
+    <label><input type="radio" name="q6">רק אם המסבך סימטרי</label>
+    <label><input type="radio" name="q6">אם שלושת האחרים נפגשים בנקודה אחת: מומנט סביבה נותן את הרביעי</label>
+    <label><input type="radio" name="q6">רק אם אחד מהם מוט אפס</label>
+    <label><input type="radio" name="q6">אם לוקחים את שני הצדדים של החתך</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">מומנט סביב נקודת המפגש מעלים את שלושת המוטות שעוברים בה, ונשאר נעלם אחד. זו בדיוק הדוגמה ה"מוזרה". אם יש גם מוט אפס, אפשר אחר כך למצוא את השאר.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 7 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">למה קרס גשר טקומה, למרות שהרוח הייתה יציבה ולא חזקה במיוחד?</p>
+    <label><input type="radio" name="q7">כי החישוב הסטטי של המוטות היה שגוי</label>
+    <label><input type="radio" name="q7">כי מערבולות יצרו עומס מחזורי בתדר העצמי של הגשר, והתנודות גדלו: תהודה</label>
+    <label><input type="radio" name="q7">כי משאית כבדה עברה עליו באותו רגע</label>
+    <label><input type="radio" name="q7">כי הרוח הייתה חזקה יותר מכוח המשיכה</label>
+    <label><input type="radio" name="q7">כי היו בו מוטות אפס מיותרים</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">רוח קבועה יצרה מאחורי הגשר מערבולות לסירוגין, כלומר כוח שעולה ויורד בקצב קבוע. הקצב והצורה התאימו לאופן הפיתול של הגשר, וכל מחזור הוסיף עוד אנרגיה. לא עשו שום אנליזה שהיא דינמית.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 8</div>
+    <p class="qt">מכשיר על קפיץ. מחליפים אותו במכשיר כבד פי ארבעה, על אותו קפיץ. מה קורה לתדר העצמי?</p>
+    <label><input type="radio" name="q8">קטן פי שניים</label>
+    <label><input type="radio" name="q8">קטן פי ארבעה</label>
+    <label><input type="radio" name="q8">לא משתנה</label>
+    <label><input type="radio" name="q8">גדל פי שניים</label>
+    <label><input type="radio" name="q8">גדל פי ארבעה</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">f = (1/2π)√(k/m)</span>. המסה במכנה, בתוך שורש: מסה פי ארבעה נותנת תדר קטן פי <span class="m">√4 = 2</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 9</div>
+    <p class="qt">מטוטלת באורך <span class="m">0.994 m</span>, ו־<span class="m">g = 9.81 m/s²</span>. מה התדר העצמי שלה?</p>
+    <label><input type="radio" name="q9"><span class="m">3.14 Hz</span></label>
+    <label><input type="radio" name="q9"><span class="m">2 Hz</span></label>
+    <label><input type="radio" name="q9"><span class="m">1 Hz</span></label>
+    <label><input type="radio" name="q9"><span class="m">0.5 Hz</span></label>
+    <label><input type="radio" name="q9"><span class="m">0.16 Hz</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">√(9.81 / 0.994) = √9.87 ≈ 3.14</span>, ואחרי חלוקה ב־<span class="m">2π ≈ 6.28</span> יוצא <span class="m">0.5 Hz</span>. תנודה כל שתי שניות. (<span class="m">3.14</span> זה לפני החלוקה ב־<span class="m">2π</span>.)</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 10</div>
+    <p class="qt">לתושבת של מכשיר ברכב יש תדר עצמי של <span class="m">8 Hz</span>. הרכב נוסע על כביש עם פסים כל <span class="m">0.5 m</span>. באיזו מהירות יש סכנת תהודה?</p>
+    <label><input type="radio" name="q10"><span class="m">4</span> קמ"ש</label>
+    <label><input type="radio" name="q10"><span class="m">16</span> קמ"ש</label>
+    <label><input type="radio" name="q10"><span class="m">57.6</span> קמ"ש</label>
+    <label><input type="radio" name="q10"><span class="m">1.1</span> קמ"ש</label>
+    <label><input type="radio" name="q10"><span class="m">14.4</span> קמ"ש</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">תדר העומס הוא <span class="m">v / 0.5</span>. תהודה כש־<span class="m">v / 0.5 = 8</span>, כלומר <span class="m">v = 4 m/s</span>. כפול <span class="m">3.6</span>: <span class="m">14.4</span> קמ"ש. (<span class="m">4</span> קמ"ש זו שכחה להמיר יחידות, ו־<span class="m">57.6</span> זה כפל במקום חילוק.)</div>
+   </div>
+
+  </div>
+  <p class="score" id="score" aria-live="polite"></p>
+  <div class="box good" style="margin-top:16px"><p style="margin:0"><b>רוצה עוד תרגול?</b> שאלות 4 עד 6 בתרגיל הבית החמישי עוסקות במסבכים: מוטות אפס, כוח במוט באמצע מסבך, ומסבך עם שני כוחות כפרמטרים. אחרי השיעור הזה ושיעור 5 יש לך את כל הכלים לפתור אותן לבד, ולכן אף אחת מהן לא נכנסה לכאן. גם במבחנים הקודמים יש כמעט תמיד שאלת מסבך, ולפעמים היא מבקשת רק מוט או שניים: מקום מצוין לחתך.</p></div>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson05.html">→ שיעור 5: מסבכים, שיטת הצמתים</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson07.html">שיעור 7: מהלכי כוחות ומומנטים בקורה ←</a></p>
+ </footer>
+</div>
+<script>
+// ---------- section lab: six-panel Pratt bridge ----------
+(function(){
+  const svg=document.getElementById('slab'); if(!svg) return;
+  const W=3, H=4, NP=6, S=26, X0=61, Y0=215, X=m=>X0+m*S, Y=m=>Y0-m*S;
+  const bot='ABCDEFG', top='HIJKLMN';
+  const nodes={};
+  for(let i=0;i<=NP;i++){ nodes[bot[i]]=[i*W,0]; nodes[top[i]]=[i*W,H]; }
+  const mem=[];
+  for(let i=0;i<NP;i++){ mem.push(bot[i]+bot[i+1]); mem.push(top[i]+top[i+1]); }
+  for(let i=0;i<=NP;i++) mem.push(bot[i]+top[i]);
+  const diag=i=> i<3 ? top[i]+bot[i+1] : top[i+1]+bot[i];
+  for(let i=0;i<NP;i++) mem.push(diag(i));
+  const ids=['sc','sj','sP','ss'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const f=v=>{const r=Math.round(v*100)/100;return (r<0?'−':'')+Math.abs(r)};
+  const kind=v=>Math.abs(v)<0.005?'אפס':(v>0?'מתיחה':'לחיצה');
+  const colr=v=>Math.abs(v)<0.005?'var(--soft)':(v>0?'var(--blu)':'var(--mag)');
+  const idx=n=>bot.includes(n)?bot.indexOf(n):top.indexOf(n);
+  let defs='<defs>';
+  for(const [n,c] of [['i','var(--ink)'],['g','var(--grn)'],['b','var(--blu)'],['m','var(--mag)'],['s','var(--soft)']])
+    defs+=`<marker id="sl${n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+  defs+='</defs>';
+  const arr=(x1,y1,x2,y2,m,c,w,op)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" marker-end="url(#sl${m})"${op?` opacity="${op}"`:''}/>`;
+  const txt=(x,y,s,c,an,sz)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="fill:${c};font-weight:700;font-size:${sz||14}px">${s}</text>`;
+  const line=(p,q,c,w,op,dash)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${op?` opacity="${op}"`:''}${dash?` stroke-dasharray="${dash}"`:''}/>`;
+  const P=n=>[X(nodes[n][0]),Y(nodes[n][1])];
+  function inter(p1,u1,p2,u2){
+    const cr=u1[0]*u2[1]-u1[1]*u2[0]; if(Math.abs(cr)<1e-9) return null;
+    const d=[p2[0]-p1[0],p2[1]-p1[1]], t=(d[0]*u2[1]-d[1]*u2[0])/cr;
+    return [p1[0]+t*u1[0],p1[1]+t*u1[1]];
+  }
+  function draw(){
+    const c=+el.sc.value, j=+el.sj.value, Pk=+el.sP.value, side=+el.ss.value;
+    const i=c-1, xj=j*W, L=NP*W;
+    document.querySelector('output[for=sc]').textContent=`פאנל ${c}`;
+    document.querySelector('output[for=sj]').textContent=bot[j];
+    document.querySelector('output[for=sP]').textContent=Pk;
+    document.querySelector('output[for=ss]').textContent=side?'ימין':'שמאל';
+    const Ay=Pk*(L-xj)/L, Gy=Pk*xj/L;
+    const inPart=n=> side ? idx(n)>=i+1 : idx(n)<=i;
+    const cut=[top[i]+top[i+1], diag(i), bot[i]+bot[i+1]];
+    // external forces on the part
+    const ext=[];
+    if(!side) ext.push([[0,0],[0,Ay]]); else ext.push([[L,0],[0,Gy]]);
+    if(inPart(bot[j])) ext.push([[xj,0],[0,-Pk]]);
+    let Fx=0,Fy=0,Mz=0; for(const [p,F] of ext){Fx+=F[0];Fy+=F[1];Mz+=p[0]*F[1]-p[1]*F[0];}
+    // unknowns: tension positive, direction from the part's end toward the other end
+    const cols=cut.map(m=>{const a=inPart(m[0])?m[0]:m[1], b=a===m[0]?m[1]:m[0];
+      const p=nodes[a], q=nodes[b], d=[q[0]-p[0],q[1]-p[1]], l=Math.hypot(...d), u=[d[0]/l,d[1]/l];
+      return {m,a,b,p,u,row:[u[0],u[1],p[0]*u[1]-p[1]*u[0]]};});
+    const A=[0,1,2].map(r=>cols.map(cc=>cc.row[r])), rhs=[-Fx,-Fy,-Mz];
+    const det3=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+    const D=det3(A), sol=[0,1,2].map(k=>det3(A.map((r,ri)=>r.map((v,ci)=>ci===k?rhs[ri]:v)))/D);
+    // how each one is found
+    const how=cols.map((cc,k)=>{const o=cols.filter((_,q)=>q!==k), pt=inter(o[0].p,o[0].u,o[1].p,o[1].u);
+      if(!pt) return {t:'ΣF<sub>y</sub> = 0 (שני האחרים אופקיים)',pt:null};
+      const n=Object.keys(nodes).find(n=>Math.hypot(nodes[n][0]-pt[0],nodes[n][1]-pt[1])<1e-6);
+      return {t:`מומנט סביב צומת ${n}`+(inPart(n)?'':' (מחוץ לחלק)'),pt:nodes[n]};});
+    let s=defs;
+    // shade of the part
+    const xs=side?[X((i+1)*W)-16, X(L)+16]:[X(0)-16, X(i*W)+16];
+    s+=`<rect x="${xs[0]}" y="${Y(H)-16}" width="${xs[1]-xs[0]}" height="${H*S+32}" rx="10" fill="var(--tint)" opacity=".55"/>`;
+    // members
+    for(const m of mem){ if(cut.includes(m)) continue;
+      const both=inPart(m[0])&&inPart(m[1]);
+      s+=line(P(m[0]),P(m[1]),'var(--line)',7,both?null:'.28'); }
+    // cut members: faded full line + stub on the part + force arrow
+    cols.forEach((cc,k)=>{
+      const pa=P(cc.a), pb=P(cc.b), mid=[(pa[0]+pb[0])/2,(pa[1]+pb[1])/2];
+      s+=line(pa,pb,'var(--line)',7,'.28');
+      s+=line(pa,mid,colr(sol[k]),7);
+      const ux=(pb[0]-pa[0]), uy=(pb[1]-pa[1]), l=Math.hypot(ux,uy), e=[ux/l,uy/l], v=sol[k];
+      if(Math.abs(v)>0.005){
+        const a0=[mid[0]+e[0]*4,mid[1]+e[1]*4], a1=[mid[0]+e[0]*34,mid[1]+e[1]*34];
+        const cm=v>0?'b':'m';
+        s+= v>0 ? arr(a0[0],a0[1],a1[0],a1[1],cm,colr(v),3.2) : arr(a1[0],a1[1],a0[0],a0[1],cm,colr(v),3.2);
+      }
+      const isTop=cc.m===top[i]+top[i+1], isBot=cc.m===bot[i]+bot[i+1];
+      const ly=isTop?Y(H)-26:(isBot?Y0+40:mid[1]+5), lx=isTop||isBot?mid[0]+6:mid[0]+(side?-30:30);
+      s+=txt(lx,ly,f(Math.abs(v)),colr(v),isTop||isBot?'start':(side?'end':'start'),13);
+    });
+    // cut line
+    const xc=X(i*W+W/2);
+    s+=line([xc,Y(H)-30],[xc,Y0+30],'var(--ink)',2.2,null,'9 6');
+    // moment points
+    for(const h of how) if(h.pt){ const q=[X(h.pt[0]),Y(h.pt[1])];
+      s+=`<circle cx="${q[0]}" cy="${q[1]}" r="13" fill="none" stroke="var(--mag)" stroke-width="2.4"/>`; }
+    // joints and labels
+    for(const n in nodes){ const q=P(n), op=inPart(n)?'1':'.35';
+      s+=`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" opacity="${op}"/>`;
+      s+=`<text x="${n==='A'?q[0]-12:(n==='G'?q[0]+12:q[0])}" y="${top.includes(n)?q[1]-12:(n==='A'||n==='G'?q[1]-8:q[1]+24)}" text-anchor="${n==='A'?'end':(n==='G'?'start':'middle')}" opacity="${op}" style="fill:var(--ink);font-weight:700;font-size:13px">${n}</text>`; }
+    // supports
+    const a=P('A'), g=P('G');
+    s+=`<polygon points="${a[0]-12},${a[1]+40} ${a[0]+12},${a[1]+40} ${a[0]},${a[1]+22}" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.8"/>`;
+    s+=`<polygon points="${g[0]-12},${g[1]+38} ${g[0]+12},${g[1]+38} ${g[0]},${g[1]+22}" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.8"/>`;
+    // reactions
+    const rl=v=>12+38*v/60;
+    s+=arr(a[0]-26,Y0+26+rl(Ay),a[0]-26,Y0+26,'g','var(--grn)',3,side?'.3':null)+txt(a[0]-26,Y0+46+rl(Ay),f(Ay),'var(--grn)','middle',13).replace('<text','<text'+(side?' opacity=".3"':''));
+    s+=arr(g[0]+26,Y0+26+rl(Gy),g[0]+26,Y0+26,'g','var(--grn)',3,side?null:'.3')+txt(g[0]+26,Y0+46+rl(Gy),f(Gy),'var(--grn)','middle',13).replace('<text','<text'+(side?'':' opacity=".3"'));
+    // load
+    const pj=P(bot[j]), ll=14+40*Pk/60;
+    s+=arr(pj[0],pj[1]+30,pj[0],pj[1]+30+ll,'i','var(--ink)',3.4)+txt(pj[0]+8,pj[1]+26+ll,Pk+' kN','var(--ink)','start',13);
+    svg.innerHTML=s;
+    const R=(t,v)=>`<div><small>${t}</small><b class="m">${v}</b></div>`;
+    const nm=m=>`F<sub>${m}</sub>`;
+    let note;
+    const loadIn=inPart(bot[j]);
+    note= loadIn ? 'העומס בתוך החלק שבחרת, ולכן הוא נכנס למשוואות' : 'העומס בצד השני של החתך: על החלק פועלת רק התגובה';
+    let h='';
+    cols.forEach((cc,k)=>{ h+=R(nm(cc.m)+' · '+how[k].t, `${f(Math.abs(sol[k]))} kN ${kind(sol[k])}`); });
+    h+=R('תגובות: A<sub>y</sub> , G<sub>y</sub>', `${f(Ay)} , ${f(Gy)} kN`);
+    h+=R('מה רואים',`<span style="font-size:16px">${note}</span>`);
+    document.getElementById('sread').innerHTML=h;
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- resonance lab: spring and mass ----------
+(function(){
+  const svg=document.getElementById('rlab'); if(!svg) return;
+  const ids=['rm','rk','rf'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const z=0.05, FMAX=30, AMAX=11, x0=60, x1=530, y0=270, y1=40;
+  const X=f=>x0+(x1-x0)*f/FMAX, Y=a=>y0-(y0-y1)*Math.min(a,AMAX)/AMAX;
+  const amp=r=>1/Math.sqrt((1-r*r)**2+(2*z*r)**2);
+  const n1=v=>(Math.round(v*100)/100).toString();
+  function draw(){
+    const m=+el.rm.value, k=+el.rk.value, ff=+el.rf.value;
+    document.querySelector('output[for=rm]').textContent=n1(m);
+    document.querySelector('output[for=rk]').textContent=k;
+    document.querySelector('output[for=rf]').textContent=n1(ff);
+    const fn=Math.sqrt(k/m)/(2*Math.PI), r=ff/fn, A=amp(r);
+    let s='';
+    // axes
+    s+=`<line x1="${x0}" y1="${y0}" x2="${x1+10}" y2="${y0}" stroke="var(--soft)" stroke-width="1.4"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1-10}" stroke="var(--soft)" stroke-width="1.4"/>`;
+    for(let f=0;f<=FMAX;f+=5) s+=`<line x1="${X(f)}" y1="${y0}" x2="${X(f)}" y2="${y0+5}" stroke="var(--soft)"/><text x="${X(f)}" y="${y0+20}" text-anchor="middle" style="fill:var(--soft);font-size:12px">${f}</text>`;
+    for(const a of [1,5,10]) s+=`<line x1="${x0-5}" y1="${Y(a)}" x2="${x0}" y2="${Y(a)}" stroke="var(--soft)"/><text x="${x0-9}" y="${Y(a)+4}" text-anchor="end" style="fill:var(--soft);font-size:12px">${a}</text>`;
+    s+=`<text x="${x1+10}" y="${y0+38}" text-anchor="end" style="fill:var(--soft);font-size:13px">תדר העומס (Hz)</text>`;
+    s+=`<text x="${x0+6}" y="${y1-14}" text-anchor="start" style="fill:var(--soft);font-size:13px">פי כמה התנודה גדלה</text>`;
+    s+=`<line x1="${x0}" y1="${Y(1)}" x2="${x1}" y2="${Y(1)}" stroke="var(--soft)" stroke-dasharray="4 5"/>`;
+    // curve
+    let pts=[]; for(let f=0;f<=FMAX;f+=0.05) pts.push(`${X(f).toFixed(1)},${Y(amp(f/fn)).toFixed(1)}`);
+    s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--blu)" stroke-width="2.6"/>`;
+    // natural frequency
+    if(fn<=FMAX){ s+=`<line x1="${X(fn)}" y1="${y0}" x2="${X(fn)}" y2="${y1}" stroke="var(--grn)" stroke-width="2" stroke-dasharray="7 5"/>`;
+      s+=`<text x="${X(fn)+(fn>22?-6:6)}" y="${y1+12}" text-anchor="${fn>22?'end':'start'}" style="fill:var(--grn);font-weight:700;font-size:13px">${n1(fn)} Hz</text>`; }
+    else s+=`<text x="${x1}" y="${y1+12}" text-anchor="end" style="fill:var(--grn);font-weight:700;font-size:13px">התדר העצמי מחוץ לגרף →</text>`;
+    // current forcing
+    s+=`<line x1="${X(ff)}" y1="${y0}" x2="${X(ff)}" y2="${Y(A)}" stroke="var(--mag)" stroke-width="1.6"/><circle cx="${X(ff)}" cy="${Y(A)}" r="7" fill="var(--mag)"/>`;
+    svg.innerHTML=s;
+    let verdict;
+    if(r>0.85&&r<1.18) verdict='<span style="color:var(--mag)">סכנת תהודה! התנודות גדלות מאוד</span>';
+    else if(r<=0.85) verdict='מתחת לתדר העצמי: התנודה קרובה לזו של כוח קבוע';
+    else verdict='מעל התדר העצמי: התנודה קטנה, המסה "לא מספיקה" לעקוב';
+    const R=(t,v)=>`<div><small>${t}</small><b class="m">${v}</b></div>`;
+    document.getElementById('rread').innerHTML=
+      R('תדר עצמי <span class="m">(1/2π)√(k/m)</span>',`${n1(fn)} Hz`)+
+      R('זמן מחזור עצמי <span class="m">1/f</span>',`${n1(1/fn)} s`)+
+      R('יחס התדרים: תדר העומס חלקי התדר העצמי',n1(r))+
+      R('הגברה',`× ${n1(A)}`)+
+      R('מה רואים',`<span style="font-size:16px">${verdict}</span>`);
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות.`;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

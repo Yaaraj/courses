@@ -1,0 +1,481 @@
+index,Timestamp,Gender,Age,ImportanceGrades,Stress,StudyHours,Methods,StudyWith,TimeOfDay,Sleep,Distractions,SelfRatingGrade
+0,04/10/2026 08:51,Male,22 to 25,4,Medium,10 to 20,Summaries;Practice exams,With a friend,Afternoon,Not always,Phone,5
+1,04/10/2026 10:06,Female,22 to 25,4,Medium,More than 20,Recordings,Alone,Morning,Not always,Phone;Work,4
+2,04/10/2026 11:29,Male,18 to 21,4,Low,10 to 20,Practice exams;Recordings;Study group,With a group,Morning,Yes,Phone,4
+3,04/10/2026 13:11,Female,18 to 21,3,High,5 to 10,Practice exams,Alone,Afternoon,Yes,Work;Noise,5
+4,04/10/2026 13:15,Female,18 to 21,4,High,More than 20,Summaries,Alone,Night,No,Phone;Noise;Tiredness,5
+5,04/10/2026 14:49,Female,26 to 30,4,Very high,10 to 20,Summaries,Alone,Night,No,Phone;Work;Tiredness,4
+6,04/10/2026 15:04,Female,26 to 30,4,Very high,Less than 5,Summaries,Alone,Night,No,Work;Noise;Tiredness;Family,3
+7,04/10/2026 15:53,Female,22 to 25,4,Very high,10 to 20,Recordings,Alone,Afternoon,No,Phone,3
+8,04/10/2026 17:40,Male,22 to 25,5,High,10 to 20,Practice exams,With a friend,Afternoon,No,Phone,3
+9,04/10/2026 18:03,Male,18 to 21,3,Low,10 to 20,Summaries;Practice exams,Alone,Afternoon,Not always,Phone,2
+10,04/10/2026 18:34,Male,22 to 25,3,Very high,Less than 5,Summaries;Practice exams;Recordings,Alone,Night,No,Phone;Tiredness;Family,2
+11,04/10/2026 19:37,Female,Over 30,5,Very high,10 to 20,Recordings,Alone,Afternoon,No,Phone,3
+12,04/10/2026 19:37,Female,Over 30,5,Medium,More than 20,Summaries,Alone,Night,No,Phone,3
+13,04/10/2026 19:41,Male,18 to 21,5,Medium,More than 20,Practice exams;Recordings,Alone,Night,No,Phone;Tiredness,3
+14,04/10/2026 20:17,Female,18 to 21,4,Very high,More than 20,Summaries,Alone,Night,No,Family,2
+15,04/10/2026 21:09,Female,Over 30,3,Very high,10 to 20,Recordings,In a course,Night,No,Work,4
+16,04/10/2026 21:16,Female,26 to 30,3,Medium,5 to 10,Summaries;Recordings,Alone,Morning,Yes,Work;Tiredness,2
+17,04/10/2026 21:21,Female,18 to 21,4,Medium,Less than 5,Summaries;Practice exams,Alone,Night,Yes,Noise;Tiredness,2
+18,04/10/2026 22:16,Male,18 to 21,4,Low,10 to 20,Practice exams,Alone,Morning,Yes,Phone;Tiredness;Family,4
+19,04/10/2026 22:20,Female,22 to 25,4,Medium,10 to 20,Summaries;Practice exams,With a friend,Night,Not always,Tiredness,2
+20,04/10/2026 23:36,Male,18 to 21,5,Medium,More than 20,Summaries;Practice exams;Recordings;Study group,With a friend,Afternoon,Yes,Phone;Noise;Tiredness;Family,3
+21,04/10/2026 23:42,Female,26 to 30,4,Medium,Less than 5,Practice exams;Recordings,Alone,Night,No,Phone;Noise;Tiredness,3
+22,05/10/2026 00:27,Female,22 to 25,5,Medium,10 to 20,Summaries;Study group,With a friend,Afternoon,Yes,Work,3
+23,05/10/2026 00:43,Female,18 to 21,4,High,Less than 5,Summaries;Recordings;Study group,Alone,Night,Not always,Tiredness;Family,3
+24,05/10/2026 01:41,Female,22 to 25,4,Medium,Less than 5,Summaries,Alone,Night,No,Tiredness,2
+25,05/10/2026 02:27,Female,18 to 21,3,Medium,Less than 5,I don't really study,I don't really study,Afternoon,Not always,Work,1
+26,05/10/2026 03:17,Male,22 to 25,3,Low,Less than 5,Summaries;Recordings,With a friend,Afternoon,Yes,Phone;Tiredness;Family,4
+27,05/10/2026 07:11,Female,26 to 30,5,Medium,5 to 10,Recordings;Flashcards,Alone,Morning,Yes,Tiredness,1
+28,05/10/2026 07:59,Female,22 to 25,3,Very high,More than 20,Summaries,Alone,Morning,Not always,Tiredness;Family,3
+29,05/10/2026 08:10,Female,26 to 30,2,Medium,More than 20,Practice exams,With a friend,Afternoon,Yes,Phone;Noise;Tiredness,3
+30,05/10/2026 08:37,Male,18 to 21,3,Low,Less than 5,I don't really study,I don't really study,Night,Yes,Phone,1
+31,05/10/2026 08:59,Female,22 to 25,4,Medium,10 to 20,Practice exams,Alone,Night,Yes,Phone;Work;Tiredness,5
+32,05/10/2026 09:14,Female,26 to 30,4,Low,10 to 20,Summaries;Recordings,Alone,Afternoon,Yes,Work;Family,3
+33,05/10/2026 09:29,Male,22 to 25,3,Low,Less than 5,I don't really study,I don't really study,Afternoon,Yes,Phone,1
+34,05/10/2026 11:02,Male,22 to 25,5,Medium,10 to 20,Practice exams;Study group,Alone,Night,Not always,Phone;Noise;Tiredness,3
+35,05/10/2026 11:04,Female,22 to 25,4,Medium,More than 20,Summaries;Practice exams,In a course,Afternoon,Yes,Phone,3
+36,05/10/2026 12:22,Male,18 to 21,2,Low,10 to 20,Summaries;Study group,With a group,Morning,Yes,Phone;Work;Tiredness,4
+37,05/10/2026 12:45,Female,22 to 25,5,Medium,5 to 10,Summaries;Practice exams;Recordings,Alone,Night,Yes,Phone,3
+38,05/10/2026 13:11,Male,26 to 30,5,Low,5 to 10,Summaries;Flashcards,With a friend,Afternoon,Yes,Work;Tiredness;Family,3
+39,05/10/2026 14:51,Female,26 to 30,3,Medium,More than 20,Practice exams,Alone,Morning,Not always,Tiredness,4
+40,05/10/2026 15:04,Female,26 to 30,5,Medium,Less than 5,I don't really study,I don't really study,Afternoon,Not always,Work;Tiredness;Family,2
+41,05/10/2026 15:05,Male,22 to 25,5,Very high,5 to 10,Summaries;Practice exams;Recordings,In a course,Night,No,Phone;Work;Tiredness,4
+42,05/10/2026 16:41,Male,26 to 30,3,Medium,10 to 20,Summaries,In a course,Night,Not always,Tiredness;Family,4
+43,05/10/2026 17:12,Male,Over 30,3,Low,More than 20,Practice exams;Recordings,Alone,Afternoon,Not always,Phone;Family,4
+44,05/10/2026 17:39,Female,26 to 30,3,Medium,5 to 10,Summaries;Recordings;Flashcards,Alone,Afternoon,Yes,Phone;Work,4
+45,05/10/2026 17:48,Female,18 to 21,4,Medium,10 to 20,Summaries;Recordings;Study group,Alone,Morning,Not always,Phone;Work;Tiredness;Family,4
+46,05/10/2026 20:20,Female,22 to 25,4,High,Less than 5,I don't really study,I don't really study,Afternoon,Not always,Tiredness,2
+47,05/10/2026 20:28,Male,18 to 21,5,Low,More than 20,Summaries;Recordings;Study group,With a friend,Afternoon,Yes,Phone,3
+48,05/10/2026 20:29,Female,18 to 21,4,High,5 to 10,Summaries,Alone,Morning,No,Phone;Work;Tiredness,3
+49,05/10/2026 20:49,Female,26 to 30,4,Medium,More than 20,Summaries;Practice exams;Flashcards,Alone,Night,Not always,Phone;Work,5
+50,05/10/2026 20:54,Female,26 to 30,4,High,5 to 10,Summaries;Study group,With a group,Night,Yes,Phone;Work;Tiredness;Family,3
+51,05/10/2026 21:45,Male,22 to 25,3,High,5 to 10,Summaries;Practice exams;Study group,With a group,Morning,Not always,Phone;Work;Noise,1
+52,05/10/2026 21:46,Male,22 to 25,3,Very high,5 to 10,Summaries;Practice exams,With a group,Night,No,Phone,3
+53,05/10/2026 22:38,Female,22 to 25,4,Very high,10 to 20,Summaries;Study group;Flashcards,Alone,Afternoon,Not always,Family,3
+54,05/10/2026 23:07,Female,22 to 25,5,Low,10 to 20,Summaries,In a course,Morning,Not always,Phone;Tiredness;Family,3
+55,05/10/2026 23:11,Male,22 to 25,4,Medium,5 to 10,Study group;Flashcards,With a group,Afternoon,Yes,Phone;Tiredness,4
+56,06/10/2026 02:41,Female,22 to 25,4,Low,Less than 5,Summaries,Alone,Night,Yes,Phone;Noise;Tiredness,1
+57,06/10/2026 02:42,Female,26 to 30,4,Low,5 to 10,Summaries;Practice exams,With a group,Morning,Yes,Phone;Tiredness,3
+58,06/10/2026 03:29,Male,18 to 21,4,Very high,Less than 5,Summaries,With a friend,Morning,No,Phone;Noise;Family,3
+59,06/10/2026 03:59,Male,22 to 25,4,High,5 to 10,Summaries;Practice exams,Alone,Night,Yes,Phone;Work;Tiredness,4
+60,06/10/2026 04:04,Male,22 to 25,4,Very high,10 to 20,Summaries;Practice exams,Alone,Night,No,Phone;Work;Tiredness,3
+61,06/10/2026 04:04,Female,22 to 25,4,Low,Less than 5,Summaries;Practice exams;Recordings,Alone,Afternoon,Yes,Phone;Tiredness,3
+62,06/10/2026 04:18,Male,22 to 25,3,Low,10 to 20,Summaries,With a friend,Afternoon,Not always,Phone;Work;Tiredness,3
+63,06/10/2026 04:20,Prefer not to say,26 to 30,5,High,5 to 10,Practice exams;Recordings,With a group,Morning,Yes,Work;Tiredness;Family,3
+64,06/10/2026 04:40,Male,22 to 25,2,Very high,5 to 10,Practice exams,Alone,Night,No,Phone;Work;Tiredness,5
+65,06/10/2026 05:06,Female,22 to 25,3,Medium,10 to 20,Summaries;Practice exams;Flashcards,With a friend,Afternoon,Not always,Phone;Tiredness,4
+66,06/10/2026 06:30,Female,18 to 21,4,Medium,Less than 5,Recordings,Alone,Afternoon,Not always,Phone,3
+67,06/10/2026 06:36,Male,22 to 25,3,High,More than 20,Summaries,With a group,Morning,Not always,Phone;Family,3
+68,06/10/2026 07:06,Male,22 to 25,4,High,Less than 5,Practice exams,Alone,Night,Not always,Work;Family,3
+69,06/10/2026 08:39,Male,18 to 21,5,Very high,10 to 20,Practice exams;Recordings,With a friend,Morning,No,Phone;Work;Tiredness,5
+70,06/10/2026 09:07,Female,26 to 30,3,Medium,Less than 5,Summaries;Flashcards,With a group,Morning,Not always,Phone;Noise;Tiredness;Family,3
+71,06/10/2026 10:12,Male,26 to 30,5,Low,5 to 10,Summaries;Practice exams;Recordings;Study group,With a group,Night,Not always,Work;Noise;Tiredness;Family,4
+72,06/10/2026 10:14,Female,22 to 25,4,High,10 to 20,Practice exams,With a friend,Night,Not always,Phone;Tiredness,3
+73,06/10/2026 10:26,Female,Over 30,4,Very high,5 to 10,Summaries;Recordings,With a friend,Night,No,Phone;Tiredness,5
+74,06/10/2026 12:08,Female,26 to 30,4,Very high,10 to 20,Summaries;Study group,With a friend,Night,Yes,Phone,5
+75,06/10/2026 13:30,Male,22 to 25,2,Low,5 to 10,Summaries,Alone,Morning,No,Phone;Tiredness,2
+76,06/10/2026 13:54,Male,22 to 25,3,Medium,10 to 20,Summaries;Recordings,Alone,Morning,No,Phone;Work;Noise;Tiredness,2
+77,06/10/2026 14:13,Male,18 to 21,3,Low,5 to 10,Recordings,Alone,Afternoon,Yes,Phone;Work;Noise,3
+78,06/10/2026 14:40,Male,22 to 25,2,High,10 to 20,Summaries,In a course,Morning,No,Work;Noise;Tiredness,3
+79,06/10/2026 14:49,Male,26 to 30,2,Low,5 to 10,Summaries;Practice exams,Alone,Morning,Not always,Phone;Work;Noise,4
+80,06/10/2026 14:51,Female,22 to 25,4,Medium,Less than 5,I don't really study,I don't really study,Afternoon,Not always,Phone;Tiredness,1
+81,06/10/2026 14:55,Male,22 to 25,2,High,10 to 20,Summaries,Alone,Morning,Not always,Work;Noise,4
+82,06/10/2026 15:48,Male,22 to 25,2,Low,Less than 5,Summaries,Alone,Afternoon,Yes,Tiredness,2
+83,06/10/2026 16:03,Female,22 to 25,3,Medium,10 to 20,Practice exams;Recordings,In a course,Night,Yes,Phone;Tiredness,4
+84,06/10/2026 16:27,Female,18 to 21,5,Low,5 to 10,Summaries;Practice exams;Recordings;Study group,In a course,Morning,Yes,Phone,3
+85,06/10/2026 17:57,Male,26 to 30,5,Very high,Less than 5,Study group,Alone,Morning,No,Phone;Tiredness;Family,4
+86,06/10/2026 18:48,Female,22 to 25,3,Very high,5 to 10,Summaries,With a friend,Afternoon,No,Tiredness,3
+87,06/10/2026 19:12,Female,22 to 25,4,Very high,Less than 5,I don't really study,I don't really study,Afternoon,Not always,Work;Noise,2
+88,06/10/2026 19:25,Female,18 to 21,5,Medium,10 to 20,Practice exams;Recordings,Alone,Morning,Yes,Work;Noise;Tiredness,4
+89,06/10/2026 19:47,Female,Over 30,3,Medium,10 to 20,Practice exams,With a friend,Afternoon,Not always,Phone;Work;Noise;Family,3
+90,06/10/2026 19:50,Female,Over 30,3,Medium,More than 20,Summaries,Alone,Afternoon,No,Work;Tiredness,3
+91,06/10/2026 21:12,Female,22 to 25,4,Medium,10 to 20,Practice exams;Recordings,With a group,Morning,Not always,Phone;Tiredness,4
+92,06/10/2026 21:37,Male,18 to 21,2,Low,5 to 10,Summaries;Practice exams;Recordings,With a friend,Night,Yes,Tiredness,1
+93,06/10/2026 22:55,Male,18 to 21,4,High,10 to 20,Summaries,Alone,Afternoon,Yes,Phone;Family,4
+94,07/10/2026 00:24,Female,26 to 30,3,Medium,Less than 5,I don't really study,I don't really study,Morning,Yes,Phone;Work;Tiredness,2
+95,07/10/2026 00:40,Female,22 to 25,5,Low,10 to 20,Summaries,Alone,Morning,Yes,Noise,4
+96,07/10/2026 01:00,Male,18 to 21,4,High,5 to 10,Summaries;Practice exams;Study group,With a friend,Afternoon,Not always,Phone;Work;Family,3
+97,07/10/2026 02:01,Female,22 to 25,3,Low,More than 20,Study group,With a friend,Afternoon,Yes,Phone;Work;Tiredness,4
+98,07/10/2026 03:47,Female,26 to 30,4,High,More than 20,Summaries,Alone,Night,No,Work;Noise;Tiredness;Family,4
+99,07/10/2026 03:53,Male,22 to 25,3,High,5 to 10,Summaries;Recordings,Alone,Night,Yes,Phone;Work;Noise;Tiredness,3
+100,07/10/2026 04:06,Male,Over 30,5,High,Less than 5,Recordings,Alone,Night,Not always,Phone;Tiredness,2
+101,07/10/2026 05:17,Male,26 to 30,5,High,5 to 10,Recordings,With a friend,Afternoon,Not always,Phone;Work;Tiredness,3
+102,07/10/2026 06:25,Female,22 to 25,5,Medium,Less than 5,Summaries;Recordings,With a friend,Night,Not always,Work,2
+103,07/10/2026 08:29,Female,18 to 21,4,High,Less than 5,I don't really study,I don't really study,Night,No,Noise;Tiredness,1
+104,07/10/2026 08:50,Female,22 to 25,5,Medium,5 to 10,Study group;Flashcards,With a friend,Morning,Not always,Tiredness;Family,4
+105,07/10/2026 08:55,Male,22 to 25,3,Low,10 to 20,Summaries;Practice exams;Study group,With a friend,Morning,Not always,Work,3
+106,07/10/2026 09:27,Female,18 to 21,4,Medium,Less than 5,Summaries,With a friend,Afternoon,Yes,Phone,4
+107,07/10/2026 10:27,Female,18 to 21,3,High,Less than 5,Summaries;Practice exams,Alone,Afternoon,No,Phone;Tiredness,2
+108,07/10/2026 11:19,Female,26 to 30,4,Medium,More than 20,Summaries;Practice exams;Recordings;Study group,Alone,Afternoon,Not always,Work,2
+109,07/10/2026 11:49,Male,18 to 21,3,Medium,5 to 10,Summaries;Practice exams,Alone,Morning,Yes,Noise;Tiredness,4
+110,07/10/2026 12:17,Female,22 to 25,3,Very high,Less than 5,Study group,In a course,Afternoon,Yes,Phone;Work;Tiredness,3
+111,07/10/2026 13:17,Female,26 to 30,3,Low,Less than 5,I don't really study,I don't really study,Afternoon,Yes,Phone,2
+112,07/10/2026 13:22,Male,22 to 25,5,High,10 to 20,Summaries,With a group,Afternoon,Not always,Phone,3
+113,07/10/2026 14:54,Female,22 to 25,5,Medium,Less than 5,Recordings;Flashcards,Alone,Night,Yes,Phone;Tiredness,3
+114,07/10/2026 15:46,Female,22 to 25,5,Very high,10 to 20,Summaries,Alone,Night,No,Phone;Tiredness,3
+115,07/10/2026 15:49,Female,22 to 25,3,High,5 to 10,Summaries;Practice exams;Recordings,Alone,Night,Yes,Phone;Tiredness,3
+116,07/10/2026 17:36,Male,22 to 25,3,High,Less than 5,Summaries;Practice exams,Alone,Night,Not always,Phone;Noise;Family,1
+117,07/10/2026 18:18,Male,Over 30,5,Very high,10 to 20,Practice exams;Flashcards,Alone,Night,No,Phone,3
+118,07/10/2026 18:48,Male,18 to 21,4,High,5 to 10,Summaries;Practice exams,Alone,Afternoon,No,Tiredness,4
+119,07/10/2026 18:58,Female,22 to 25,2,Low,More than 20,Summaries,In a course,Afternoon,Yes,Work;Tiredness;Family,2
+120,07/10/2026 19:47,Male,18 to 21,4,Very high,5 to 10,Summaries;Practice exams,With a friend,Afternoon,Not always,Phone;Noise;Tiredness,4
+121,07/10/2026 20:19,Female,18 to 21,3,Very high,Less than 5,Summaries,Alone,Morning,Not always,Noise;Tiredness,3
+122,07/10/2026 20:48,Male,26 to 30,3,High,5 to 10,Practice exams,Alone,Morning,Not always,Work;Noise;Tiredness,4
+123,07/10/2026 21:00,Male,22 to 25,3,Medium,Less than 5,I don't really study,I don't really study,Afternoon,Not always,Phone,1
+124,07/10/2026 21:21,Female,22 to 25,5,Low,5 to 10,Summaries;Recordings,With a friend,Morning,Yes,Phone;Work,3
+125,07/10/2026 21:24,Female,18 to 21,5,High,10 to 20,Recordings,In a course,Morning,Not always,Phone;Work;Noise,3
+126,07/10/2026 21:35,Female,18 to 21,3,High,Less than 5,Summaries;Study group,In a course,Afternoon,Not always,Phone;Work;Tiredness;Family,2
+127,07/10/2026 21:40,Female,22 to 25,3,Very high,5 to 10,Summaries;Flashcards,Alone,Morning,No,Phone;Work;Family,3
+128,07/10/2026 23:51,Female,22 to 25,3,Medium,5 to 10,Practice exams,Alone,Night,Not always,Phone;Work;Tiredness;Family,4
+129,08/10/2026 01:19,Female,22 to 25,5,Medium,More than 20,Summaries,Alone,Afternoon,Not always,Phone;Work,2
+130,08/10/2026 01:25,Male,26 to 30,5,High,More than 20,Summaries;Practice exams;Recordings,Alone,Afternoon,Not always,Phone;Work;Noise;Tiredness;Family,4
+131,08/10/2026 01:35,Female,22 to 25,5,Medium,Less than 5,I don't really study,I don't really study,Morning,Not always,Phone;Noise;Tiredness,2
+132,08/10/2026 01:54,Male,18 to 21,4,High,Less than 5,I don't really study,I don't really study,Afternoon,No,Phone,4
+133,08/10/2026 02:01,Female,Over 30,3,Medium,5 to 10,Summaries,Alone,Morning,Not always,Phone;Work;Noise,2
+134,08/10/2026 02:04,Female,22 to 25,5,Medium,10 to 20,Summaries,Alone,Night,Not always,Work;Tiredness,3
+135,08/10/2026 02:19,Female,Over 30,4,Low,5 to 10,Practice exams,With a friend,Morning,Yes,Phone,3
+136,08/10/2026 03:27,Female,22 to 25,2,Medium,Less than 5,I don't really study,I don't really study,Morning,Not always,Phone;Work,1
+137,08/10/2026 03:50,Male,18 to 21,4,Medium,10 to 20,Summaries;Practice exams;Study group,With a group,Afternoon,Not always,Phone;Noise;Tiredness,3
+138,08/10/2026 04:20,Female,18 to 21,3,Medium,Less than 5,Recordings;Flashcards,Alone,Morning,Yes,Tiredness,3
+139,08/10/2026 04:49,Female,26 to 30,4,Medium,Less than 5,Practice exams;Recordings,Alone,Afternoon,Not always,Phone,3
+140,08/10/2026 05:16,Male,18 to 21,4,Medium,More than 20,Summaries,Alone,Morning,No,Phone;Noise;Family,3
+141,08/10/2026 05:35,Female,26 to 30,4,Very high,Less than 5,Flashcards,In a course,Afternoon,No,Phone;Work;Tiredness,2
+142,08/10/2026 06:11,Female,22 to 25,4,High,10 to 20,Summaries;Practice exams,Alone,Night,No,Tiredness,4
+143,08/10/2026 06:13,Female,26 to 30,2,Medium,5 to 10,Summaries;Practice exams;Flashcards,With a friend,Night,Not always,Tiredness,4
+144,08/10/2026 06:45,Female,Over 30,5,Low,10 to 20,Summaries;Recordings,Alone,Night,Yes,Phone;Work;Noise,3
+145,08/10/2026 07:51,Female,26 to 30,3,High,10 to 20,Summaries;Practice exams,With a friend,Night,No,Phone;Work;Noise;Tiredness,5
+146,08/10/2026 08:30,Male,Over 30,4,Very high,5 to 10,Practice exams,Alone,Morning,Not always,Phone;Noise;Tiredness,4
+147,08/10/2026 08:48,Male,22 to 25,4,Very high,5 to 10,Summaries;Recordings,Alone,Night,No,Phone;Tiredness,4
+148,08/10/2026 10:21,Female,22 to 25,3,High,5 to 10,Summaries,Alone,Night,Not always,Phone,4
+149,08/10/2026 11:05,Male,22 to 25,5,Medium,10 to 20,Summaries;Flashcards,With a friend,Night,Not always,Tiredness,4
+150,08/10/2026 11:38,Male,22 to 25,2,Medium,Less than 5,Practice exams;Study group,With a group,Night,Yes,Phone;Work;Tiredness,3
+151,08/10/2026 12:31,Female,Over 30,5,Medium,5 to 10,Summaries,Alone,Afternoon,Not always,Work;Family,5
+152,08/10/2026 12:55,Female,26 to 30,4,High,Less than 5,Practice exams,Alone,Morning,No,Phone;Work,3
+153,08/10/2026 13:04,Male,22 to 25,4,Medium,10 to 20,Practice exams;Recordings,Alone,Afternoon,Yes,Phone,3
+154,08/10/2026 13:36,Male,22 to 25,4,Very high,5 to 10,Summaries;Practice exams;Recordings,In a course,Night,No,Phone;Work,3
+155,08/10/2026 14:51,Male,26 to 30,3,Very high,5 to 10,Summaries;Practice exams,With a friend,Night,No,Phone;Work;Noise;Family,3
+156,08/10/2026 15:05,Female,18 to 21,4,Low,5 to 10,Practice exams,With a friend,Afternoon,Yes,Noise;Tiredness,4
+157,08/10/2026 15:12,Male,Over 30,3,Low,5 to 10,Study group,With a group,Afternoon,Yes,Phone;Work;Noise;Tiredness;Family,2
+158,08/10/2026 15:24,Male,22 to 25,4,Very high,Less than 5,Practice exams,With a friend,Afternoon,No,Phone;Noise;Tiredness,4
+159,08/10/2026 15:28,Male,22 to 25,2,Medium,More than 20,Summaries;Practice exams;Flashcards,In a course,Afternoon,No,Phone;Work;Tiredness,3
+160,08/10/2026 16:15,Female,18 to 21,4,Medium,5 to 10,Practice exams;Recordings,With a friend,Morning,Yes,Phone;Noise;Tiredness;Family,3
+161,08/10/2026 16:37,Male,22 to 25,4,Medium,More than 20,Study group,With a group,Morning,Not always,Phone,4
+162,08/10/2026 17:09,Male,22 to 25,3,High,Less than 5,Summaries;Practice exams;Study group,Alone,Night,Not always,Work;Tiredness,2
+163,08/10/2026 18:32,Male,18 to 21,3,Low,Less than 5,Summaries;Practice exams,With a friend,Morning,Yes,Phone,2
+164,08/10/2026 18:58,Female,22 to 25,3,Medium,5 to 10,Summaries,Alone,Morning,Yes,Work,3
+165,08/10/2026 19:35,Male,18 to 21,5,Medium,Less than 5,I don't really study,I don't really study,Night,Yes,Phone;Tiredness,2
+166,08/10/2026 19:35,Female,18 to 21,4,High,5 to 10,Summaries;Practice exams;Flashcards,Alone,Night,No,Phone;Work;Tiredness,3
+167,08/10/2026 20:09,Female,26 to 30,4,Medium,10 to 20,Practice exams,With a friend,Afternoon,Yes,Phone,5
+168,08/10/2026 20:59,Male,18 to 21,4,Low,10 to 20,Summaries;Practice exams;Recordings,Alone,Afternoon,Not always,Phone;Work;Tiredness,4
+169,08/10/2026 22:22,Male,22 to 25,3,Low,10 to 20,Flashcards,With a friend,Afternoon,Not always,Tiredness,4
+170,08/10/2026 22:32,Female,26 to 30,3,High,Less than 5,I don't really study,I don't really study,Afternoon,Not always,Work;Tiredness,2
+171,09/10/2026 02:09,Female,18 to 21,5,Medium,10 to 20,Summaries,In a course,Morning,No,Noise,4
+172,09/10/2026 02:12,Male,22 to 25,3,Low,5 to 10,Summaries;Flashcards,With a group,Afternoon,Not always,Phone,3
+173,09/10/2026 03:06,Male,22 to 25,4,Very high,10 to 20,Practice exams,In a course,Night,No,Work,3
+174,09/10/2026 05:43,Female,22 to 25,4,Very high,Less than 5,I don't really study,I don't really study,Morning,Not always,Tiredness,1
+175,09/10/2026 05:53,Female,18 to 21,3,Very high,10 to 20,Summaries;Practice exams;Study group,Alone,Afternoon,No,Work,3
+176,09/10/2026 06:34,Female,18 to 21,4,Low,More than 20,Summaries,Alone,Afternoon,Not always,Work;Noise;Tiredness,2
+177,09/10/2026 06:37,Female,18 to 21,2,Medium,5 to 10,Summaries;Practice exams,Alone,Afternoon,Not always,Phone;Noise;Tiredness,3
+178,09/10/2026 07:21,Female,22 to 25,3,Medium,10 to 20,Summaries;Practice exams;Recordings;Study group,With a group,Afternoon,Yes,Phone,4
+179,09/10/2026 07:39,Male,22 to 25,4,High,5 to 10,Summaries;Practice exams;Recordings,Alone,Night,Not always,Phone;Noise,3
+180,09/10/2026 08:05,Female,18 to 21,4,High,Less than 5,Recordings;Study group,Alone,Night,Not always,Tiredness,3
+181,09/10/2026 08:20,Male,22 to 25,5,Low,5 to 10,Summaries;Practice exams;Recordings,Alone,Afternoon,Yes,Phone;Work;Family,2
+182,09/10/2026 09:46,Female,26 to 30,4,Low,5 to 10,Practice exams,With a friend,Afternoon,Yes,Phone;Family,3
+183,09/10/2026 09:47,Female,26 to 30,4,High,Less than 5,I don't really study,I don't really study,Night,Not always,Work;Tiredness,2
+184,09/10/2026 09:54,Male,26 to 30,5,Medium,5 to 10,Summaries;Practice exams;Flashcards,With a friend,Afternoon,Yes,Family,2
+185,09/10/2026 10:06,Female,22 to 25,4,Medium,Less than 5,I don't really study,I don't really study,Afternoon,No,Phone;Work;Noise,2
+186,09/10/2026 10:12,Male,18 to 21,3,Low,5 to 10,Practice exams;Recordings,With a friend,Afternoon,Yes,Tiredness,2
+187,09/10/2026 11:08,Female,22 to 25,5,Medium,Less than 5,Summaries,Alone,Morning,Not always,Phone,1
+188,09/10/2026 13:50,Female,Over 30,3,Medium,More than 20,Practice exams,Alone,Afternoon,Yes,Phone;Work,3
+189,09/10/2026 14:11,Female,26 to 30,4,Very high,5 to 10,Summaries;Practice exams,With a friend,Morning,No,Phone;Work;Noise;Tiredness;Family,3
+190,09/10/2026 14:20,Female,22 to 25,5,Very high,10 to 20,Summaries;Practice exams;Study group,Alone,Night,No,Phone;Noise;Tiredness,4
+191,09/10/2026 15:00,Female,26 to 30,4,Very high,Less than 5,I don't really study,I don't really study,Night,No,Phone,1
+192,09/10/2026 15:07,Female,22 to 25,4,High,More than 20,Practice exams,In a course,Night,No,Phone,3
+193,09/10/2026 16:14,Female,26 to 30,5,High,10 to 20,Summaries,Alone,Night,No,Phone;Work;Tiredness,4
+194,09/10/2026 17:31,Female,22 to 25,3,Medium,5 to 10,Summaries,Alone,Morning,Not always,Phone;Tiredness,3
+195,09/10/2026 19:16,Female,26 to 30,4,High,10 to 20,Summaries;Practice exams;Recordings;Study group,Alone,Morning,Not always,Phone;Noise;Tiredness,3
+196,09/10/2026 19:24,Female,22 to 25,3,Low,5 to 10,Recordings,Alone,Afternoon,No,Phone,2
+197,09/10/2026 20:34,Female,Over 30,5,High,Less than 5,Recordings,With a friend,Afternoon,Not always,Phone;Work;Family,1
+198,09/10/2026 21:14,Female,18 to 21,2,Medium,10 to 20,Summaries;Recordings,In a course,Afternoon,Yes,Phone;Tiredness,4
+199,09/10/2026 22:19,Female,26 to 30,2,High,5 to 10,Practice exams,With a friend,Morning,Not always,Phone;Work;Tiredness;Family,3
+200,09/10/2026 22:43,Female,22 to 25,3,Very high,10 to 20,Summaries;Flashcards,Alone,Night,Not always,Phone;Tiredness,4
+201,09/10/2026 23:02,Female,26 to 30,2,High,5 to 10,Summaries,Alone,Night,No,Phone;Work;Tiredness,2
+202,09/10/2026 23:17,Male,26 to 30,3,High,10 to 20,Summaries;Recordings,In a course,Night,No,Work,3
+203,10/10/2026 00:01,Male,26 to 30,4,Medium,More than 20,Recordings,With a group,Afternoon,Not always,Work;Noise;Tiredness,2
+204,10/10/2026 00:54,Female,22 to 25,5,Medium,10 to 20,Summaries,Alone,Morning,Not always,Phone;Family,4
+205,10/10/2026 01:04,Male,22 to 25,4,Very high,Less than 5,I don't really study,I don't really study,Afternoon,Not always,Phone,2
+206,10/10/2026 01:31,Male,22 to 25,3,Medium,More than 20,Summaries;Practice exams;Study group,With a group,Afternoon,Not always,Phone,3
+207,10/10/2026 01:39,Male,18 to 21,4,Medium,Less than 5,I don't really study,I don't really study,Afternoon,Yes,Phone;Noise;Tiredness,2
+208,10/10/2026 02:08,Female,22 to 25,3,High,Less than 5,Summaries;Study group,With a friend,Night,No,Phone;Tiredness,3
+209,10/10/2026 03:11,Female,26 to 30,4,Medium,More than 20,Summaries,With a friend,Afternoon,Yes,Phone;Work,3
+210,10/10/2026 03:49,Male,18 to 21,5,High,10 to 20,Summaries,Alone,Night,Yes,Phone,1
+211,10/10/2026 03:56,Male,18 to 21,3,High,5 to 10,Recordings,With a friend,Morning,No,Phone;Tiredness,3
+212,10/10/2026 04:49,Female,18 to 21,4,High,5 to 10,Summaries;Recordings,With a group,Afternoon,No,Phone,3
+213,10/10/2026 05:20,Female,26 to 30,3,Very high,Less than 5,Summaries;Recordings,With a friend,Night,Not always,Phone;Tiredness,2
+214,10/10/2026 05:50,Male,22 to 25,5,Very high,5 to 10,Practice exams,Alone,Night,No,Phone;Work,3
+215,10/10/2026 05:57,Male,22 to 25,4,Very high,10 to 20,Recordings,With a friend,Afternoon,No,Work,3
+216,10/10/2026 06:33,Male,22 to 25,3,Very high,Less than 5,I don't really study,I don't really study,Morning,Yes,Phone,2
+217,10/10/2026 07:39,Male,Over 30,4,High,10 to 20,Summaries;Practice exams,Alone,Night,Not always,Phone,4
+218,10/10/2026 08:19,Female,26 to 30,5,High,More than 20,Summaries;Practice exams,Alone,Night,Not always,Phone;Tiredness,4
+219,10/10/2026 08:31,Male,22 to 25,4,Medium,10 to 20,Practice exams,With a group,Afternoon,Yes,Phone;Noise,4
+220,10/10/2026 10:03,Female,22 to 25,4,Low,5 to 10,Summaries,With a friend,Afternoon,Yes,Phone;Work,3
+221,10/10/2026 10:44,Male,18 to 21,4,Medium,10 to 20,Recordings;Study group,With a friend,Morning,Not always,Noise,2
+222,10/10/2026 11:47,Male,Over 30,4,Medium,Less than 5,Summaries;Practice exams,With a group,Afternoon,Yes,Phone,5
+223,10/10/2026 12:43,Male,26 to 30,3,Medium,5 to 10,Summaries,With a group,Morning,Not always,Phone;Work,3
+224,10/10/2026 12:56,Male,18 to 21,5,Low,5 to 10,Summaries;Practice exams;Recordings,With a group,Morning,Not always,Phone;Noise,3
+225,10/10/2026 13:03,Female,Over 30,4,High,5 to 10,Practice exams,With a friend,Afternoon,No,Work,4
+226,10/10/2026 13:31,Male,22 to 25,2,Very high,10 to 20,Recordings,Alone,Night,No,Phone;Work;Tiredness,3
+227,10/10/2026 13:42,Female,22 to 25,5,Low,5 to 10,Practice exams,With a group,Afternoon,Yes,Noise;Tiredness;Family,4
+228,10/10/2026 14:25,Female,22 to 25,4,Very high,Less than 5,Practice exams;Recordings,With a friend,Afternoon,No,Phone;Work;Noise,3
+229,10/10/2026 14:32,Male,22 to 25,4,Very high,More than 20,Summaries,Alone,Night,Not always,Phone;Tiredness,4
+230,10/10/2026 14:42,Female,Over 30,4,Low,10 to 20,Recordings;Study group,With a friend,Afternoon,Not always,Tiredness,4
+231,10/10/2026 14:49,Female,22 to 25,4,Low,More than 20,Summaries;Practice exams;Recordings,Alone,Morning,Not always,Phone;Noise,3
+232,10/10/2026 16:51,Male,Over 30,4,Medium,More than 20,Summaries;Practice exams,In a course,Morning,Yes,Phone;Work;Family,1
+233,10/10/2026 17:36,Male,26 to 30,4,Very high,5 to 10,Summaries;Practice exams,With a friend,Afternoon,No,Phone;Work;Tiredness;Family,4
+234,10/10/2026 17:38,Male,18 to 21,3,Medium,10 to 20,Summaries;Practice exams;Recordings,In a course,Morning,Not always,Phone,2
+235,10/10/2026 17:41,Female,26 to 30,5,Very high,Less than 5,Summaries,With a friend,Afternoon,Not always,Work,2
+236,10/10/2026 17:47,Male,18 to 21,5,High,Less than 5,Recordings,Alone,Night,No,Phone;Tiredness,2
+237,10/10/2026 18:18,Female,22 to 25,3,High,10 to 20,Summaries,Alone,Morning,Not always,Phone,4
+238,10/10/2026 18:35,Male,22 to 25,3,Very high,10 to 20,Summaries,In a course,Night,No,Phone;Work;Noise;Tiredness,4
+239,10/10/2026 19:31,Prefer not to say,22 to 25,2,Medium,10 to 20,Practice exams;Recordings;Study group,With a group,Afternoon,Not always,Work;Tiredness;Family,3
+240,10/10/2026 20:06,Female,22 to 25,3,Medium,More than 20,Summaries;Practice exams,Alone,Night,Yes,Phone;Tiredness,3
+241,10/10/2026 21:59,Male,22 to 25,4,Medium,10 to 20,Summaries,In a course,Night,Not always,Phone;Tiredness,4
+242,10/10/2026 22:05,Female,26 to 30,4,Medium,10 to 20,Summaries;Practice exams;Recordings,With a friend,Afternoon,Yes,Phone,4
+243,10/10/2026 22:39,Male,18 to 21,5,Medium,10 to 20,Summaries,Alone,Afternoon,No,Phone,2
+244,10/10/2026 22:45,Male,26 to 30,4,Medium,10 to 20,Summaries;Recordings,With a friend,Afternoon,Not always,Work;Noise;Tiredness,4
+245,10/10/2026 23:53,Male,22 to 25,3,Low,More than 20,Practice exams;Recordings;Study group,With a friend,Morning,Yes,Work;Tiredness,4
+246,11/10/2026 01:01,Male,22 to 25,2,Medium,10 to 20,Summaries;Study group,Alone,Afternoon,Not always,Phone;Work,3
+247,11/10/2026 01:12,Male,22 to 25,3,High,5 to 10,Summaries;Recordings,Alone,Morning,No,Phone,4
+248,11/10/2026 01:41,Male,Over 30,4,Medium,5 to 10,Practice exams;Study group,In a course,Morning,Not always,Work;Tiredness;Family,4
+249,11/10/2026 02:07,Male,Over 30,5,High,More than 20,Summaries;Practice exams;Study group,Alone,Night,No,Phone;Work;Tiredness,3
+250,11/10/2026 02:54,Female,22 to 25,4,High,Less than 5,Summaries,With a friend,Afternoon,Not always,Family,3
+251,11/10/2026 04:36,Female,26 to 30,3,Low,5 to 10,Summaries;Practice exams;Recordings,Alone,Morning,Not always,Family,4
+252,11/10/2026 06:37,Male,18 to 21,3,Medium,More than 20,Recordings,Alone,Night,Not always,Tiredness,2
+253,11/10/2026 06:41,Male,18 to 21,4,Low,More than 20,Summaries;Practice exams;Recordings;Study group,In a course,Morning,Not always,Phone;Noise,4
+254,11/10/2026 06:52,Female,22 to 25,3,Low,5 to 10,Summaries;Practice exams;Recordings,Alone,Morning,Yes,Phone;Tiredness,2
+255,11/10/2026 07:36,Female,22 to 25,3,Low,10 to 20,Recordings,Alone,Morning,Yes,Work;Noise;Tiredness,4
+256,11/10/2026 07:56,Female,26 to 30,5,High,More than 20,Summaries;Recordings;Study group,With a group,Night,Not always,Work;Tiredness,4
+257,11/10/2026 08:05,Male,26 to 30,4,Medium,More than 20,Recordings,With a group,Afternoon,Not always,Phone;Tiredness,2
+258,11/10/2026 08:45,Female,22 to 25,2,High,Less than 5,Summaries,With a group,Night,No,Phone;Work;Tiredness,4
+259,11/10/2026 08:50,Male,22 to 25,2,High,10 to 20,Summaries;Practice exams;Recordings,Alone,Morning,Not always,Phone;Family,2
+260,11/10/2026 09:51,Male,26 to 30,5,Medium,More than 20,Study group,With a group,Afternoon,Not always,Work,3
+261,11/10/2026 11:34,Female,18 to 21,5,Medium,More than 20,Summaries;Study group,With a friend,Morning,Not always,Phone;Work;Tiredness,4
+262,11/10/2026 12:01,Female,Over 30,3,Low,5 to 10,Practice exams;Recordings,Alone,Afternoon,Not always,Phone;Tiredness;Family,3
+263,11/10/2026 12:48,Female,18 to 21,5,Very high,10 to 20,Study group,Alone,Afternoon,No,Noise;Family,3
+264,11/10/2026 13:35,Female,18 to 21,3,Medium,10 to 20,Summaries;Practice exams;Study group,With a friend,Morning,Not always,Phone;Noise,3
+265,11/10/2026 13:36,Female,26 to 30,3,Very high,Less than 5,Recordings;Study group;Flashcards,With a group,Night,No,Phone;Work;Tiredness;Family,3
+266,11/10/2026 15:59,Female,22 to 25,5,High,5 to 10,Summaries;Practice exams,Alone,Night,No,Phone;Noise;Tiredness,3
+267,11/10/2026 16:01,Male,26 to 30,3,Low,10 to 20,Summaries;Practice exams,With a friend,Morning,Yes,Phone;Work;Tiredness,4
+268,11/10/2026 17:05,Female,18 to 21,4,High,10 to 20,Practice exams,Alone,Morning,Not always,Phone,4
+269,11/10/2026 19:35,Male,22 to 25,3,High,10 to 20,Summaries;Practice exams;Recordings,Alone,Afternoon,Not always,Phone;Noise,3
+270,11/10/2026 20:26,Male,18 to 21,3,Low,Less than 5,Practice exams,With a group,Afternoon,Yes,Phone;Tiredness,3
+271,11/10/2026 22:35,Male,18 to 21,4,High,Less than 5,Summaries,With a friend,Night,Not always,Phone;Work,2
+272,11/10/2026 22:37,Female,18 to 21,3,Medium,More than 20,Recordings,Alone,Afternoon,Yes,Work,4
+273,12/10/2026 01:44,Male,26 to 30,4,Very high,Less than 5,Summaries;Practice exams;Recordings,With a friend,Night,No,Phone;Noise,3
+274,12/10/2026 04:04,Male,22 to 25,3,Medium,5 to 10,Practice exams;Study group,With a group,Morning,No,Family,4
+275,12/10/2026 04:24,Male,18 to 21,3,High,5 to 10,Summaries;Flashcards,With a friend,Afternoon,No,Phone;Work;Tiredness,3
+276,12/10/2026 04:31,Female,18 to 21,3,High,5 to 10,Summaries;Recordings;Study group,With a group,Night,No,Phone;Tiredness;Family,5
+277,12/10/2026 04:45,Female,26 to 30,2,Low,Less than 5,Practice exams,Alone,Morning,Yes,Phone;Tiredness,2
+278,12/10/2026 05:33,Male,26 to 30,5,High,5 to 10,Summaries;Practice exams;Flashcards,Alone,Afternoon,Not always,Phone,4
+279,12/10/2026 05:54,Female,26 to 30,4,High,More than 20,Summaries,Alone,Morning,No,Phone;Work;Tiredness;Family,4
+280,12/10/2026 05:57,Female,Over 30,4,Low,More than 20,Practice exams,In a course,Afternoon,Yes,Phone;Work;Noise,4
+281,12/10/2026 07:34,Female,22 to 25,4,Low,10 to 20,Practice exams,Alone,Afternoon,Not always,Phone,3
+282,12/10/2026 07:36,Female,22 to 25,2,Medium,Less than 5,Summaries;Recordings;Study group,With a group,Night,Yes,Work;Tiredness,2
+283,12/10/2026 08:07,Male,18 to 21,5,High,5 to 10,Summaries,Alone,Night,Yes,Phone;Tiredness,3
+284,12/10/2026 10:30,Female,18 to 21,4,High,10 to 20,Recordings,With a friend,Morning,Not always,Phone,3
+285,12/10/2026 10:33,Female,22 to 25,3,Low,More than 20,Practice exams;Recordings,With a friend,Morning,Yes,Phone;Tiredness,3
+286,12/10/2026 10:42,Female,22 to 25,5,High,More than 20,Summaries;Practice exams,Alone,Night,Not always,Phone;Work;Tiredness,4
+287,12/10/2026 10:54,Male,26 to 30,4,Very high,5 to 10,Practice exams,With a friend,Afternoon,No,Phone,4
+288,12/10/2026 11:00,Female,18 to 21,3,Medium,Less than 5,Summaries;Practice exams,With a friend,Afternoon,Not always,Work;Noise;Tiredness;Family,3
+289,12/10/2026 12:20,Male,18 to 21,4,Low,More than 20,Summaries;Practice exams;Flashcards,With a friend,Morning,Not always,Phone;Noise;Family,5
+290,12/10/2026 12:40,Female,18 to 21,4,High,10 to 20,Practice exams,Alone,Morning,Not always,Phone;Work;Tiredness,4
+291,12/10/2026 12:56,Female,26 to 30,4,Low,10 to 20,Summaries;Study group,With a group,Afternoon,Yes,Phone;Noise,4
+292,12/10/2026 13:37,Male,22 to 25,4,Low,5 to 10,Recordings;Study group,Alone,Morning,Yes,Phone;Tiredness,2
+293,12/10/2026 15:24,Female,26 to 30,5,Very high,5 to 10,Summaries,Alone,Night,No,Family,3
+294,12/10/2026 15:53,Female,22 to 25,4,Very high,5 to 10,Summaries;Practice exams;Recordings;Study group,In a course,Afternoon,No,Phone;Work,4
+295,12/10/2026 16:08,Male,26 to 30,4,Very high,5 to 10,Recordings,Alone,Night,No,Phone;Work;Tiredness;Family,4
+296,12/10/2026 16:14,Male,18 to 21,4,Medium,Less than 5,I don't really study,I don't really study,Afternoon,Not always,Phone;Work;Tiredness,2
+297,12/10/2026 17:59,Male,22 to 25,3,Medium,10 to 20,Practice exams,With a friend,Afternoon,Not always,Work;Tiredness,3
+298,12/10/2026 18:12,Male,18 to 21,3,High,5 to 10,Summaries,With a group,Night,Not always,Phone,3
+299,12/10/2026 18:13,Male,Over 30,5,Low,Less than 5,I don't really study,I don't really study,Morning,Yes,Work;Tiredness;Family,2
+300,12/10/2026 18:17,Male,22 to 25,3,Medium,5 to 10,Summaries,With a friend,Morning,No,Phone;Noise;Family,3
+301,12/10/2026 18:52,Male,26 to 30,5,Medium,More than 20,Summaries,Alone,Night,Not always,Phone;Work;Tiredness,4
+302,12/10/2026 19:32,Male,18 to 21,4,Medium,Less than 5,Flashcards,With a friend,Afternoon,No,Phone;Noise,3
+303,12/10/2026 20:47,Male,22 to 25,3,Low,Less than 5,Summaries;Recordings;Study group,With a group,Afternoon,Yes,Phone,3
+304,12/10/2026 21:45,Female,18 to 21,4,Medium,More than 20,Summaries;Recordings,With a friend,Afternoon,Not always,Phone;Tiredness,3
+305,12/10/2026 23:02,Female,18 to 21,4,High,5 to 10,Summaries;Recordings;Study group,In a course,Afternoon,No,Phone;Noise,3
+306,13/10/2026 00:13,Female,26 to 30,5,Medium,5 to 10,Summaries,Alone,Night,No,Phone;Tiredness,4
+307,13/10/2026 00:19,Male,22 to 25,3,Very high,10 to 20,Summaries;Practice exams,Alone,Morning,No,Phone,4
+308,13/10/2026 01:23,Female,22 to 25,5,Medium,More than 20,Summaries,In a course,Afternoon,Not always,Phone,2
+309,13/10/2026 01:44,Female,26 to 30,3,Low,Less than 5,Summaries;Practice exams,Alone,Morning,Yes,Phone;Work;Family,4
+310,13/10/2026 02:55,Male,26 to 30,4,Low,5 to 10,Recordings,With a group,Morning,Not always,Phone;Family,2
+311,13/10/2026 03:04,Female,22 to 25,3,Medium,10 to 20,Summaries;Practice exams,With a friend,Morning,No,Phone,4
+312,13/10/2026 04:26,Female,26 to 30,4,High,5 to 10,Summaries,Alone,Afternoon,No,Phone;Work;Tiredness;Family,3
+313,13/10/2026 04:30,Male,22 to 25,5,Very high,10 to 20,Summaries,In a course,Night,No,Phone,3
+314,13/10/2026 04:35,Male,26 to 30,3,Medium,10 to 20,Summaries;Practice exams,Alone,Night,No,Phone;Tiredness;Family,4
+315,13/10/2026 04:38,Female,22 to 25,5,Medium,Less than 5,Summaries,With a friend,Morning,Not always,Work;Tiredness,2
+316,13/10/2026 05:43,Female,26 to 30,4,Low,Less than 5,I don't really study,I don't really study,Morning,Yes,Work;Noise;Family,2
+317,13/10/2026 06:46,Male,22 to 25,3,Medium,More than 20,Summaries,Alone,Morning,Not always,Phone;Family,3
+318,13/10/2026 06:46,Male,26 to 30,5,Medium,Less than 5,I don't really study,I don't really study,Night,Not always,Work;Tiredness,3
+319,13/10/2026 07:12,Male,18 to 21,4,Very high,Less than 5,I don't really study,I don't really study,Night,No,Phone,3
+320,13/10/2026 10:46,Female,26 to 30,5,Low,5 to 10,Summaries;Practice exams;Recordings,In a course,Afternoon,Yes,Phone;Work;Noise;Tiredness;Family,2
+321,13/10/2026 10:53,Male,18 to 21,5,High,More than 20,Summaries,In a course,Night,Yes,Work;Tiredness,2
+322,13/10/2026 11:08,Male,22 to 25,4,Medium,5 to 10,Summaries;Recordings,With a friend,Afternoon,Yes,Tiredness,3
+323,13/10/2026 11:55,Male,22 to 25,4,Low,More than 20,Summaries;Recordings,Alone,Afternoon,Yes,Phone;Noise,2
+324,13/10/2026 11:58,Prefer not to say,18 to 21,5,Medium,Less than 5,Summaries;Recordings;Flashcards,Alone,Morning,Not always,Work;Noise;Tiredness,3
+325,13/10/2026 12:02,Female,Over 30,3,High,5 to 10,Recordings,With a friend,Afternoon,Not always,Phone;Tiredness,2
+326,13/10/2026 12:44,Female,26 to 30,5,Medium,Less than 5,Summaries;Recordings,Alone,Morning,Yes,Phone;Noise;Tiredness;Family,3
+327,13/10/2026 12:49,Female,18 to 21,3,Low,Less than 5,Practice exams,In a course,Afternoon,Yes,Phone;Work;Noise,3
+328,13/10/2026 12:52,Female,Over 30,3,Medium,5 to 10,Summaries;Practice exams;Recordings,In a course,Morning,Yes,Phone;Work;Family,3
+329,13/10/2026 13:30,Male,Over 30,3,Medium,5 to 10,Summaries;Practice exams;Recordings;Study group,Alone,Night,Yes,Phone;Work,4
+330,13/10/2026 13:58,Male,22 to 25,4,High,More than 20,Recordings;Flashcards,With a friend,Afternoon,No,Work;Tiredness,4
+331,13/10/2026 14:12,Male,22 to 25,3,Medium,Less than 5,Summaries;Practice exams;Study group,Alone,Afternoon,Not always,Phone;Tiredness,4
+332,13/10/2026 14:43,Male,26 to 30,4,Medium,More than 20,Summaries;Practice exams,With a group,Morning,Not always,Phone;Tiredness;Family,4
+333,13/10/2026 15:35,Male,18 to 21,4,Medium,Less than 5,Practice exams,With a friend,Afternoon,Yes,Tiredness,2
+334,13/10/2026 17:40,Female,Over 30,3,High,10 to 20,Summaries,Alone,Night,Yes,Phone;Work,3
+335,13/10/2026 17:41,Female,22 to 25,3,High,10 to 20,Summaries;Practice exams;Study group,Alone,Night,Not always,Phone;Tiredness;Family,3
+336,13/10/2026 19:58,Male,22 to 25,3,High,10 to 20,Summaries;Practice exams,Alone,Morning,Not always,Phone;Tiredness,3
+337,13/10/2026 20:38,Male,18 to 21,4,Low,Less than 5,Recordings,Alone,Morning,Not always,Phone,2
+338,13/10/2026 21:45,Male,Over 30,3,Very high,Less than 5,I don't really study,I don't really study,Night,No,Phone;Tiredness,1
+339,13/10/2026 22:30,Male,22 to 25,3,High,10 to 20,Summaries;Study group,With a friend,Morning,Not always,Noise;Tiredness;Family,3
+340,13/10/2026 22:41,Female,18 to 21,5,High,Less than 5,Summaries;Practice exams,With a friend,Night,No,Phone;Work;Noise,3
+341,13/10/2026 22:43,Male,18 to 21,3,Medium,10 to 20,Summaries;Flashcards,With a friend,Afternoon,Not always,Phone;Noise,5
+342,13/10/2026 23:12,Male,22 to 25,4,Medium,10 to 20,Summaries;Recordings,With a friend,Afternoon,Yes,Phone;Work,3
+343,13/10/2026 23:12,Male,18 to 21,5,High,5 to 10,Summaries;Recordings,Alone,Night,No,Phone;Tiredness,4
+344,13/10/2026 23:32,Female,26 to 30,3,Very high,10 to 20,Summaries;Practice exams;Study group,Alone,Night,No,Phone;Work,4
+345,14/10/2026 00:04,Female,26 to 30,3,Medium,Less than 5,Summaries;Recordings,Alone,Night,Not always,Phone;Work;Family,3
+346,14/10/2026 00:56,Female,22 to 25,3,Medium,10 to 20,Summaries;Recordings;Flashcards,Alone,Night,No,Phone;Tiredness,4
+347,14/10/2026 02:35,Male,22 to 25,3,High,5 to 10,Summaries;Practice exams,With a group,Morning,Not always,Phone;Work;Tiredness,3
+348,14/10/2026 03:17,Male,22 to 25,3,Low,5 to 10,Practice exams,With a friend,Afternoon,Yes,Work;Tiredness,3
+349,14/10/2026 03:39,Male,18 to 21,3,Medium,5 to 10,Recordings,Alone,Night,No,Phone;Work;Noise;Family,4
+350,14/10/2026 03:44,Female,22 to 25,3,High,10 to 20,Summaries;Practice exams;Study group,Alone,Morning,No,Phone;Tiredness;Family,3
+351,14/10/2026 04:15,Male,26 to 30,3,Medium,10 to 20,Practice exams;Recordings,With a friend,Afternoon,Yes,Phone,4
+352,14/10/2026 04:38,Male,18 to 21,3,Medium,More than 20,Practice exams;Flashcards,Alone,Morning,Not always,Phone;Work,4
+353,14/10/2026 05:45,Female,22 to 25,3,High,10 to 20,Practice exams;Recordings;Study group,Alone,Afternoon,No,Phone;Family,3
+354,14/10/2026 05:53,Male,26 to 30,5,Medium,More than 20,Practice exams;Study group,With a group,Morning,Not always,Phone,3
+355,14/10/2026 06:02,Male,22 to 25,3,Low,5 to 10,Recordings,In a course,Morning,Not always,Phone,3
+356,14/10/2026 06:18,Female,26 to 30,2,Medium,More than 20,Practice exams,With a group,Night,No,Work;Tiredness,4
+357,14/10/2026 06:53,Male,22 to 25,5,Low,Less than 5,Summaries;Flashcards,Alone,Afternoon,Not always,Phone,2
+358,14/10/2026 07:01,Female,26 to 30,4,Very high,5 to 10,Practice exams;Recordings,Alone,Night,No,Phone;Work;Tiredness;Family,4
+359,14/10/2026 08:24,Female,Over 30,3,Very high,10 to 20,Recordings,Alone,Night,No,Work;Noise;Tiredness,3
+360,14/10/2026 08:27,Male,26 to 30,3,Very high,10 to 20,Summaries;Practice exams;Study group,With a group,Night,Yes,Work;Family,3
+361,14/10/2026 09:13,Female,26 to 30,4,Very high,More than 20,Summaries;Practice exams,Alone,Night,Not always,Tiredness,4
+362,14/10/2026 09:21,Female,22 to 25,4,Low,5 to 10,Summaries;Practice exams,Alone,Morning,Not always,Phone;Noise;Tiredness,4
+363,14/10/2026 09:23,Male,22 to 25,4,Very high,10 to 20,Summaries;Practice exams;Recordings,Alone,Night,No,Phone;Noise,3
+364,14/10/2026 09:33,Male,18 to 21,3,Medium,10 to 20,Summaries;Practice exams,Alone,Afternoon,No,Phone,3
+365,14/10/2026 09:38,Female,22 to 25,5,High,Less than 5,Summaries;Practice exams;Recordings;Study group,Alone,Night,Yes,Phone;Noise;Tiredness,4
+366,14/10/2026 10:45,Female,26 to 30,5,Very high,5 to 10,Summaries;Practice exams;Recordings,In a course,Night,No,Phone;Tiredness;Family,3
+367,14/10/2026 11:15,Male,22 to 25,3,Low,More than 20,Study group,Alone,Night,Yes,Family,4
+368,14/10/2026 12:03,Male,22 to 25,5,Very high,Less than 5,Summaries,Alone,Night,No,Phone;Work;Tiredness,3
+369,14/10/2026 12:37,Female,22 to 25,4,High,5 to 10,Summaries;Recordings;Study group,Alone,Night,No,Phone;Work;Tiredness,3
+370,14/10/2026 12:37,Male,22 to 25,3,High,Less than 5,Summaries,Alone,Night,No,Phone;Family,3
+371,14/10/2026 12:40,Female,18 to 21,3,Very high,More than 20,Summaries,Alone,Night,No,Phone;Tiredness,5
+372,14/10/2026 14:02,Female,18 to 21,3,Very high,5 to 10,Summaries;Practice exams;Study group,Alone,Night,No,Phone;Tiredness,3
+373,14/10/2026 14:05,Female,26 to 30,4,Very high,Less than 5,Summaries,Alone,Night,No,Phone;Tiredness,2
+374,14/10/2026 14:33,Female,22 to 25,4,High,More than 20,Recordings,Alone,Night,No,Phone;Tiredness;Family,3
+375,14/10/2026 14:51,Male,22 to 25,4,Low,10 to 20,Summaries;Practice exams;Recordings,With a friend,Morning,Yes,Phone,4
+376,14/10/2026 15:05,Female,22 to 25,4,Very high,5 to 10,Summaries;Practice exams,With a friend,Afternoon,No,Phone;Work,3
+377,14/10/2026 15:32,Female,26 to 30,4,Very high,10 to 20,Summaries;Practice exams;Study group,With a group,Night,No,Phone;Work;Tiredness,4
+378,14/10/2026 18:32,Female,22 to 25,5,Low,5 to 10,Practice exams;Flashcards,With a friend,Afternoon,Not always,Tiredness,3
+379,14/10/2026 18:38,Male,18 to 21,3,Very high,10 to 20,Summaries,Alone,Night,No,Phone;Work;Tiredness,4
+380,14/10/2026 18:38,Female,18 to 21,4,High,5 to 10,Practice exams;Study group,Alone,Afternoon,Not always,Phone;Work;Tiredness,3
+381,14/10/2026 20:07,Female,18 to 21,3,Low,5 to 10,Summaries,Alone,Morning,Yes,Phone;Work;Noise;Tiredness;Family,1
+382,14/10/2026 20:12,Female,18 to 21,4,Low,10 to 20,Practice exams;Study group;Flashcards,With a group,Afternoon,Yes,Phone;Tiredness,4
+383,14/10/2026 20:22,Male,22 to 25,5,Very high,5 to 10,Practice exams;Recordings;Study group,With a friend,Afternoon,Not always,Phone,2
+384,14/10/2026 20:56,Female,26 to 30,5,Medium,10 to 20,Summaries;Practice exams;Recordings,Alone,Night,Yes,Phone;Work,3
+385,14/10/2026 21:33,Male,22 to 25,4,Medium,5 to 10,Summaries,Alone,Night,Not always,Tiredness,4
+386,14/10/2026 22:00,Male,26 to 30,3,Medium,10 to 20,Summaries;Practice exams;Flashcards,Alone,Night,Not always,Phone;Work;Tiredness,5
+387,14/10/2026 22:05,Female,Over 30,3,High,Less than 5,Summaries;Practice exams,Alone,Night,No,Phone;Tiredness,4
+388,14/10/2026 23:44,Female,26 to 30,3,Very high,5 to 10,Practice exams,Alone,Night,Not always,Phone;Noise,2
+389,14/10/2026 23:57,Male,26 to 30,5,High,10 to 20,Recordings,Alone,Afternoon,No,Noise;Family,3
+390,14/10/2026 23:59,Female,22 to 25,5,Low,Less than 5,Summaries;Practice exams;Recordings;Flashcards,Alone,Afternoon,Yes,Phone;Work,3
+391,15/10/2026 00:10,Female,22 to 25,4,Medium,Less than 5,Summaries;Practice exams;Recordings,With a friend,Afternoon,No,Phone;Work;Family,3
+392,15/10/2026 00:19,Female,22 to 25,4,Medium,10 to 20,Recordings;Study group,With a group,Afternoon,Not always,Phone;Noise;Family,3
+393,15/10/2026 00:41,Female,26 to 30,5,Medium,More than 20,Recordings;Study group,With a group,Afternoon,Not always,Work;Noise;Tiredness,3
+394,15/10/2026 01:08,Male,18 to 21,3,Very high,Less than 5,I don't really study,I don't really study,Afternoon,No,Phone,1
+395,15/10/2026 02:40,Female,22 to 25,3,Very high,More than 20,Summaries;Practice exams,Alone,Afternoon,No,Tiredness,3
+396,15/10/2026 03:54,Male,22 to 25,5,Medium,10 to 20,Summaries;Recordings,Alone,Afternoon,Yes,Phone;Work;Family,2
+397,15/10/2026 04:10,Female,22 to 25,4,Medium,10 to 20,Practice exams,With a friend,Night,Yes,Phone;Work;Tiredness,3
+398,15/10/2026 05:31,Male,Over 30,3,Low,Less than 5,I don't really study,I don't really study,Morning,Not always,Phone;Work;Tiredness;Family,1
+399,15/10/2026 08:17,Female,Over 30,5,High,10 to 20,Summaries;Practice exams;Recordings,With a group,Afternoon,Yes,Phone,5
+400,15/10/2026 08:32,Female,22 to 25,4,High,10 to 20,Summaries,With a friend,Afternoon,Not always,Work;Noise;Tiredness,3
+401,15/10/2026 08:46,Male,Over 30,4,Very high,10 to 20,Summaries;Practice exams;Study group,Alone,Night,Not always,Phone;Work;Tiredness,3
+402,15/10/2026 09:12,Female,22 to 25,4,Medium,10 to 20,Practice exams,With a friend,Night,Not always,Phone,5
+403,15/10/2026 09:44,Prefer not to say,22 to 25,4,Low,Less than 5,Recordings,With a friend,Afternoon,Yes,Noise,1
+404,15/10/2026 10:47,Female,18 to 21,4,Medium,10 to 20,Summaries;Flashcards,With a friend,Morning,Not always,Phone,2
+405,15/10/2026 11:48,Female,22 to 25,3,Low,5 to 10,Summaries,Alone,Night,Yes,Noise;Tiredness,2
+406,15/10/2026 12:08,Female,26 to 30,3,Medium,5 to 10,Practice exams;Recordings,Alone,Night,Yes,Phone;Work;Noise,4
+407,15/10/2026 12:28,Male,22 to 25,4,High,5 to 10,Summaries;Practice exams;Recordings;Flashcards,Alone,Afternoon,Yes,Phone,3
+408,15/10/2026 12:40,Male,22 to 25,2,Medium,10 to 20,Summaries,With a friend,Morning,Yes,Tiredness;Family,1
+409,15/10/2026 13:17,Female,22 to 25,2,High,10 to 20,Summaries,In a course,Morning,Yes,Phone;Tiredness,4
+410,15/10/2026 13:47,Male,26 to 30,2,Very high,Less than 5,Summaries;Practice exams,Alone,Morning,No,Family,1
+411,15/10/2026 14:52,Female,22 to 25,2,High,Less than 5,Practice exams;Study group,Alone,Afternoon,Not always,Work;Tiredness,2
+412,15/10/2026 15:49,Male,22 to 25,5,Medium,10 to 20,Practice exams,With a friend,Afternoon,Not always,Phone;Work,4
+413,15/10/2026 16:14,Male,22 to 25,2,High,10 to 20,Summaries;Study group,Alone,Afternoon,Not always,Phone;Tiredness,3
+414,15/10/2026 16:23,Female,18 to 21,2,Medium,10 to 20,Summaries;Practice exams;Recordings,Alone,Night,Yes,Work;Noise;Tiredness,3
+415,15/10/2026 17:09,Male,22 to 25,4,High,10 to 20,Practice exams,With a friend,Morning,Not always,Noise,3
+416,15/10/2026 18:39,Male,22 to 25,4,High,Less than 5,Summaries;Practice exams;Study group,Alone,Night,Yes,Phone,4
+417,15/10/2026 23:23,Male,26 to 30,4,High,10 to 20,Summaries;Recordings,In a course,Night,No,Phone;Tiredness,2
+418,16/10/2026 00:13,Male,26 to 30,5,Medium,Less than 5,Practice exams;Recordings;Flashcards,With a group,Afternoon,Not always,Tiredness,3
+419,16/10/2026 02:36,Male,Over 30,4,Low,5 to 10,Summaries,Alone,Afternoon,Yes,Phone,2
+420,16/10/2026 02:55,Female,26 to 30,5,High,Less than 5,Summaries;Practice exams,With a friend,Afternoon,Not always,Phone;Noise;Tiredness,1
+421,16/10/2026 03:27,Male,22 to 25,4,High,10 to 20,Practice exams,With a friend,Afternoon,Not always,Phone;Family,4
+422,16/10/2026 03:41,Female,18 to 21,4,Very high,Less than 5,I don't really study,I don't really study,Night,Not always,Phone;Noise;Tiredness,3
+423,16/10/2026 05:04,Prefer not to say,22 to 25,4,Very high,Less than 5,I don't really study,I don't really study,Night,No,Work;Tiredness,2
+424,16/10/2026 06:12,Female,Over 30,4,High,Less than 5,Practice exams,In a course,Afternoon,Not always,Phone,3
+425,16/10/2026 06:22,Female,18 to 21,4,Very high,5 to 10,Summaries,With a friend,Night,No,Work,4
+426,16/10/2026 06:50,Female,26 to 30,2,High,5 to 10,Recordings,With a friend,Afternoon,Not always,Work;Family,3
+427,16/10/2026 07:00,Prefer not to say,22 to 25,4,Low,10 to 20,Study group,In a course,Afternoon,Yes,Phone;Family,3
+428,16/10/2026 08:09,Male,22 to 25,3,High,5 to 10,Practice exams,Alone,Morning,Not always,Phone;Noise,3
+429,16/10/2026 08:14,Female,22 to 25,5,Very high,Less than 5,Summaries,Alone,Afternoon,Not always,Phone;Family,1
+430,16/10/2026 08:33,Male,18 to 21,5,Very high,10 to 20,Summaries,Alone,Night,No,Phone,3
+431,16/10/2026 10:48,Male,Over 30,4,Low,Less than 5,Practice exams,Alone,Night,Yes,Phone;Tiredness,4
+432,16/10/2026 11:48,Male,22 to 25,4,High,10 to 20,Practice exams,Alone,Morning,No,Phone;Work;Family,2
+433,16/10/2026 13:28,Prefer not to say,22 to 25,3,Medium,10 to 20,Summaries;Study group,With a group,Afternoon,Not always,Phone,4
+434,16/10/2026 15:45,Female,22 to 25,4,High,Less than 5,I don't really study,I don't really study,Night,No,Phone;Tiredness,3
+435,16/10/2026 17:36,Male,22 to 25,4,Medium,5 to 10,Summaries,With a friend,Afternoon,No,Tiredness;Family,3
+436,16/10/2026 18:05,Female,22 to 25,4,High,More than 20,Recordings,With a friend,Night,No,Phone,3
+437,16/10/2026 18:22,Prefer not to say,22 to 25,4,Low,Less than 5,I don't really study,I don't really study,Morning,Not always,Phone;Noise;Family,1
+438,16/10/2026 20:00,Female,Over 30,5,Low,Less than 5,Summaries,In a course,Afternoon,Not always,Work,3
+439,16/10/2026 20:32,Female,Over 30,5,Very high,Less than 5,Summaries;Practice exams;Recordings,With a group,Night,No,Phone;Work;Tiredness;Family,2
+440,16/10/2026 22:02,Female,18 to 21,3,Very high,5 to 10,Summaries;Practice exams;Recordings;Study group;Flashcards,With a group,Night,No,Phone;Work;Noise;Tiredness,3
+441,16/10/2026 22:17,Male,26 to 30,3,Medium,5 to 10,Summaries,In a course,Morning,Not always,Phone;Work;Family,4
+442,16/10/2026 22:25,Female,22 to 25,3,High,10 to 20,Practice exams;Flashcards,Alone,Night,No,Work;Tiredness,3
+443,16/10/2026 22:25,Male,22 to 25,5,Low,Less than 5,I don't really study,I don't really study,Morning,Not always,Phone;Work;Tiredness,3
+444,16/10/2026 22:48,Male,22 to 25,5,High,10 to 20,Summaries;Recordings,Alone,Afternoon,No,Phone,4
+445,16/10/2026 22:54,Female,22 to 25,3,Medium,10 to 20,Summaries;Flashcards,Alone,Afternoon,Not always,Phone,3
+446,16/10/2026 23:13,Female,18 to 21,5,Medium,5 to 10,Summaries;Recordings,With a group,Morning,Not always,Phone;Noise;Family,3
+447,16/10/2026 23:36,Male,26 to 30,4,Low,5 to 10,Summaries;Practice exams,Alone,Afternoon,Yes,Phone;Work;Noise;Tiredness;Family,2
+448,17/10/2026 00:07,Male,22 to 25,2,Low,5 to 10,Recordings,Alone,Morning,Not always,Phone,3
+449,17/10/2026 01:36,Female,22 to 25,4,Medium,More than 20,Summaries,With a group,Afternoon,Not always,Phone,4
+450,17/10/2026 02:30,Female,Over 30,3,Low,Less than 5,Summaries;Practice exams,Alone,Morning,No,Phone;Work;Noise,3
+451,17/10/2026 02:53,Female,22 to 25,5,Low,10 to 20,Practice exams;Recordings,In a course,Morning,Yes,Phone;Work;Tiredness,4
+452,17/10/2026 03:42,Female,22 to 25,4,Low,Less than 5,Summaries,With a group,Morning,Not always,Phone;Work,3
+453,17/10/2026 03:49,Prefer not to say,22 to 25,5,Very high,5 to 10,Summaries;Study group,With a friend,Night,No,Phone;Work;Tiredness,2
+454,17/10/2026 04:15,Female,22 to 25,3,Low,10 to 20,Practice exams,With a group,Morning,Yes,Phone;Work;Tiredness,2
+455,17/10/2026 04:19,Male,22 to 25,2,High,5 to 10,Summaries;Study group,With a friend,Afternoon,Not always,Phone,3
+456,17/10/2026 06:32,Female,22 to 25,5,Very high,5 to 10,Summaries;Practice exams;Recordings,Alone,Morning,No,Phone;Work;Tiredness;Family,3
+457,17/10/2026 07:05,Male,18 to 21,4,Medium,Less than 5,Practice exams;Flashcards,Alone,Morning,Yes,Phone,4
+458,17/10/2026 09:06,Male,22 to 25,2,Very high,More than 20,Summaries;Recordings,With a friend,Morning,No,Phone,4
+459,17/10/2026 09:13,Male,22 to 25,3,Very high,More than 20,Summaries;Practice exams;Recordings,In a course,Afternoon,Not always,Noise;Tiredness,2
+460,17/10/2026 10:04,Female,22 to 25,4,Medium,10 to 20,Summaries,With a group,Afternoon,Not always,Phone,3
+461,17/10/2026 10:04,Female,26 to 30,3,Low,5 to 10,Summaries;Practice exams;Study group,With a friend,Afternoon,Not always,Phone;Work;Tiredness,5
+462,17/10/2026 11:10,Male,18 to 21,3,Medium,Less than 5,Practice exams,With a friend,Afternoon,No,Phone;Tiredness,3
+463,17/10/2026 11:43,Female,Over 30,5,High,More than 20,Summaries;Study group;Flashcards,With a group,Morning,Not always,Work;Tiredness;Family,3
+464,17/10/2026 12:21,Male,22 to 25,4,Low,5 to 10,Recordings;Study group,With a group,Morning,Not always,Phone,4
+465,17/10/2026 13:43,Female,22 to 25,3,High,10 to 20,Summaries;Practice exams;Study group,Alone,Afternoon,Not always,Tiredness,5
+466,17/10/2026 14:00,Female,22 to 25,2,Medium,5 to 10,Summaries;Practice exams;Recordings;Flashcards,Alone,Morning,Not always,Phone;Work;Noise;Tiredness,3
+467,17/10/2026 15:24,Female,26 to 30,4,High,5 to 10,Summaries;Practice exams,With a friend,Morning,No,Phone;Work;Tiredness,3
+468,17/10/2026 18:36,Male,18 to 21,5,Medium,10 to 20,Practice exams;Recordings;Flashcards,In a course,Morning,Not always,Phone;Noise;Tiredness,4
+469,17/10/2026 21:13,Female,22 to 25,2,High,10 to 20,Summaries;Recordings,Alone,Night,Yes,Phone,3
+470,17/10/2026 21:34,Female,22 to 25,4,High,Less than 5,Recordings,Alone,Night,Not always,Phone;Work,2
+471,17/10/2026 22:04,Female,18 to 21,3,Medium,Less than 5,Summaries;Practice exams,Alone,Morning,Not always,Phone;Work,3
+472,17/10/2026 22:29,Female,18 to 21,4,Medium,More than 20,Summaries;Practice exams;Recordings,With a friend,Afternoon,No,Phone;Noise,4
+473,18/10/2026 01:38,Female,18 to 21,4,Medium,Less than 5,Recordings,Alone,Night,Yes,Phone;Work,1
+474,18/10/2026 02:48,Male,26 to 30,4,Medium,10 to 20,Practice exams,With a friend,Afternoon,Yes,Phone;Family,4
+475,18/10/2026 03:03,Female,22 to 25,5,High,10 to 20,Summaries;Practice exams;Recordings,With a friend,Morning,No,Phone;Noise,3
+476,18/10/2026 04:13,Male,22 to 25,5,Low,Less than 5,I don't really study,I don't really study,Morning,Not always,Phone,3
+477,18/10/2026 05:42,Female,26 to 30,4,Very high,5 to 10,Summaries;Practice exams,Alone,Night,Not always,Tiredness,4
+478,18/10/2026 07:16,Male,18 to 21,4,Very high,10 to 20,Summaries,In a course,Afternoon,Not always,Noise;Family,4
+479,18/10/2026 07:36,Female,18 to 21,4,High,Less than 5,Recordings,Alone,Night,Not always,Tiredness,3

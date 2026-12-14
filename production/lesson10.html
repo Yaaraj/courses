@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 10: בעיית מוכר העיתונים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 10: בעיית מוכר העיתונים</h1>
+  <p>השיעור מבוסס על המצגת "מודל מוכר העיתונים", ועל קובץ התרגול שלו עם פתרונות, שבאתר הקורס. <b>ההרצאה על הנושא עוד לא הוקלטה</b>, ולכן אין כאן עדיין ציטוטים מהכיתה. השיעור יעודכן אחרי ההרצאה. נלמד איך מחליטים כמה לקנות כשיש רק הזדמנות אחת, והביקוש לא ידוע מראש.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#costs">עודף וחוסר</a><a href="#ratio">היחס הקריטי</a><a href="#normal">ביקוש נורמלי</a><a href="#discrete">ביקוש בדיד</a><a href="#extra">שאלות המשך</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>בעל דוכן עיתונים בפינת רחוב מחליט כל בוקר כמה עיתונים לקנות. אם יקנה מעט מדי, יגיעו קונים ולא יהיה להם מה לקנות: הרווח הזה הלך. אם יקנה יותר מדי, בערב יישארו לו עיתונים של היום, שאף אחד כבר לא רוצה. ואין הזמנה שנייה באמצע היום.</p></div>
+  <p class="lead">לפי המצגת, זה מודל <b>חד־תקופתי</b>: החלטה אחת, בלי אפשרות להזמנה נוספת. והוא גם <b>אקראי</b>: הביקוש לא ידוע, רק ההתפלגות שלו. בעיית הרכישה החד־פעמית מתעוררת בנסיבות רבות מאוד בעולם התעשייתי: מאפים טריים, פרחים, בגדי עונה, מזגנים לפני הקיץ, ייצור של סדרה אחת למוצר עונתי.</p>
+  <p>שימי לב להבדל משיעורים 5 עד 9: שם הביקוש היה ידוע, והשאלה הייתה איך לאזן בין הזמנות להחזקה. כאן אין עלות הזמנה ואין עלות החזקה לאורך זמן. יש רק שני סוגי טעות: <b>לקנות יותר מדי</b>, או <b>לקנות פחות מדי</b>.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> בשני המבחנים לדוגמה אין שאלה על המודל הזה, אבל יש עליו מצגת וקובץ תרגול שלם עם פתרונות. החישוב קצר: שתי עלויות, יחס אחד, וערך מטבלת ההתפלגות הנורמלית. כדאי להגיע אליו מוכנה.</div>
+ </section>
+
+ <section id="costs">
+  <h2>עלות העודף ועלות החוסר</h2>
+  <p>הנחות המודל, לפי המצגת: המודל חד־תקופתי; מחסור פירושו מכירה שהלכה לאיבוד, "אין רשימת המתנה"; ובסוף התקופה מה שנשאר נזרק, או מוחזר לספק תמורת זיכוי חלקי או מלא.</p>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">עלות העודף, <span class="m">C<sub>o</sub></span></h3><p style="margin:0">כמה מפסידים על כל יחידה <b>שנשארה</b>. ברכישה: עלות הקנייה פחות הזיכוי שהספק נותן. בייצור: עלות הייצור פחות מה שמקבלים עליה בסוף, למשל ממכירת סוף היום.</p><div class="eq">C<sub>o</sub> = c − s</div></div>
+   <div class="box"><h3 style="margin-top:0">עלות החוסר, <span class="m">C<sub>u</sub></span></h3><p style="margin:0">כמה מפסידים על כל יחידה <b>שחסרה</b>: הרווח שלא הרווחנו. ברכישה: מחיר המכירה פחות עלות הקנייה. בייצור: מחיר המכירה פחות עלות הייצור.</p><div class="eq">C<sub>u</sub> = p − c</div></div>
+  </div>
+  <p>כאן <span class="m">c</span> עלות הקנייה או הייצור, <span class="m">p</span> מחיר המכירה, ו־<span class="m">s</span> מה שמקבלים על יחידה שנשארה. אם היא נזרקת, <span class="m">s = 0</span>.</p>
+  <details><summary>בדקי את עצמך: מאפייה אופה קרואסון ב־8 סנט ומוכרת ב־35. מה שנשאר בערב נקנה על ידי בית אבות ב־3 סנט. מהן שתי העלויות?</summary><p><span class="m">C<sub>o</sub> = 8 − 3 = 5</span> סנט, ו־<span class="m">C<sub>u</sub> = 35 − 8 = 27</span> סנט. זו הדוגמה מהמצגת.</p></details>
+ </section>
+
+ <section id="ratio">
+  <h2>היחס הקריטי</h2>
+  <p>המצגת מגדירה את העלות בכל מצב: אם קנינו <span class="m">Q</span> והביקוש היה <span class="m">D</span>, נשארו <span class="m">max(Q − D, 0)</span> יחידות עודף, וחסרו <span class="m">max(D − Q, 0)</span>. תמיד אחד מהשניים הוא אפס. מחפשים את <span class="m">Q</span> שנותן את העלות <b>הצפויה</b> הנמוכה ביותר, ומקבלים:</p>
+  <div class="eq">F(Q*) = C<sub>u</sub> / (C<sub>o</sub> + C<sub>u</sub>)</div>
+  <p><span class="m">F</span> היא פונקציית ההתפלגות המצטברת של הביקוש: <span class="m">F(Q)</span> היא ההסתברות שהביקוש <b>לא יעלה</b> על <span class="m">Q</span>. במילים: קונים כמות כזו שההסתברות לא להיתקל בחוסר שווה ליחס הקריטי.</p>
+  <p><b>למה זה הגיוני? טיעון היחידה האחרונה.</b> שוקלים לקנות עוד יחידה אחת. אם הביקוש יגיע אליה, מרוויחים <span class="m">C<sub>u</sub></span> שהיינו מפסידים. אם לא, מפסידים <span class="m">C<sub>o</sub></span>. כדאי לקנות אותה כל עוד ההסתברות שהיא תימכר, כפול <span class="m">C<sub>u</sub></span>, גדולה מההסתברות שלא, כפול <span class="m">C<sub>o</sub></span>. נקודת האיזון היא בדיוק היחס הקריטי.</p>
+  <div class="box key"><p style="margin:0"><b>הכיוון.</b> אם עלות החוסר גדולה מעלות העודף, היחס גדול מחצי, וקונים <b>יותר</b> מהביקוש הממוצע: עדיף להיות בעודף. אם עלות העודף גדולה, קונים <b>פחות</b> מהממוצע. זה הציור מהתרגול: <span class="m">Q</span> מימין לממוצע או משמאלו.</p></div>
+  <div class="fig"><svg viewBox="0 0 560 240" role="img" aria-label="העלות הצפויה של עודף וחוסר לפי הכמות שרוכשים. המינימום ב־21 עיתונים"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="55.0" y1="210.0" x2="548.0" y2="210.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="55.0" y1="210.0" x2="55.0" y2="18.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="232.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >Q</text><text x="61.0" y="12.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >עלות צפויה</text><line x1="55.0" y1="157.1" x2="540.0" y2="157.1" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="161.1" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >6</text><line x1="55.0" y1="104.3" x2="540.0" y2="104.3" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="108.3" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >8</text><line x1="55.0" y1="51.4" x2="540.0" y2="51.4" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="55.4" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >10</text><text x="55.0" y="228.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >12</text><text x="172.5" y="228.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >16</text><text x="290.0" y="228.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >20</text><text x="407.5" y="228.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >24</text><text x="525.0" y="228.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >28</text><polyline points="55.0,33.8 60.9,40.0 66.8,46.1 72.6,52.2 78.5,58.1 84.4,64.1 90.2,69.9 96.1,75.7 102.0,81.4 107.9,87.0 113.8,92.5 119.6,97.9 125.5,103.3 131.4,108.5 137.2,113.6 143.1,118.6 149.0,123.5 154.9,128.3 160.8,132.9 166.6,137.4 172.5,141.8 178.4,146.0 184.2,150.1 190.1,154.0 196.0,157.8 201.9,161.4 207.7,164.8 213.6,168.1 219.5,171.2 225.4,174.2 231.2,177.0 237.1,179.6 243.0,182.0 248.9,184.2 254.8,186.2 260.6,188.1 266.5,189.7 272.4,191.2 278.2,192.5 284.1,193.6 290.0,194.5 295.9,195.2 301.8,195.7 307.6,196.0 313.5,196.1 319.4,196.0 325.2,195.7 331.1,195.3 337.0,194.7 342.9,193.8 348.8,192.8 354.6,191.6 360.5,190.3 366.4,188.7 372.2,187.0 378.1,185.2 384.0,183.1 389.9,180.9 395.8,178.6 401.6,176.1 407.5,173.5 413.4,170.7 419.2,167.8 425.1,164.7 431.0,161.5 436.9,158.2 442.8,154.8 448.6,151.3 454.5,147.7 460.4,143.9 466.2,140.1 472.1,136.2 478.0,132.1 483.9,128.0 489.8,123.8 495.6,119.6 501.5,115.2 507.4,110.8 513.2,106.3 519.1,101.8 525.0,97.2" fill="none" stroke="var(--mag)" stroke-width="2.6"/><circle cx="113.8" cy="92.5" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="143.1" cy="118.6" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="172.5" cy="141.8" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="201.9" cy="161.4" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="231.2" cy="177.0" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="260.6" cy="188.1" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="290.0" cy="194.5" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="319.4" cy="196.0" r="3.2" fill="var(--grn)" stroke="none" stroke-width="1.5"/><circle cx="348.8" cy="192.8" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="378.1" cy="185.2" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="407.5" cy="173.5" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="436.9" cy="158.2" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><circle cx="466.2" cy="140.1" r="3.2" fill="var(--soft)" stroke="none" stroke-width="1.5"/><text x="319.4" y="184.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700" >21</text></svg></div>
+  <p class="cap">העלות הצפויה בתרגיל העיתונים מהמצגת: קונים ב־1 ש"ח, מוכרים ב־2.30, וביקוש נורמלי עם ממוצע 20 וסטיית תקן 5. העקומה לא סימטרית: חוסר יקר יותר מעודף, ולכן המינימום מימין לממוצע.</p>
+ </section>
+
+ <section id="normal">
+  <h2>כשהביקוש מתפלג נורמלית</h2>
+  <ol class="steps">
+   <li><b>מחשבים את היחס הקריטי</b> <span class="m">F(Q*)</span>.</li>
+   <li><b>מוצאים בטבלה</b> את <span class="m">z</span> שההסתברות משמאלו שווה ליחס.</li>
+   <li><b>מחשבים:</b> <span class="m">Q* = μ + z·σ</span>.</li>
+   <li><b>מעגלים לפי הכלל:</b> אם היחס גדול מחצי, <span class="m">Q*</span> מימין לממוצע, ו<b>מעגלים למעלה</b>. אם היחס קטן מחצי, <span class="m">Q*</span> משמאל לממוצע, ו<b>מעגלים למטה</b>.</li>
+  </ol>
+  <p class="q">התרגיל מהמצגת: קונים עיתון ב־1 ש"ח ומוכרים ב־2.30. עיתון שלא נמכר נזרק. הביקוש היומי נורמלי, ממוצע 20 וסטיית תקן 5.</p>
+  <ol class="steps">
+   <li><span class="m">C<sub>o</sub> = 1</span>, <span class="m">C<sub>u</sub> = 2.30 − 1 = 1.30</span>, ו־<span class="m">F(Q*) = 1.3 / 2.3 ≈ 0.565</span>.</li>
+   <li>בטבלה: <span class="m">z ≈ 0.16</span>.</li>
+   <li><span class="m">Q* = 20 + 0.16 × 5 = 20.8</span>. היחס גדול מחצי, ולכן מעגלים למעלה: <b>21 עיתונים</b>.</li>
+  </ol>
+  <div class="fig"><svg viewBox="0 0 560 232" role="img" aria-label="התפלגות הביקוש. משמאל לכמות הנרכשת השטח הוא 56.5 אחוז: ההסתברות שהביקוש לא יעלה עליה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="40.0" y1="200.0" x2="548.0" y2="200.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="40.0" y1="200.0" x2="40.0" y2="18.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="222.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >ביקוש</text><polygon points="40.0,200 40.0,199.8 41.4,199.7 42.7,199.7 44.1,199.7 45.4,199.7 46.8,199.7 48.2,199.6 49.5,199.6 50.9,199.6 52.2,199.5 53.6,199.5 55.0,199.5 56.3,199.4 57.7,199.4 59.1,199.4 60.4,199.3 61.8,199.3 63.1,199.2 64.5,199.2 65.9,199.1 67.2,199.0 68.6,199.0 69.9,198.9 71.3,198.8 72.7,198.8 74.0,198.7 75.4,198.6 76.8,198.5 78.1,198.4 79.5,198.3 80.8,198.2 82.2,198.1 83.6,198.0 84.9,197.9 86.3,197.8 87.6,197.6 89.0,197.5 90.4,197.3 91.7,197.2 93.1,197.0 94.4,196.8 95.8,196.7 97.2,196.5 98.5,196.3 99.9,196.1 101.2,195.8 102.6,195.6 104.0,195.4 105.3,195.1 106.7,194.8 108.1,194.6 109.4,194.3 110.8,194.0 112.1,193.7 113.5,193.3 114.9,193.0 116.2,192.6 117.6,192.3 118.9,191.9 120.3,191.5 121.7,191.0 123.0,190.6 124.4,190.1 125.8,189.7 127.1,189.2 128.5,188.7 129.8,188.1 131.2,187.6 132.6,187.0 133.9,186.4 135.3,185.8 136.6,185.2 138.0,184.5 139.4,183.8 140.7,183.1 142.1,182.4 143.4,181.7 144.8,180.9 146.2,180.1 147.5,179.3 148.9,178.4 150.2,177.5 151.6,176.6 153.0,175.7 154.3,174.7 155.7,173.8 157.1,172.7 158.4,171.7 159.8,170.6 161.1,169.5 162.5,168.4 163.9,167.3 165.2,166.1 166.6,164.9 167.9,163.6 169.3,162.4 170.7,161.1 172.0,159.8 173.4,158.4 174.8,157.0 176.1,155.6 177.5,154.2 178.8,152.7 180.2,151.2 181.6,149.7 182.9,148.2 184.3,146.6 185.6,145.0 187.0,143.4 188.4,141.8 189.7,140.1 191.1,138.4 192.4,136.7 193.8,135.0 195.2,133.2 196.5,131.5 197.9,129.7 199.2,127.9 200.6,126.0 202.0,124.2 203.3,122.3 204.7,120.5 206.1,118.6 207.4,116.7 208.8,114.8 210.1,112.9 211.5,110.9 212.9,109.0 214.2,107.1 215.6,105.1 216.9,103.2 218.3,101.3 219.7,99.3 221.0,97.4 222.4,95.5 223.8,93.6 225.1,91.7 226.5,89.8 227.8,87.9 229.2,86.0 230.6,84.1 231.9,82.3 233.3,80.5 234.6,78.6 236.0,76.9 237.4,75.1 238.7,73.4 240.1,71.7 241.4,70.0 242.8,68.3 244.2,66.7 245.5,65.1 246.9,63.6 248.3,62.1 249.6,60.6 251.0,59.2 252.3,57.8 253.7,56.4 255.1,55.1 256.4,53.9 257.8,52.7 259.1,51.5 260.5,50.4 261.9,49.4 263.2,48.4 264.6,47.4 265.9,46.6 267.3,45.7 268.7,45.0 270.0,44.2 271.4,43.6 272.8,43.0 274.1,42.5 275.5,42.0 276.8,41.6 278.2,41.2 279.6,40.9 280.9,40.7 282.3,40.6 283.6,40.5 285.0,40.4 286.4,40.5 287.7,40.6 289.1,40.7 290.4,40.9 291.8,41.2 293.2,41.6 294.5,42.0 295.9,42.5 296.2,200" fill="var(--blu)" fill-opacity="0.22"/><polyline points="40.0,199.8 41.4,199.7 42.7,199.7 44.1,199.7 45.4,199.7 46.8,199.7 48.2,199.6 49.5,199.6 50.9,199.6 52.2,199.5 53.6,199.5 55.0,199.5 56.3,199.4 57.7,199.4 59.1,199.4 60.4,199.3 61.8,199.3 63.1,199.2 64.5,199.2 65.9,199.1 67.2,199.0 68.6,199.0 69.9,198.9 71.3,198.8 72.7,198.8 74.0,198.7 75.4,198.6 76.8,198.5 78.1,198.4 79.5,198.3 80.8,198.2 82.2,198.1 83.6,198.0 84.9,197.9 86.3,197.8 87.6,197.6 89.0,197.5 90.4,197.3 91.7,197.2 93.1,197.0 94.4,196.8 95.8,196.7 97.2,196.5 98.5,196.3 99.9,196.1 101.2,195.8 102.6,195.6 104.0,195.4 105.3,195.1 106.7,194.8 108.1,194.6 109.4,194.3 110.8,194.0 112.1,193.7 113.5,193.3 114.9,193.0 116.2,192.6 117.6,192.3 118.9,191.9 120.3,191.5 121.7,191.0 123.0,190.6 124.4,190.1 125.8,189.7 127.1,189.2 128.5,188.7 129.8,188.1 131.2,187.6 132.6,187.0 133.9,186.4 135.3,185.8 136.6,185.2 138.0,184.5 139.4,183.8 140.7,183.1 142.1,182.4 143.4,181.7 144.8,180.9 146.2,180.1 147.5,179.3 148.9,178.4 150.2,177.5 151.6,176.6 153.0,175.7 154.3,174.7 155.7,173.8 157.1,172.7 158.4,171.7 159.8,170.6 161.1,169.5 162.5,168.4 163.9,167.3 165.2,166.1 166.6,164.9 167.9,163.6 169.3,162.4 170.7,161.1 172.0,159.8 173.4,158.4 174.8,157.0 176.1,155.6 177.5,154.2 178.8,152.7 180.2,151.2 181.6,149.7 182.9,148.2 184.3,146.6 185.6,145.0 187.0,143.4 188.4,141.8 189.7,140.1 191.1,138.4 192.4,136.7 193.8,135.0 195.2,133.2 196.5,131.5 197.9,129.7 199.2,127.9 200.6,126.0 202.0,124.2 203.3,122.3 204.7,120.5 206.1,118.6 207.4,116.7 208.8,114.8 210.1,112.9 211.5,110.9 212.9,109.0 214.2,107.1 215.6,105.1 216.9,103.2 218.3,101.3 219.7,99.3 221.0,97.4 222.4,95.5 223.8,93.6 225.1,91.7 226.5,89.8 227.8,87.9 229.2,86.0 230.6,84.1 231.9,82.3 233.3,80.5 234.6,78.6 236.0,76.9 237.4,75.1 238.7,73.4 240.1,71.7 241.4,70.0 242.8,68.3 244.2,66.7 245.5,65.1 246.9,63.6 248.3,62.1 249.6,60.6 251.0,59.2 252.3,57.8 253.7,56.4 255.1,55.1 256.4,53.9 257.8,52.7 259.1,51.5 260.5,50.4 261.9,49.4 263.2,48.4 264.6,47.4 265.9,46.6 267.3,45.7 268.7,45.0 270.0,44.2 271.4,43.6 272.8,43.0 274.1,42.5 275.5,42.0 276.8,41.6 278.2,41.2 279.6,40.9 280.9,40.7 282.3,40.6 283.6,40.5 285.0,40.4 286.4,40.5 287.7,40.6 289.1,40.7 290.4,40.9 291.8,41.2 293.2,41.6 294.5,42.0 295.9,42.5 297.2,43.0 298.6,43.6 300.0,44.2 301.3,45.0 302.7,45.7 304.1,46.6 305.4,47.4 306.8,48.4 308.1,49.4 309.5,50.4 310.9,51.5 312.2,52.7 313.6,53.9 314.9,55.1 316.3,56.4 317.7,57.8 319.0,59.2 320.4,60.6 321.8,62.1 323.1,63.6 324.5,65.1 325.8,66.7 327.2,68.3 328.6,70.0 329.9,71.7 331.3,73.4 332.6,75.1 334.0,76.9 335.4,78.6 336.7,80.5 338.1,82.3 339.4,84.1 340.8,86.0 342.2,87.9 343.5,89.8 344.9,91.7 346.2,93.6 347.6,95.5 349.0,97.4 350.3,99.3 351.7,101.3 353.1,103.2 354.4,105.1 355.8,107.1 357.1,109.0 358.5,110.9 359.9,112.9 361.2,114.8 362.6,116.7 363.9,118.6 365.3,120.5 366.7,122.3 368.0,124.2 369.4,126.0 370.8,127.9 372.1,129.7 373.5,131.5 374.8,133.2 376.2,135.0 377.6,136.7 378.9,138.4 380.3,140.1 381.6,141.8 383.0,143.4 384.4,145.0 385.7,146.6 387.1,148.2 388.4,149.7 389.8,151.2 391.2,152.7 392.5,154.2 393.9,155.6 395.3,157.0 396.6,158.4 398.0,159.8 399.3,161.1 400.7,162.4 402.1,163.6 403.4,164.9 404.8,166.1 406.1,167.3 407.5,168.4 408.9,169.5 410.2,170.6 411.6,171.7 412.9,172.7 414.3,173.8 415.7,174.7 417.0,175.7 418.4,176.6 419.7,177.5 421.1,178.4 422.5,179.3 423.8,180.1 425.2,180.9 426.6,181.7 427.9,182.4 429.3,183.1 430.6,183.8 432.0,184.5 433.4,185.2 434.7,185.8 436.1,186.4 437.4,187.0 438.8,187.6 440.2,188.1 441.5,188.7 442.9,189.2 444.2,189.7 445.6,190.1 447.0,190.6 448.3,191.0 449.7,191.5 451.1,191.9 452.4,192.3 453.8,192.6 455.1,193.0 456.5,193.3 457.9,193.7 459.2,194.0 460.6,194.3 461.9,194.6 463.3,194.8 464.7,195.1 466.0,195.4 467.4,195.6 468.8,195.8 470.1,196.1 471.5,196.3 472.8,196.5 474.2,196.7 475.6,196.8 476.9,197.0 478.3,197.2 479.6,197.3 481.0,197.5 482.4,197.6 483.7,197.8 485.1,197.9 486.4,198.0 487.8,198.1 489.2,198.2 490.5,198.3 491.9,198.4 493.2,198.5 494.6,198.6 496.0,198.7 497.3,198.8 498.7,198.8 500.1,198.9 501.4,199.0 502.8,199.0 504.1,199.1 505.5,199.2 506.9,199.2 508.2,199.3 509.6,199.3 510.9,199.4 512.3,199.4 513.7,199.4 515.0,199.5 516.4,199.5 517.8,199.5 519.1,199.6 520.5,199.6 521.8,199.6 523.2,199.7 524.6,199.7 525.9,199.7 527.3,199.7 528.6,199.7 530.0,199.8" fill="none" stroke="var(--blu)" stroke-width="2.4"/><line x1="285.0" y1="200.0" x2="285.0" y2="40.4" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="296.2" y1="200.0" x2="296.2" y2="28.6" stroke="var(--mag)" stroke-width="2.2"/><text x="279.0" y="218.0" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:700" >μ = 20</text><text x="302.2" y="218.0" text-anchor="start" style="fill:var(--mag);font-size:12px;font-weight:700" >Q* ≈ 20.8</text><text x="189.7" y="140.0" text-anchor="middle" style="fill:var(--blu);font-size:15px;font-weight:700" >56.5%</text><text x="414.3" y="140.0" text-anchor="middle" style="fill:var(--soft);font-size:15px;font-weight:700" >43.5%</text><text x="189.7" y="158.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:400" >אין חוסר</text><text x="414.3" y="158.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >יש חוסר</text></svg></div>
+  <p class="cap">השטח הכחול הוא ההסתברות שהביקוש לא יעלה על הכמות שנקנתה. הכמות נבחרת כך שהשטח הזה שווה ליחס הקריטי.</p>
+  <div class="box"><p style="margin:0"><b>ערכי z כאן הם חד־צדדיים.</b> בתרגול: <span class="m">z<sub>0.565</sub> = 0.16</span>, <span class="m">z<sub>0.645</sub> = 0.37</span>, <span class="m">z<sub>0.84375</sub> = 1.01</span>. זה השימוש הרגיל בטבלה: השטח <b>משמאל</b> ל־<span class="m">z</span>. למשל, ל־90% מתאים <span class="m">z = 1.28</span>, ול־95% מתאים <span class="m">z = 1.645</span>. שימי לב: בקובץ התרגול על מלאי ביטחון משתמשים דווקא בערכים דו־צדדיים, 1.65 ל־90% ו־1.96 ל־95%. ההסבר <a href="lesson05.html#normal-b">בשיעור 5</a>.</p></div>
+  <details><summary>בדקי את עצמך: באיזה אחוז מהימים לא יהיה חוסר, אם קונים 21 עיתונים?</summary><p><span class="m long">P(D ≤ 21) = Φ((21 − 20)/5) = Φ(0.2) ≈ 0.579</span>. כלומר ב־57.9% מהימים. כך בדיוק בפתרון.</p></details>
+ </section>
+
+ <section id="discrete">
+  <h2>כשהביקוש בדיד: טבלת הסתברויות</h2>
+  <p>לפעמים הביקוש נתון כטבלה: כמה יחידות, ובאיזו הסתברות. אז בונים עמודה של הסתברות <b>מצטברת</b>, ובוחרים את הכמות <b>הקטנה ביותר</b> שההסתברות המצטברת שלה מגיעה ליחס הקריטי או עוברת אותו.</p>
+  <p class="q">הדוגמה מהמצגת: קרואסונים. <span class="m">C<sub>o</sub> = 5</span>, <span class="m">C<sub>u</sub> = 27</span>, ולכן <span class="m">F(Q*) = 27/32 ≈ 0.844</span>.</p>
+  <div class="scroll"><table class="data">
+   <tr><th>קרואסונים ביום</th><th>0</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th><th>30</th><th>35</th></tr>
+   <tr><td>הסתברות</td><td>0.05</td><td>0.10</td><td>0.10</td><td>0.20</td><td>0.25</td><td>0.15</td><td>0.10</td><td>0.05</td></tr>
+   <tr><td>מצטברת</td><td>0.05</td><td>0.15</td><td>0.25</td><td>0.45</td><td>0.70</td><td><b class="ok">0.85</b></td><td>0.95</td><td>1</td></tr>
+  </table></div>
+  <p>ב־20 המצטברת 0.70, עוד לא הגענו ל־0.844. ב־25 היא 0.85, ועברנו. לכן אופים <b>25 קרואסונים</b>.</p>
+  <p>המצגת פותרת את אותה שאלה גם בקירוב נורמלי: מחשבים את הממוצע ואת סטיית התקן מהטבלה, <span class="m">μ = 18</span> ו־<span class="m">σ ≈ 8.86</span>. אז <span class="m">z = 1.01</span>, ו־<span class="m">Q* = 18 + 1.01 × 8.86 ≈ 26.95</span>, כלומר 27. קרוב, אבל לא זהה. אם השאלה לא אומרת להשתמש בקירוב, עבדי עם הטבלה עצמה.</p>
+  <div class="box"><p style="margin:0"><b>התפלגות אחידה.</b> בקובץ התרגול יש גם ביקוש שמתפלג אחיד בין 10 ל־60. שם <span class="m">F(Q) = (Q − a + 1)/(b − a + 1)</span>, ומחלצים את <span class="m">Q</span>: <span class="m">Q* = F·(b − a + 1) + (a − 1)</span>.</p></div>
+ </section>
+
+ <section id="extra">
+  <h2>שאלות המשך שמופיעות בתרגול</h2>
+  <ul class="mist">
+   <li><b>"באיזה אחוז מהימים לא יהיה חוסר?"</b> <span class="m">P(D ≤ Q*)</span>, אחרי העיגול. בערך היחס הקריטי.</li>
+   <li><b>"ואם יש מלאי התחלתי?"</b> מזמינים רק את ההפרש עד <span class="m">Q*</span>. אם המלאי ההתחלתי כבר גדול מ־<span class="m">Q*</span>, לא מזמינים בכלל. בתרגול: עם 15 עיתונים מזמינים 6, ועם 25 לא מזמינים.</li>
+   <li><b>"ואם אפשר להחזיר לספק תמורת זיכוי?"</b> עלות העודף יורדת, היחס עולה, וקונים יותר. בתרגול: זיכוי של 25 אגורות, <span class="m">C<sub>o</sub> = 0.75</span>, היחס 0.634, ו־22 עיתונים.</li>
+  </ul>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: כמה עיתונים לקנות</h2>
+  <p>הזיזי את העלויות ואת ההתפלגות. השטח הכחול הוא היחס הקריטי, והקו הוורוד הוא הכמות שקונים. ערכי ההתחלה הם תרגיל העיתונים מהמצגת, כשהמחירים מוכפלים ב־10. לכן היחס הקריטי זהה, 0.565, וגם <span class="m">z = 0.16</span>.</p>
+  <p>נסי: (1) העלי את הזיכוי עד שהוא כמעט שווה לעלות הקנייה. מה קורה לכמות? (2) הורידי את מחיר המכירה עד שהיחס יורד מתחת לחצי. לאן זזה הכמות? (3) הגדילי את סטיית התקן. מתי זה מגדיל את הכמות ומתי מקטין אותה?</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="nlab" viewBox="0 0 560 220" role="img" aria-label="התפלגות הביקוש והכמות שקונים"></svg></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="nc">עלות קנייה</label><input type="range" id="nc" min="1" max="20" step="0.5" value="10"><output for="nc"></output>
+     <label for="np">מחיר מכירה</label><input type="range" id="np" min="2" max="40" step="0.5" value="23"><output for="np"></output>
+     <label for="ns">זיכוי על עודף</label><input type="range" id="ns" min="0" max="19" step="0.5" value="0"><output for="ns"></output>
+     <label for="nm">ביקוש ממוצע</label><input type="range" id="nm" min="20" max="200" step="5" value="100"><output for="nm"></output>
+     <label for="nd">סטיית תקן</label><input type="range" id="nd" min="2" max="50" step="1" value="20"><output for="nd"></output>
+    </div>
+    <p id="nread" class="cap" aria-live="polite"></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: זרי פרחים לחג</h3>
+  <p class="q">חנות פרחים קונה זר ב־30 ₪ ומוכרת ב־75 ₪. זר שלא נמכר עד הערב נמכר למחרת למלון ב־10 ₪. הביקוש לזרים ביום החג נורמלי, ממוצע 60 וסטיית תקן 15. כמה זרים לקנות?</p>
+  <ol class="steps">
+   <li><b>עלויות:</b> <span class="m">C<sub>o</sub> = 30 − 10 = 20</span>, <span class="m">C<sub>u</sub> = 75 − 30 = 45</span>.</li>
+   <li><b>יחס:</b> <span class="m">F(Q*) = 45/65 ≈ 0.692</span>.</li>
+   <li><b>טבלה:</b> <span class="m">Φ(0.50) ≈ 0.6915</span> הוא הקרוב ביותר, ולכן <span class="m">z ≈ 0.50</span>.</li>
+   <li><b>כמות:</b> <span class="m">Q* = 60 + 0.50 × 15 = 67.5</span>. היחס גדול מחצי, מעגלים למעלה: <span class="ok">68 זרים</span>.</li>
+  </ol>
+
+  <h3>דוגמה 2: מלאי התחלתי ואחוז ימים בלי חוסר</h3>
+  <p class="q">ממשיכים עם הזרים. (א) באיזה אחוז מהחגים לא יהיה חוסר, אם קונים 68? (ב) בחנות נשארו 20 זרים טריים מאתמול. כמה להזמין?</p>
+  <ol class="steps">
+   <li><b>(א)</b> <span class="m long">P(D ≤ 68) = Φ((68 − 60)/15) = Φ(0.533) ≈ 0.703</span>. בכ־70% מהחגים.</li>
+   <li><b>(ב)</b> רוצים להגיע ל־68, ויש 20. מזמינים <span class="m">68 − 20 = </span><span class="ok">48 זרים</span>.</li>
+  </ol>
+
+  <h3>דוגמה 3: הספק מציע החזרה</h3>
+  <p class="q">הספק מציע לקנות בחזרה כל זר שלא נמכר ב־25 ₪. כמה לקנות עכשיו?</p>
+  <ol class="steps">
+   <li><span class="m">C<sub>o</sub> = 30 − 25 = 5</span>, <span class="m">C<sub>u</sub> = 45</span>, ולכן <span class="m">F(Q*) = 45/50 = 0.9</span>.</li>
+   <li><span class="m">z = 1.28</span>, ו־<span class="m">Q* = 60 + 1.28 × 15 = 79.2</span>. מעגלים למעלה: <span class="ok">80 זרים</span>.</li>
+   <li>העודף כמעט לא עולה כלום, ולכן כדאי להחזיק הרבה ולא להפסיד מכירות.</li>
+  </ol>
+
+  <h3>דוגמה 4: טבלת ביקוש</h3>
+  <p class="q">קונדיטוריה אופה עוגה ב־40 ₪ ומוכרת ב־100. עוגה שנשארה נמכרת למחרת ב־10. הביקוש היומי: 10 עוגות בהסתברות 0.1, 20 בהסתברות 0.2, 30 בהסתברות 0.3, 40 בהסתברות 0.25, ו־50 בהסתברות 0.15. כמה לאפות?</p>
+  <ol class="steps">
+   <li><span class="m">C<sub>o</sub> = 30</span>, <span class="m">C<sub>u</sub> = 60</span>, ולכן <span class="m">F(Q*) = 60/90 ≈ 0.667</span>.</li>
+   <li><b>מצטברת:</b> 0.1, 0.3, 0.6, 0.85, 1.</li>
+   <li>ב־30 המצטברת 0.6, פחות מ־0.667. ב־40 היא 0.85. לכן אופים <span class="ok">40 עוגות</span>.</li>
+  </ol>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>עלויות</td><td><span class="m">C<sub>o</sub> = c − s</span> (עודף), <span class="m">C<sub>u</sub> = p − c</span> (חוסר)</td></tr>
+   <tr><td>יחס קריטי</td><td><span class="m">F(Q*) = C<sub>u</sub> / (C<sub>o</sub> + C<sub>u</sub>)</span></td></tr>
+   <tr><td>נורמלי</td><td><span class="m">Q* = μ + z·σ</span>. יחס מעל חצי: לעגל למעלה. מתחת: למטה.</td></tr>
+   <tr><td>בדיד</td><td>הכמות הקטנה ביותר שהמצטברת שלה מגיעה ליחס.</td></tr>
+   <tr><td>אחיד</td><td><span class="m">F(Q) = (Q − a + 1)/(b − a + 1)</span></td></tr>
+   <tr><td>ערכי z</td><td>0.6: 0.25. 0.7: 0.52. 0.75: 0.67. 0.8: 0.84. 0.85: 1.04. 0.9: 1.28. 0.95: 1.645.</td></tr>
+   <tr><td>מלאי התחלתי</td><td>מזמינים <span class="m">Q* − I<sub>0</sub></span>, אם חיובי.</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>להפוך את היחס:</b> <span class="m">C<sub>o</sub>/(C<sub>o</sub> + C<sub>u</sub>)</span>. במונה תמיד עלות <b>החוסר</b>.</li>
+   <li><b>עלות חוסר שווה למחיר המכירה.</b> מפסידים רק את הרווח, <span class="m">p − c</span>.</li>
+   <li><b>לשכוח את הזיכוי</b> בעלות העודף.</li>
+   <li><b>להחסיר את <span class="m">z·σ</span></b> כשהיחס גדול מחצי. <span class="m">z</span> חיובי, והכמות מעל הממוצע.</li>
+   <li><b>בטבלה בדידה, לבחור את הכמות שלפני היחס.</b> בוחרים את הראשונה שמגיעה אליו.</li>
+   <li><b>להזמין את כל <span class="m">Q*</span></b> כשיש כבר מלאי התחלתי.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">חנות קונה מוצר ב־12 ₪ ומוכרת ב־20. מה שלא נמכר מוחזר לספק תמורת 4 ₪. מהי עלות העודף?</p>
+   <label><input type="radio" name="q1">12</label>
+   <label><input type="radio" name="q1">16</label>
+   <label><input type="radio" name="q1">8</label>
+   <label><input type="radio" name="q1">4</label>
+   <label><input type="radio" name="q1">20</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">C<sub>o</sub> = 12 − 4 = 8</span>: קנינו ב־12 וקיבלנו בחזרה 4.<ul><li>12: שכחת את הזיכוי.</li><li>16: מחיר המכירה פחות הזיכוי. אין לזה משמעות.</li><li>4: זה הזיכוי עצמו.</li><li>20: זה מחיר המכירה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">אותם נתונים: קנייה ב־12, מכירה ב־20, זיכוי 4. מהי עלות החוסר?</p>
+   <label><input type="radio" name="q2">20</label>
+   <label><input type="radio" name="q2">16</label>
+   <label><input type="radio" name="q2">12</label>
+   <label><input type="radio" name="q2">4</label>
+   <label><input type="radio" name="q2">8</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">C<sub>u</sub> = 20 − 12 = 8</span>: הרווח שהלך לאיבוד. במקרה הזה שתי העלויות יצאו שוות.<ul><li>20: לא מפסידים את כל המחיר, כי גם לא שילמנו על היחידה.</li><li>16: הפחתת את הזיכוי ממחיר המכירה.</li><li>12: זו עלות הקנייה.</li><li>4: הזיכוי לא משנה את עלות החוסר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">עלות העודף שווה לעלות החוסר, והביקוש נורמלי עם ממוצע 80. כמה לקנות?</p>
+   <label><input type="radio" name="q3">80</label>
+   <label><input type="radio" name="q3">0</label>
+   <label><input type="radio" name="q3">40</label>
+   <label><input type="radio" name="q3">160</label>
+   <label><input type="radio" name="q3">אי אפשר לדעת בלי סטיית התקן</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">היחס הקריטי 0.5, ולכן <span class="m">z = 0</span> ו־<span class="m">Q* = μ = 80</span>, בלי קשר לסטיית התקן.<ul><li>0 או 160: אין סיבה להתרחק מהממוצע כשהטעויות עולות אותו דבר.</li><li>40: חילקת את הממוצע ביחס.</li><li>"בלי סטיית תקן": היא מוכפלת ב־<span class="m">z = 0</span>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">ביקוש נורמלי, ממוצע 200 וסטיית תקן 30. היחס הקריטי 0.8413. כמה לקנות?</p>
+   <label><input type="radio" name="q4">170</label>
+   <label><input type="radio" name="q4">225</label>
+   <label><input type="radio" name="q4">260</label>
+   <label><input type="radio" name="q4">230</label>
+   <label><input type="radio" name="q4">200</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">Φ(1) = 0.8413</span>, ולכן <span class="m">z = 1</span> ו־<span class="m">Q* = 200 + 30 = 230</span>.<ul><li>170: החסרת במקום לחבר.</li><li>225: השתמשת ב־<span class="m">z = 0.84</span>, הערך של 0.8.</li><li>260: השתמשת ב־<span class="m">z = 2</span>.</li><li>200: זה הממוצע, מתאים רק ליחס 0.5.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">היחס הקריטי יצא 0.40, והחישוב נתן <span class="m">Q* = 47.6</span>. לפי הכלל, כמה קונים?</p>
+   <label><input type="radio" name="q5">48</label>
+   <label><input type="radio" name="q5">47</label>
+   <label><input type="radio" name="q5">47.6</label>
+   <label><input type="radio" name="q5">50</label>
+   <label><input type="radio" name="q5">40</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">היחס קטן מחצי, ולכן הכמות משמאל לממוצע, ומעגלים <b>למטה</b>: 47. כך בתרגול: 31.8 הפך ל־31.<ul><li>48: עיגול רגיל. הכלל כאן תלוי בצד של הממוצע.</li><li>47.6: אי אפשר לקנות חלק מיחידה.</li><li>50: עיגול לעשרות, אין לו בסיס.</li><li>40: בלבלת בין היחס לכמות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">היחס הקריטי 0.72. ההסתברות המצטברת של הביקוש: 100 יחידות 0.35, 150 יחידות 0.62, 200 יחידות 0.81, 250 יחידות 1. כמה לקנות?</p>
+   <label><input type="radio" name="q6">100</label>
+   <label><input type="radio" name="q6">150</label>
+   <label><input type="radio" name="q6">175</label>
+   <label><input type="radio" name="q6">250</label>
+   <label><input type="radio" name="q6">200</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הכמות הקטנה ביותר שהמצטברת שלה מגיעה ל־0.72: ב־150 רק 0.62, וב־200 כבר 0.81. לכן 200.<ul><li>100 או 150: עוד לא הגיעו ליחס.</li><li>175: בטבלה בדידה בוחרים ערך מהטבלה, לא ממוצע בין שניים.</li><li>250: עברת הלאה בלי צורך.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">הכמות האופטימלית 21 עיתונים. בבוקר כבר יש בדוכן 25 עיתונים מהמהדורה הזו. כמה להזמין?</p>
+   <label><input type="radio" name="q7">21</label>
+   <label><input type="radio" name="q7">4</label>
+   <label><input type="radio" name="q7">0</label>
+   <label><input type="radio" name="q7">46</label>
+   <label><input type="radio" name="q7">25</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">כבר יש יותר מהכמות האופטימלית, ולכן לא מזמינים בכלל. כך בפתרון.<ul><li>21: התעלמת מהמלאי שיש.</li><li>4: אי אפשר "להזמין" כמות שלילית, ולהחזיר לא אפשר.</li><li>46: חיברת במקום להחסיר.</li><li>25: זה המלאי שיש.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">מה המשמעות של <span class="m">F(Q*)</span>, היחס הקריטי?</p>
+   <label><input type="radio" name="q8">ההסתברות שהביקוש לא יעלה על הכמות שנקנתה, כלומר שלא יהיה חוסר</label>
+   <label><input type="radio" name="q8">ההסתברות שיישאר עודף של יחידה אחת בדיוק</label>
+   <label><input type="radio" name="q8">אחוז הרווח על כל יחידה</label>
+   <label><input type="radio" name="q8">ההסתברות שהביקוש יהיה בדיוק <span class="m">Q*</span></label>
+   <label><input type="radio" name="q8">החלק מהביקוש שלא יסופק</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המצגת: "ההסתברות לספק את כל הביקוש במשך התקופה". זו התפלגות <b>מצטברת</b>.<ul><li>עודף של יחידה אחת, או ביקוש של בדיוק <span class="m">Q*</span>: אלה הסתברויות של נקודה, לא מצטברות.</li><li>אחוז רווח: היחס בנוי מעלויות, אבל המשמעות שלו היא הסתברות.</li><li>החלק שלא יסופק: זה ההפך, <span class="m">1 − F</span>, ולא בדיוק.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">הספק מגדיל את הזיכוי על יחידות שלא נמכרו. מה קורה לכמות האופטימלית?</p>
+   <label><input type="radio" name="q9">קטנה, כי עלות החוסר עולה</label>
+   <label><input type="radio" name="q9">לא משתנה</label>
+   <label><input type="radio" name="q9">קטנה, כי עלות העודף עולה</label>
+   <label><input type="radio" name="q9">גדלה, כי עלות העודף יורדת</label>
+   <label><input type="radio" name="q9">גדלה, כי עלות החוסר עולה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">זיכוי גבוה יותר מקטין את <span class="m">C<sub>o</sub> = c − s</span>. היחס עולה, וקונים יותר. בתרגול: מ־21 ל־22 עיתונים.<ul><li>עלות החוסר: לא תלויה בזיכוי.</li><li>"לא משתנה": היחס השתנה.</li><li>"עלות העודף עולה": היא <b>יורדת</b>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">למה במודל מוכר העיתונים אין עלות הזמנה ואין עלות החזקה לאורך זמן, כמו בשיעור 5?</p>
+   <label><input type="radio" name="q10">כי הביקוש ידוע מראש</label>
+   <label><input type="radio" name="q10">כי זו החלטה חד־פעמית לתקופה אחת, ומה שלא נמכר מאבד מערכו בסופה</label>
+   <label><input type="radio" name="q10">כי עלות ההזמנה תמיד אפס</label>
+   <label><input type="radio" name="q10">כי מזמינים כל יום מחדש בכמות כלכלית</label>
+   <label><input type="radio" name="q10">כי אין חוסרים במודל</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המצגת: "המודל עוסק בהחלטה חד־פעמית, ואין אפשרות להזמנה נוספת". אין מחזורים שחוזרים על עצמם, ולכן אין מה לאזן בין מספר הזמנות להחזקה.<ul><li>ביקוש ידוע: להפך, הוא אקראי.</li><li>עלות הזמנה אפס: היא פשוט לא משנה את ההחלטה, כי מזמינים פעם אחת.</li><li>כמות כלכלית יומית: זה המודל של שיעור 5.</li><li>אין חוסרים: חוסר הוא בדיוק אחת משתי העלויות.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson09.html">→ שיעור 9: ייצור עצמי: כמות הייצור הכלכלית</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson11.html">שיעור 11: נקודת איזון ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- newsvendor lab ----------
+(function(){
+  const svg=document.getElementById('nlab'); if(!svg) return;
+  const ids=['nc','np','ns','nm','nd'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+  // inverse standard normal (Acklam)
+  function zinv(p){
+    const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.3577518672690,-30.66479806614716,2.506628277459239],
+      b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+      c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+      d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];
+    const pl=0.02425;
+    if(p<pl){const q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+    if(p>1-pl){const q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+    const q=p-0.5,r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+  }
+  function draw(){
+    let c=+el.nc.value, p=+el.np.value, s=+el.ns.value; const mu=+el.nm.value, sd=+el.nd.value;
+    if(p<=c){p=c+0.5; el.np.value=p;}
+    if(s>=c){s=c-0.5; el.ns.value=s;}
+    document.querySelector('output[for=nc]').textContent=fmt(c,1)+' ₪';
+    document.querySelector('output[for=np]').textContent=fmt(p,1)+' ₪';
+    document.querySelector('output[for=ns]').textContent=fmt(s,1)+' ₪';
+    document.querySelector('output[for=nm]').textContent=fmt(mu);
+    document.querySelector('output[for=nd]').textContent=fmt(sd);
+    const Co=c-s, Cu=p-c, F=Cu/(Co+Cu), z=zinv(F), Q=mu+z*sd;
+    const Qr=F>=0.5?Math.ceil(Q-1e-9):Math.floor(Q+1e-9);
+    const lo=mu-3.6*sd, hi=mu+3.6*sd;
+    const X=x=>30+(x-lo)/(hi-lo)*510, f=x=>Math.exp(-0.5*((x-mu)/sd)*((x-mu)/sd)), Y=v=>190-v*165;
+    let s1=`<line x1="20" y1="190" x2="545" y2="190" stroke="var(--ink)"/>`;
+    let area=`${X(lo).toFixed(1)},190`, curve='';
+    const n=180;
+    for(let i=0;i<=n;i++){const x=lo+(hi-lo)*i/n, pt=`${X(x).toFixed(1)},${Y(f(x)).toFixed(1)}`; curve+=pt+' '; if(x<=Q) area+=' '+pt;}
+    area+=` ${X(Q).toFixed(1)},${Y(f(Q)).toFixed(1)} ${X(Q).toFixed(1)},190`;
+    s1+=`<polygon points="${area}" fill="var(--blu)" fill-opacity="0.22"/>`;
+    s1+=`<polyline points="${curve}" fill="none" stroke="var(--blu)" stroke-width="2.4"/>`;
+    s1+=`<line x1="${X(mu)}" y1="190" x2="${X(mu)}" y2="${Y(1)}" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    s1+=`<line x1="${X(Q)}" y1="190" x2="${X(Q)}" y2="${Math.max(12,Y(f(Q))-14)}" stroke="var(--mag)" stroke-width="2.4"/>`;
+    const right=Q>=mu;
+    s1+=`<text x="${X(mu)+(right?-6:6)}" y="207" text-anchor="${right?'end':'start'}" style="fill:var(--soft);font-size:12px;font-weight:700">μ = ${fmt(mu)}</text>`;
+    s1+=`<text x="${X(Q)+(right?6:-6)}" y="207" text-anchor="${right?'start':'end'}" style="fill:var(--mag);font-size:12px;font-weight:700">Q = ${fmt(Qr)}</text>`;
+    s1+=`<text x="${X(lo)+4}" y="40" text-anchor="start" style="fill:var(--blu);font-size:14px;font-weight:700">${fmt(F*100,1)}%</text>`;
+    svg.innerHTML=s1;
+    document.getElementById('nread').innerHTML=`עלות עודף <span class="m">C<sub>o</sub> = ${fmt(Co,1)}</span>, עלות חוסר <span class="m">C<sub>u</sub> = ${fmt(Cu,1)}</span>. היחס הקריטי <span class="m">${fmt(F,3)}</span>, ולכן <span class="m">z ≈ ${z<0?'−':''}${fmt(Math.abs(z),2)}</span>.<br><span class="m">Q* = ${fmt(mu)} ${z<0?'−':'+'} ${fmt(Math.abs(z),2)} × ${fmt(sd)} ≈ ${fmt(Q,1)}</span>. ${F>=0.5?'היחס מעל חצי, מעגלים למעלה':'היחס מתחת לחצי, מעגלים למטה'}: <b>${fmt(Qr)} יחידות</b>.`;
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 4: עונתיות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 4: עונתיות</h1>
+  <p>השיעור מבוסס על סוף הרצאה 4 ועל הרצאה 5, על המצגת "תחזיות: מודל עונתיות", ועל תרגולים 4 ו־5. נלמד מהו גורם עונתיות, איך בודקים אם מוצר עונתי בעזרת <b>הכלל</b>, ואיך חוזים ביקוש שיש בו גם עונתיות וגם מגמה, בשיטת <b>הפירוק</b>.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#factor">גורם עונתיות</a><a href="#test">מבחן העונתיות</a><a href="#decomp">שיטת הפירוק</a><a href="#models">שני מודלים</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>חנות בגדים מוכרת מעילים. בחורף הביקוש גבוה פי שלושה מבקיץ. אם תחזה לפי הממוצע השנתי, בחורף ייגמרו לה המעילים, ובקיץ המחסן יתפוצץ. דוגמאות מהמצגת למוצרים עונתיים: ביגוד, ציוד חימום, ציוד משרדי, משקאות, מים ומספר הטיסות לחו"ל.</p></div>
+  <p class="lead"><b>עונתיות</b> היא דפוס שחוזר על עצמו <b>במחזור קבוע</b>: שנה של ארבעה רבעונים, שבוע של שבעה ימים, יום של שעות. היא נובעת ממזג אוויר, חגים והרגלי צריכה.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> לפי החומר בקורס, תמיד יש שאלה על <b>מבחן העונתיות</b>, עם הכלל שלו. בשני המבחנים לדוגמה יש שתי שאלות מהשיעור הזה: שאלה 2 (האם יש עונתיות, ובכמה אחוזים כל עונה גבוהה או נמוכה מהממוצע) ושאלה 3 (תחזית בשיטת הפירוק, עם גורמי עונתיות נתונים). במבחן "הרבה פעמים" גורמי העונתיות נתונים מוכנים. ועבודת ההגשה בנויה על הכלים של השיעור הזה.</div>
+ </section>
+
+ <section id="factor">
+  <h2>גורם עונתיות</h2>
+  <p class="lead"><b>גורם העונתיות</b> אומר <b>פי כמה</b> הביקוש בעונה מסוימת גבוה או נמוך מהממוצע של כל העונות באותו מחזור.</p>
+  <div class="eq">C<sub>j</sub> = D<sub>j</sub> / D̄ &nbsp;&nbsp;&nbsp; <span class="h">כאשר</span> D̄ = <span class="h">ממוצע הביקוש בכל עונות המחזור</span></div>
+  <p>הדוגמה מהמצגת: חמש עונות עם ביקוש 100, 120, 170, 40, 80, והממוצע 102. אז <span class="m">C<sub>1</sub> = 100/102 = 0.98</span>, ו־<span class="m">C<sub>2</sub> = 120/102 = 1.176</span>.</p>
+  <ul class="mist">
+   <li><b>גורם גדול מ־1:</b> הביקוש בעונה גבוה מהממוצע. 1.176 פירושו <b>17.6% מעל</b> הממוצע.</li>
+   <li><b>גורם קטן מ־1:</b> הביקוש נמוך מהממוצע. 0.98 פירושו <b>2% מתחת</b>.</li>
+   <li><b>ככל שהגורם רחוק יותר מ־1</b>, בכל כיוון, העונתיות חזקה ומובהקת יותר.</li>
+   <li><b>סכום הגורמים שווה למספר העונות.</b> בחמש עונות: <span class="m">ΣC<sub>j</sub> = 5</span>. זו בדיקה מצוינת לחישוב שלך.</li>
+  </ul>
+  <div class="fig"><svg viewBox="0 0 560 264" role="img" aria-label="ביקוש רבעוני בשלוש שנים. מעל כל עמודה: הביקוש חלקי ממוצע השנה. בוורוד: גורמים מעל 1.2 או מתחת ל־0.8"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="45.0" y1="220.0" x2="548.0" y2="220.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="45.0" y1="220.0" x2="45.0" y2="22.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="242.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >רבעון</text><text x="51.0" y="16.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >ביקוש</text><rect x="60.0" y="128.0" width="30.0" height="92.0" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="75.0" y="123.0" text-anchor="middle" style="fill:var(--mag);font-size:11px;font-weight:700" >0.71</text><text x="75.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1</text><rect x="96.0" y="70.5" width="30.0" height="149.5" rx="3" fill="var(--grid)" fill-opacity="1" stroke="var(--blu)" stroke-width="1.4"/><text x="111.0" y="65.5" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:700" >1.16</text><text x="111.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >2</text><rect x="132.0" y="47.5" width="30.0" height="172.5" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="147.0" y="42.5" text-anchor="middle" style="fill:var(--mag);font-size:11px;font-weight:700" >1.33</text><text x="147.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >3</text><rect x="168.0" y="116.5" width="30.0" height="103.5" rx="3" fill="var(--grid)" fill-opacity="1" stroke="var(--blu)" stroke-width="1.4"/><text x="183.0" y="111.5" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:700" >0.80</text><text x="183.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >4</text><line x1="56.0" y1="90.6" x2="202.0" y2="90.6" stroke="var(--grn)" stroke-width="2.2" stroke-dasharray="6 4"/><text x="132.0" y="254.0" text-anchor="middle" style="fill:var(--grn);font-size:12px;font-weight:700" >שנה 1, ממוצע 112.5</text><rect x="226.0" y="122.3" width="30.0" height="97.7" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="241.0" y="117.3" text-anchor="middle" style="fill:var(--mag);font-size:11px;font-weight:700" >0.71</text><text x="241.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1</text><rect x="262.0" y="59.0" width="30.0" height="161.0" rx="3" fill="var(--grid)" fill-opacity="1" stroke="var(--blu)" stroke-width="1.4"/><text x="277.0" y="54.0" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:700" >1.17</text><text x="277.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >2</text><rect x="298.0" y="36.0" width="30.0" height="184.0" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="313.0" y="31.0" text-anchor="middle" style="fill:var(--mag);font-size:11px;font-weight:700" >1.33</text><text x="313.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >3</text><rect x="334.0" y="110.8" width="30.0" height="109.2" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="349.0" y="105.8" text-anchor="middle" style="fill:var(--mag);font-size:11px;font-weight:700" >0.79</text><text x="349.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >4</text><line x1="222.0" y1="82.0" x2="368.0" y2="82.0" stroke="var(--grn)" stroke-width="2.2" stroke-dasharray="6 4"/><text x="298.0" y="254.0" text-anchor="middle" style="fill:var(--grn);font-size:12px;font-weight:700" >שנה 2, ממוצע 120</text><rect x="392.0" y="116.5" width="30.0" height="103.5" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="407.0" y="111.5" text-anchor="middle" style="fill:var(--mag);font-size:11px;font-weight:700" >0.71</text><text x="407.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1</text><rect x="428.0" y="47.5" width="30.0" height="172.5" rx="3" fill="var(--grid)" fill-opacity="1" stroke="var(--blu)" stroke-width="1.4"/><text x="443.0" y="42.5" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:700" >1.18</text><text x="443.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >2</text><rect x="464.0" y="30.3" width="30.0" height="189.7" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.4"/><text x="479.0" y="25.3" text-anchor="middle" style="fill:var(--mag);font-size:11px;font-weight:700" >1.29</text><text x="479.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >3</text><rect x="500.0" y="99.3" width="30.0" height="120.7" rx="3" fill="var(--grid)" fill-opacity="1" stroke="var(--blu)" stroke-width="1.4"/><text x="515.0" y="94.3" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:700" >0.82</text><text x="515.0" y="236.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >4</text><line x1="388.0" y1="73.4" x2="534.0" y2="73.4" stroke="var(--grn)" stroke-width="2.2" stroke-dasharray="6 4"/><text x="464.0" y="254.0" text-anchor="middle" style="fill:var(--grn);font-size:12px;font-weight:700" >שנה 3, ממוצע 127.5</text></svg></div>
+  <p class="cap">הנתונים של דוגמה 1 בהמשך. הקו המקווקו הוא ממוצע השנה, והמספר מעל כל עמודה הוא הגורם שלה.</p>
+ </section>
+
+ <section id="test">
+  <h2>מבחן העונתיות: הכלל</h2>
+  <p>עונה אחת גבוהה בשנה אחת עוד לא מוכיחה עונתיות. "השונות קיימת, אבל מה חסר? <b>העקביות</b>". לכן בודקים על פני כמה מחזורים:</p>
+  <ol class="steps">
+   <li><b>לכל מחזור בנפרד</b>, מחשבים את ממוצע העונות שלו, ומחלקים כל עונה בממוצע הזה. מקבלים טבלה של גורמים: שורה לכל שנה, עמודה לכל עונה.</li>
+   <li><b>לכל עונה</b>, ממצעים את הגורמים שלה על פני כל השנים. אלה <b>גורמי העונתיות הממוצעים</b>.</li>
+   <li><b>הכלל:</b> אם לפחות אחד מגורמי העונתיות הממוצעים <b>גדול מ־1.2 או קטן מ־0.8</b>, המוצר עונתי באופן מובהק.</li>
+  </ol>
+  <div class="box key"><p style="margin:0"><b>מאיפה הכלל?</b> הצגנו אותו בהרצאה ככלל שישמש במבחן. זה כלל אצבע, לא מבחן סטטיסטי. בדוגמה מהמצגת, שמונה שנים של רבעונים, יצאו הגורמים הממוצעים 1.43, 0.973, 0.668 ו־0.931. הרבעון הראשון מעל 1.2 והשלישי מתחת ל־0.8, ולכן המוצר עונתי מובהק.</p></div>
+  <h3>בכמה אחוזים נמוך או גבוה מהממוצע</h3>
+  <p>זה החלק השני של שאלה 2 במבחן. מתרגמים כל גורם לאחוזים:</p>
+  <div class="eq"><span class="h">סטייה מהממוצע</span> = (C<sub>j</sub> − 1) × 100%</div>
+  <p>גורם 0.68 פירושו <b>32% מתחת</b> לממוצע. גורם 1.30 פירושו <b>30% מעל</b>. כך בדיוק יצאו התשובות במבחן לדוגמה 1.</p>
+  <div class="box"><p style="margin:0"><b>שימי לב להבדל מהתרגול.</b> בתרגול 4 חישבנו גורם בדרך קצרה יותר: הממוצע של כל עונה על פני כל התקופות, חלקי הממוצע הכולל. מחשבים גורם <b>לכל שנה בנפרד</b>, ואז ממצעים. כשיש מגמה חזקה התוצאות קצת שונות, כי בדרך השנים הגבוהות לא "מכריעות" את הממוצע. במבחן, לכי לפי הדרך של ההרצאה.</p></div>
+  <details><summary>בדקי את עצמך: גורמי העונתיות הממוצעים של ארבעה רבעונים הם 1.15, 0.95, 0.85, 1.05. האם המוצר עונתי?</summary><p><b>לא</b>, לפי הכלל. אף גורם לא גדול מ־1.2 ואף גורם לא קטן מ־0.8. ובדיקה: <span class="m">1.15 + 0.95 + 0.85 + 1.05 = 4</span>, כמספר הרבעונים.</p></details>
+ </section>
+
+ <section id="decomp">
+  <h2>שיטת הפירוק: עונתיות ומגמה יחד</h2>
+  <p class="lead">מה עושים כשהביקוש גם עונתי וגם עולה עם השנים? הרעיון הוא <b>לנטרל</b> כל פעם את אחד הגורמים, עונתיות או מגמה, ועל ידי כך לחשב את השני.</p>
+  <div class="fig"><svg viewBox="0 0 560 128" role="img" aria-label="ארבעת שלבי הפירוק, מימין לשמאל: גורמי עונתיות, נרמול, קו מגמה ותחזית"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="424.0" y="20.0" width="128.0" height="92.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--blu)" stroke-width="1.6"/><text x="488.0" y="53.5" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:600" >גורמי עונתיות</text><text x="488.0" y="70.9" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >ביקוש חלקי ממוצע</text><text x="488.0" y="88.3" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >המחזור, ממוצע לעונה</text><line x1="422.0" y1="66.0" x2="416.0" y2="66.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="286.0" y="20.0" width="128.0" height="92.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--blu)" stroke-width="1.6"/><text x="350.0" y="53.5" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:600" >נרמול</text><text x="350.0" y="70.9" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >כל ביקוש חלקי</text><text x="350.0" y="88.3" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >גורם העונה שלו</text><line x1="284.0" y1="66.0" x2="278.0" y2="66.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="148.0" y="20.0" width="128.0" height="92.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--blu)" stroke-width="1.6"/><text x="212.0" y="53.5" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:600" >קו מגמה</text><text x="212.0" y="70.9" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >רגרסיה על ממוצעי</text><text x="212.0" y="88.3" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >המחזורים המנורמלים</text><line x1="146.0" y1="66.0" x2="140.0" y2="66.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="10.0" y="20.0" width="128.0" height="92.0" rx="8" fill="var(--gtint)" fill-opacity="1" stroke="var(--grn)" stroke-width="1.6"/><text x="74.0" y="53.5" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:600" >תחזית</text><text x="74.0" y="70.9" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >ממוצע המחזור הבא</text><text x="74.0" y="88.3" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >כפול גורם העונה</text></svg></div>
+  <p class="cap">ארבעת השלבים, מימין לשמאל.</p>
+  <ol class="steps">
+   <li><b>גורמי עונתיות.</b> כמו במבחן העונתיות. בשאלות מבחן הם בדרך כלל כבר נתונים.</li>
+   <li><b>נרמול.</b> מחלקים כל ביקוש בגורם העונה שלו: <span class="m">D<sub>t</sub> / C<sub>j</sub></span>. מקבלים נתונים "נייטרליים", בלי עונתיות. ביקוש של 150 בעונה עם גורם 1.25 "שווה" 120 של עונה רגילה.</li>
+   <li><b>קו מגמה.</b> לכל מחזור מחשבים את <b>ממוצע הנתונים המנורמלים</b>. עושים רגרסיה שבה מספר המחזור הוא <span class="m">x</span> וממוצע המחזור המנורמל הוא <span class="m">y</span>. מקבלים <span class="m">a</span> ו־<span class="m">b</span>. את המספרים האלה מכניסים למחשבון.</li>
+   <li><b>תחזית.</b> מחשבים את ממוצע המחזור הבא מהקו, ו<b>מכפילים בגורם העונה</b>:<div class="eq">F = (a + b·k) · C<sub>j</sub> &nbsp;&nbsp;&nbsp; <span class="h">כאשר</span> k = <span class="h">מספר המחזור</span></div></li>
+  </ol>
+  <div class="box key"><p style="margin:0"><b>כשהתקופות ממוספרות ברצף.</b> במצגת התקופות ממוספרות 1, 2, 3… לאורך כל המחזורים, עם חמש עונות במחזור. כדי לדעת לאיזה מחזור שייכת תקופה <span class="m">t</span>, מעגלים כלפי מעלה את <span class="m">t / L</span>, כש־<span class="m">L</span> הוא מספר העונות. למשל תקופה 26 עם חמש עונות: <span class="m">26/5 = 5.2</span>, כלומר מחזור 6, עונה 1. במצגת: <span class="m long">F<sub>26</sub> = (5.4 + 1.25·6) · 1.2 ≈ 15.5</span>.</p></div>
+ </section>
+
+ <section id="models">
+  <h2>שני מודלים עונתיים</h2>
+  <p>המצגת פותחת בטבלה של ארבעה מודלים: קבוע, מגמה, ושני מודלים עונתיים. ההבדל בין שני העונתיים הוא אם יש מגמה בין המחזורים.</p>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">עונתיות בלי מגמה</h3><div class="eq">F<sub>t</sub> = a · C<sub>t</sub></div><p>ממוצע המחזורים קבוע. התחזית לכל עונה היא הממוצע כפול גורם העונה. זו "השיטה הפשוטה" מהתרגיל שפתרנו בשיעור ב־15.11.</p></div>
+   <div class="box"><h3 style="margin-top:0">עונתיות עם מגמה</h3><div class="eq">F<sub>t</sub> = (a + b·k) · C<sub>t</sub></div><p>ממוצע המחזורים עולה או יורד. זו שיטת הפירוק. ההנחה: "הגידול קיים רק <b>בין</b> מחזורים, ובתוך המחזור העונתיות קבועה".</p></div>
+  </div>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: מתי מוצר הופך לעונתי</h2>
+  <p>ארבע שנים של ביקוש רבעוני. הרבעון השלישי הוא "עונת השיא". קבעי כמה חזקה העונתיות וכמה חזקה המגמה, וראי את גורמי העונתיות, את פסק הדין לפי הכלל, ואת התחזית לשנה החמישית בשיטת הפירוק.</p>
+  <p>נסי: (1) מצאי את עוצמת העונתיות הקטנה ביותר שבה המוצר כבר "עונתי". (2) הוסיפי מגמה חזקה. האם הגורמים משתנים? (3) שימי לב שסכום הגורמים תמיד 4.</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="slab4" viewBox="0 0 560 250" role="img" aria-label="ביקוש רבעוני לאורך ארבע שנים, ותחזית לשנה החמישית"></svg></div>
+    <div class="legend"><span><i style="background:var(--blu)"></i>ביקוש</span><span><i style="background:var(--grn)"></i>ממוצע מנורמל וקו מגמה</span><span><i style="background:var(--mag)"></i>תחזית לשנה 5</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="sa4">עוצמת העונתיות</label><input type="range" id="sa4" min="0" max="50" step="5" value="25"><output for="sa4"></output>
+     <label for="st4">מגמה לשנה</label><input type="range" id="st4" min="-10" max="30" step="5" value="10"><output for="st4"></output>
+    </div>
+    <div class="scroll"><table class="data" id="stab4"></table></div>
+    <div class="read" id="sread4"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: שאלה בסגנון המבחן, מבחן עונתיות</h3>
+  <p class="q">מכירות רבעוניות של קרם הגנה, באלפי יחידות, בארבע שנים: שנה 1: 80, 130, 150, 90. שנה 2: 85, 140, 160, 95. שנה 3: 90, 150, 165, 105. שנה 4: 95, 150, 175, 100. האם קיימת עונתיות מובהקת? ובכמה אחוזים הרבעון הראשון והשלישי נמוכים או גבוהים מהממוצע הבין־רבעוני?</p>
+  <ol class="steps">
+   <li><b>ממוצע כל שנה:</b> <span class="m">450/4 = 112.5</span>, <span class="m">480/4 = 120</span>, <span class="m">510/4 = 127.5</span>, <span class="m">520/4 = 130</span>.</li>
+   <li><b>גורם לכל רבעון בכל שנה</b>, ביקוש חלקי ממוצע השנה:
+    <div class="scroll"><table class="data">
+     <tr><th>שנה</th><th>רבעון 1</th><th>רבעון 2</th><th>רבעון 3</th><th>רבעון 4</th></tr>
+     <tr><td>1</td><td>0.711</td><td>1.156</td><td>1.333</td><td>0.800</td></tr>
+     <tr><td>2</td><td>0.708</td><td>1.167</td><td>1.333</td><td>0.792</td></tr>
+     <tr><td>3</td><td>0.706</td><td>1.176</td><td>1.294</td><td>0.824</td></tr>
+     <tr><td>4</td><td>0.731</td><td>1.154</td><td>1.346</td><td>0.769</td></tr>
+     <tr><th>ממוצע</th><th>0.714</th><th>1.163</th><th>1.327</th><th>0.796</th></tr>
+    </table></div></li>
+   <li><b>בדיקה:</b> <span class="m long">0.714 + 1.163 + 1.327 + 0.796 = 4.00</span>. מתאים לארבעה רבעונים.</li>
+   <li><b>הכלל:</b> רבעון 3 גדול מ־1.2, ורבעון 1 קטן מ־0.8. <b>קיימת עונתיות מובהקת.</b></li>
+   <li><b>באחוזים:</b> רבעון 1: <span class="m">(0.714 − 1) × 100% ≈ −29%</span>, כלומר <span class="ok">נמוך בכ־29%</span>. רבעון 3: <span class="m">(1.327 − 1) × 100% ≈ +33%</span>, כלומר <span class="ok">גבוה בכ־33%</span>.</li>
+  </ol>
+
+  <h3>דוגמה 2: שאלה בסגנון המבחן, תחזית בשיטת הפירוק</h3>
+  <p class="q">ביקוש לשירותי גינון, בשלוש עונות של ארבעה חודשים, בארבע שנים: שנה 1: 60, 110, 70. שנה 2: 66, 120, 78. שנה 3: 70, 132, 84. שנה 4: 78, 140, 90. גורמי העונתיות נתונים: 0.75, 1.37, 0.88. חשבי תחזית בשיטת הפירוק לשלוש העונות של שנה 5.</p>
+  <ol class="steps">
+   <li><b>נרמול:</b> כל ביקוש חלקי גורם העונה שלו. למשל <span class="m">60 / 0.75 = 80</span>, <span class="m">110 / 1.37 ≈ 80.29</span>.
+    <div class="scroll"><table class="data">
+     <tr><th>שנה</th><th>עונה 1</th><th>עונה 2</th><th>עונה 3</th><th>ממוצע מנורמל</th></tr>
+     <tr><td>1</td><td>80.00</td><td>80.29</td><td>79.55</td><td>79.95</td></tr>
+     <tr><td>2</td><td>88.00</td><td>87.59</td><td>88.64</td><td>88.08</td></tr>
+     <tr><td>3</td><td>93.33</td><td>96.35</td><td>95.45</td><td>95.04</td></tr>
+     <tr><td>4</td><td>104.00</td><td>102.19</td><td>102.27</td><td>102.82</td></tr>
+    </table></div>
+    <p>שימי לב: בכל שורה שלושת הערכים המנורמלים כמעט שווים. העונתיות "נוטרלה", ונשארה רק המגמה.</p></li>
+   <li><b>רגרסיה</b> של הממוצע המנורמל על מספר השנה, 1 עד 4 (במחשבון, או לפי הנוסחה מהשיעור הקודם):<div class="eq">t̄ = 2.5 , &nbsp; ȳ = 91.47 , &nbsp; b = 37.79 / 5 ≈ 7.56 , &nbsp; a = 91.47 − 7.56·2.5 ≈ 72.58</div></li>
+   <li><b>ממוצע שנה 5:</b><div class="eq">72.58 + 7.56·5 ≈ 110.37</div></li>
+   <li><b>כפול גורם כל עונה:</b><div class="eq">F<sub>5,1</sub> = 110.37 · 0.75 ≈ <span class="ok">82.8</span> , &nbsp; F<sub>5,2</sub> = 110.37 · 1.37 ≈ <span class="ok">151.2</span> , &nbsp; F<sub>5,3</sub> = 110.37 · 0.88 ≈ <span class="ok">97.1</span></div></li>
+   <li><b>בדיקת הגיון:</b> כל עונה בשנה 5 גבוהה מאותה עונה בשנה 4 (78, 140, 90) בכ־6 עד 11 יחידות. מתאים למגמה של כ־7.6 לשנה כפול הגורם.</li>
+  </ol>
+  <div class="box"><p style="margin:0"><b>המבחן לדוגמה 1 בשיטה הזו:</b> עם הנתונים והגורמים של נספח 3, הנרמול, הרגרסיה על ממוצעי השנים והכפלה בגורמים נותנים כ־94, 166 ו־87 לעונות 1, 3 ו־6. זו בדיוק התשובה הראשונה ברשימה, כמו בכל השאלות של המבחן הזה שבדקנו.</p></div>
+
+  <h3>דוגמה 3: עונתיות בלי מגמה</h3>
+  <p class="q">בית קפה מוכר בממוצע 400 כוסות ביום, בלי מגמה לאורך השבועות. גורם העונתיות של יום שישי הוא 1.45, ושל יום ראשון 0.70. כמה כוסות לצפות בכל אחד מהימים?</p>
+  <ol class="steps">
+   <li><b>מודל עונתי בלי מגמה:</b> <span class="m">F = a · C</span>, כאשר <span class="m">a = 400</span>.</li>
+   <li><b>שישי:</b> <span class="m">400 · 1.45 = <span class="ok">580</span></span>. <b>ראשון:</b> <span class="m">400 · 0.70 = <span class="ok">280</span></span>.</li>
+  </ol>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>גורם עונתיות</td><td><span class="m">C = D / D̄<sub>מחזור</sub></span>, לכל שנה בנפרד, ואז ממוצע לכל עונה. <span class="m">ΣC = L</span>.</td></tr>
+   <tr><td>מבחן העונתיות</td><td>גורם ממוצע אחד לפחות מעל 1.2 או מתחת ל־0.8: עונתי. סטייה: <span class="m">(C − 1)·100%</span>.</td></tr>
+   <tr><td>פירוק</td><td>1. נרמול <span class="m">D/C</span>. 2. ממוצע מנורמל לכל מחזור. 3. רגרסיה על מספר המחזור. 4. <span class="m">F = (a + b·k)·C</span>.</td></tr>
+   <tr><td>מספר מחזור</td><td><span class="m">k = ⌈t/L⌉</span> (עיגול כלפי מעלה).</td></tr>
+   <tr><td>בלי מגמה</td><td><span class="m">F = a·C</span>.</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לחלק בממוצע הכולל במקום בממוצע של השנה.</b> לפי החומר בקורס, כל שנה מתחלקת בממוצע שלה.</li>
+   <li><b>להחליט לפי שנה אחת.</b> הכלל חל על <b>הגורמים הממוצעים</b>, לא על גורם בודד.</li>
+   <li><b>להכפיל במקום לחלק בנרמול.</b> מנרמלים בחלוקה: <span class="m">D/C</span>. בתחזית מכפילים: <span class="m">(a + bk)·C</span>.</li>
+   <li><b>לעשות רגרסיה על הנתונים הגולמיים.</b> העונתיות "מקפיצה" את הנקודות ומקלקלת את קו המגמה. קודם מנרמלים.</li>
+   <li><b>מספר מחזור שגוי.</b> השנה החמישית היא <span class="m">k = 5</span>, גם אם השנים בטבלה הן 2020 עד 2024.</li>
+   <li><b>לבלבל אחוזים.</b> גורם 0.68 הוא 32% <b>מתחת</b> לממוצע, לא 68%.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">בשנה מסוימת ממוצע הביקוש בארבעת הרבעונים היה 60, והביקוש ברבעון השני היה 45. מה גורם העונתיות של הרבעון השני באותה שנה?</p>
+   <label><input type="radio" name="q1">1.33</label>
+   <label><input type="radio" name="q1">0.75</label>
+   <label><input type="radio" name="q1">0.25</label>
+   <label><input type="radio" name="q1">15</label>
+   <label><input type="radio" name="q1">0.1875</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">45 / 60 = 0.75</span>.<ul><li>1.33: הפכת, <span class="m">60/45</span>.</li><li>0.25: זו הסטייה מ־1, לא הגורם.</li><li>15: ההפרש, <span class="m">60 − 45</span>.</li><li>0.1875: חילקת בסכום השנתי (240) ולא בממוצע.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">גורמי העונתיות הממוצעים של ארבעה רבעונים: 1.15, 0.95, 0.85, 1.05. לפי הכלל:</p>
+   <label><input type="radio" name="q2">המוצר עונתי, כי רבעון 1 גבוה ב־15%</label>
+   <label><input type="radio" name="q2">המוצר עונתי, כי הגורמים שונים זה מזה</label>
+   <label><input type="radio" name="q2">אי אפשר לדעת בלי הנתונים הגולמיים</label>
+   <label><input type="radio" name="q2">המוצר עונתי, כי סכום הגורמים 4</label>
+   <label><input type="radio" name="q2">אין עונתיות מובהקת</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">אף גורם ממוצע לא גדול מ־1.2 ולא קטן מ־0.8.<ul><li>15%: לא עובר את הסף של 20%.</li><li>שונים זה מזה: תמיד יש הבדלים קטנים, רעש.</li><li>נתונים גולמיים: הכלל מוגדר על הגורמים הממוצעים, והם נתונים.</li><li>סכום 4: זה נכון תמיד, עם עונתיות ובלעדיה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">גורם העונתיות הממוצע של עונת החורף הוא 0.68. בכמה הביקוש בחורף שונה מהממוצע הבין־עונתי?</p>
+   <label><input type="radio" name="q3">נמוך בכ־32%</label>
+   <label><input type="radio" name="q3">נמוך בכ־68%</label>
+   <label><input type="radio" name="q3">גבוה בכ־32%</label>
+   <label><input type="radio" name="q3">נמוך בכ־47%</label>
+   <label><input type="radio" name="q3">גבוה בכ־68%</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">(0.68 − 1) × 100% = −32%</span>: נמוך ב־32%.<ul><li>68%: הגורם עצמו, לא הסטייה.</li><li>גבוה ב־32%: הסימן הפוך. גורם קטן מ־1 הוא מתחת לממוצע.</li><li>47%: <span class="m">1/0.68 − 1</span>. חישוב הפוך.</li><li>גבוה ב־68%: גם הגורם וגם הכיוון שגויים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">למוצר יש שש עונות בשנה. מה סכום גורמי העונתיות הממוצעים?</p>
+   <label><input type="radio" name="q4">1</label>
+   <label><input type="radio" name="q4">תלוי בנתונים</label>
+   <label><input type="radio" name="q4">0</label>
+   <label><input type="radio" name="q4">6</label>
+   <label><input type="radio" name="q4">12</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">לפי המצגת, <span class="m">ΣC<sub>j</sub> = N</span>, מספר העונות: 6.<ul><li>1: היה נכון אם היו מחלקים בסכום, לא בממוצע.</li><li>תלוי בנתונים: הסכום קבוע תמיד.</li><li>0: היה נכון לסכום הסטיות <span class="m">C − 1</span>.</li><li>12: מספר החודשים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">בעונה עם גורם עונתיות 1.25 נמכרו 150 יחידות. מה הביקוש המנורמל, בלי העונתיות?</p>
+   <label><input type="radio" name="q5">187.5</label>
+   <label><input type="radio" name="q5">150</label>
+   <label><input type="radio" name="q5">120</label>
+   <label><input type="radio" name="q5">112.5</label>
+   <label><input type="radio" name="q5">125</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">מנרמלים בחלוקה: <span class="m">150 / 1.25 = 120</span>.<ul><li>187.5: הכפלת במקום לחלק.</li><li>150: לא נרמלת.</li><li>112.5: הורדת 25% מ־150. זה לא אותו דבר כמו חלוקה ב־1.25.</li><li>125: הגורם כפול 100.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">בשיטת הפירוק, קו המגמה של ממוצעי המחזורים המנורמלים הוא <span class="m">50 + 4·k</span>. מה התחזית לעונה עם גורם 1.3 במחזור 7?</p>
+   <label><input type="radio" name="q6">78</label>
+   <label><input type="radio" name="q6">101.4</label>
+   <label><input type="radio" name="q6">60</label>
+   <label><input type="radio" name="q6">93</label>
+   <label><input type="radio" name="q6">96.2</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">(50 + 4·7) · 1.3 = 78 · 1.3 = 101.4</span>.<ul><li>78: שכחת להכפיל בגורם.</li><li>60: חילקת בגורם, <span class="m">78 / 1.3</span>, במקום להכפיל.</li><li>93: הכפלת בגורם רק את החיתוך: <span class="m">50·1.3 + 4·7</span>.</li><li>96.2: הצבת מחזור 6 במקום 7: <span class="m">74 · 1.3</span>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">ארבע עונות במחזור, והתקופות ממוספרות ברצף: 1, 2, 3… לאיזה מחזור ולאיזו עונה שייכת תקופה 23?</p>
+   <label><input type="radio" name="q7">מחזור 5, עונה 3</label>
+   <label><input type="radio" name="q7">מחזור 6, עונה 2</label>
+   <label><input type="radio" name="q7">מחזור 5, עונה 4</label>
+   <label><input type="radio" name="q7">מחזור 23, עונה 1</label>
+   <label><input type="radio" name="q7">מחזור 6, עונה 3</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">23/4 = 5.75</span>, ועיגול כלפי מעלה: מחזור 6. חמישה מחזורים מלאים הם 20 תקופות, ו־23 היא השלישית במחזור הבא.<ul><li>מחזור 5: עיגלת כלפי מטה.</li><li>עונה 2: טעות בספירה בתוך המחזור.</li><li>מחזור 23: התבלבלת בין תקופה למחזור.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">למה בשיטת הפירוק מנרמלים את הנתונים <b>לפני</b> שמחשבים את קו המגמה?</p>
+   <label><input type="radio" name="q8">כדי שסכום הגורמים יהיה שווה למספר העונות</label>
+   <label><input type="radio" name="q8">כדי להגדיל את מקדם המתאם</label>
+   <label><input type="radio" name="q8">כדי להוריד ערכים חריגים כמו שנת מלחמה</label>
+   <label><input type="radio" name="q8">כדי שהעונתיות לא תעוות את המגמה, ונשאר רק השינוי בין המחזורים</label>
+   <label><input type="radio" name="q8">אין צורך, אפשר לעשות רגרסיה ישר על הנתונים</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">לנטרל כל פעם את אחד הגורמים. אחרי חלוקה בגורם, כל העונות "שוות", והקו מודד רק את המגמה.<ul><li>סכום הגורמים: נכון תמיד, בלי קשר לנרמול.</li><li>מקדם המתאם: אולי יעלה, אבל זו לא המטרה.</li><li>ערכים חריגים: לזה יש תיקון נפרד, מהשיעור הקודם.</li><li>אין צורך: עונה גבוהה בסוף השנה הייתה מושכת את הקו למעלה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">ממוצע הביקוש בבית קפה קבוע, 400 כוסות ביום, בלי מגמה. גורם העונתיות של יום שישי הוא 1.45. מה התחזית ליום שישי?</p>
+   <label><input type="radio" name="q9">580</label>
+   <label><input type="radio" name="q9">276</label>
+   <label><input type="radio" name="q9">445</label>
+   <label><input type="radio" name="q9">400</label>
+   <label><input type="radio" name="q9">1.45</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">מודל עונתי בלי מגמה: <span class="m">F = a·C = 400 · 1.45 = 580</span>.<ul><li>276: חילקת, <span class="m">400/1.45</span>.</li><li>445: הוספת 45 במקום 45%.</li><li>400: שכחת את העונתיות.</li><li>1.45: זה הגורם, לא התחזית.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">שלוש עונות בשנה. שנה 1: 30, 60, 30. שנה 2: 36, 66, 42. האם יש עונתיות מובהקת, ובכמה העונה השנייה גבוהה מהממוצע?</p>
+   <label><input type="radio" name="q10">אין עונתיות, כי הממוצעים של השנים שונים</label>
+   <label><input type="radio" name="q10">יש עונתיות, העונה השנייה גבוהה בכ־38%</label>
+   <label><input type="radio" name="q10">יש עונתיות, העונה השנייה גבוהה בכ־44%</label>
+   <label><input type="radio" name="q10">יש עונתיות, העונה השנייה גבוהה בכ־50%</label>
+   <label><input type="radio" name="q10">יש עונתיות, העונה השנייה גבוהה בכ־41%</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">ממוצעי השנים: 40 ו־48. גורמי העונה השנייה: <span class="m">60/40 = 1.5</span> ו־<span class="m">66/48 = 1.375</span>. הממוצע: <span class="m">1.4375</span>, כלומר כ־44% מעל. (גורמי העונה הראשונה: 0.75 ו־0.75, מתחת ל־0.8.)<ul><li>ממוצעים שונים: זו מגמה, והיא לא מבטלת עונתיות.</li><li>38%: רק השנה השנייה.</li><li>50%: רק השנה הראשונה.</li><li>41%: ממוצע כולל, <span class="m">126 / 88 ≈ 1.43</span>. זו הדרך הקצרה של התרגול, לא.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson03.html">→ שיעור 3: חיזוי עם מגמה</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson05.html">שיעור 5: ניהול מלאי וכמות ההזמנה הכלכלית ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- seasonality lab ----------
+(function(){
+  const svg=document.getElementById('slab4'); if(!svg) return;
+  const ids=['sa4','st4'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const shape=[-0.6,0.2,1,-0.6];           // peak in quarter 3, sums to 0
+  const noise=[[3,-2,1,-2],[-1,2,-3,2],[2,-1,2,-3],[-2,1,0,1]];
+  const f=(v,d=3)=>(Math.round(v*10**d)/10**d).toString();
+  function draw(){
+    ids.forEach(i=>{document.querySelector(`output[for=${i}]`).textContent=el[i].value+(i==='sa4'?'%':'');});
+    const amp=+el.sa4.value/100, tr=+el.st4.value;
+    const D=noise.map((nr,y)=>shape.map((sh,q)=>Math.max(5,Math.round((100+tr*y)*(1+amp*sh)+nr[q]))));
+    const Fy=D.map(r=>{const m=r.reduce((s,v)=>s+v,0)/4; return r.map(v=>v/m);});
+    const C=[0,1,2,3].map(q=>Fy.reduce((s,r)=>s+r[q],0)/4);
+    const seasonal=C.some(c=>c>1.2||c<0.8);
+    const norm=D.map(r=>r.reduce((s,v,q)=>s+v/C[q],0)/4);
+    const kb=2.5, nb=norm.reduce((s,v)=>s+v,0)/4; let sxy=0,sxx=0; norm.forEach((v,i)=>{sxy+=(i+1-kb)*(v-nb); sxx+=(i+1-kb)**2;});
+    const b=sxy/sxx, a=nb-b*kb, next=a+5*b, F=C.map(c=>next*c);
+    // chart: 16 periods + 4 forecast
+    const all=[...D.flat(),...F,...norm];
+    const hi=Math.ceil((Math.max(...all)+10)/50)*50;
+    const X=p=>40+p*25.5, Y=v=>220-v/hi*196;
+    let s='';
+    for(let v=0;v<=hi;v+=50) s+=`<line x1="35" y1="${Y(v)}" x2="550" y2="${Y(v)}" stroke="var(--grid)"/><text x="30" y="${Y(v)+4}" text-anchor="end" style="fill:var(--soft);font-size:11px">${v}</text>`;
+    for(let y=0;y<5;y++) s+=`<text x="${X(y*4+2.5)}" y="242" text-anchor="middle" style="fill:${y===4?'var(--mag)':'var(--soft)'};font-size:12px;font-weight:${y===4?700:400}">שנה ${y+1}</text>`;
+    s+=`<line x1="${X(16.5)}" y1="12" x2="${X(16.5)}" y2="224" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+    const pts=D.flat().map((v,p)=>`${X(p+1)},${Y(v)}`);
+    s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--blu)" stroke-width="2.2"/>`;
+    D.flat().forEach((v,p)=>s+=`<circle cx="${X(p+1)}" cy="${Y(v)}" r="3.5" fill="var(--blu)"/>`);
+    s+=`<line x1="${X(2.5)}" y1="${Y(a+b)}" x2="${X(18.5)}" y2="${Y(a+5*b)}" stroke="var(--grn)" stroke-width="2" stroke-dasharray="6 4"/>`;
+    norm.forEach((v,y)=>s+=`<rect x="${X(y*4+2.5)-4}" y="${Y(v)-4}" width="8" height="8" fill="var(--grn)"/>`);
+    s+=`<polyline points="${F.map((v,q)=>X(17+q)+','+Y(v)).join(' ')}" fill="none" stroke="var(--mag)" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+    F.forEach((v,q)=>s+=`<circle cx="${X(17+q)}" cy="${Y(v)}" r="4.5" fill="var(--mag)"/>`);
+    svg.innerHTML=s;
+    const cell=c=>`<td style="${c>1.2||c<0.8?'color:var(--mag);font-weight:700':''}">${f(c)}</td>`;
+    document.getElementById('stab4').innerHTML='<tr><th></th><th>רבעון 1</th><th>רבעון 2</th><th>רבעון 3</th><th>רבעון 4</th></tr>'+
+      `<tr><td>גורם ממוצע</td>${C.map(cell).join('')}</tr>`+
+      `<tr><td>סטייה</td>${C.map(c=>`<td>${c>=1?'+':'−'}${Math.abs(Math.round((c-1)*100))}%</td>`).join('')}</tr>`+
+      `<tr><td>תחזית שנה 5</td>${F.map(v=>`<td>${f(v,1)}</td>`).join('')}</tr>`;
+    const R=(t,v)=>`<div><small>${t}</small><b class="m">${v}</b></div>`;
+    document.getElementById('sread4').innerHTML=
+      `<div><small>לפי הכלל</small><b style="font-size:16px;color:${seasonal?'var(--mag)':'var(--grn)'}">${seasonal?'עונתי מובהק':'אין עונתיות מובהקת'}</b></div>`+
+      R('סכום הגורמים',f(C.reduce((s,c)=>s+c,0),2))+R('קו המגמה המנורמל',`${f(a,1)} + ${f(b,2)}·k`)+R('ממוצע שנה 5',f(next,1));
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>דף הנוסחאות של הקורס</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>דף הנוסחאות של הקורס</h1>
+  <p>כל הפקודות של הקורס במקום אחד, 172 שורות, מסודרות לפי <b>נושא</b> ולא לפי שיעור: כך שואלים במבחן. ליד כל פקודה יש קישור לשיעור ולפרק שבו היא מוסברת מאפס, עם דוגמאות. כל השורות לקוחות מטבלאות "מה להכניס לחומר העזר" שבשיעורים, וכל אחת מהן נבדקה בפייתון.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <section id="how">
+  <h2>איך להשתמש בדף</h2>
+  <div class="rules">
+   <div class="box"><h3>מהיום הראשון</h3><p>עברי על הנושאים כדי לדעת מה יש בקורס ואיפה כל דבר נמצא. פקודה שעוד לא למדת? הקישור מימין לוקח אותך לשיעור שמלמד אותה.</p></div>
+   <div class="box"><h3>לאורך הקורס</h3><p>בחרי למטה "עד שיעור" כדי לראות רק את מה שכבר למדת. אחרי כל שיעור, חזרי לכאן וסמני לעצמך את השורות שעוד לא יושבות טוב.</p></div>
+   <div class="box"><h3>במבחן</h3><p>הדפיסי את הדף (הדפסה מהדפדפן). השאלה אומרת "לכל קבוצה"? הנושא "קיבוץ". "איזה אחוז"? "ספירה, חלקים ואחוזים". המדריך הקצר למטה עוזר למצוא.</p></div>
+  </div>
+ </section>
+
+ <section id="find">
+  <h2>מהשאלה לנושא</h2>
+  <div class="scroll"><table>
+   <tr><th>כשהשאלה אומרת...</th><th>הנושא</th></tr>
+   <tr><td>"כמה שורות", "אילו עמודות", "כמה חסרים"</td><td><a href="#t-start">התחלה</a></td></tr>
+   <tr><td>"רק המנויים ש...", "השורה עם הערך הגבוה ביותר"</td><td><a href="#t-select">בחירת עמודות ושורות</a></td></tr>
+   <tr><td>"כמה", "איזה חלק", "איזה אחוז", "הערך הנפוץ"</td><td><a href="#t-count">ספירה, חלקים ואחוזים</a></td></tr>
+   <tr><td>"נקי את העמודה", "המירי למספר", "מלאי חסרים"</td><td><a href="#t-clean">ניקוי</a></td></tr>
+   <tr><td>"המירי את התשובות למספרים", "קידוד"</td><td><a href="#t-encode">קידוד</a></td></tr>
+   <tr><td>"צרי עמודה חדשה", "חלקי לקבוצות גיל"</td><td><a href="#t-calc">עמודות חדשות וחישובים</a></td></tr>
+   <tr><td>"באיזה חודש", "באיזה יום בשבוע", "כמה ימים עברו"</td><td><a href="#t-dates">תאריכים</a></td></tr>
+   <tr><td>"לכל קבוצה", "בכל סוג", "מי הכי", "טבלה לפי שני משתנים"</td><td><a href="#t-group">קיבוץ וטבלאות סיכום</a></td></tr>
+   <tr><td>"חברי את הטבלאות", "תשובות עם כמה בחירות"</td><td><a href="#t-join">חיבור טבלאות ושינוי צורה</a></td></tr>
+   <tr><td>"ערכים חריגים", "רבעונים"</td><td><a href="#t-dist">התפלגות וחריגים</a></td></tr>
+   <tr><td>"האם יש קשר", "איזה משתנה הכי קשור"</td><td><a href="#t-corr">מתאמים</a></td></tr>
+   <tr><td>"הציגי בגרף", "איזה גרף מתאים"</td><td><a href="#t-plots">איזה גרף</a>, <a href="#t-multi">כמה גרפים</a>, <a href="#t-style">סדר וצבע</a></td></tr>
+   <tr><td>"כתבי ממצא", "מה אפשר להסיק"</td><td><a href="#t-finding">ממצא בתא טקסט</a></td></tr>
+   <tr><td>"חלקי לאימון ובדיקה", "מה הדיוק", "מה החיזוי"</td><td><a href="#t-model">חיזוי בעזרת עץ החלטה</a></td></tr>
+  </table></div>
+ </section>
+
+ <section id="tools">
+  <h2>כל הנושאים</h2>
+  <nav class="nav" aria-label="הנושאים"><a href="#t-start">התחלה: ייבוא, קריאה ומבט ראשון</a><a href="#t-select">בחירת עמודות ושורות</a><a href="#t-count">ספירה, חלקים ואחוזים</a><a href="#t-clean">ניקוי: טקסט, סוגים וחסרים</a><a href="#t-encode">קידוד: מילים למספרים</a><a href="#t-calc">עמודות חדשות וחישובים</a><a href="#t-dates">תאריכים</a><a href="#t-group">קיבוץ וטבלאות סיכום</a><a href="#t-join">חיבור טבלאות ושינוי צורה</a><a href="#t-dist">התפלגות וחריגים</a><a href="#t-corr">מתאמים</a><a href="#t-finding">ממצא בתא טקסט</a><a href="#t-plots">איזה גרף לאיזו שאלה</a><a href="#t-multi">כמה גרפים בציור אחד</a><a href="#t-style">סדר, צבע, צירים ותוויות</a><a href="#t-model">חיזוי בעזרת עץ החלטה</a><a href="#t-python">פייתון ונאמפיי</a></nav>
+  <div class="lab" id="shLab">
+   <div class="ctl"><label for="shQ">חיפוש</label><input type="search" id="shQ" placeholder="למשל groupby, אחוז, תאריך" dir="auto"></div>
+   <div class="ctl"><label for="shL">עד שיעור</label><select id="shL"><option value="10">כל הקורס</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div>
+   <p class="cap" id="shN" aria-live="polite"></p>
+  </div>
+ </section>
+
+ <section id="t-start" class="topic">
+  <h2>התחלה: ייבוא, קריאה ומבט ראשון</h2>
+  <p class="cap">הצעדים הראשונים בכל מחברת, ובכל שאלה ראשונה במבחן.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="1"><td><code>import numpy as np</code><br><code>import pandas as pd</code></td><td>ייבוא הספריות, תמיד בתא הראשון.</td><td class="wh"><a href="lesson01.html#pandas">שיעור 1</a><span class="sec">פנדס: סדרה וטבלה</span></td></tr>
+   <tr data-l="3"><td><code>import seaborn as sns</code><br><code>import matplotlib.pyplot as plt</code></td><td>הייבוא בתחילת המחברת.</td><td class="wh"><a href="lesson03.html#recipe">שיעור 3</a><span class="sec">שורת ציור אחת</span></td></tr>
+   <tr data-l="9"><td><code>from sklearn import tree, model_selection</code><br><code>from sklearn.tree import DecisionTreeClassifier, export_text</code><br><code>from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, accuracy_score</code></td><td>הייבוא.</td><td class="wh"><a href="lesson09.html#eda">שיעור 9</a><span class="sec">להכיר את הנתונים</span></td></tr>
+   <tr data-l="1"><td><code>df = pd.read_csv("file.csv")</code></td><td>קריאת קובץ שנמצא באותה תיקייה כמו המחברת.</td><td class="wh"><a href="lesson01.html#pandas">שיעור 1</a><span class="sec">פנדס: סדרה וטבלה</span></td></tr>
+   <tr data-l="1"><td><code>df.head(n)</code></td><td>השורות הראשונות. בלי מספר: חמש.</td><td class="wh"><a href="lesson01.html#pandas">שיעור 1</a><span class="sec">פנדס: סדרה וטבלה</span></td></tr>
+   <tr data-l="2"><td><code>df.head(n)</code>, <code>df.tail(n)</code></td><td>השורות הראשונות / האחרונות.</td><td class="wh"><a href="lesson02.html#read">שיעור 2</a><span class="sec">קריאה והצצה ראשונה</span></td></tr>
+   <tr data-l="1"><td><code>len(df)</code></td><td>מספר השורות.</td><td class="wh"><a href="lesson01.html#pandas">שיעור 1</a><span class="sec">פנדס: סדרה וטבלה</span></td></tr>
+   <tr data-l="2"><td><code>df.shape</code>, <code>rows, cols = df.shape</code></td><td>(שורות, עמודות). בלי סוגריים אחרי.</td><td class="wh"><a href="lesson02.html#read">שיעור 2</a><span class="sec">קריאה והצצה ראשונה</span></td></tr>
+   <tr data-l="2"><td><code>df.columns</code>, <code>df.info()</code></td><td>שמות העמודות / סוגים וערכים חסרים.</td><td class="wh"><a href="lesson02.html#read">שיעור 2</a><span class="sec">קריאה והצצה ראשונה</span></td></tr>
+   <tr data-l="4"><td><code>df["c"].dtypes</code></td><td>הסוג של עמודה. <code>object</code> הוא טקסט.</td><td class="wh"><a href="lesson04.html#dates">שיעור 4</a><span class="sec">תאריכים</span></td></tr>
+   <tr data-l="2"><td><code>df.describe()</code></td><td>סיכום של העמודות המספריות.</td><td class="wh"><a href="lesson02.html#describe">שיעור 2</a><span class="sec">סיכום במספרים: describe</span></td></tr>
+   <tr data-l="2"><td><code>df.describe(include="object")</code></td><td>סיכום של עמודות הטקסט: כמה, כמה שונים, הנפוץ, כמה פעמים.</td><td class="wh"><a href="lesson02.html#describe">שיעור 2</a><span class="sec">סיכום במספרים: describe</span></td></tr>
+   <tr data-l="6"><td><code>df.isnull().sum().sort_values(ascending=False)</code></td><td>כמה חסרים בכל עמודה.</td><td class="wh"><a href="lesson06.html#missing">שיעור 6</a><span class="sec">ערכים חסרים</span></td></tr>
+   <tr data-l="4"><td><code>df.to_pickle("f")</code>, <code>pd.read_pickle("f")</code></td><td>שמירה וקריאה של טבלה עם כל השינויים, כולל סוגי תאריכים.</td><td class="wh"><a href="lesson04.html#examples">שיעור 4</a><span class="sec">דוגמאות פתורות</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-select" class="topic">
+  <h2>בחירת עמודות ושורות</h2>
+  <p class="cap">עמודה אחת או כמה, שורות לפי תנאי, לפי שם או לפי מיקום.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="1"><td><code>df["col"]</code></td><td>עמודה אחת, כסדרה.</td><td class="wh"><a href="lesson01.html#pandas">שיעור 1</a><span class="sec">פנדס: סדרה וטבלה</span></td></tr>
+   <tr data-l="2"><td><code>df["a"]</code> / <code>df[["a"]]</code> / <code>df[["a", "b"]]</code></td><td>סדרה / טבלה עם עמודה אחת / כמה עמודות.</td><td class="wh"><a href="lesson02.html#columns">שיעור 2</a><span class="sec">בחירת עמודות</span></td></tr>
+   <tr data-l="2"><td><code>df[(cond1) &amp; (cond2)]</code></td><td>וגם. <code>|</code> = או, <code>~</code> = לא. כל תנאי בסוגריים.</td><td class="wh"><a href="lesson02.html#filter">שיעור 2</a><span class="sec">בחירה לפי תנאי</span></td></tr>
+   <tr data-l="2"><td><code>df[df["a"].isin([x, y])]</code></td><td>הערך הוא אחד מהרשימה.</td><td class="wh"><a href="lesson02.html#filter">שיעור 2</a><span class="sec">בחירה לפי תנאי</span><br><a href="lesson06.html#catcorr">שיעור 6</a><span class="sec">קשר לקטגוריה: מצב משפחתי</span></td></tr>
+   <tr data-l="2"><td><code>m = df["a"].max()</code><br><code>df[df["a"] == m]</code></td><td>השורות עם הערך המקסימלי.</td><td class="wh"><a href="lesson02.html#filter">שיעור 2</a><span class="sec">בחירה לפי תנאי</span></td></tr>
+   <tr data-l="2"><td><code>df.loc[mask, ["a", "b"]]</code></td><td>שורות לפי תנאי, עמודות לפי שם. הקצה של טווח נכלל.</td><td class="wh"><a href="lesson02.html#lociloc">שיעור 2</a><span class="sec">loc ו־iloc: שורות, פסיק, עמודות</span></td></tr>
+   <tr data-l="2"><td><code>df.loc[mask, "a"].mean()</code></td><td>חישוב על עמודה אחת בקבוצה.</td><td class="wh"><a href="lesson02.html#lociloc">שיעור 2</a><span class="sec">loc ו־iloc: שורות, פסיק, עמודות</span></td></tr>
+   <tr data-l="2"><td><code>df.iloc[0:3, [0, 2]]</code></td><td>לפי מיקום. הקצה של טווח לא נכלל.</td><td class="wh"><a href="lesson02.html#lociloc">שיעור 2</a><span class="sec">loc ו־iloc: שורות, פסיק, עמודות</span></td></tr>
+   <tr data-l="2"><td><code>df.iloc[-1]</code> / <code>df.iloc[[-1]]</code></td><td>השורה האחרונה כסדרה / כטבלה.</td><td class="wh"><a href="lesson02.html#lociloc">שיעור 2</a><span class="sec">loc ו־iloc: שורות, פסיק, עמודות</span></td></tr>
+   <tr data-l="2"><td><code>df.reset_index()</code></td><td>מספור מחדש מ־0. התוויות הישנות עוברות לעמודה <code>index</code>.</td><td class="wh"><a href="lesson02.html#lociloc">שיעור 2</a><span class="sec">loc ו־iloc: שורות, פסיק, עמודות</span></td></tr>
+   <tr data-l="2"><td><code>backup = df.copy()</code></td><td>העתק אמיתי. <code>backup = df</code> הוא רק שם נוסף.</td><td class="wh"><a href="lesson02.html#copy">שיעור 2</a><span class="sec">העתק, או אותה טבלה בשם אחר</span></td></tr>
+   <tr data-l="6"><td><code>df = df[df["c"] &gt; x].copy()</code></td><td>הורדת שגיאות, וטבלה עצמאית.</td><td class="wh"><a href="lesson06.html#outliers">שיעור 6</a><span class="sec">ערכים חריגים</span></td></tr>
+   <tr data-l="3"><td><code>df.sort_values("a", ascending=False).head()</code></td><td>השורות עם הערכים הגדולים ביותר.</td><td class="wh"><a href="lesson03.html#outliers">שיעור 3</a><span class="sec">חריג או טעות</span></td></tr>
+   <tr data-l="6"><td><code>df.select_dtypes(include="number")</code> / <code>"object"</code></td><td>רק העמודות המספריות / רק עמודות הטקסט.</td><td class="wh"><a href="lesson06.html#types">שיעור 6</a><span class="sec">שלושה סוגי משתנים</span></td></tr>
+   <tr data-l="7"><td><code>df.select_dtypes(include=[np.number]).columns[1:]</code></td><td>העמודות המספריות, בלי הראשונה.</td><td class="wh"><a href="lesson07.html#map">שיעור 7</a><span class="sec">מילים למספרים: map</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-count" class="topic">
+  <h2>ספירה, חלקים ואחוזים</h2>
+  <p class="cap">"כמה", "איזה חלק" ו"איזה אחוז". שימי לב מתוך מה מחלקים.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="1"><td><code>(df["col"] &gt; 5).sum()</code></td><td>כמה שורות עומדות בתנאי.</td><td class="wh"><a href="lesson01.html#pandas">שיעור 1</a><span class="sec">פנדס: סדרה וטבלה</span></td></tr>
+   <tr data-l="1"><td><code>(df["col"] &gt; 5).sum() / len(df)</code></td><td>איזה חלק מהשורות עומד בתנאי.</td><td class="wh"><a href="lesson01.html#pandas">שיעור 1</a><span class="sec">פנדס: סדרה וטבלה</span></td></tr>
+   <tr data-l="2"><td><code>s.unique()</code>, <code>s.nunique()</code></td><td>הערכים השונים / כמה כאלה יש. על סדרה בלבד.</td><td class="wh"><a href="lesson02.html#counts">שיעור 2</a><span class="sec">ספירת ערכים</span></td></tr>
+   <tr data-l="7"><td><code>df["c"].unique()</code></td><td>הערכים השונים בעמודה. לפני כל מיפוי.</td><td class="wh"><a href="lesson07.html#look">שיעור 7</a><span class="sec">להכיר את הסקר</span></td></tr>
+   <tr data-l="2"><td><code>s.value_counts()</code></td><td>ספירה לכל ערך, מהנפוץ לנדיר. לא סופרת חסרים.</td><td class="wh"><a href="lesson02.html#counts">שיעור 2</a><span class="sec">ספירת ערכים</span></td></tr>
+   <tr data-l="2"><td><code>s.value_counts(normalize=True)</code></td><td>חלק במקום ספירה.</td><td class="wh"><a href="lesson02.html#counts">שיעור 2</a><span class="sec">ספירת ערכים</span><br><a href="lesson08.html#percent">שיעור 8</a><span class="sec">אחוז מתוך הסכום, כשהעמודה לא 0 או 1</span></td></tr>
+   <tr data-l="2"><td><code>s.value_counts().index[0]</code></td><td>רק השם של הערך הנפוץ ביותר.</td><td class="wh"><a href="lesson02.html#counts">שיעור 2</a><span class="sec">ספירת ערכים</span></td></tr>
+   <tr data-l="2"><td><code>s.mode().values[0]</code></td><td>הערך השכיח כמספר אחד (גם אם יש תיקו).</td><td class="wh"><a href="lesson02.html#counts">שיעור 2</a><span class="sec">ספירת ערכים</span></td></tr>
+   <tr data-l="8"><td><code>df["p"] = df["c"] / df["c"].sum() * 100</code></td><td>אחוז מהסכום. עם <code>estimator=sum</code>: אחוז לכל קבוצה.</td><td class="wh"><a href="lesson08.html#percent">שיעור 8</a><span class="sec">אחוז מתוך הסכום, כשהעמודה לא 0 או 1</span></td></tr>
+   <tr data-l="7"><td><code>counts / len(df) * 100</code></td><td>אחוז מה<b>משיבים</b>. <code>counts / counts.sum()</code>: אחוז מהבחירות.</td><td class="wh"><a href="lesson07.html#long">שיעור 7</a><span class="sec">רחבה וארוכה</span></td></tr>
+   <tr data-l="7"><td><code>long["method"].value_counts()</code></td><td>ספירת בחירות. <code>None</code> לא נספר.</td><td class="wh"><a href="lesson07.html#examples">שיעור 7</a><span class="sec">דוגמאות פתורות</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-clean" class="topic">
+  <h2>ניקוי: טקסט, סוגים וחסרים</h2>
+  <p class="cap">שמות עמודות, טקסט שצריך להיות מספר, וערכים חסרים.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="6"><td><code>df.columns = df.columns.str.replace(" ", "")</code></td><td>מוחקת רווחים מכל שמות העמודות.</td><td class="wh"><a href="lesson06.html#fix">שיעור 6</a><span class="sec">לתקן לפני הכל</span></td></tr>
+   <tr data-l="6"><td><code>s.str.replace("₪", "", regex=False).str.replace(",", "").astype(float)</code></td><td>טקסט של סכום כסף למספר. בדיקה: <code>s.sum()</code>.</td><td class="wh"><a href="lesson06.html#fix">שיעור 6</a><span class="sec">לתקן לפני הכל</span></td></tr>
+   <tr data-l="7"><td><code>df.rename(columns={"variable": "choice", "value": "method"})</code></td><td>שינוי שמות עמודות.</td><td class="wh"><a href="lesson07.html#long">שיעור 7</a><span class="sec">רחבה וארוכה</span></td></tr>
+   <tr data-l="2"><td><code>pd.notna(x)</code>, <code>s.apply(func)</code></td><td>האם ערך אינו חסר / הפעלת פונקציה על כל ערך.</td><td class="wh"><a href="lesson02.html#apply">שיעור 2</a><span class="sec">תנאי בעזרת פונקציה: apply</span></td></tr>
+   <tr data-l="6"><td><code>s.fillna(s.median())</code></td><td>מילוי בחציון (התפלגות מוטה).</td><td class="wh"><a href="lesson06.html#impute">שיעור 6</a><span class="sec">זהירות במילוי</span></td></tr>
+   <tr data-l="6"><td><code>s.fillna(df.groupby("g")["c"].transform("mean"))</code></td><td>מילוי בממוצע של הקבוצה של כל שורה.</td><td class="wh"><a href="lesson06.html#impute">שיעור 6</a><span class="sec">זהירות במילוי</span></td></tr>
+   <tr data-l="10"><td><code>df = df.dropna(subset=["c"])</code></td><td>מחיקת השורות שחסר בהן <code>c</code>. בלי <code>subset</code>: חסר בכל עמודה שהיא.</td><td class="wh"><a href="review.html#more">פרק החזרה</a><span class="sec">שלושה כלים נוספים מחומרי הקורס</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-encode" class="topic">
+  <h2>קידוד: מילים למספרים</h2>
+  <p class="cap">תשובות עם סדר, ותשובות בלי סדר.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="5"><td><code>df["c"].str.lower()</code></td><td>אותיות קטנות, לפני קידוד.</td><td class="wh"><a href="lesson05.html#label">שיעור 5</a><span class="sec">קידוד לפי סדר</span></td></tr>
+   <tr data-l="7"><td><code>m = {"Low": 1, "High": 2}</code><br><code>df["c_num"] = df["c"].map(m)</code></td><td>מילים עם סדר למספרים. ערך שלא במילון: <code>NaN</code>. בדיקה: <code>isnull().sum()</code>.</td><td class="wh"><a href="lesson07.html#map">שיעור 7</a><span class="sec">מילים למספרים: map</span></td></tr>
+   <tr data-l="5"><td><code>pd.Categorical(df["c"], categories=order, ordered=True).codes</code></td><td>קידוד לפי סדר: הראשון ברשימה 0. ערך שלא ברשימה: <b>1-</b>.</td><td class="wh"><a href="lesson05.html#label">שיעור 5</a><span class="sec">קידוד לפי סדר</span></td></tr>
+   <tr data-l="5"><td><code>pd.get_dummies(df[cols])</code></td><td>עמודה לכל ערך של עמודות המילים: <code>c_value</code>. מספרים עוברים כמו שהם.</td><td class="wh"><a href="lesson05.html#dummies">שיעור 5</a><span class="sec">עמודה לכל ערך: get_dummies</span></td></tr>
+   <tr data-l="7"><td><code>d["a"] + d["b"] + d["c"]</code> על עמודות דמה</td><td>"אחת מהן". בדיקה: הסכום מול <code>isin</code> על המקור.</td><td class="wh"><a href="lesson07.html#combine">שיעור 7</a><span class="sec">לחבר עמודות דמה</span></td></tr>
+   <tr data-l="9"><td><code>X = pd.get_dummies(df[cols])</code></td><td>עמודות טקסט לעמודות דמה, לפני האימון.</td><td class="wh"><a href="lesson09.html#examples">שיעור 9</a><span class="sec">דוגמאות פתורות</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-calc" class="topic">
+  <h2>עמודות חדשות וחישובים</h2>
+  <p class="cap">חישוב לכל שורה, סכום לרוחב, וחלוקה לטווחים.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="1"><td><code>df["a"] * df["b"]</code></td><td>חישוב שורה־שורה, מחזיר סדרה חדשה.</td><td class="wh"><a href="lesson01.html#pandas">שיעור 1</a><span class="sec">פנדס: סדרה וטבלה</span></td></tr>
+   <tr data-l="4"><td><code>df[["a", "b"]].sum(axis=1)</code></td><td>סכום לרוחב, לכל שורה. <code>axis=0</code>: למטה, לכל עמודה.</td><td class="wh"><a href="lesson04.html#newcols">שיעור 4</a><span class="sec">עמודה חדשה מכמה עמודות</span><br><a href="lesson06.html#engineer">שיעור 6</a><span class="sec">עמודות חדשות</span></td></tr>
+   <tr data-l="7"><td><code>t.div(s, axis=0)</code></td><td>חלוקה של כל שורה בטבלה במספר משלה.</td><td class="wh"><a href="lesson07.html#examples">שיעור 7</a><span class="sec">דוגמאות פתורות</span></td></tr>
+   <tr data-l="10"><td><code>pd.cut(df["n"], bins=[0, 30, 50, 100], labels=["a", "b", "c"])</code></td><td>טווחים. הגבול הימני בפנים. שמות: אחד פחות מהגבולות.</td><td class="wh"><a href="review.html#more">פרק החזרה</a><span class="sec">שלושה כלים נוספים מחומרי הקורס</span></td></tr>
+   <tr data-l="10"><td><code>pd.cut(..., include_lowest=True)</code></td><td>גם הערך ששווה לגבול הראשון נכנס. בלי זה הוא <code>NaN</code>.</td><td class="wh"><a href="review.html#more">פרק החזרה</a><span class="sec">שלושה כלים נוספים מחומרי הקורס</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-dates" class="topic">
+  <h2>תאריכים</h2>
+  <p class="cap">קודם ממירים לתאריך, ורק אחר כך שולפים חלקים.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="4"><td><code>pd.to_datetime(df["c"], format="%d/%m/%Y")</code></td><td>טקסט יום/חודש/שנה לתאריך. או <code>dayfirst=True</code>. לעולם לא בלי!</td><td class="wh"><a href="lesson04.html#dates">שיעור 4</a><span class="sec">תאריכים</span></td></tr>
+   <tr data-l="4"><td><code>s.dt.year</code>, <code>s.dt.month</code>, <code>s.dt.day</code>, <code>s.dt.hour</code></td><td>חלקים של תאריך. בהרצאה: <code>pd.DatetimeIndex(s).month</code>.</td><td class="wh"><a href="lesson04.html#dates">שיעור 4</a><span class="sec">תאריכים</span></td></tr>
+   <tr data-l="4"><td><code>s.dt.day_name()</code>, <code>s.dt.strftime("%Y-%m")</code></td><td>שם היום / תאריך כטקסט בצורה שבוחרים (<code>%A</code> שם היום).</td><td class="wh"><a href="lesson04.html#dates">שיעור 4</a><span class="sec">תאריכים</span></td></tr>
+   <tr data-l="4"><td><code>(b - a).dt.days</code>, <code>.dt.total_seconds() / 60</code></td><td>הפרש בין תאריכים בימים / בדקות.</td><td class="wh"><a href="lesson04.html#dates">שיעור 4</a><span class="sec">תאריכים</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-group" class="topic">
+  <h2>קיבוץ וטבלאות סיכום</h2>
+  <p class="cap">"לכל קבוצה", "בכל סוג", "מי הכי". ארבע השאלות: שורות, לפי מה, עמודה, חישוב.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="4"><td><code>df[rows].groupby("by")["col"].calc()</code></td><td>ארבע השאלות: שורות, לפי מה, עמודה, חישוב.</td><td class="wh"><a href="lesson04.html#groupby">שיעור 4</a><span class="sec">מה groupby עושה</span></td></tr>
+   <tr data-l="4"><td><code>.size()</code> / <code>["c"].count()</code></td><td>שורות בכל קבוצה / ערכים לא חסרים בעמודה.</td><td class="wh"><a href="lesson04.html#count">שיעור 4</a><span class="sec">ספירה: size מול count</span></td></tr>
+   <tr data-l="4"><td><code>.sum()</code>, <code>.mean()</code>, <code>.median()</code>, <code>.max()</code>, <code>.min()</code>, <code>.nunique()</code></td><td>חישובים נפוצים על כל קבוצה.</td><td class="wh"><a href="lesson04.html#groupby">שיעור 4</a><span class="sec">מה groupby עושה</span></td></tr>
+   <tr data-l="4"><td><code>[["col"]]</code> ואז <code>.reset_index()</code></td><td>תוצאה כטבלה, ועמודת הקיבוץ חוזרת מהאינדקס.</td><td class="wh"><a href="lesson04.html#result">שיעור 4</a><span class="sec">מה יוצא מ־groupby</span></td></tr>
+   <tr data-l="4"><td><code>.size().reset_index(name="n")</code></td><td>ספירה לטבלה, עם שם לעמודת הספירה.</td><td class="wh"><a href="lesson04.html#two">שיעור 4</a><span class="sec">קיבוץ לפי שתי עמודות</span></td></tr>
+   <tr data-l="4"><td><code>res.sort_values(ascending=False).head(3)</code></td><td>שלוש הקבוצות הגדולות.</td><td class="wh"><a href="lesson04.html#result">שיעור 4</a><span class="sec">מה יוצא מ־groupby</span></td></tr>
+   <tr data-l="4"><td><code>res.idxmax()</code>, <code>res.idxmin()</code></td><td>רק השם של הקבוצה הגדולה / הקטנה.</td><td class="wh"><a href="lesson04.html#result">שיעור 4</a><span class="sec">מה יוצא מ־groupby</span></td></tr>
+   <tr data-l="4"><td><code>df.loc[df.groupby("g")["c"].idxmax()]</code></td><td>השורה המלאה של המקסימום בכל קבוצה ("מי").</td><td class="wh"><a href="lesson04.html#who">שיעור 4</a><span class="sec">מי ומאיפה: עמודות מחוץ לקיבוץ</span></td></tr>
+   <tr data-l="4"><td><code>df.sort_values("c", ascending=False).groupby("g").head(1)</code></td><td>אותו דבר, בדרך של מיון.</td><td class="wh"><a href="lesson04.html#who">שיעור 4</a><span class="sec">מי ומאיפה: עמודות מחוץ לקיבוץ</span></td></tr>
+   <tr data-l="4"><td><code>groupby(["a", "b"])</code></td><td>קבוצה לכל צירוף. הראשונה ברשימה היא החיצונית.</td><td class="wh"><a href="lesson04.html#two">שיעור 4</a><span class="sec">קיבוץ לפי שתי עמודות</span></td></tr>
+   <tr data-l="4"><td><code>.agg({"c": ["mean", "max"]})</code><br><code>.droplevel(0, axis=1)</code></td><td>כמה חישובים (מילון), והורדת שורת הכותרת העליונה.</td><td class="wh"><a href="lesson04.html#agg">שיעור 4</a><span class="sec">כמה חישובים בבת אחת: agg</span></td></tr>
+   <tr data-l="4"><td><code>.agg(new=("c", "mean"), n=("c", "size"))</code></td><td>כמה חישובים, עם שם לכל אחד.</td><td class="wh"><a href="lesson04.html#agg">שיעור 4</a><span class="sec">כמה חישובים בבת אחת: agg</span></td></tr>
+   <tr data-l="4"><td><code>df.groupby("g").filter(lambda x: len(x) &gt; 100)</code></td><td>משאיר שורות מקוריות של קבוצות שעומדות בתנאי.</td><td class="wh"><a href="lesson04.html#filter">שיעור 4</a><span class="sec">סינון קבוצות</span></td></tr>
+   <tr data-l="10"><td><code>df.groupby(["a", "b"])["c"].mean().unstack()</code></td><td>ממוצע לכל צירוף, כטבלה: <code>a</code> בשורות, <code>b</code> בעמודות.</td><td class="wh"><a href="review.html#more">פרק החזרה</a><span class="sec">שלושה כלים נוספים מחומרי הקורס</span></td></tr>
+   <tr data-l="10"><td><code>df.pivot_table(values="c", index="a", columns="b", aggfunc="mean")</code></td><td>אותה טבלה בפקודה אחת. גם <code>"count"</code>, <code>"sum"</code>, <code>"median"</code>.</td><td class="wh"><a href="review.html#more">פרק החזרה</a><span class="sec">שלושה כלים נוספים מחומרי הקורס</span></td></tr>
+   <tr data-l="10"><td><code>t.loc["row", "col"]</code></td><td>תא אחד מהטבלה.</td><td class="wh"><a href="review.html#more">פרק החזרה</a><span class="sec">שלושה כלים נוספים מחומרי הקורס</span></td></tr>
+   <tr data-l="10"><td><code>df.groupby("range_col", observed=True)</code></td><td>קיבוץ לפי עמודה שנוצרה ב־<code>pd.cut</code>, בלי אזהרה.</td><td class="wh"><a href="review.html#more">פרק החזרה</a><span class="sec">שלושה כלים נוספים מחומרי הקורס</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-join" class="topic">
+  <h2>חיבור טבלאות ושינוי צורה</h2>
+  <p class="cap">חיבור של שתי טבלאות, טבלה רחבה לארוכה, ופיצול של תשובות מרובות.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="4"><td><code>pd.concat([a, b], ignore_index=True)</code></td><td>חיבור טבלאות עם אותן עמודות, ומספור מחדש. בדיקה: <code>len(df) == len(a) + len(b)</code>.</td><td class="wh"><a href="lesson04.html#concat">שיעור 4</a><span class="sec">חיבור שני קבצים: concat</span></td></tr>
+   <tr data-l="7"><td><code>merged = a.merge(b)</code> / <code>a.merge(b, on="id")</code></td><td>חיבור לפי עמודות משותפות. שם חדש, ובדיקת <code>len</code>.</td><td class="wh"><a href="lesson07.html#merge">שיעור 7</a><span class="sec">חיבור טבלאות: merge</span></td></tr>
+   <tr data-l="6"><td><code>pd.melt(df, id_vars="ID", value_vars=cols)</code></td><td>רחבה לארוכה: עמודות <code>variable</code> ו־<code>value</code>. שורות: n × מספר העמודות.</td><td class="wh"><a href="lesson06.html#melt">שיעור 6</a><span class="sec">טבלה ארוכה: melt</span><br><a href="lesson07.html#long">שיעור 7</a><span class="sec">רחבה וארוכה</span></td></tr>
+   <tr data-l="6"><td><code>var_name="a", value_name="b"</code></td><td>שמות משלך לשתי העמודות החדשות.</td><td class="wh"><a href="lesson06.html#melt">שיעור 6</a><span class="sec">טבלה ארוכה: melt</span></td></tr>
+   <tr data-l="7"><td><code>int(s.str.count(";").max())</code></td><td>מספר המפרידים המרבי, כמספר שלם. כשיש חסרים בעמודה התוצאה עשרונית, ו־<code>split</code> צריכה מספר שלם.</td><td class="wh"><a href="review.html#more">פרק החזרה</a><span class="sec">שלושה כלים נוספים מחומרי הקורס</span><br><a href="lesson07.html#checkbox">שיעור 7</a><span class="sec">תשובות עם כמה בחירות</span></td></tr>
+   <tr data-l="7"><td><code>s.str.split(";", n=k, expand=True)</code></td><td>פיצול לעמודות 0, 1, 2... חסר: <code>None</code>.</td><td class="wh"><a href="lesson07.html#checkbox">שיעור 7</a><span class="sec">תשובות עם כמה בחירות</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-dist" class="topic">
+  <h2>התפלגות וחריגים</h2>
+  <p class="cap">רבעונים, גבולות לחריגים, הטיה ופיזור.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="3"><td><code>q1, med, q3 = s.quantile([0.25, 0.5, 0.75])</code></td><td>שלושת הרבעונים.</td><td class="wh"><a href="lesson03.html#box">שיעור 3</a><span class="sec">תרשים קופסה: boxplot</span></td></tr>
+   <tr data-l="3"><td><code>iqr = q3 - q1</code><br><code>upper = q3 + 1.5 * iqr</code><br><code>lower = q1 - 1.5 * iqr</code></td><td>הגבולות. חריג: גדול מ־<code>upper</code> או קטן מ־<code>lower</code>.</td><td class="wh"><a href="lesson03.html#box">שיעור 3</a><span class="sec">תרשים קופסה: boxplot</span></td></tr>
+   <tr data-l="3"><td><code>s.skew()</code>, <code>s.std()</code></td><td>הטיה (חיובי: זנב ימינה) / סטיית תקן.</td><td class="wh"><a href="lesson03.html#skew">שיעור 3</a><span class="sec">ממוצע, חציון והטיה</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-corr" class="topic">
+  <h2>מתאמים</h2>
+  <p class="cap">קשר בין שני משתנים, ומה הוא לא אומר.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="5"><td><code>df["a"].corr(df["b"])</code></td><td>מתאם פירסון בין שתי עמודות. סימטרי.</td><td class="wh"><a href="lesson05.html#pearson">שיעור 5</a><span class="sec">מתאם פירסון</span></td></tr>
+   <tr data-l="5"><td><code>df["a"].corr(df["b"], method="spearman")</code></td><td>ספירמן (על דירוגים). גם <code>"kendall"</code>. כשההתפלגות לא נורמלית או יש ערכים קיצוניים.</td><td class="wh"><a href="lesson05.html#spearman">שיעור 5</a><span class="sec">ספירמן וקנדל: מתאם על הדירוגים</span></td></tr>
+   <tr data-l="5"><td><code>df[cols].corr(numeric_only=True, method="spearman").round(2)</code></td><td>טבלת כל המתאמים. אלכסון 1, סימטרית.</td><td class="wh"><a href="lesson05.html#matrix">שיעור 5</a><span class="sec">טבלת מתאמים ומפת חום</span></td></tr>
+   <tr data-l="5"><td><code>cm[target_features].transpose()</code></td><td>רק העמודות של המטרות, והפיכה לשורות.</td><td class="wh"><a href="lesson05.html#matrix">שיעור 5</a><span class="sec">טבלת מתאמים ומפת חום</span></td></tr>
+   <tr data-l="5"><td><code>cm["y"].drop("y").abs().idxmax()</code></td><td>המשתנה הכי קשור ל־y, בערך מוחלט.</td><td class="wh"><a href="lesson05.html#examples">שיעור 5</a><span class="sec">דוגמאות פתורות</span></td></tr>
+   <tr data-l="5"><td><code>sns.heatmap(data=t, cmap="coolwarm", annot=True)</code></td><td>מפת חום עם המספרים בתאים. אופציונלי: <code>vmin=-1, vmax=1</code>.</td><td class="wh"><a href="lesson05.html#matrix">שיעור 5</a><span class="sec">טבלת מתאמים ומפת חום</span></td></tr>
+   <tr data-l="7"><td><code>sns.heatmap(..., cmap="Blues")</code></td><td>סולם של צבע אחד. למתאמים שליליים: <code>coolwarm</code>.</td><td class="wh"><a href="lesson07.html#map">שיעור 7</a><span class="sec">מילים למספרים: map</span></td></tr>
+   <tr data-l="6"><td><code>df[cols].corr(method="kendall")</code>, <code>heatmap(..., center=0)</code></td><td>מפת מתאמים, 0 בצבע בהיר.</td><td class="wh"><a href="lesson06.html#corr">שיעור 6</a><span class="sec">חיפוש קשרים</span></td></tr>
+   <tr data-l="5"><td><code>for c in df["g"].unique():</code><br><code>&nbsp;&nbsp;part = df[df["g"] == c]</code></td><td>מתאם בתוך כל קבוצה, לבדיקת משתנה מבלבל.</td><td class="wh"><a href="lesson05.html#causation">שיעור 5</a><span class="sec">מתאם אינו סיבה</span></td></tr>
+   <tr data-l="5"><td>כיוון, עוצמה</td><td>הסימן: כיוון. הערך המוחלט: עוצמה. לא שיפוע, לא סיבה, ורק קשר בקו ישר (פירסון) או עולה תמיד (ספירמן).</td><td class="wh"><a href="lesson05.html#meaning">שיעור 5</a><span class="sec">מה המספר אומר, ומה הוא לא אומר</span></td></tr>
+   <tr data-l="5"><td>מתאם / רגרסיה</td><td>מתאם: תיאור, סימטרי, שניהם אקראיים. רגרסיה: חיזוי של y מתוך x קבוע.</td><td class="wh"><a href="lesson05.html#corrreg">שיעור 5</a><span class="sec">מתאם ורגרסיה</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-finding" class="topic">
+  <h2>ממצא בתא טקסט</h2>
+  <p class="cap">מה כותבים אחרי גרף או טבלה.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="6"><td>ממצא</td><td>מה שיש, לא מה שאין. לא טריוויאלי. מתאם, לא סיבה. כמה שורות מאחורי המספר.</td><td class="wh"><a href="lesson06.html#steps">שיעור 6</a><span class="sec">ארבעת השלבים</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-plots" class="topic">
+  <h2>איזה גרף לאיזו שאלה</h2>
+  <p class="cap">ספירה, התפלגות, ממוצע לכל קבוצה, או נקודה לכל שורה.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="3"><td><code>sns.countplot(data=df, x="cat", order=df["cat"].value_counts().index)</code></td><td>ספירה לכל קטגוריה, מהנפוצה לנדירה.</td><td class="wh"><a href="lesson03.html#count">שיעור 3</a><span class="sec">ספירת קטגוריות: countplot</span></td></tr>
+   <tr data-l="8"><td><code>sns.countplot(data=df, x="a")</code></td><td>גובה = מספר השורות לכל ערך.</td><td class="wh"><a href="lesson08.html#show">שיעור 8</a><span class="sec">עיקרון 1: להראות את הנתונים</span></td></tr>
+   <tr data-l="7"><td><code>sns.countplot(data=df, x="a", hue="b")</code></td><td>ספירה לכל צירוף.</td><td class="wh"><a href="lesson07.html#plots">שיעור 7</a><span class="sec">גרפים שמשווים</span></td></tr>
+   <tr data-l="3"><td><code>sns.histplot(data=df, x="num")</code></td><td>היסטוגרמה. אפשר להוסיף <code>stat="percent"</code>, <code>bins=10</code> או <code>binwidth=5</code>.</td><td class="wh"><a href="lesson03.html#hist">שיעור 3</a><span class="sec">היסטוגרמה: histplot</span></td></tr>
+   <tr data-l="3"><td><code>sns.histplot(..., hue="cat", multiple="layer")</code></td><td>קבוצות באותו גרף: <code>layer</code>, <code>dodge</code>, <code>stack</code>, <code>fill</code>. אחוזים מתוך הכל!</td><td class="wh"><a href="lesson03.html#groups">שיעור 3</a><span class="sec">השוואה בין קבוצות</span></td></tr>
+   <tr data-l="3"><td><code>sns.boxplot(data=df, x="num")</code></td><td>תרשים קופסה אחד, שוכב.</td><td class="wh"><a href="lesson03.html#box">שיעור 3</a><span class="sec">תרשים קופסה: boxplot</span></td></tr>
+   <tr data-l="3"><td><code>sns.boxplot(data=df, x="cat", y="num", order=[...])</code></td><td>קופסה לכל קבוצה.</td><td class="wh"><a href="lesson03.html#box">שיעור 3</a><span class="sec">תרשים קופסה: boxplot</span></td></tr>
+   <tr data-l="3"><td><code>sns.boxplot(data=df[["a", "b"]])</code></td><td>קופסה לכל עמודה, באותו ציור.</td><td class="wh"><a href="lesson03.html#box">שיעור 3</a><span class="sec">תרשים קופסה: boxplot</span></td></tr>
+   <tr data-l="3"><td><code>sns.scatterplot(data=df, x="a", y="b", alpha=0.5)</code></td><td>נקודה לכל שורה. <code>alpha</code> לשקיפות.</td><td class="wh"><a href="lesson03.html#scatter">שיעור 3</a><span class="sec">שתי עמודות מספריות: scatterplot</span></td></tr>
+   <tr data-l="6"><td><code>sns.regplot(data=df, x="a", y="b")</code></td><td>פיזור עם קו מגמה. למשתנה בדיד: <code>boxplot</code>.</td><td class="wh"><a href="lesson06.html#observe">שיעור 6</a><span class="sec">ממצאים</span></td></tr>
+   <tr data-l="5"><td><code>sns.stripplot(data=df, x="few_values", y="c")</code></td><td>נקודה לכל שורה, כשב־x יש מעט ערכים.</td><td class="wh"><a href="lesson05.html#log">שיעור 5</a><span class="sec">כשהגרף מסתיר את הקשר: סולם לוגריתמי</span></td></tr>
+   <tr data-l="8"><td><code>sns.stripplot(data=df, x="a", y="b", jitter=0.3)</code></td><td>נקודה לכל שורה, עם פיזור לצדדים. <code>jitter=0</code>: בלי.</td><td class="wh"><a href="lesson08.html#show">שיעור 8</a><span class="sec">עיקרון 1: להראות את הנתונים</span></td></tr>
+   <tr data-l="8"><td><code>sns.barplot(data=df, x="a", y="b", errorbar=None)</code></td><td>גובה = הממוצע של <code>b</code> לכל ערך.</td><td class="wh"><a href="lesson08.html#show">שיעור 8</a><span class="sec">עיקרון 1: להראות את הנתונים</span></td></tr>
+   <tr data-l="5"><td><code>sns.barplot(..., order=order)</code></td><td>ממוצע לכל ערך, כשב־y יש מעט ערכים או רוצים השוואה פשוטה.</td><td class="wh"><a href="lesson05.html#barplot">שיעור 5</a><span class="sec">כשיש מעט ערכים: גרף עמודות</span></td></tr>
+   <tr data-l="4"><td><code>sns.barplot(data=df, x="g", y="c", estimator="sum", errorbar=None)</code></td><td>גרף שמקבץ לבד. ברירת המחדל: ממוצע.</td><td class="wh"><a href="lesson04.html#bar">שיעור 4</a><span class="sec">גרף שמקבץ לבד: barplot</span></td></tr>
+   <tr data-l="8"><td><code>sns.barplot(..., estimator=sum)</code></td><td>גובה = הסכום במקום הממוצע.</td><td class="wh"><a href="lesson08.html#percent">שיעור 8</a><span class="sec">אחוז מתוך הסכום, כשהעמודה לא 0 או 1</span></td></tr>
+   <tr data-l="8"><td><code>sns.barplot(data=df, x="a", y="flag01")</code></td><td>ממוצע של 0/1 = החלק של האחדים (אחוז כשבר).</td><td class="wh"><a href="lesson08.html#percent">שיעור 8</a><span class="sec">אחוז מתוך הסכום, כשהעמודה לא 0 או 1</span></td></tr>
+   <tr data-l="9"><td><code>df["c"].value_counts().plot.pie(autopct="%1.1f%%")</code></td><td>עוגה עם אחוזים. <code>plt.ylabel("")</code> מוחקת את השם בצד.</td><td class="wh"><a href="lesson09.html#eda">שיעור 9</a><span class="sec">להכיר את הנתונים</span></td></tr>
+   <tr data-l="6"><td><code>sns.histplot(s, log_scale=True)</code></td><td>היסטוגרמה בסולם לוגריתמי.</td><td class="wh"><a href="lesson06.html#missing">שיעור 6</a><span class="sec">ערכים חסרים</span></td></tr>
+   <tr data-l="8"><td><code>sns.histplot(df["c"], bins=25, log_scale=True)</code></td><td>היסטוגרמה עם עמודות בסולם לוגריתמי.</td><td class="wh"><a href="lesson08.html#scale">שיעור 8</a><span class="sec">עיקרון 2: לחשוב על הסולם</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-multi" class="topic">
+  <h2>כמה גרפים בציור אחד</h2>
+  <p class="cap">גודל הציור, חלונות זה לצד זה, וגרף לכל קבוצה.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="3"><td><code>plt.figure(figsize=(6, 3))</code></td><td>גודל הציור: רוחב, גובה.</td><td class="wh"><a href="lesson03.html#recipe">שיעור 3</a><span class="sec">שורת ציור אחת</span></td></tr>
+   <tr data-l="3"><td><code>fig, axes = plt.subplots(1, 3, figsize=(12, 3))</code></td><td>שלושה חלונות בשורה. מציירים עם <code>ax=axes[i]</code>.</td><td class="wh"><a href="lesson03.html#bins">שיעור 3</a><span class="sec">כמה טווחים: bins ו־binwidth</span></td></tr>
+   <tr data-l="3"><td><code>axes[0, 1]</code>, <code>axes[i].set_title("...")</code>, <code>plt.tight_layout()</code></td><td>חלון ברשת (שורה, עמודה), כותרת לחלון, ריווח.</td><td class="wh"><a href="lesson03.html#groups">שיעור 3</a><span class="sec">השוואה בין קבוצות</span></td></tr>
+   <tr data-l="6"><td><code>fig, ax = plt.subplots(1, 2)</code>, <code>plt.subplots_adjust(wspace=0.3)</code></td><td>שני גרפים זה לצד זה, עם רווח.</td><td class="wh"><a href="lesson06.html#observe">שיעור 6</a><span class="sec">ממצאים</span></td></tr>
+   <tr data-l="7"><td><code>fig, ax = plt.subplots(2, 2)</code> ואז <code>ax[1, 0]</code></td><td>רשת 2×2: שורה, עמודה.</td><td class="wh"><a href="lesson07.html#plots">שיעור 7</a><span class="sec">גרפים שמשווים</span></td></tr>
+   <tr data-l="3"><td><code>for i, col in enumerate(cols):</code></td><td>לולאה עם מספר סידורי, לגרף לכל עמודה.</td><td class="wh"><a href="lesson03.html#many">שיעור 3</a><span class="sec">כמה גרפים בציור אחד</span></td></tr>
+   <tr data-l="3"><td><code>g = sns.FacetGrid(df, col="cat", col_wrap=3)</code><br><code>g.map(sns.histplot, "num")</code></td><td>אותו גרף לכל קבוצה, עם אותם צירים.</td><td class="wh"><a href="lesson03.html#same">שיעור 3</a><span class="sec">אותם מספרים, תמונה אחרת</span></td></tr>
+   <tr data-l="6"><td><code>g = sns.FacetGrid(m, col="variable", col_wrap=5, height=2, sharey=False)</code><br><code>g.map_dataframe(sns.boxplot, y="value")</code></td><td>קופסה לכל משתנה, כל אחת עם ציר משלה.</td><td class="wh"><a href="lesson06.html#melt">שיעור 6</a><span class="sec">טבלה ארוכה: melt</span></td></tr>
+   <tr data-l="6"><td><code>g.map_dataframe(sns.histplot, x="value", discrete=True)</code></td><td>משתנים בינאריים: עמודה על 0 ועל 1.</td><td class="wh"><a href="lesson06.html#binary">שיעור 6</a><span class="sec">משתנים בינאריים</span></td></tr>
+   <tr data-l="6"><td><code>g.map(sns.countplot, "value", order=None)</code> עם <code>sharex=False</code></td><td>משתנים קטגוריאליים.</td><td class="wh"><a href="lesson06.html#categorical">שיעור 6</a><span class="sec">משתנים קטגוריאליים</span></td></tr>
+   <tr data-l="6"><td><code>for ax in g.axes.flat: ax.tick_params(axis="x", rotation=45)</code></td><td>סיבוב השמות בכל הגרפים.</td><td class="wh"><a href="lesson06.html#categorical">שיעור 6</a><span class="sec">משתנים קטגוריאליים</span></td></tr>
+   <tr data-l="8"><td><code>ax2 = ax.twinx()</code></td><td>ציר <code>y</code> שני, מימין, על אותו <code>x</code>.</td><td class="wh"><a href="lesson08.html#twin">שיעור 8</a><span class="sec">שני צירים בגרף אחד</span></td></tr>
+   <tr data-l="8"><td><code>ax[1].set_ylim(ax[0].get_ylim())</code></td><td>אותו ציר בשני גרפים.</td><td class="wh"><a href="lesson08.html#examples">שיעור 8</a><span class="sec">דוגמאות פתורות</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-style" class="topic">
+  <h2>סדר, צבע, צירים ותוויות</h2>
+  <p class="cap">מה שהופך גרף לקריא: סדר הגיוני, אותו צבע לאותו דבר, ציר מאפס.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="3"><td><code>plt.title("...")</code>, <code>plt.xlabel("...")</code>, <code>plt.ylabel("...")</code>, <code>plt.show()</code></td><td>כותרת ושמות צירים (באנגלית), והצגה.</td><td class="wh"><a href="lesson03.html#recipe">שיעור 3</a><span class="sec">שורת ציור אחת</span></td></tr>
+   <tr data-l="8"><td><code>order=df["a"].value_counts().index</code></td><td>סדר מהנפוץ לנדיר.</td><td class="wh"><a href="lesson08.html#compare">שיעור 8</a><span class="sec">עיקרון 4: להקל על ההשוואה</span></td></tr>
+   <tr data-l="8"><td><code>order=df["a"].value_counts().index[0:2]</code></td><td>רק שתי הקבוצות הגדולות.</td><td class="wh"><a href="lesson08.html#compare">שיעור 8</a><span class="sec">עיקרון 4: להקל על ההשוואה</span></td></tr>
+   <tr data-l="8"><td><code>order=df.groupby("a")["b"].median().sort_values().index</code></td><td>סדר לפי החציון. <code>ascending=False</code>: הפוך.</td><td class="wh"><a href="lesson08.html#compare">שיעור 8</a><span class="sec">עיקרון 4: להקל על ההשוואה</span></td></tr>
+   <tr data-l="7"><td><code>order = long.groupby("m")["y"].mean().sort_values().index</code></td><td>סדר לגרף לפי הממוצע.</td><td class="wh"><a href="lesson07.html#long">שיעור 7</a><span class="sec">רחבה וארוכה</span></td></tr>
+   <tr data-l="8"><td><code>hue_order=[...]</code></td><td>סדר הצבעים.</td><td class="wh"><a href="lesson08.html#compare">שיעור 8</a><span class="sec">עיקרון 4: להקל על ההשוואה</span></td></tr>
+   <tr data-l="8"><td><code>palette="colorblind"</code></td><td>צבעים שקל להבדיל ביניהם.</td><td class="wh"><a href="lesson08.html#labels">שיעור 8</a><span class="sec">תוויות במקום מקרא</span></td></tr>
+   <tr data-l="7"><td><code>color_map = dict(zip(order, colors))</code>, <code>palette=color_map</code></td><td>אותו צבע לכל קטגוריה בכל הגרפים.</td><td class="wh"><a href="lesson07.html#long">שיעור 7</a><span class="sec">רחבה וארוכה</span></td></tr>
+   <tr data-l="7"><td><code>ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")</code></td><td>שמות מסובבים שיושבים מתחת לעמודה שלהם.</td><td class="wh"><a href="lesson07.html#plots">שיעור 7</a><span class="sec">גרפים שמשווים</span></td></tr>
+   <tr data-l="7"><td><code>plt.xticks(rotation=60, ha="right", rotation_mode="anchor")</code></td><td>אותו דבר בגרף אחד.</td><td class="wh"><a href="lesson07.html#long">שיעור 7</a><span class="sec">רחבה וארוכה</span></td></tr>
+   <tr data-l="7"><td><code>ax.set_xlabel("")</code>, <code>errorbar=None</code></td><td>בלי שם ציר / בלי קווי רווח סמך.</td><td class="wh"><a href="lesson07.html#plots">שיעור 7</a><span class="sec">גרפים שמשווים</span></td></tr>
+   <tr data-l="5"><td><code>ax.set_yscale("log")</code> / <code>plt.yscale("log")</code></td><td>סולם לוגריתמי לציר. רק הציור משתנה. אפסים לא יופיעו.</td><td class="wh"><a href="lesson05.html#log">שיעור 5</a><span class="sec">כשהגרף מסתיר את הקשר: סולם לוגריתמי</span><br><a href="lesson08.html#scale">שיעור 8</a><span class="sec">עיקרון 2: לחשוב על הסולם</span></td></tr>
+   <tr data-l="8"><td><code>ax.set(ylim=(0, 200))</code> / <code>plt.ylim(0, 200)</code></td><td>גבולות הציר. עמודות: תמיד מאפס.</td><td class="wh"><a href="lesson08.html#limits">שיעור 8</a><span class="sec">עיקרון 5: לקבוע את גבולות הציר</span></td></tr>
+   <tr data-l="3"><td><code>plt.axvline(s.mean(), color="tomato", label="mean")</code> ואז <code>plt.legend()</code></td><td>קו אנכי בערך מסוים, ומקרא.</td><td class="wh"><a href="lesson03.html#skew">שיעור 3</a><span class="sec">ממוצע, חציון והטיה</span></td></tr>
+   <tr data-l="8"><td><code>Line2D([], [], color="g", label="x")</code> ואז <code>ax.figure.legend(handles=[...])</code></td><td>מקרא שבונים ביד.</td><td class="wh"><a href="lesson08.html#twin">שיעור 8</a><span class="sec">שני צירים בגרף אחד</span></td></tr>
+   <tr data-l="8"><td><code>plt.legend(bbox_to_anchor=(1.04, 0.5), loc="center left")</code></td><td>מקרא מחוץ לגרף, מימין.</td><td class="wh"><a href="lesson08.html#twin">שיעור 8</a><span class="sec">שני צירים בגרף אחד</span></td></tr>
+   <tr data-l="8"><td><code>ax.text(x, y, "label", size=12, color="black")</code></td><td>טקסט בקואורדינטות של הנתונים.</td><td class="wh"><a href="lesson08.html#labels">שיעור 8</a><span class="sec">תוויות במקום מקרא</span></td></tr>
+   <tr data-l="8"><td><code>ax.get_legend().remove()</code></td><td>מחיקת המקרא.</td><td class="wh"><a href="lesson08.html#labels">שיעור 8</a><span class="sec">תוויות במקום מקרא</span></td></tr>
+   <tr data-l="3"><td><code>plt.savefig("name.png", bbox_inches="tight")</code></td><td>שמירה לקובץ, לפני <code>plt.show()</code>.</td><td class="wh"><a href="lesson03.html#many">שיעור 3</a><span class="sec">כמה גרפים בציור אחד</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-model" class="topic">
+  <h2>חיזוי בעזרת עץ החלטה</h2>
+  <p class="cap">להגדיר, לאמן, לחזות, להעריך.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="9"><td><code>X = df[features]</code>, <code>y = df["target"]</code></td><td>תכונות (טבלה) ומטרה (עמודה).</td><td class="wh"><a href="lesson09.html#define">שיעור 9</a><span class="sec">שלב 1: להגדיר את המודל</span></td></tr>
+   <tr data-l="9"><td><code>X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.3, random_state=1)</code></td><td>70% אימון, 30% בדיקה. הסדר של הארבעה קבוע.</td><td class="wh"><a href="lesson09.html#split">שיעור 9</a><span class="sec">אימון ובדיקה</span></td></tr>
+   <tr data-l="9"><td><code>m = DecisionTreeClassifier(criterion="gini", random_state=0)</code></td><td>להגדיר עץ.</td><td class="wh"><a href="lesson09.html#define">שיעור 9</a><span class="sec">שלב 1: להגדיר את המודל</span></td></tr>
+   <tr data-l="9"><td><code>m.fit(X_train, y_train)</code></td><td>לאמן. רק על האימון.</td><td class="wh"><a href="lesson09.html#fit">שיעור 9</a><span class="sec">שלב 2: לאמן</span></td></tr>
+   <tr data-l="9"><td><code>pred = m.predict(X_test)</code></td><td>לחזות. מקבלת טבלה של תכונות בלבד.</td><td class="wh"><a href="lesson09.html#predict">שיעור 9</a><span class="sec">שלב 3: לחזות</span></td></tr>
+   <tr data-l="9"><td><code>m.predict(pd.DataFrame({"a": [1], "b": [2]}))</code></td><td>חיזוי לשורה חדשה, עם אותן עמודות.</td><td class="wh"><a href="lesson09.html#predict">שיעור 9</a><span class="sec">שלב 3: לחזות</span></td></tr>
+   <tr data-l="9"><td><code>accuracy_score(y_test, pred)</code></td><td>נכונים חלקי הכל.</td><td class="wh"><a href="lesson09.html#evaluate">שיעור 9</a><span class="sec">שלב 4: להעריך</span></td></tr>
+   <tr data-l="9"><td><code>(y_test != pred).sum()</code></td><td>מספר הטעויות.</td><td class="wh"><a href="lesson09.html#evaluate">שיעור 9</a><span class="sec">שלב 4: להעריך</span></td></tr>
+   <tr data-l="9"><td><code>confusion_matrix(y_test, pred, labels=m.classes_)</code></td><td>שורה = אמיתי, עמודה = חיזוי. <code>normalize="true"</code>: חלק מכל שורה.</td><td class="wh"><a href="lesson09.html#confusion">שיעור 9</a><span class="sec">מטריצת בלבול</span></td></tr>
+   <tr data-l="9"><td><code>ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=m.classes_).plot(cmap=plt.cm.Blues)</code></td><td>ציור של המטריצה.</td><td class="wh"><a href="lesson09.html#confusion">שיעור 9</a><span class="sec">מטריצת בלבול</span></td></tr>
+   <tr data-l="9"><td><code>cm.diagonal() / cm.sum(axis=1)</code></td><td>החלק שזוהה נכון בכל סוג.</td><td class="wh"><a href="lesson09.html#confusion">שיעור 9</a><span class="sec">מטריצת בלבול</span></td></tr>
+   <tr data-l="9"><td><code>print(export_text(m, feature_names=features))</code></td><td>העץ כטקסט. בלי שמות: <code>feature_0</code>, <code>feature_1</code>...</td><td class="wh"><a href="lesson09.html#look">שיעור 9</a><span class="sec">לקרוא את העץ</span></td></tr>
+   <tr data-l="9"><td><code>tree.plot_tree(m, feature_names=features, class_names=m.classes_, filled=True, rounded=True)</code></td><td>העץ כציור. שמאלה = <code>True</code>.</td><td class="wh"><a href="lesson09.html#look">שיעור 9</a><span class="sec">לקרוא את העץ</span></td></tr>
+   <tr data-l="9"><td><code>m.classes_</code></td><td>הסוגים, לפי האלף־בית. זה הסדר של <code>value</code> בציור.</td><td class="wh"><a href="lesson09.html#look">שיעור 9</a><span class="sec">לקרוא את העץ</span></td></tr>
+   <tr data-l="9"><td><code>m.feature_importances_</code></td><td>כמה כל תכונה תרמה. הסכום 1.</td><td class="wh"><a href="lesson09.html#features">שיעור 9</a><span class="sec">אילו עמודות חשובות?</span></td></tr>
+  </table></div>
+ </section>
+
+ <section id="t-python" class="topic">
+  <h2>פייתון ונאמפיי</h2>
+  <p class="cap">הבסיס משיעור 1.</p>
+  <div class="scroll"><table class="sheet big">
+   <tr><th>פקודה</th><th>מה היא עושה</th><th>איפה לומדים</th></tr>
+   <tr data-l="1"><td><code>abs(x - y) &lt; 0.01</code></td><td>השוואה בטוחה של מספרים עשרוניים.</td><td class="wh"><a href="lesson01.html#pandas">שיעור 1</a><span class="sec">פנדס: סדרה וטבלה</span></td></tr>
+   <tr data-l="1"><td><code>np.array([...])</code>, <code>arr.shape</code></td><td>יצירת מערך, וגודלו (שורות, עמודות).</td><td class="wh"><a href="lesson01.html#numpy">שיעור 1</a><span class="sec">מערכי נאמפיי: רשימה שיודעת לחשב</span></td></tr>
+   <tr data-l="1"><td><code>lst.append(x)</code> / <code>lst.extend(x)</code></td><td>הוספת איבר אחד / הוספת כל האיברים של רשימה.</td><td class="wh"><a href="lesson01.html#python">שיעור 1</a><span class="sec">תזכורת פייתון: מה שהקורס מניח שאת יודעת</span></td></tr>
+   <tr data-l="1"><td><code>try: ... except ValueError as ve:</code></td><td>תפיסת שגיאה בלי לעצור את התא.</td><td class="wh"><a href="lesson01.html#python">שיעור 1</a><span class="sec">תזכורת פייתון: מה שהקורס מניח שאת יודעת</span></td></tr>
+   <tr data-l="1"><td><code>f"{x:.2f}"</code>, <code>f"{p:.1%}"</code></td><td>הצגת מספר עם שתי ספרות אחרי הנקודה / כאחוז.</td><td class="wh"><a href="lesson01.html#python">שיעור 1</a><span class="sec">תזכורת פייתון: מה שהקורס מניח שאת יודעת</span></td></tr>
+  </table></div>
+ </section>
+
+
+ <section id="nothing" hidden>
+  <p>לא נמצאה אף שורה. נסי מילה אחרת, או בחרי "כל הקורס".</p>
+ </section>
+
+ <footer>
+
+  <p><a href="index.html">דף הקורס</a> · <a href="lesson01.html">שיעור 1</a> · <a href="review.html">פרק החזרה למבחן</a></p>
+ </footer>
+</div>
+
+<script>
+(function(){
+  const q=document.getElementById("shQ"), sel=document.getElementById("shL"), info=document.getElementById("shN");
+  const rows=[...document.querySelectorAll(".topic tr[data-l]")];
+  const FIN={"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
+  const norm=t=>t.toLowerCase().replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/[\u05be\u2011-]/g," ").replace(/\s+/g," ");
+  rows.forEach(r=>r._t=norm(r.textContent));
+  function run(){
+    const words=norm(q.value).trim().split(" ").filter(Boolean), L=+sel.value;
+    let n=0;
+    rows.forEach(r=>{const ok=+r.dataset.l<=L && words.every(w=>r._t.includes(w)); r.hidden=!ok; if(ok)n++;});
+    document.querySelectorAll(".topic").forEach(sec=>{sec.hidden=![...sec.querySelectorAll("tr[data-l]")].some(r=>!r.hidden);});
+    document.getElementById("nothing").hidden=n>0;
+    info.textContent = (words.length||L<10) ? `מוצגות ${n} מתוך ${rows.length} שורות.` : `${rows.length} שורות ב־${document.querySelectorAll(".topic").length} נושאים.`;
+    try{localStorage.setItem("sheetL",sel.value);}catch(e){}
+  }
+  try{const v=localStorage.getItem("sheetL"); if(v) sel.value=v;}catch(e){}
+  q.addEventListener("input",run); sel.addEventListener("change",run); run();
+})();
+
+</script>
+</body>
+</html>

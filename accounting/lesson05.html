@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 5: מערכת תמחיר הזמנה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 5: מערכת תמחיר הזמנה</h1>
+  <p>השיעור מבוסס על הרצאה 5 ותרגול 5 (16.11.26), על הסיכום "מערכת תמחיר הזמנה", על לשונית 16.11 בקובץ האקסל ועל תרגילים 1 ו־2 בחוברת. כאן מתחברים כל השיעורים הקודמים: עלויות ישירות, תעריף העמסה וסטייה. בסוף מגיעים לשני מושגים חדשים, <b>עלות המכר</b> ו<b>מלאי סגירה</b>.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#what">מהו תמחיר הזמנה</a><a href="#flow">זרימת המלאי</a><a href="#card">עלות הזמנה</a><a href="#steps">שישה שלבים</a><a href="#treat">טיפול בסטייה</a><a href="#effect">השפעה על הרווח</a><a href="#lab">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לזכור בעל פה</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>נגרייה מקבלת שלוש הזמנות: מטבח, ספרייה וחדר שינה. כל אחת שונה מהאחרות, ולכל אחת יש לקוח ומחיר משלה. בסוף השנה המטבח כבר נמסר ללקוח, והספרייה וחדר השינה עוד באולם הייצור. כמה עלה כל אחד מהם? ומה רושמים בדוחות כשמתגלה שהעקיפות בפועל היו שונות ממה שהועמס?</p></div>
+  <p class="lead">מערכת תמחיר הזמנה עונה על שתי השאלות. היא צוברת לכל הזמנה בנפרד חומרים, שכר ישיר ועקיפות שהועמסו. בסוף השנה היא מטפלת בסטייה, ומחלקת את העלויות בין <b>מה שנמכר</b> (עלות המכר) לבין <b>מה שלא נמכר</b> (מלאי סגירה).</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> תרחיש של כמה הזמנות, עם שאלות: מהו התעריף, מה הסטייה, כמה מהסטייה מיוחס להזמנה מסוימת, מהי עלות המכר ומהו מלאי הסגירה. ואז פעם אחת בהנחה שהסטייה מהותית, ופעם בהנחה שהיא לא מהותית.</div>
+ </section>
+
+ <section id="what">
+  <h2>מהו תמחיר הזמנה</h2>
+  <p>לפי הסיכום, זו מערכת תמחיר שמתאימה לחברות שמייצרות מוצרים או נותנות שירותים <b>ייחודיים</b>, ברי זיהוי, לפי הזמנה של לקוח מסוים. כמעט כל מוצר שונה מהאחר, והייצור הוא לא ייצור המוני. הדוגמאות מהסיכום: נגריות (ארונות, ספריות, חדרי שינה), אולמות אירועים, בית דפוס, קבלני שיפוצים ושמלות כלה.</p>
+  <p>שלושה תנאים צריכים להתקיים:</p>
+  <ol class="steps">
+   <li><b>זיהוי הזמנות.</b> ההזמנות שונות זו מזו, וכל אחת שייכת ללקוח.</li>
+   <li><b>זיהוי עלויות ישירות לכל הזמנה.</b> חומרי גלם מתועדים בהנפקה מהמחסן לאולם הייצור, וכל העתק מצורף ל"כרטיס ההזמנה". עבודה ישירה מתועדת ב"כרטיס עובד", עם השעות וההזמנה שעליה עבד. תעריף השכר כולל גם את העלויות הסוציאליות, כי מסתכלים מנקודת המבט של המעסיק.</li>
+   <li><b>העמסת עקיפות לכל הזמנה,</b> לפי תעריף העמסה שנקבע בתחילת התקופה. בדיוק כמו בשיעורים 3 ו־4.</li>
+  </ol>
+  <p>לגבי העקיפות, הסיכום מוסיף שלא רק שאי אפשר לייחס אותן להזמנה מסוימת, אלא שגם לא כדאי, מבחינת עלות־תועלת, לנסות. התעריף נותן מידע "בזמן אמת" על עלות ההזמנה. את העקיפות בפועל יודעים רק בסוף התקופה.</p>
+ </section>
+
+ <section id="flow">
+  <h2>זרימת המלאי בחברה יצרנית</h2>
+  <p>חברה מסחרית קונה מוצרים ומוכרת אותם. חברה יצרנית מייצרת בעצמה, ולכן המלאי שלה עובר שלושה שלבים:</p>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 192" role="img" aria-label="זרימת המלאי בחברה יצרנית: חומרי גלם, מלאי בעיבוד, תוצרת גמורה ועלות המכר"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="590.0" y="40.0" width="160.0" height="60.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="670.0" y="66.0" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:15px;font-weight:600" >מלאי חומרי גלם</text><text x="670.0" y="84.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:400" >במחסן</text><line x1="588.0" y1="70.0" x2="553.0" y2="70.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="390.0" y="40.0" width="160.0" height="60.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="470.0" y="66.0" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:15px;font-weight:600" >מלאי בעיבוד</text><text x="470.0" y="84.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:400" >באולם הייצור</text><line x1="388.0" y1="70.0" x2="353.0" y2="70.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="190.0" y="40.0" width="160.0" height="60.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="270.0" y="66.0" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:15px;font-weight:600" >מלאי תוצרת גמורה</text><text x="270.0" y="84.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:400" >מוכן למכירה</text><line x1="188.0" y1="70.0" x2="153.0" y2="70.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="-10.0" y="40.0" width="160.0" height="60.0" rx="8" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.6"/><text x="70.0" y="66.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:600" >עלות המכר</text><text x="70.0" y="84.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:400" >מה שנמכר</text><text x="470.0" y="126.0" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:14px;font-weight:600" >+ שכר עבודה ישיר</text><text x="470.0" y="146.0" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:14px;font-weight:600" >+ עקיפות שהועמסו</text><text x="670.0" y="26.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >חומר מונפק לייצור</text><text x="70.0" y="126.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:13px;font-weight:600" >נמכר: עלות המכר</text><rect x="186.0" y="150.0" width="368.0" height="30.0" rx="6" fill="none" fill-opacity="1" stroke="var(--soft)" stroke-width="1.2"/><text x="370.0" y="170.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >לא נמכר בסוף השנה: מלאי סגירה</text></svg><svg class="n" viewBox="0 0 380 400" role="img" aria-label="זרימת המלאי בחברה יצרנית: חומרי גלם, מלאי בעיבוד, תוצרת גמורה ועלות המכר"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="65.0" y="8.0" width="250.0" height="56.0" rx="8" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="190.0" y="31.9" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:15px;font-weight:600" >מלאי חומרי גלם</text><text x="190.0" y="50.5" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:400" >במחסן</text><line x1="190.0" y1="66.0" x2="190.0" y2="107.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="65.0" y="110.0" width="250.0" height="56.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="190.0" y="133.9" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:15px;font-weight:600" >מלאי בעיבוד</text><text x="190.0" y="152.5" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:400" >באולם הייצור</text><line x1="190.0" y1="168.0" x2="190.0" y2="209.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><text x="202.0" y="186.0" text-anchor="end" direction="rtl" style="fill:var(--c-iv);font-size:13px;font-weight:600" >+ שכר ישיר, + עקיפות שהועמסו</text><rect x="65.0" y="212.0" width="250.0" height="56.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="190.0" y="235.9" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:15px;font-weight:600" >מלאי תוצרת גמורה</text><text x="190.0" y="254.5" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:400" >מוכן למכירה</text><line x1="190.0" y1="270.0" x2="190.0" y2="311.0" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah)"/><rect x="65.0" y="314.0" width="250.0" height="56.0" rx="8" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.6"/><text x="190.0" y="337.9" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:600" >עלות המכר</text><text x="190.0" y="356.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:400" >מה שנמכר</text><text x="190.0" y="388.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >מה שלא נמכר נשאר במלאי סגירה</text></svg></div>
+  <p class="cap">מימין לשמאל: חומר יוצא מהמחסן לאולם הייצור. שם הוא הופך ל"מלאי בעיבוד" ומצטרפים אליו שכר ישיר ועקיפות שהועמסו. בסוף הייצור הוא עובר ל"תוצרת גמורה", וכשהוא נמכר, העלות שלו הופכת ל"עלות המכר".</p>
+  <div class="two">
+   <div class="box key"><h3>עלות המכר</h3><p>העלות של מה ש<b>נמכר</b>. במילים פשוטות: כמה עלה לי לייצר את מה שמכרתי. הזמנה שהושלמה ונמכרה עד סוף השנה נרשמת כולה בעלות המכר.</p></div>
+   <div class="box good"><h3>מלאי סגירה</h3><p>העלות של מה ש<b>לא נמכר</b> עד סוף השנה, בין שעדיין בעיבוד ובין שמוכן במחסן. הזמנה שלא נמכרה נרשמת כולה במלאי הסגירה.</p></div>
+  </div>
+  <p>את המושגים האלה נלמד לעומק בסוף הסמסטר, בנושא דוחות כספיים. בינתיים מספיק לזכור: <b>נמכר הוא עלות המכר, לא נמכר הוא מלאי סגירה.</b></p>
+ </section>
+
+ <section id="card">
+  <h2>עלות של הזמנה</h2>
+  <div class="eq"><span class="h">עלות הזמנה</span> = <span class="h">מלאי פתיחה</span> + <span class="h">חומרי גלם</span> + <span class="h">שכר עבודה ישיר</span> + <span class="h">עקיפות שהועמסו</span></div>
+  <p><b>מלאי פתיחה</b> הוא העלות שכבר הצטברה על ההזמנה בשנים קודמות, אם ההזמנה התחילה לפני תחילת השנה. בלשונית 16.11 תהליך הייצור נמשך כל הזמן. ב־31.12 ייתכן שיש הזמנות שהן עדיין בתהליך. ההזמנה ממשיכה לשנה הבאה עם העלות שכבר נצברה, ובשנה הבאה מוסיפים לה רק את העלויות החדשות.</p>
+  <div class="warn"><b>שימי לב:</b> העקיפות שהועמסו מחושבות רק על הבסיס של <b>השנה הנוכחית</b>, למשל השכר הישיר של השנה, ולא על מלאי הפתיחה. מלאי הפתיחה כבר כולל את העקיפות של השנה הקודמת.</div>
+ </section>
+
+ <section id="steps">
+  <h2>שישה שלבים</h2>
+  <p>הסיכום מפרט את שלבי היישום, והפתרונות הולכים לפיהם בדיוק:</p>
+  <ol class="steps">
+   <li><b>קביעת תעריף העמסה</b> בתחילת התקופה: עקיפות צפויות חלקי בסיס צפוי.</li>
+   <li><b>צבירת עלויות</b> לכל הזמנה: מלאי פתיחה, חומרי גלם, שכר ישיר, ועקיפות שהועמסו (התעריף כפול הבסיס של ההזמנה).</li>
+   <li><b>סיכום העלויות</b> לכל הזמנה. זו "עלות הייצור לפני הטיפול בסטייה".</li>
+   <li><b>חישוב הסטייה:</b> סך העקיפות שהועמסו על <b>כל</b> ההזמנות, פחות העקיפות בפועל.</li>
+   <li><b>טיפול בסטייה,</b> לפי המהותיות שלה. זה הנושא של הפרק הבא.</li>
+   <li><b>עלות המכר, מלאי סגירה ורווח</b> לכל הזמנה.</li>
+  </ol>
+ </section>
+
+ <section id="treat">
+  <h2>טיפול בסטייה: מהותית או לא?</h2>
+  <p>השאלה תמיד תגיד אם הסטייה מהותית או לא. סטייה לא מהותית היא סכומים גדולים, סטייה קטנה. בכל מקרה, זה כתוב בשאלה.</p>
+  <div class="two">
+   <div class="box key">
+    <h3>סטייה לא מהותית</h3>
+    <p><b>כל הסטייה הולכת לעלות המכר,</b> "כבלוק אחד". לא נוגעים בהזמנות.</p>
+    <ul class="mist">
+     <li>העמסת חסר: <b>מגדילים</b> את עלות המכר.</li>
+     <li>העמסת יתר: <b>מקטינים</b> את עלות המכר.</li>
+     <li>מלאי הסגירה נשאר לפי העלות <b>לפני</b> הסטייה.</li>
+    </ul>
+   </div>
+   <div class="box good">
+    <h3>סטייה מהותית</h3>
+    <p><b>מחלקים את הסטייה בין כל ההזמנות, באופן יחסי,</b> וכך מתקנים את העלות של כל הזמנה.</p>
+    <ul class="mist">
+     <li>העמסת חסר: <b>מוסיפים</b> לכל הזמנה את החלק שלה.</li>
+     <li>העמסת יתר: <b>מפחיתים</b> מכל הזמנה את החלק שלה.</li>
+     <li>עלות המכר ומלאי הסגירה לפי העלות <b>המעודכנת</b>.</li>
+    </ul>
+   </div>
+  </div>
+  <h3>לפי מה מחלקים? לפי העקיפות שהועמסו</h3>
+  <p>בשני הפתרונות, החלק של כל הזמנה בסטייה הוא החלק שלה <b>בעקיפות שהועמסו</b>:</p>
+  <div class="eq"><span class="h">החלק של הזמנה בסטייה</span> = <span class="h">עקיפות שהועמסו על ההזמנה</span> / <span class="h">סך העקיפות שהועמסו</span> × <span class="h">הסטייה</span></div>
+  <p>למשל, בלשונית 16.11 כתוב "7,680/48,000*8,000": ההזמנה קיבלה 7,680 מתוך 48,000 ₪ עקיפות, ולכן היא מקבלת את אותו חלק מהסטייה של 8,000.</p>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 318" role="img" aria-label="חלוקת סטייה של 4,000 לפי העקיפות שהועמסו: 1,250, 1,875 ו־875"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="14.0" y1="250.0" x2="746.0" y2="250.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="575.2" y="152.0" width="96.0" height="98.0" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="623.2" y="206.0" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:700" >10,000</text><rect x="575.2" y="115.2" width="96.0" height="36.8" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="623.2" y="107.2" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >⁦+1,250⁩</text><text x="623.2" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >הזמנה 501</text><text x="623.2" y="290.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חלק: 10 מתוך 32</text><text x="623.2" y="308.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:13px;font-weight:600" >נמכרה</text><rect x="332.0" y="103.0" width="96.0" height="147.0" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="380.0" y="181.5" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:700" >15,000</text><rect x="332.0" y="47.9" width="96.0" height="55.1" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="380.0" y="39.9" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >⁦+1,875⁩</text><text x="380.0" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >הזמנה 502</text><text x="380.0" y="290.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חלק: 15 מתוך 32</text><text x="380.0" y="308.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >במלאי</text><rect x="88.8" y="181.4" width="96.0" height="68.6" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="136.8" y="220.7" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:700" >7,000</text><rect x="88.8" y="155.7" width="96.0" height="25.7" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="136.8" y="147.7" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >⁦+875⁩</text><text x="136.8" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >הזמנה 503</text><text x="136.8" y="290.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חלק: 7 מתוך 32</text><text x="136.8" y="308.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >במלאי</text></svg><svg class="n" viewBox="0 0 380 318" role="img" aria-label="חלוקת סטייה של 4,000 לפי העקיפות שהועמסו: 1,250, 1,875 ו־875"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="14.0" y1="250.0" x2="366.0" y2="250.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="279.6" y="152.0" width="64.0" height="98.0" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="311.6" y="206.0" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:700" >10,000</text><rect x="279.6" y="115.2" width="64.0" height="36.8" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="311.6" y="107.2" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >⁦+1,250⁩</text><text x="311.6" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >הזמנה 501</text><text x="311.6" y="290.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חלק: 10 מתוך 32</text><text x="311.6" y="308.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:13px;font-weight:600" >נמכרה</text><rect x="158.0" y="103.0" width="64.0" height="147.0" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="190.0" y="181.5" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:700" >15,000</text><rect x="158.0" y="47.9" width="64.0" height="55.1" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="190.0" y="39.9" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >⁦+1,875⁩</text><text x="190.0" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >הזמנה 502</text><text x="190.0" y="290.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חלק: 15 מתוך 32</text><text x="190.0" y="308.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >במלאי</text><rect x="36.4" y="181.4" width="64.0" height="68.6" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="68.4" y="220.7" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:700" >7,000</text><rect x="36.4" y="155.7" width="64.0" height="25.7" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="68.4" y="147.7" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >⁦+875⁩</text><text x="68.4" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >הזמנה 503</text><text x="68.4" y="290.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >חלק: 7 מתוך 32</text><text x="68.4" y="308.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >במלאי</text></svg></div>
+  <p class="cap">דוגמה 1 בתרשים. העמודה הירוקה היא העקיפות שהועמסו על כל הזמנה, והחלק הוורוד מעליה הוא החלק שלה בהעמסת החסר של 4,000 ₪. החלק הוורוד מוגדל פי 3 כדי שיהיה אפשר לראות אותו.</p>
+  <div class="warn"><b>הבדל מספרים אחרים:</b> בחלק מספרי הלימוד מחלקים סטייה מהותית לפי <b>סך העלות</b> של ההזמנות, או לפי היתרות של עלות המכר והמלאי. מחלקים לפי <b>העקיפות שהועמסו</b>, וכך עונים במבחן.</div>
+  <div class="tip"><b>בדיקה מהירה:</b> סך עלות המכר ועוד מלאי הסגירה יוצא <b>אותו סכום</b> בשתי הגישות: עלות לפני הסטייה, פלוס חסר או פחות יתר. הגישות משנות רק את <b>החלוקה</b> בין עלות המכר למלאי. אם הסכומים לא שווים, יש טעות.</div>
+ </section>
+
+ <section id="effect">
+  <h2>השפעה על הרווח</h2>
+  <p>בתרגיל 3 בחוברת שואלים מה ההשפעה של הסטייה על עלות המכר ועל הרווח הגולמי. רווח גולמי הוא המכירות פחות עלות המכר. בפתרון רואים את זה עם מכירות של 100:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th></th><th>לפני הסטייה</th><th>העמסת חסר</th><th>העמסת יתר</th></tr>
+   <tr><td>מכירות</td><td class="n">100</td><td class="n">100</td><td class="n">100</td></tr>
+   <tr><td>עלות המכר</td><td class="n">70</td><td class="n">75 (גדלה)</td><td class="n">60 (קטנה)</td></tr>
+   <tr class="sum"><td>רווח גולמי</td><td class="n">30</td><td class="n">25 (קטן)</td><td class="n">40 (גדל)</td></tr>
+  </table></div>
+  <p>העמסת חסר: העלות האמיתית גבוהה ממה שנרשם, ולכן עלות המכר <b>עולה</b> והרווח <b>יורד</b>. העמסת יתר: הפוך. זה מתאים למה שלמדנו בשיעור 3, שסטייה חיובית היא "לטובה".</p>
+ </section>
+
+ <section id="lab">
+  <h2>מעבדה: מהותי או לא</h2>
+  <div class="lab">
+   <p>נגריית "אלון" מדוגמה 1. הזמנה 501 נמכרה, והזמנות 502 ו־503 נשארו במלאי. סך העקיפות שהועמסו הוא 32,000 ₪. הזיזי את העקיפות בפועל ובחרי גישה.</p>
+   <div class="ctl">
+    <label for="act">עקיפות בפועל</label><input id="act" type="range" min="26000" max="40000" step="500" value="36000">
+   </div>
+   <div class="ctl" role="radiogroup" aria-label="גישה">
+    <label><input type="radio" name="mat" id="matY" checked> סטייה מהותית</label>
+    <label><input type="radio" name="mat" id="matN"> סטייה לא מהותית</label>
+   </div>
+   <div class="scroll"><table class="ledger" id="labt">
+    <tr><th>הזמנה</th><th>לפני הסטייה</th><th>חלק בסטייה</th><th>אחרי</th></tr>
+    <tr><td>501 (נמכרה)</td><td class="n">70,000</td><td class="n" id="v1"></td><td class="n" id="a1"></td></tr>
+    <tr><td>502 (במלאי)</td><td class="n">70,000</td><td class="n" id="v2"></td><td class="n" id="a2"></td></tr>
+    <tr><td>503 (במלאי)</td><td class="n">39,000</td><td class="n" id="v3"></td><td class="n" id="a3"></td></tr>
+   </table></div>
+   <div class="read">
+    <div><small>סטייה</small><b id="rv"></b></div>
+    <div><small>עלות המכר</small><b id="rc" style="color:var(--mag)"></b></div>
+    <div><small>מלאי סגירה</small><b class="iv" id="ri"></b></div>
+   </div>
+   <p id="labsay" class="cap" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: העמסת חסר, שלוש הזמנות</h3>
+  <p>נגריית "אלון" מיישמת תמחיר הזמנה. בסיס ההעמסה הוא <b>שכר עבודה ישיר</b>. בתחילת השנה צפתה עקיפות של 30,000 ₪ ושכר ישיר של 60,000 ₪. נתוני ההזמנות:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>₪</th><th>501</th><th>502</th><th>503</th></tr>
+   <tr><td>חומרי גלם</td><td class="n">40,000</td><td class="n">25,000</td><td class="n">18,000</td></tr>
+   <tr><td>שכר ישיר</td><td class="n">20,000</td><td class="n">30,000</td><td class="n">14,000</td></tr>
+  </table></div>
+  <p>הזמנה 501 הושלמה ונמכרה. 502 ו־503 נשארו במלאי. העקיפות בפועל היו 36,000 ₪. נדרש: עלות המכר ומלאי הסגירה, (א) כשהסטייה מהותית, (ב) כשהיא לא מהותית.</p>
+  <ol class="steps">
+   <li><b>תעריף:</b> <span class="m">30,000 / 60,000 = 0.5</span>. על כל 1 ₪ שכר ישיר, 0.5 ₪ עקיפות.</li>
+   <li><b>עקיפות שהועמסו:</b> 501: <span class="m">0.5 × 20,000 = 10,000</span>. 502: <span class="m">0.5 × 30,000 = 15,000</span>. 503: <span class="m">0.5 × 14,000 = 7,000</span>. סך הכול 32,000.</li>
+   <li><b>עלות לפני הסטייה:</b> 501: <span class="m long">40,000 + 20,000 + 10,000 = 70,000</span>. 502: <span class="m long">25,000 + 30,000 + 15,000 = 70,000</span>. 503: <span class="m long">18,000 + 14,000 + 7,000 = 39,000</span>.</li>
+   <li><b>סטייה:</b> <span class="m">32,000 − 36,000 = −4,000</span>. העמסת חסר, ולכן <b>מוסיפים</b>.</li>
+  </ol>
+  <p><b>(א) מהותית.</b> מחלקים את 4,000 לפי העקיפות שהועמסו:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>הזמנה</th><th>החלק בסטייה</th><th>עלות מעודכנת</th></tr>
+   <tr><td>501</td><td class="n">10,000 / 32,000 × 4,000 = 1,250</td><td class="n">71,250</td></tr>
+   <tr><td>502</td><td class="n">15,000 / 32,000 × 4,000 = 1,875</td><td class="n">71,875</td></tr>
+   <tr><td>503</td><td class="n">7,000 / 32,000 × 4,000 = 875</td><td class="n">39,875</td></tr>
+  </table></div>
+  <p>עלות המכר היא הזמנה 501, כלומר <b>71,250 ₪</b>. מלאי הסגירה הוא 502 ו־503: <span class="m">71,875 + 39,875 = 111,750</span> ₪.</p>
+  <p><b>(ב) לא מהותית.</b> כל 4,000 הולכים לעלות המכר: <span class="m">70,000 + 4,000 = 74,000</span> ₪. מלאי הסגירה לפי העלות שלפני הסטייה: <span class="m">70,000 + 39,000 = 109,000</span> ₪.</p>
+  <p><b>בדיקה:</b> <span class="m">71,250 + 111,750 = 183,000</span>, וגם <span class="m">74,000 + 109,000 = 183,000</span>. שני הסכומים שווים לעלות שלפני הסטייה (179,000) ועוד החסר (4,000).</p>
+  <details><summary>בדקי את עצמך: אם גם הזמנה 502 הייתה נמכרת, מה הייתה עלות המכר בגישה המהותית?</summary>
+   <p><span class="m">71,250 + 71,875 = 143,125</span> ₪. מלאי הסגירה היה רק 503, כלומר 39,875 ₪.</p>
+  </details>
+
+  <h3>דוגמה 2: העמסת יתר, עם מלאי פתיחה</h3>
+  <p>בית הדפוס "תמר" מעמיס עקיפות לפי <b>שעות מכונה</b>. התחזית: עקיפות 96,000 ₪ ו־3,200 שעות מכונה. נתוני השנה:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th></th><th>71</th><th>72</th><th>73</th></tr>
+   <tr><td>מלאי פתיחה (₪)</td><td class="n">12,000</td><td class="n">0</td><td class="n">0</td></tr>
+   <tr><td>חומרי גלם (₪)</td><td class="n">8,000</td><td class="n">15,000</td><td class="n">10,000</td></tr>
+   <tr><td>שכר ישיר (₪)</td><td class="n">6,000</td><td class="n">9,000</td><td class="n">4,000</td></tr>
+   <tr><td>שעות מכונה</td><td class="n">200</td><td class="n">500</td><td class="n">300</td></tr>
+  </table></div>
+  <p>הזמנות 71 ו־72 נמכרו, ו־73 בעיבוד. העקיפות בפועל היו 27,000 ₪, והסטייה <b>מהותית</b>.</p>
+  <ol class="steps">
+   <li><b>תעריף:</b> <span class="m">96,000 / 3,200 = 30</span> ₪ לשעת מכונה.</li>
+   <li><b>עקיפות שהועמסו:</b> 71: <span class="m">200 × 30 = 6,000</span>. 72: <span class="m">500 × 30 = 15,000</span>. 73: <span class="m">300 × 30 = 9,000</span>. סך הכול 30,000. מלאי הפתיחה לא נכנס לחישוב הזה.</li>
+   <li><b>עלות לפני הסטייה:</b> 71: <span class="m long">12,000 + 8,000 + 6,000 + 6,000 = 32,000</span>. 72: <span class="m long">15,000 + 9,000 + 15,000 = 39,000</span>. 73: <span class="m long">10,000 + 4,000 + 9,000 = 23,000</span>.</li>
+   <li><b>סטייה:</b> <span class="m">30,000 − 27,000 = +3,000</span>. העמסת יתר, ולכן <b>מפחיתים</b>.</li>
+   <li><b>חלוקה:</b> 71: <span class="m">6,000 / 30,000 × 3,000 = 600</span>. 72: <span class="m long">15,000 / 30,000 × 3,000 = 1,500</span>. 73: <span class="m">9,000 / 30,000 × 3,000 = 900</span>.</li>
+   <li><b>עלות מעודכנת:</b> 71: 31,400. 72: 37,500. 73: 22,100.</li>
+   <li><b>עלות המכר:</b> <span class="m">31,400 + 37,500 = 68,900</span>. <b>מלאי סגירה:</b> 22,100.</li>
+  </ol>
+  <details><summary>בדקי את עצמך: ואם הסטייה לא הייתה מהותית?</summary>
+   <p>עלות המכר: <span class="m long">32,000 + 39,000 − 3,000 = 68,000</span>. מלאי הסגירה: 23,000, העלות של 73 לפני הסטייה. ובדיקה: <span class="m long">68,900 + 22,100 = 91,000 = 68,000 + 23,000</span>.</p>
+  </details>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לזכור בעל פה</h2>
+  <div class="scroll"><table class="data wrap sheet">
+   <tr><th>מה</th><th>מה לזכור</th></tr>
+   <tr><td>מתאים ל...</td><td>מוצרים או שירותים ייחודיים לפי הזמנת לקוח, לא ייצור המוני</td></tr>
+   <tr><td>עלות הזמנה</td><td>מלאי פתיחה + חומרים + שכר ישיר + עקיפות שהועמסו</td></tr>
+   <tr><td>עקיפות להזמנה</td><td>התעריף כפול הבסיס של ההזמנה בשנה הנוכחית</td></tr>
+   <tr><td>סטייה</td><td>סך שהועמסו על כל ההזמנות פחות העקיפות בפועל</td></tr>
+   <tr><td>לא מהותית</td><td>כולה לעלות המכר. חסר מגדיל, יתר מקטין. המלאי נשאר לפני הסטייה</td></tr>
+   <tr><td>מהותית</td><td>לכל ההזמנות, לפי החלק של כל הזמנה בעקיפות שהועמסו</td></tr>
+   <tr><td>עלות המכר</td><td>ההזמנות שנמכרו</td></tr>
+   <tr><td>מלאי סגירה</td><td>ההזמנות שלא נמכרו</td></tr>
+   <tr><td>בדיקה</td><td>עלות המכר + מלאי סגירה שווים בשתי הגישות</td></tr>
+   <tr><td>רווח גולמי</td><td>חסר: עלות המכר עולה, הרווח יורד. יתר: הפוך</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לחלק סטייה מהותית רק בין ההזמנות שנמכרו.</b> מחלקים בין <b>כל</b> ההזמנות, גם אלה שבמלאי.</li>
+   <li><b>לחלק לפי סך העלות</b> במקום לפי העקיפות שהועמסו.</li>
+   <li><b>בסטייה לא מהותית, לעדכן גם את מלאי הסגירה.</b> הכול הולך לעלות המכר.</li>
+   <li><b>להפוך את הכיוון:</b> להפחית בהעמסת חסר, או להוסיף בהעמסת יתר. חסר אומר שהעלות האמיתית גבוהה יותר, ולכן מוסיפים.</li>
+   <li><b>להעמיס עקיפות על מלאי הפתיחה,</b> או לשכוח לכלול אותו בעלות ההזמנה.</li>
+   <li><b>לחשב את הסטייה מהעקיפות הצפויות</b> במקום מסך העקיפות שהועמסו על ההזמנות.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>שאלות 1 עד 5 הן תרחיש אחד. <b>חברת "קורל"</b> מיישמת תמחיר הזמנה, לפי <b>שכר עבודה ישיר</b>. העקיפות הצפויות 54,000 ₪, והשכר הישיר הצפוי 72,000 ₪. הזמנה 11: חומרים 20,000 ₪, שכר ישיר 16,000 ₪. הזמנה 12: חומרים 14,000 ₪, שכר ישיר 24,000 ₪. הזמנה 13: חומרים 9,000 ₪, שכר ישיר 8,000 ₪. הזמנות 11 ו־12 נמכרו, ו־13 בעיבוד. העקיפות בפועל היו 40,500 ₪.</p>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">מהו תעריף ההעמסה של "קורל"?</p>
+   <label><input type="radio" name="q1">1.33 ₪ לכל ₪ שכר ישיר</label>
+   <label><input type="radio" name="q1">0.5625 ₪ לכל ₪ שכר ישיר</label>
+   <label><input type="radio" name="q1">1.125 ₪ לכל ₪ שכר ישיר</label>
+   <label><input type="radio" name="q1">0.75 ₪ לכל ₪ שכר ישיר</label>
+   <label><input type="radio" name="q1">0.84 ₪ לכל ₪ שכר ישיר</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">54,000 / 72,000 = 0.75</span>. עקיפות צפויות חלקי בסיס צפוי.<ul><li>1.33: הפכת את השבר.</li><li>0.5625: חילקת את העקיפות <b>בפועל</b> בשכר הצפוי.</li><li>1.125: חילקת את העקיפות הצפויות בשכר <b>בפועל</b> של ההזמנות (48,000).</li><li>0.84: חילקת עקיפות בפועל בשכר בפועל. התעריף נקבע מראש מנתונים צפויים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">מהי הסטייה בעקיפות?</p>
+   <label><input type="radio" name="q2">4,500 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q2">4,500 ₪, העמסת יתר</label>
+   <label><input type="radio" name="q2">13,500 ₪, העמסת יתר</label>
+   <label><input type="radio" name="q2">18,000 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q2">אין סטייה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הועמסו <span class="m long">0.75 × (16,000 + 24,000 + 8,000) = 36,000</span>. <span class="m">36,000 − 40,500 = −4,500</span>: העמסת חסר.<ul><li>הסימן הפוך. הועמס פחות ממה ששולם.</li><li>13,500: השווית את הצפויות (54,000) לבפועל.</li><li>18,000: השווית את הצפויות לשהועמסו.</li><li>יש סטייה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">הסטייה מהותית. כמה ממנה מיוחס להזמנה 13?</p>
+   <label><input type="radio" name="q3">1,500 ₪</label>
+   <label><input type="radio" name="q3">815 ₪</label>
+   <label><input type="radio" name="q3">750 ₪</label>
+   <label><input type="radio" name="q3">942 ₪</label>
+   <label><input type="radio" name="q3">0 ₪, כי ההזמנה לא נמכרה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">על הזמנה 13 הועמסו <span class="m">0.75 × 8,000 = 6,000</span> מתוך 36,000. <span class="m">6,000 / 36,000 × 4,500 = 750</span>.<ul><li>1,500: חילקת שווה בשווה בין שלוש ההזמנות.</li><li>815: חילקת לפי סך העלות (23,000 מתוך 127,000). מחלקים לפי העקיפות שהועמסו.</li><li>942: חילקת לפי החומרים.</li><li>סטייה מהותית מתחלקת בין <b>כל</b> ההזמנות, גם אלה שבמלאי.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">הסטייה מהותית. מהי עלות המכר?</p>
+   <label><input type="radio" name="q4">108,500 ₪</label>
+   <label><input type="radio" name="q4">104,000 ₪</label>
+   <label><input type="radio" name="q4">100,250 ₪</label>
+   <label><input type="radio" name="q4">131,500 ₪</label>
+   <label><input type="radio" name="q4">107,750 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">לפני הסטייה: 11 עולה <span class="m long">20,000 + 16,000 + 12,000 = 48,000</span>, ו־12 עולה <span class="m long">14,000 + 24,000 + 18,000 = 56,000</span>. החלקים בסטייה: <span class="m">12/36 × 4,500 = 1,500</span> ו־<span class="m">18/36 × 4,500 = 2,250</span>. עלות המכר: <span class="m">49,500 + 58,250 = 107,750</span>.<ul><li>108,500: זו התשובה לסטייה <b>לא</b> מהותית, כל 4,500 לעלות המכר.</li><li>104,000: שכחת את הסטייה.</li><li>100,250: הפחתת את החלקים במקום להוסיף.</li><li>131,500: כללת גם את הזמנה 13, שלא נמכרה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">עכשיו הניחי שהסטייה <b>לא</b> מהותית. מהו מלאי הסגירה?</p>
+   <label><input type="radio" name="q5">23,750 ₪</label>
+   <label><input type="radio" name="q5">23,000 ₪</label>
+   <label><input type="radio" name="q5">22,250 ₪</label>
+   <label><input type="radio" name="q5">27,500 ₪</label>
+   <label><input type="radio" name="q5">0 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">כשהסטייה לא מהותית, היא כולה בעלות המכר. מלאי הסגירה הוא הזמנה 13 לפי העלות לפני הסטייה: <span class="m">9,000 + 8,000 + 6,000 = 23,000</span>.<ul><li>23,750: זו העלות לפי הגישה המהותית.</li><li>22,250: הפחתת את החלק במקום להוסיף, וגם לא היה צריך לגעת במלאי.</li><li>27,500: העמסת על המלאי את כל הסטייה.</li><li>יש הזמנה במלאי, ולכן המלאי לא אפס.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">איזו מהחברות הבאות מתאימה ביותר למערכת תמחיר הזמנה?</p>
+   <label><input type="radio" name="q6">מפעל שממלא מיליון בקבוקי מים זהים בחודש.</label>
+   <label><input type="radio" name="q6">חברה מסחרית שקונה טלפונים ומוכרת אותם.</label>
+   <label><input type="radio" name="q6">מאפייה שמייצרת כל יום אלפי לחמניות זהות.</label>
+   <label><input type="radio" name="q6">סטודיו שתופר שמלות כלה לפי מידות ועיצוב של כל כלה.</label>
+   <label><input type="radio" name="q6">בית זיקוק שמזקק נפט באופן רציף.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">כל שמלה היא הזמנה ייחודית של לקוחה. זו אחת הדוגמאות בסיכום.<ul><li>ייצור המוני של מוצר אחיד.</li><li>חברה מסחרית לא מייצרת בכלל.</li><li>ייצור המוני, יומיומי ואחיד.</li><li>תהליך רציף, לא הזמנות נפרדות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">בסוף השנה נמצאה העמסת חסר לא מהותית. מה ההשפעה על הדוחות?</p>
+   <label><input type="radio" name="q7">עלות המכר גדלה, והרווח הגולמי קטן.</label>
+   <label><input type="radio" name="q7">עלות המכר קטנה, והרווח הגולמי גדל.</label>
+   <label><input type="radio" name="q7">מלאי הסגירה גדל, ועלות המכר לא משתנה.</label>
+   <label><input type="radio" name="q7">אין השפעה, כי הסטייה לא מהותית.</label>
+   <label><input type="radio" name="q7">המכירות קטנות.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">חסר פירושו שהעלות האמיתית גבוהה ממה שהועמס. כל החסר מתווסף לעלות המכר, והרווח הגולמי יורד.<ul><li>זו ההשפעה של העמסת <b>יתר</b>.</li><li>סטייה לא מהותית לא נוגעת במלאי.</li><li>"לא מהותית" קובע איך מטפלים בה, לא אם מטפלים בה.</li><li>הסטייה היא בעלויות, לא במכירות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">לפי הפתרונות, לפי מה מחלקים סטייה מהותית בין ההזמנות?</p>
+   <label><input type="radio" name="q8">לפי סך עלות הייצור של כל הזמנה.</label>
+   <label><input type="radio" name="q8">שווה בשווה בין ההזמנות.</label>
+   <label><input type="radio" name="q8">לפי החלק של כל הזמנה בסך העקיפות שהועמסו.</label>
+   <label><input type="radio" name="q8">לפי מחיר המכירה של כל הזמנה.</label>
+   <label><input type="radio" name="q8">רק להזמנות שנמכרו, לפי עלותן.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">למשל "9,000/39,500*18,500": העקיפות של ההזמנה חלקי סך העקיפות שהועמסו, כפול הסטייה.<ul><li>יש ספרים שעושים כך, אבל לא בקורס הזה.</li><li>אין חלוקה שווה.</li><li>מחיר המכירה לא קשור לעלות.</li><li>מהותית מתחלקת לכל ההזמנות. רק לא מהותית הולכת כולה לעלות המכר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">להזמנה יש מלאי פתיחה של 10,000 ₪. השנה נוספו לה חומרים ב־5,000 ₪ ושכר ישיר ב־4,000 ₪. התעריף הוא 0.5 ₪ לכל ₪ שכר ישיר. מהי עלות ההזמנה בסוף השנה, לפני הסטייה?</p>
+   <label><input type="radio" name="q9">11,000 ₪</label>
+   <label><input type="radio" name="q9">19,000 ₪</label>
+   <label><input type="radio" name="q9">26,000 ₪</label>
+   <label><input type="radio" name="q9">9,000 ₪</label>
+   <label><input type="radio" name="q9">21,000 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">10,000 + 5,000 + 4,000 + 0.5 × 4,000 = 21,000</span>.<ul><li>11,000: שכחת את מלאי הפתיחה.</li><li>19,000: שכחת את העקיפות.</li><li>26,000: העמסת עקיפות גם על מלאי הפתיחה. הבסיס הוא השכר של השנה בלבד.</li><li>9,000: רק החומרים והשכר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">חברה חישבה עלות מכר ומלאי סגירה פעם בגישה המהותית ופעם בגישה הלא מהותית. מה נכון לגבי <b>הסכום</b> של עלות המכר ומלאי הסגירה?</p>
+   <label><input type="radio" name="q10">בגישה המהותית הוא תמיד גדול יותר.</label>
+   <label><input type="radio" name="q10">הוא זהה בשתי הגישות. רק החלוקה בין עלות המכר למלאי משתנה.</label>
+   <label><input type="radio" name="q10">בגישה הלא מהותית הוא תמיד גדול יותר.</label>
+   <label><input type="radio" name="q10">בגישה הלא מהותית הסטייה לא נכנסת לסכום.</label>
+   <label><input type="radio" name="q10">אין קשר בין הסכומים.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בשתי הגישות כל הסטייה נכנסת פעם אחת: בגישה אחת מפוזרת בין ההזמנות, בשנייה כולה בעלות המכר. לכן הסכום זהה. זו הבדיקה שבדוגמאות.<ul><li>הסכום לא תלוי בגישה.</li><li>גם כאן, הסכום לא תלוי בגישה.</li><li>הסטייה נכנסת, לעלות המכר.</li><li>יש קשר: הם שווים.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson04.html">→ שיעור 4: תעריף העמסה מפעלי ומחלקתי</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson06.html">שיעור 6: תמחיר הזמנה עם מחלקות, ואחוז הסטייה ←</a></p>
+ </footer>
+</div>
+
+<script>
+(function () {
+  const act = document.getElementById('act');
+  if (!act) return;
+  const yes = document.getElementById('matY'), no = document.getElementById('matN');
+  const COST = [70000, 70000, 39000], APP = [10000, 15000, 7000], TA = 32000;
+  const f = n => Math.round(n).toLocaleString('en-US');
+  const sg = n => (n > 0.5 ? '+' : n < -0.5 ? '−' : '') + f(Math.abs(n));
+  function put(id, txt) { const e = document.getElementById(id); e.dir = 'ltr'; e.textContent = txt; }
+  function upd() {
+    const a = +act.value, v = TA - a, add = -v;   // under-applied (v<0) adds to cost
+    const mat = yes.checked;
+    let cogs, inv;
+    const after = [];
+    for (let i = 0; i < 3; i++) {
+      const part = mat ? APP[i] / TA * add : 0;
+      after.push(COST[i] + part);
+      put('v' + (i + 1), mat ? sg(part) : '—');
+      put('a' + (i + 1), f(COST[i] + part));
+    }
+    if (mat) { cogs = after[0]; inv = after[1] + after[2]; }
+    else { cogs = COST[0] + add; inv = COST[1] + COST[2]; }
+    put('rv', sg(v) + ' ₪');
+    document.getElementById('rv').style.color = v > 0 ? 'var(--grn)' : v < 0 ? 'var(--mag)' : 'var(--ink)';
+    document.getElementById('rc').textContent = f(cogs) + ' ₪';
+    document.getElementById('ri').textContent = f(inv) + ' ₪';
+    const kind = v < 0 ? 'העמסת חסר של ' + f(-v) + ' ₪' : v > 0 ? 'העמסת יתר של ' + f(v) + ' ₪' : 'אין סטייה';
+    let say = kind + '. ';
+    if (v !== 0) say += mat ? 'מהותית: הסטייה מתחלקת בין שלוש ההזמנות לפי העקיפות שהועמסו (10, 15 ו־7 מתוך 32 אלף).'
+                            : 'לא מהותית: כל הסטייה הולכת לעלות המכר, וההזמנות שבמלאי נשארות לפי העלות שלפני הסטייה.';
+    say += ' סך עלות המכר ומלאי הסגירה: ' + f(cogs + inv) + ' ₪, בשתי הגישות.';
+    document.getElementById('labsay').textContent = say;
+  }
+  [act, yes, no].forEach(e => e.addEventListener('input', upd)); [yes, no].forEach(e => e.addEventListener('change', upd)); upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

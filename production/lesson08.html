@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 8: ביקוש משתנה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 8: ביקוש משתנה</h1>
+  <p>השיעור מבוסס על המצגת "קביעת גודל מנה, ביקוש לא קבוע", ועל שאלה 12 בשני המבחנים לדוגמה. <b>ההרצאה על הנושא עוד לא הוקלטה</b>, ולכן אין כאן עדיין ציטוטים מהכיתה. השיעור יעודכן אחרי ההרצאה. נלמד ארבע שיטות להחליט כמה להזמין, כשהביקוש שונה מתקופה לתקופה.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#ledger">איך סופרים עלות</a><a href="#lfl">מנה כנגד מנה</a><a href="#eoq">כמות כלכלית</a><a href="#luc">עלות ליחידה</a><a href="#ppb">איזון תקופתי</a><a href="#compare">השוואה</a><a href="#notes">הערות על המצגת</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>מפעל מרכיב מכונות לפי תוכנית ייצור. בשבוע אחד צריך 50 מנועים, בשבוע הבא 20, אחר כך 80, ואז שבוע בלי כלום. נוסחת השורש משיעור 5 הניחה ביקוש קבוע, יחידה אחרי יחידה, כל השנה. כאן הביקוש קופץ. האם להזמין כל שבוע בדיוק מה שצריך? פעם בכמה שבועות מנה גדולה? וכמה גדולה?</p></div>
+  <p class="lead">זו בדיוק השאלה של מערכות תכנון דרישות החומרים: הן יודעות מראש כמה צריך בכל תקופה, וצריכות להחליט איך לחלק את זה להזמנות. לפי המצגת, גודל מנה אופטימלי יהיה זה אשר יביא לעלות מינימלית של אחזקת מלאי מצד אחד, וצמצום עלויות של ביצוע הזמנות מצד שני. זה אותו מאזן משיעור 5: הזמנות רבות עולות הרבה בהזמנות, ומעט הזמנות גדולות עולות הרבה בהחזקה.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> שאלה 12 בשני המבחנים לדוגמה: "במידה והוחלט לעבוד ע"פ מודל <span class="m">E.O.Q</span>, חשב את העלות הכוללת לתקופה וכמה הזמנות יבוצעו". בשאלות החזרה יש אותה שאלה עם <span class="m">L.U.C</span>. התשובה היא תמיד זוג: עלות כוללת ומספר הזמנות. בהמשך נפתור שאלה בדיוק בסגנון הזה.</div>
+ </section>
+
+ <section id="ledger">
+  <h2>איך סופרים את העלות</h2>
+  <p>לפני השיטות, צריך לדעת לחשב את המחיר של כל תוכנית. המצגת כותבת:</p>
+  <div class="eq">TC = ΣI<sub>t</sub> × h + n × K + q × c</div>
+  <p><span class="m">I<sub>t</sub></span> היא יתרת המלאי בתקופה <span class="m">t</span>, <span class="m">n</span> מספר ההזמנות, ו־<span class="m">q</span> מספר היחידות שנקנו. ובפירוט:</p>
+  <ul class="mist">
+   <li><b>יתרת מלאי</b> היא מה שנשאר במחסן <b>בסוף</b> כל תקופה, אחרי שסיפקנו את הביקוש שלה. מחברים את היתרות של כל התקופות.</li>
+   <li><b><span class="m">h</span> כאן הוא עלות החזקה לתקופה אחת</b>, לא לשנה. במצגת: <span class="m">h = 80 × 0.26 = 20.8</span> לשנה, ובשנה 50 שבועות, ולכן <span class="m">20.8 / 50 = 0.416</span> לשבוע. כשהתקופות הן חודשים, מחלקים ב־12.</li>
+   <li><b>מספר הזמנות</b>: כמה פעמים הזמנו בפועל. כל הזמנה עולה <span class="m">K</span>.</li>
+   <li><b>עלות הרכישה</b>: מספר היחידות <b>שקנינו</b> כפול המחיר. ברוב השיטות קונים בדיוק את הביקוש, אבל בשיטת הכמות הכלכלית קונים מנות שלמות, ולפעמים יותר מהביקוש. מחייבים על כל מה שנקנה. כך יוצאת גם התשובה הנכונה בשאלה 12.</li>
+  </ul>
+  <details><summary>בדקי את עצמך: יתרות המלאי בסוף ארבעה שבועות הן 30, 10, 0 ו־25. עלות ההחזקה 0.5 לשבוע. מהי עלות ההחזקה?</summary><p><span class="m long">(30 + 10 + 0 + 25) × 0.5 = 65 × 0.5 = 32.5</span>.</p></details>
+ </section>
+
+ <section id="lfl">
+  <h2>שיטה 1: מנה כנגד מנה</h2>
+  <p>מזמינים בכל תקופה <b>בדיוק</b> את הביקוש שלה. בשם הלועזי: <span class="m">L.F.L (Lot For Lot)</span>. לפי המצגת, זו שיטת "בדיוק בזמן".</p>
+  <ul class="mist">
+   <li><b>יתרון:</b> אין מלאי שעובר מתקופה לתקופה, ולכן עלות ההחזקה אפס. מתאימה "כאשר עלויות אחזקת המלאי גבוהות במיוחד".</li>
+   <li><b>חיסרון:</b> הזמנה בכל תקופה שיש בה ביקוש, ולכן עלויות ההזמנה עלולות להיות גבוהות.</li>
+  </ul>
+  <p>בדוגמה מהמצגת: 10 שבועות, ביקושים 50, 20, 80, 0, 90, 40, 0, 100, 40, 0. עלות הזמנה 150, מחיר 80, מקדם אחזקה 26%. יש 7 שבועות עם ביקוש, ולכן 7 הזמנות:</p>
+  <div class="eq">TC = 0 × 0.416 + 7 × 150 + 420 × 80 = 34,650</div>
+ </section>
+
+ <section id="eoq">
+  <h2>שיטה 2: הכמות הכלכלית</h2>
+  <p>משתמשים בנוסחת השורש משיעור 5, למרות שהביקוש לא קבוע. השלבים:</p>
+  <ol class="steps">
+   <li><b>ביקוש שנתי:</b> הנוסחה צריכה ביקוש לשנה. במצגת 420 יחידות ב־10 שבועות, ובשנה 50 שבועות, ולכן <span class="m">420 × 5 = 2,100</span>.</li>
+   <li><b>כמות:</b> <span class="m long">Q* = √(2 × 2,100 × 150 / (80 × 0.26)) ≈ 174</span>.</li>
+   <li><b>מתי מזמינים:</b> לפי המצגת, הזמן שוב בפעם הבאה כאשר המלאי שנותר אינו מספיק לתקופה הבאה. בכל הזמנה מזמינים 174.</li>
+  </ol>
+  <div class="scroll"><table class="data">
+   <tr><th>שבוע</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+   <tr><td>ביקוש</td><td>50</td><td>20</td><td>80</td><td>0</td><td>90</td><td>40</td><td>0</td><td>100</td><td>40</td><td>0</td></tr>
+   <tr><td>הזמנה</td><td>174</td><td></td><td></td><td></td><td>174</td><td></td><td></td><td>174</td><td></td><td></td></tr>
+   <tr><td>יתרה</td><td>124</td><td>104</td><td>24</td><td>24</td><td>108</td><td>68</td><td>68</td><td>142</td><td>102</td><td>102</td></tr>
+  </table></div>
+  <p>בשבוע 5 נשארו 24, והביקוש 90: לא מספיק, ולכן מזמינים: <span class="m">24 + 174 − 90 = 108</span>. סכום היתרות 866, ונקנו <span class="m">3 × 174 = 522</span> יחידות:</p>
+  <div class="eq">TC = 866 × 0.416 + 3 × 150 + 522 × 80 = 42,570</div>
+  <div class="box"><p style="margin:0"><b>המגבלות, לפי המצגת:</b> השיטה "אופטימלית רק כאשר הביקוש התקופתי קבוע". היא עובדת היטב כאשר הביקושים קרובים לממוצע, וגרוע כאשר שונים מאוד זה מזה. בדוגמה היא היקרה מכולן: נשארו 102 יחידות בסוף, ששילמנו עליהן וגם החזקנו אותן.</p></div>
+ </section>
+
+ <section id="luc">
+  <h2>שיטה 3: עלות מינימלית ליחידה</h2>
+  <p>בשם הלועזי: <span class="m">L.U.C (Least Unit Cost)</span>. הרעיון: מצרפים תקופות להזמנה אחת, אחת אחרי השנייה, ובודקים כל פעם <b>כמה עולה יחידה בממוצע</b>. כל עוד הממוצע יורד, ממשיכים לצרף.</p>
+  <ol class="steps">
+   <li><b>מתחילים מהתקופה הראשונה</b> שיש בה ביקוש. מנה שמכסה רק אותה: עלות ליחידה <span class="m">K / q</span>, כש־<span class="m">q</span> היא הכמות במנה. אין החזקה.</li>
+   <li><b>מצרפים את התקופה הבאה.</b> היחידות שלה יחכו במחסן, ולכן עלות ההחזקה עולה ב־<span class="m">d × j × h</span>: הביקוש שלה, <span class="m">d</span>, כפול מספר התקופות שהיא מחכה, <span class="m">j</span>, כפול עלות ההחזקה לתקופה. מחשבים מחדש: <span class="m">(K + H) / q</span>, כש־<span class="m">H</span> היא עלות ההחזקה המצטברת ו־<span class="m">q</span> הכמות המצטברת.</li>
+   <li><b>עוצרים כשהעלות ליחידה מתחילה לעלות.</b> בוחרים את הצירוף האחרון לפני העלייה.</li>
+   <li><b>מתחילים מנה חדשה</b> מהתקופה הבאה, וחוזרים על הכול.</li>
+  </ol>
+  <p>הדוגמה מהמצגת, המנה הראשונה. <span class="m">K = 150</span>, <span class="m">h = 0.416</span> לשבוע:</p>
+  <div class="scroll"><table class="data">
+   <tr><th>עד שבוע</th><th>כמות</th><th>החזקה מצטברת</th><th>עלות ליחידה</th></tr>
+   <tr><td>1</td><td>50</td><td>0</td><td><span class="m">150/50 = 3</span></td></tr>
+   <tr><td>2</td><td>70</td><td><span class="m">20 × 1 × 0.416 = 8.32</span></td><td><span class="m">158.32/70 ≈ 2.26</span></td></tr>
+   <tr><td>3</td><td>150</td><td><span class="m">8.32 + 80 × 2 × 0.416 = 74.88</span></td><td><span class="m">224.88/150 ≈ 1.50</span></td></tr>
+   <tr><td>4</td><td colspan="3">אין ביקוש, אין מה לבדוק</td></tr>
+   <tr><td>5</td><td>240</td><td><span class="m long">74.88 + 90 × 4 × 0.416 = 224.64</span></td><td><span class="m">374.64/240 ≈ 1.56</span> <b>עלייה</b></td></tr>
+  </table></div>
+  <p>בשבוע 5 העלות ליחידה עלתה, ולכן המנה הראשונה היא <b>150 יחידות לשבועות 1 עד 4</b>. באותה דרך: 230 יחידות בשבוע 5 לשבועות 5 עד 8, ו־40 יחידות בשבוע 9. היתרות: 100, 80, 0, 0, 140, 100, 100, 0, 0, 0. סכומן 520:</p>
+  <div class="eq">TC = 520 × 0.416 + 3 × 150 + 420 × 80 ≈ 34,266</div>
+  <details><summary>בדקי את עצמך: למה היחידות של שבוע 5 מוחזקות 4 שבועות ולא 5?</summary><p>המנה מגיעה בתחילת שבוע 1. יחידה שנצרכת בשבוע 1 לא נשארת בסוף שום שבוע. יחידה של שבוע 5 נשארת בסוף שבועות 1, 2, 3 ו־4. כלומר: מספר תקופות ההמתנה הוא <span class="m">5 − 1 = 4</span>.</p></details>
+ </section>
+
+ <section id="ppb">
+  <h2>שיטה 4: איזון תקופתי</h2>
+  <p>בשם הלועזי: <span class="m">P.P.B (Part Period Balancing)</span>. הרעיון בא משיעור 5: בכמות הכלכלית, <b>עלות ההחזקה שווה לעלות ההזמנות</b>, וזו נקודת המינימום. לכן מחפשים מנה שבה עלות ההחזקה המצטברת הכי קרובה ל־<span class="m">K</span>.</p>
+  <ol class="steps">
+   <li><b>מחשבים את עלות ההחזקה המצטברת</b> כשהמנה מכסה תקופה אחת, שתיים, שלוש וכן הלאה, בדיוק כמו בשיטה הקודמת.</li>
+   <li><b>עוצרים</b> בפעם הראשונה שעלות ההחזקה עוברת את <span class="m">K</span>.</li>
+   <li><b>בוחרים</b> את מספר התקופות שבו עלות ההחזקה <b>הכי קרובה</b> ל־<span class="m">K</span>: האחרון לפני המעבר, או הראשון אחריו.</li>
+   <li><b>מתחילים מנה חדשה</b> מהתקופה הבאה.</li>
+  </ol>
+  <p>הדוגמה מהמצגת. החזקה מצטברת: עד שבוע 3, 74.88. עד שבוע 5, 224.64, שעובר את 150. מי קרוב יותר?</p>
+  <div class="eq">|74.88 − 150| = 75.12 &nbsp;&nbsp; |224.64 − 150| = 74.64</div>
+  <p>224.64 קרוב יותר, בהפרש קטן מאוד. לכן המנה הראשונה היא <b>240 יחידות לשבועות 1 עד 5</b>. המנה השנייה מתחילה בשבוע 6: החזקה מצטברת 0, ואז <span class="m">100 × 2 × 0.416 = 83.2</span> עד שבוע 8, ואז <span class="m">83.2 + 40 × 3 × 0.416 = 133.12</span> עד שבוע 9. 133.12 הכי קרוב ל־150, ולכן <b>180 יחידות לשבועות 6 עד 9</b>. סכום היתרות 860:</p>
+  <div class="eq">TC = 860 × 0.416 + 2 × 150 + 420 × 80 ≈ 34,257</div>
+  <details><summary>בדקי את עצמך: מה ההבדל בין כללי העצירה של שתי השיטות האחרונות?</summary><p>בשיטת העלות ליחידה עוצרים כש<b>העלות הממוצעת ליחידה מתחילה לעלות</b>. בשיטת האיזון התקופתי עוצרים כש<b>עלות ההחזקה המצטברת עוברת את עלות ההזמנה</b>, ובוחרים את הנקודה הקרובה ביותר אליה. לכן הן יכולות לתת תוכניות שונות, כמו בדוגמה מהמצגת.</p></details>
+ </section>
+
+ <section id="compare">
+  <h2>השוואה: הדוגמה מהמצגת</h2>
+  <div class="fig"><svg viewBox="0 0 560 270" role="img" aria-label="הדוגמה מהמצגת: בכל שורה שיטה אחרת. העיגולים הם השבועות שבהם מזמינים, והמספר הוא גודל המנה. משמאל העלות הכוללת"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><text x="548.0" y="30.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:700" >שבוע</text><text x="548.0" y="60.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700" >ביקוש</text><text x="452.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >1</text><text x="452.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >50</text><text x="411.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >2</text><text x="411.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >20</text><text x="370.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >3</text><text x="370.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >80</text><text x="329.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >4</text><text x="329.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >–</text><text x="288.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >5</text><text x="288.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >90</text><text x="247.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >6</text><text x="247.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >40</text><text x="206.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >7</text><text x="206.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >–</text><text x="165.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >8</text><text x="165.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >100</text><text x="124.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >9</text><text x="124.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >40</text><text x="83.0" y="30.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700" >10</text><text x="83.0" y="60.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:400" >–</text><line x1="20.0" y1="74.0" x2="548.0" y2="74.0" stroke="var(--line)" stroke-width="1.2"/><text x="548.0" y="111.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700" >מנה כנגד מנה</text><circle cx="452.0" cy="106.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="452.0" y="111.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >50</text><circle cx="411.0" cy="106.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="411.0" y="111.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >20</text><circle cx="370.0" cy="106.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="370.0" y="111.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >80</text><circle cx="329.0" cy="106.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="288.0" cy="106.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="288.0" y="111.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >90</text><circle cx="247.0" cy="106.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="247.0" y="111.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >40</text><circle cx="206.0" cy="106.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="165.0" cy="106.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="165.0" y="111.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >100</text><circle cx="124.0" cy="106.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="124.0" y="111.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >40</text><circle cx="83.0" cy="106.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><text x="22.0" y="111.0" text-anchor="start" style="fill:var(--soft);font-size:12px;font-weight:700" >34,650</text><text x="548.0" y="155.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700" >כמות כלכלית</text><circle cx="452.0" cy="150.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="452.0" y="155.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >174</text><circle cx="411.0" cy="150.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="370.0" cy="150.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="329.0" cy="150.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="288.0" cy="150.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="288.0" y="155.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >174</text><circle cx="247.0" cy="150.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="206.0" cy="150.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="165.0" cy="150.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="165.0" y="155.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >174</text><circle cx="124.0" cy="150.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="83.0" cy="150.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><text x="22.0" y="155.0" text-anchor="start" style="fill:var(--soft);font-size:12px;font-weight:700" >42,570</text><text x="548.0" y="199.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700" >עלות ליחידה</text><circle cx="452.0" cy="194.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="452.0" y="199.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >150</text><circle cx="411.0" cy="194.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="370.0" cy="194.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="329.0" cy="194.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="288.0" cy="194.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="288.0" y="199.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >230</text><circle cx="247.0" cy="194.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="206.0" cy="194.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="165.0" cy="194.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="124.0" cy="194.0" r="16" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.8"/><text x="124.0" y="199.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >40</text><circle cx="83.0" cy="194.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><text x="22.0" y="199.0" text-anchor="start" style="fill:var(--soft);font-size:12px;font-weight:700" >34,266</text><text x="548.0" y="243.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700" >איזון תקופתי</text><circle cx="452.0" cy="238.0" r="16" fill="var(--tint)" stroke="var(--grn)" stroke-width="1.8"/><text x="452.0" y="243.0" text-anchor="middle" style="fill:var(--grn);font-size:12px;font-weight:700" >240</text><circle cx="411.0" cy="238.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="370.0" cy="238.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="329.0" cy="238.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="288.0" cy="238.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="247.0" cy="238.0" r="16" fill="var(--tint)" stroke="var(--grn)" stroke-width="1.8"/><text x="247.0" y="243.0" text-anchor="middle" style="fill:var(--grn);font-size:12px;font-weight:700" >180</text><circle cx="206.0" cy="238.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="165.0" cy="238.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="124.0" cy="238.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><circle cx="83.0" cy="238.0" r="2.5" fill="var(--line)" stroke="none" stroke-width="1.5"/><text x="22.0" y="243.0" text-anchor="start" style="fill:var(--grn);font-size:12px;font-weight:700" >34,257</text><text x="22.0" y="30.0" text-anchor="start" style="fill:var(--soft);font-size:12px;font-weight:700" >סך הכול</text></svg></div>
+  <p class="cap">שבוע 1 מימין, כמו בטבלאות. העיגול מסמן הזמנה, והמספר בתוכו הוא גודל המנה. העלות הכוללת משמאל.</p>
+  <div class="scroll"><table class="data">
+   <tr><th>שיטה</th><th>הזמנות</th><th>סכום יתרות</th><th>החזקה</th><th>הזמנות</th><th>רכישה</th><th>סך הכול</th></tr>
+   <tr><td>מנה כנגד מנה</td><td>7</td><td>0</td><td>0</td><td>1,050</td><td>33,600</td><td>34,650</td></tr>
+   <tr><td>כמות כלכלית</td><td>3</td><td>866</td><td>360.26</td><td>450</td><td>41,760</td><td>42,570.26</td></tr>
+   <tr><td>עלות ליחידה</td><td>3</td><td>520</td><td>216.32</td><td>450</td><td>33,600</td><td>34,266.32</td></tr>
+   <tr><td>איזון תקופתי</td><td>2</td><td>860</td><td>357.76</td><td>300</td><td>33,600</td><td><b class="ok">34,257.76</b></td></tr>
+  </table></div>
+  <p>בדוגמה הזו האיזון התקופתי זול ביותר, בהפרש קטן מהעלות ליחידה. זה לא כלל: השיטות הן כללי אצבע, ואף אחת מהן לא מבטיחה את הזולה ביותר. בדוגמה הפתורה למטה דווקא העלות ליחידה מנצחת.</p>
+ </section>
+
+ <section id="notes">
+  <h2>הערות על המצגת</h2>
+  <div class="box key"><p style="margin:0"><b>בתרגיל שבסוף המצגת יש טעות חישוב בשיטת העלות ליחידה.</b> בשבוע 3 החזקה מצטברת 63.6 על 116 יחידות, כלומר <span class="m">63.6/116 ≈ 0.55</span> ליחידה. בשקף כתוב 1.56, ולכן נראה שם שהעלות ליחידה עלתה, ל־2.7. בחישוב נכון העלות ליחידה <b>יורדת</b> ל־<span class="m">1.14 + 0.55 ≈ 1.69</span>, ולכן צריך להמשיך לצרף. המנה הראשונה הנכונה היא 116 יחידות לשבועות 1 עד 3, וכל ההמשך משתנה. אם תפתרי את התרגיל לתרגול, הסך הכול הנכון בשיטה הזו הוא כ־5,171.8, ולא 5,283.</p></div>
+  <div class="box"><p style="margin:0"><b>עוד טעות הקלדה קטנה</b> באותו תרגיל, בשיטת האיזון התקופתי: בשבוע 9 כתוב <span class="m">219 × 0.6</span>, אבל <span class="m">76 × 3 = 228</span>. ההחלטה לא משתנה, והתשובה הסופית במצגת, 5,114, נכונה.</p></div>
+  <div class="box"><p style="margin:0"><b>חודש בלי ביקוש.</b> בשאלה 12 במבחנים לדוגמה התא של חודש 3 ריק. הכוונה לביקוש אפס. רק כך יוצאת התשובה הנכונה: 22,142 ₪ ו־3 הזמנות.</p></div>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: ארבע שיטות על אותו ביקוש</h2>
+  <p>שישה חודשים. קבעי את הביקוש בכל חודש, את עלות ההזמנה ואת עלות ההחזקה לחודש. המחיר ליחידה 50 ₪, והשנה היא פי 2 מששת החודשים. השורה הירוקה היא הזולה ביותר.</p>
+  <p>נסי: (1) העלי מאוד את עלות ההזמנה. מה קורה למספר ההזמנות בכל שיטה? (2) העלי את עלות ההחזקה. איזו שיטה מתקרבת למנה כנגד מנה? (3) קבעי ביקוש כמעט קבוע בכל החודשים. מתי הכמות הכלכלית כבר לא רעה?</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="llab" viewBox="0 0 560 230" role="img" aria-label="תוכנית ההזמנות של ארבע השיטות לפי חודשים"></svg></div>
+    <div class="scroll"><table class="data" id="ltab"></table></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="m1">ביקוש בחודש 1</label><input type="range" id="m1" min="0" max="120" step="5" value="45"><output for="m1"></output>
+     <label for="m2">ביקוש בחודש 2</label><input type="range" id="m2" min="0" max="120" step="5" value="0"><output for="m2"></output>
+     <label for="m3">ביקוש בחודש 3</label><input type="range" id="m3" min="0" max="120" step="5" value="70"><output for="m3"></output>
+     <label for="m4">ביקוש בחודש 4</label><input type="range" id="m4" min="0" max="120" step="5" value="50"><output for="m4"></output>
+     <label for="m5">ביקוש בחודש 5</label><input type="range" id="m5" min="0" max="120" step="5" value="25"><output for="m5"></output>
+     <label for="m6">ביקוש בחודש 6</label><input type="range" id="m6" min="0" max="120" step="5" value="65"><output for="m6"></output>
+     <label for="lk">עלות הזמנה</label><input type="range" id="lk" min="20" max="400" step="10" value="120"><output for="lk"></output>
+     <label for="lh">החזקה ליחידה לחודש</label><input type="range" id="lh" min="0.2" max="5" step="0.1" value="1"><output for="lh"></output>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+  <p class="q">לכל הדוגמאות: ביקוש בשישה חודשים 45, 0, 70, 50, 25, 65. מחיר 50 ₪, מקדם אחזקה 24% לשנה, עלות הזמנה 120 ₪. עלות ההחזקה לחודש: <span class="m">h = 50 × 0.24 / 12 = 1</span> ₪ ליחידה.</p>
+
+  <h3>דוגמה 1: כמות כלכלית, בסגנון שאלה 12</h3>
+  <p class="q">מהי העלות הכוללת לתקופה, וכמה הזמנות יבוצעו, אם עובדים לפי הכמות הכלכלית?</p>
+  <ol class="steps">
+   <li><b>ביקוש שנתי:</b> בשישה חודשים 255, ולכן בשנה <span class="m">255 × 2 = 510</span>.</li>
+   <li><b>כמות:</b> <span class="m long">Q* = √(2 × 510 × 120 / 12) = √10,200 ≈ 101</span>. שימי לב: כאן עלות ההחזקה <b>השנתית</b>, 12.</li>
+   <li><b>מעקב:</b> חודש 1: אין מלאי, מזמינים 101, נשארים 56. חודש 2: 56. חודש 3: 56 לא מספיק ל־70, מזמינים: <span class="m">56 + 101 − 70 = 87</span>. חודש 4: 37. חודש 5: 12. חודש 6: 12 לא מספיק ל־65, מזמינים: <span class="m">12 + 101 − 65 = 48</span>.</li>
+   <li><b>סכום היתרות:</b> <span class="m long">56 + 56 + 87 + 37 + 12 + 48 = 296</span>.</li>
+   <li><b>עלות כוללת:</b> <span class="m long">296 × 1 + 3 × 120 + 303 × 50 = 296 + 360 + 15,150 = 15,806</span>. התשובה: <span class="ok">כ־15,806 ₪, 3 הזמנות</span>.</li>
+  </ol>
+  <div class="box"><p style="margin:0"><b>בדיקה עם המבחנים לדוגמה.</b> בשאלה 12 הביקוש 30, 60, 0, 40, 20, 30, מחיר 100, מקדם אחזקה 20% ועלות הזמנה 140. באותה דרך: ביקוש שנתי 360, כמות כ־71, הזמנות בחודשים 1, 2 ו־5, סכום יתרות 253, ו־<span class="m long">253 × 20/12 + 3 × 140 + 213 × 100 ≈ 22,142</span>. זו התשובה הראשונה, הנכונה.</p></div>
+
+  <h3>דוגמה 2: עלות מינימלית ליחידה</h3>
+  <div class="scroll"><table class="data">
+   <tr><th>מנה</th><th>עד חודש</th><th>כמות</th><th>החזקה מצטברת</th><th>עלות ליחידה</th></tr>
+   <tr><td rowspan="3">ראשונה</td><td>1</td><td>45</td><td>0</td><td><span class="m">120/45 ≈ 2.667</span></td></tr>
+   <tr><td>3</td><td>115</td><td><span class="m">70 × 2 × 1 = 140</span></td><td><span class="m">260/115 ≈ 2.261</span></td></tr>
+   <tr><td>4</td><td>165</td><td><span class="m">140 + 50 × 3 = 290</span></td><td><span class="m">410/165 ≈ 2.485</span> עלייה</td></tr>
+   <tr><td rowspan="3">שנייה</td><td>4</td><td>50</td><td>0</td><td><span class="m">120/50 = 2.4</span></td></tr>
+   <tr><td>5</td><td>75</td><td><span class="m">25 × 1 = 25</span></td><td><span class="m">145/75 ≈ 1.933</span></td></tr>
+   <tr><td>6</td><td>140</td><td><span class="m">25 + 65 × 2 = 155</span></td><td><span class="m">275/140 ≈ 1.964</span> עלייה</td></tr>
+   <tr><td>שלישית</td><td>6</td><td>65</td><td>0</td><td>החודש האחרון</td></tr>
+  </table></div>
+  <p>התוכנית: 115 בחודש 1, 75 בחודש 4, 65 בחודש 6. יתרות: 70, 70, 0, 25, 0, 0, כלומר 165.</p>
+  <div class="eq">TC = 165 × 1 + 3 × 120 + 255 × 50 = 165 + 360 + 12,750 = 13,275</div>
+
+  <h3>דוגמה 3: איזון תקופתי</h3>
+  <ol class="steps">
+   <li><b>מנה ראשונה:</b> החזקה מצטברת 0 עד חודש 1, 0 עד חודש 2, ו־140 עד חודש 3, שעובר את 120. <span class="m">|0 − 120| = 120</span> מול <span class="m">|140 − 120| = 20</span>: בוחרים עד חודש 3, <b>115 יחידות</b>.</li>
+   <li><b>מנה שנייה:</b> 0 עד חודש 4, 25 עד חודש 5, ו־<span class="m">25 + 130 = 155</span> עד חודש 6. <span class="m">|25 − 120| = 95</span> מול <span class="m">|155 − 120| = 35</span>: עד חודש 6, <b>140 יחידות</b>.</li>
+   <li><b>עלות:</b> יתרות 70, 70, 0, 90, 65, 0, כלומר 295. <span class="m long">295 × 1 + 2 × 120 + 12,750 = 13,285</span>.</li>
+  </ol>
+  <div class="scroll"><table class="data">
+   <tr><th>שיטה</th><th>הזמנות</th><th>סך הכול</th></tr>
+   <tr><td>מנה כנגד מנה</td><td>5</td><td>13,350</td></tr>
+   <tr><td>כמות כלכלית</td><td>3</td><td>15,806</td></tr>
+   <tr><td>עלות ליחידה</td><td>3</td><td><b class="ok">13,275</b></td></tr>
+   <tr><td>איזון תקופתי</td><td>2</td><td>13,285</td></tr>
+  </table></div>
+  <p>כאן העלות ליחידה זולה ביותר, בהפרש של 10 ₪ בלבד. והכמות הכלכלית שוב יקרה בהרבה, כי קנינו 303 יחידות ונצרכו רק 255.</p>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>עלות כוללת</td><td><span class="m">TC = ΣI<sub>t</sub>·h + n·K + q·c</span>. יתרה בסוף תקופה, <span class="m">q</span> כל מה שנקנה.</td></tr>
+   <tr><td>החזקה לתקופה</td><td>שבוע: <span class="m">c·I/50</span> (כמו במצגת). חודש: <span class="m">c·I/12</span>.</td></tr>
+   <tr><td>מנה כנגד מנה</td><td>הזמנה בכל תקופה עם ביקוש. החזקה 0.</td></tr>
+   <tr><td>כמות כלכלית</td><td>ביקוש שנתי, <span class="m">Q*</span>. מזמינים כשהיתרה לא מכסה את התקופה הבאה. רכישה: כל מה שנקנה.</td></tr>
+   <tr><td>עלות ליחידה</td><td><span class="m">(K + H) / q</span>. עוצרים כשעולה.</td></tr>
+   <tr><td>איזון תקופתי</td><td>החזקה מצטברת הכי קרובה ל־<span class="m">K</span>. עוצרים כשעוברת.</td></tr>
+   <tr><td>החזקה מצטברת</td><td>כל תקופה שמצרפים מוסיפה <span class="m">d × j × h</span>, כש־<span class="m">j</span> המרחק מתחילת המנה.</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>עלות החזקה שנתית</b> במקום לתקופה בטבלאות המלאי. בנוסחת השורש: שנתית. בסכום היתרות: לתקופה.</li>
+   <li><b>ביקוש של התקופה במקום שנתי</b> בנוסחת השורש.</li>
+   <li><b>לספור הזמנה בתקופה בלי ביקוש</b> בשיטת מנה כנגד מנה.</li>
+   <li><b>מספר תקופות המתנה שגוי:</b> היחידות של התקופה הראשונה במנה לא מוחזקות. של השנייה, תקופה אחת. וכן הלאה.</li>
+   <li><b>לבחור בשיטת האיזון את האחרון לפני המעבר</b> בלי לבדוק את הראשון אחריו. בוחרים את הקרוב ביותר.</li>
+   <li><b>בשיטת הכמות הכלכלית לחייב רכישה רק על הביקוש.</b> מחייבים על כל היחידות שנקנו.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">לפי המצגת, מתי מתאימה שיטת מנה כנגד מנה?</p>
+   <label><input type="radio" name="q1">כשעלות ההזמנה גבוהה במיוחד</label>
+   <label><input type="radio" name="q1">כשעלויות אחזקת המלאי גבוהות במיוחד</label>
+   <label><input type="radio" name="q1">כשהביקוש קבוע לאורך כל השנה</label>
+   <label><input type="radio" name="q1">כשיש הנחה לכמויות</label>
+   <label><input type="radio" name="q1">כשהמחסן גדול מאוד</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בשיטה הזו אין מלאי שעובר בין תקופות, ולכן אין עלות החזקה. היא משתלמת כשההחזקה יקרה.<ul><li>הזמנה יקרה: זה בדיוק החיסרון שלה, כי מזמינים הרבה פעמים.</li><li>ביקוש קבוע: אז מתאימה נוסחת השורש.</li><li>הנחה לכמויות: מעודדת מנות גדולות, ההפך.</li><li>מחסן גדול: לא רלוונטי לשיטה שלא מחזיקה מלאי.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">ביקוש בשש תקופות: 30, 0, 40, 60, 0, 70. עלות הזמנה 100, מחיר 20. מהי העלות הכוללת בשיטת מנה כנגד מנה?</p>
+   <label><input type="radio" name="q2">4,600</label>
+   <label><input type="radio" name="q2">4,000</label>
+   <label><input type="radio" name="q2">400</label>
+   <label><input type="radio" name="q2">4,400</label>
+   <label><input type="radio" name="q2">4,200</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">ארבע תקופות עם ביקוש, ולכן 4 הזמנות. ביקוש כולל 200. <span class="m">0 + 4 × 100 + 200 × 20 = 4,400</span>.<ul><li>4,600: ספרת הזמנה גם בתקופות בלי ביקוש, 6 הזמנות.</li><li>4,000: שכחת את עלות ההזמנות.</li><li>400: שכחת את עלות הרכישה.</li><li>4,200: ספרת 2 הזמנות בלבד.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">הביקוש בשישה חודשים הוא 300 יחידות בסך הכול. איזה ביקוש מציבים בנוסחת השורש בשיטת הכמות הכלכלית?</p>
+   <label><input type="radio" name="q3">600</label>
+   <label><input type="radio" name="q3">300</label>
+   <label><input type="radio" name="q3">50</label>
+   <label><input type="radio" name="q3">3,600</label>
+   <label><input type="radio" name="q3">150</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הנוסחה צריכה ביקוש <b>שנתי</b>: <span class="m">300 × 2 = 600</span>. כך עשתה המצגת: 420 ב־10 שבועות, כפול 5.<ul><li>300: זה הביקוש של חצי שנה.</li><li>50: ממוצע חודשי. מתאים רק אם גם עלות ההחזקה חודשית.</li><li>3,600: הכפלת ב־12 את הסכום, כאילו 300 הוא ביקוש חודשי.</li><li>150: חילקת במקום להכפיל.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">בשיטת הכמות הכלכלית עם ביקוש משתנה, מתי מבצעים הזמנה, לפי המצגת?</p>
+   <label><input type="radio" name="q4">בכל תקופה</label>
+   <label><input type="radio" name="q4">כל מספר קבוע של תקופות</label>
+   <label><input type="radio" name="q4">כשהמלאי מגיע לאפס בדיוק</label>
+   <label><input type="radio" name="q4">כשהביקוש בתקופה גדול מהממוצע</label>
+   <label><input type="radio" name="q4">כשהמלאי שנותר לא מספיק לתקופה הבאה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">במצגת: "הזמן שוב בפעם הבאה, כאשר המלאי שנותר אינו מספיק לתקופה הבאה".<ul><li>בכל תקופה: זו מנה כנגד מנה.</li><li>מרווח קבוע: עם ביקוש משתנה הוא לא מבטיח שלא יחסר.</li><li>בדיוק אפס: אם נשארו 24 והביקוש 90, יחסר.</li><li>גדול מהממוצע: לא קשור למלאי שיש.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">מחיר 80, מקדם אחזקה 26% לשנה, ובשנה 50 שבועות. מהי עלות ההחזקה ליחידה לשבוע?</p>
+   <label><input type="radio" name="q5">20.8</label>
+   <label><input type="radio" name="q5">0.4</label>
+   <label><input type="radio" name="q5">0.416</label>
+   <label><input type="radio" name="q5">1.73</label>
+   <label><input type="radio" name="q5">0.0052</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">80 × 0.26 / 50 = 0.416</span>, בדיוק כמו במצגת.<ul><li>20.8: זו עלות ההחזקה לשנה.</li><li>0.4: חילקת ב־52 שבועות. המצגת עובדת עם 50.</li><li>1.73: חילקת ב־12, כאילו התקופה חודש.</li><li>0.0052: חילקת את המקדם, 0.26, ב־50, ושכחת להכפיל במחיר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">עלות הזמנה 100, החזקה 1 ליחידה לתקופה. ביקוש: 40, 30, 50. כמה מזמינים בתקופה הראשונה בשיטת העלות המינימלית ליחידה?</p>
+   <label><input type="radio" name="q6">40</label>
+   <label><input type="radio" name="q6">70</label>
+   <label><input type="radio" name="q6">120</label>
+   <label><input type="radio" name="q6">100</label>
+   <label><input type="radio" name="q6">90</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">עד תקופה 1: <span class="m">100/40 = 2.5</span>. עד 2: <span class="m">(100 + 30)/70 ≈ 1.857</span>. עד 3: <span class="m">(100 + 30 + 100)/120 ≈ 1.917</span>, עלייה. לכן 70.<ul><li>40: עצרת מוקדם. העלות ליחידה עוד ירדה.</li><li>120: לא עצרת כשהעלות עלתה.</li><li>100: זו עלות ההזמנה, לא כמות.</li><li>90: חיברת את התקופה הראשונה והשלישית.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">אותם נתונים: עלות הזמנה 100, החזקה 1, ביקוש 40, 30, 50. כמה מזמינים בתקופה הראשונה בשיטת האיזון התקופתי?</p>
+   <label><input type="radio" name="q7">40</label>
+   <label><input type="radio" name="q7">70</label>
+   <label><input type="radio" name="q7">100</label>
+   <label><input type="radio" name="q7">80</label>
+   <label><input type="radio" name="q7">120</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">החזקה מצטברת: 0, אחר כך 30, ואז <span class="m">30 + 50 × 2 = 130</span>, שעובר את 100. <span class="m">|30 − 100| = 70</span> מול <span class="m">|130 − 100| = 30</span>. הקרוב הוא 130, ולכן 120 יחידות. שימי לב: כאן התשובה שונה מהשאלה הקודמת.<ul><li>40: עצרת מוקדם מדי.</li><li>70: לקחת את האחרון לפני המעבר, בלי להשוות למי שאחריו.</li><li>100: זו עלות ההזמנה.</li><li>80: אין צירוף של תקופות שנותן 80.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">על מה מבוסס הרעיון של שיטת האיזון התקופתי?</p>
+   <label><input type="radio" name="q8">בכמות הכלכלית, עלות ההחזקה שווה לעלות ההזמנות</label>
+   <label><input type="radio" name="q8">העלות ליחידה מינימלית כשמזמינים פעם בשנה</label>
+   <label><input type="radio" name="q8">עדיף תמיד להזמין לשתי תקופות</label>
+   <label><input type="radio" name="q8">עלות הרכישה צריכה להיות שווה לעלות ההחזקה</label>
+   <label><input type="radio" name="q8">אין צורך בעלות הזמנה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המצגת: העלות המינימלית בביקוש קבוע מתקבלת כאשר עלות אחזקת המלאי משתווה לעלות טיפול בהזמנות. את זה ראינו בשיעור 5.<ul><li>פעם בשנה: מנה ענקית, החזקה יקרה.</li><li>שתי תקופות: אין כלל כזה, מספר התקופות נקבע מהחישוב.</li><li>רכישה מול החזקה: הרכישה זהה בכל התוכניות, ולא משפיעה על הבחירה.</li><li>"אין צורך": עלות ההזמנה היא היעד שאליו משווים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">בשיטת הכמות הכלכלית הזמנו 3 פעמים 100 יחידות, אבל הביקוש בתקופה היה רק 260. סכום יתרות המלאי 200, עלות ההחזקה 0.5 לתקופה, עלות הזמנה 50, מחיר 10. מהי העלות הכוללת, לפי השיטה?</p>
+   <label><input type="radio" name="q9">2,850</label>
+   <label><input type="radio" name="q9">3,150</label>
+   <label><input type="radio" name="q9">3,100</label>
+   <label><input type="radio" name="q9">3,250</label>
+   <label><input type="radio" name="q9">3,350</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">200 × 0.5 + 3 × 50 + 300 × 10 = 100 + 150 + 3,000 = 3,250</span>. רכישה על כל 300 היחידות שנקנו.<ul><li>2,850: חייבת רכישה רק על הביקוש, 260.</li><li>3,150: שכחת את עלות ההחזקה.</li><li>3,100: שכחת את עלות ההזמנות.</li><li>3,350: עלות ההחזקה כפולה, 1 במקום 0.5.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">לפי המצגת, מתי שיטת הכמות הכלכלית עובדת רע עם ביקוש משתנה?</p>
+   <label><input type="radio" name="q10">כשעלות ההזמנה נמוכה</label>
+   <label><input type="radio" name="q10">כשיש מעט תקופות</label>
+   <label><input type="radio" name="q10">כשהביקושים שונים מאוד זה מזה</label>
+   <label><input type="radio" name="q10">כשהביקושים קרובים לממוצע</label>
+   <label><input type="radio" name="q10">כשהמחיר גבוה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המצגת: "עובד היטב כאשר הביקושים קרובים לממוצע, וגרוע כאשר שונים מאוד זה מזה". מנה קבועה לא מתאימה לביקוש שקופץ.<ul><li>עלות הזמנה נמוכה, מעט תקופות או מחיר גבוה: המצגת לא מזכירה אותם כמגבלה.</li><li>ביקושים קרובים לממוצע: זה דווקא המצב שבו היא עובדת <b>היטב</b>.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson07.html">→ שיעור 7: מלאי עם מגבלת קיבולת</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson09.html">שיעור 9: ייצור עצמי: כמות הייצור הכלכלית ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- lot sizing lab ----------
+(function(){
+  const svg=document.getElementById('llab'); if(!svg) return;
+  const ids=['m1','m2','m3','m4','m5','m6','lk','lh'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+  const C=50;
+  function lfl(d){const o={};d.forEach((x,t)=>{if(x>0)o[t]=x});return o;}
+  function eoq(d,Q){const o={};let inv=0;d.forEach((x,t)=>{if(inv<x){const k=Math.ceil((x-inv)/Q);o[t]=k*Q;inv+=k*Q}inv-=x});return o;}
+  function luc(d,h,K){const o={};let t=0;const n=d.length;
+    while(t<n){if(d[t]===0){t++;continue}let best=null,q=0,H=0,last=t;
+      for(let j=t;j<n;j++){q+=d[j];H+=d[j]*(j-t)*h;if(d[j]===0&&j>t)continue;const u=(K+H)/q;if(best!==null&&u>best)break;best=u;last=j;}
+      o[t]=d.slice(t,last+1).reduce((a,b)=>a+b,0);t=last+1;}
+    return o;}
+  function ppb(d,h,K){const o={};let t=0;const n=d.length;
+    while(t<n){if(d[t]===0){t++;continue}let H=0;const opts=[];
+      for(let j=t;j<n;j++){H+=d[j]*(j-t)*h;if(!(d[j]===0&&j>t))opts.push([Math.abs(H-K),j]);if(H>K)break;}
+      opts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const last=opts[0][1];
+      o[t]=d.slice(t,last+1).reduce((a,b)=>a+b,0);t=last+1;}
+    return o;}
+  function cost(d,o,h,K){let inv=0,H=0;d.forEach((x,t)=>{inv+=(o[t]||0)-x;H+=inv});
+    const n=Object.keys(o).length, q=Object.values(o).reduce((a,b)=>a+b,0);
+    return {H, n, hold:H*h, ord:n*K, buy:q*C, tot:H*h+n*K+q*C};}
+  function draw(){
+    const d=[1,2,3,4,5,6].map(i=>+el['m'+i].value), K=+el.lk.value, h=+el.lh.value;
+    [1,2,3,4,5,6].forEach(i=>document.querySelector(`output[for=m${i}]`).textContent=fmt(d[i-1]));
+    document.querySelector('output[for=lk]').textContent=fmt(K)+' ₪';
+    document.querySelector('output[for=lh]').textContent=fmt(h,1)+' ₪';
+    const tot=d.reduce((a,b)=>a+b,0);
+    if(tot===0){svg.innerHTML='<text x="280" y="115" text-anchor="middle" style="fill:var(--soft);font-size:14px">אין ביקוש, אין מה להזמין</text>';document.getElementById('ltab').innerHTML='';return;}
+    const Q=Math.max(1,Math.round(Math.sqrt(2*tot*2*K/(h*12))));
+    const plans=[['מנה כנגד מנה',lfl(d)],['כמות כלכלית',eoq(d,Q)],['עלות ליחידה',luc(d,h,K)],['איזון תקופתי',ppb(d,h,K)]];
+    const res=plans.map(([nm,o])=>({nm,o,...cost(d,o,h,K)}));
+    const best=res.reduce((m,r)=>r.tot<m.tot-1e-9?r:m,res[0]);
+    const X=m=>430-(m-1)*68;
+    let s=`<text x="548" y="24" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:700">חודש</text><text x="548" y="50" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700">ביקוש</text>`;
+    for(let m=1;m<=6;m++){s+=`<text x="${X(m)}" y="24" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700">${m}</text><text x="${X(m)}" y="50" text-anchor="middle" style="fill:var(--ink);font-size:13px">${d[m-1]||'–'}</text>`;}
+    s+=`<line x1="20" y1="62" x2="548" y2="62" stroke="var(--line)"/>`;
+    res.forEach((r,i)=>{const y=92+i*38, col=r===best?'var(--grn)':'var(--blu)';
+      s+=`<text x="548" y="${y+5}" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700">${r.nm}</text>`;
+      for(let m=1;m<=6;m++){const v=r.o[m-1];
+        s+= v? `<circle cx="${X(m)}" cy="${y}" r="16" fill="var(--tint)" stroke="${col}" stroke-width="1.8"/><text x="${X(m)}" y="${y+5}" text-anchor="middle" style="fill:${col};font-size:12px;font-weight:700">${v}</text>` : `<circle cx="${X(m)}" cy="${y}" r="2.5" fill="var(--line)"/>`;}
+    });
+    svg.innerHTML=s;
+    document.getElementById('ltab').innerHTML='<tr><th>שיטה</th><th>הזמנות</th><th>סכום יתרות</th><th>החזקה</th><th>הזמנות ₪</th><th>רכישה</th><th>סך הכול</th></tr>'+
+      res.map(r=>`<tr${r===best?' style="color:var(--grn);font-weight:700"':''}><td>${r.nm}</td><td>${r.n}</td><td>${fmt(r.H)}</td><td>${fmt(r.hold,1)}</td><td>${fmt(r.ord)}</td><td>${fmt(r.buy)}</td><td>${fmt(r.tot,1)}</td></tr>`).join('')+
+      `<tr><td colspan="7" style="color:var(--soft)">הכמות הכלכלית: ביקוש שנתי ${fmt(2*tot)}, ולכן <span class="m">Q* ≈ ${Q}</span></td></tr>`;
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

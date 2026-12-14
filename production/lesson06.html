@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 6: הנחות לכמויות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 6: הנחות לכמויות</h1>
+  <p>השיעור מבוסס על סוף הרצאה 6 ועל המצגת שלו "הנחה לכמויות במודל הכמות האופטימלית", על תרגול 7, ועל שאלה 6 בשני המבחנים לדוגמה. נלמד מה עושים כשהספק אומר "קנה יותר, שלם פחות ליחידה": איך בודקים כל מדרגת מחיר, ואיך בוחרים את הכמות הזולה ביותר <b>בסך הכול</b>.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#idea">הרעיון</a><a href="#algo">שלבי הפתרון</a><a href="#deck">הדוגמה מהמצגת</a><a href="#notes">דקויות</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>ספק של משחת נעליים אומר לחנות: "עד 500 קופסאות, 13 ₪ לקופסה. מעל 500, רק 12 ₪. מעל 1,000, רק 11 ₪". המחיר הזול מפתה, אבל כדי לקבל אותו צריך להזמין הרבה, ואז להחזיק הרבה במחסן. האם זה משתלם? תלוי במספרים.</p></div>
+  <p class="lead">למה ספק בכלל מציע הנחה כזו? לפי המצגת, החזקת מלאי עולה כסף ויש בה סיכון "להיתקע" עם סחורה שאין לה ביקוש. הספק חושב בדיוק כמונו: הוא נותן לנו הנחה, אבל <b>מעביר אלינו את הסיכון ואת עלות ההחזקה</b>. בהרצאה תיארנו את הסיכון: "שתהיה מלחמה מחר", מפסיקים לקנות ממך, והסחורה מתקלקלת או פגה.</p>
+  <p>וצריך להיזהר מ"תסמונת אושר עד": דלי אורז ענק במחיר מצוין. הצריכה השנתית לא גדלה בגלל ההנחה, אז הזמנה גדולה פירושה פשוט מלאי שיושב הרבה זמן. בדוגמה מהמצגת הצריכה 400 קופסאות בשנה, והזמנה של 1,500 היא "יותר משלוש שנים" של צריכה. לקנות מנות גדולות זה לפעמים מפתה, אבל זה לא נכון.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> שאלה 6 בשני המבחנים לדוגמה: "מהי הכמות האופטימלית להזמנה, ומהי רמת המלאי המקסימלית, אם ידוע שמלאי הביטחון שווה לחודש (או לחודשיים) צריכה". שני חלקים: בחירת הכמות לפי שלבי הפתרון של השיעור הזה, ואז <span class="m">I<sub>max</sub> = Q + B</span> משיעור 5.</div>
+ </section>
+
+ <section id="idea">
+  <h2>הרעיון: עכשיו גם עלות הרכישה משנה</h2>
+  <p>בשיעור 5 עלות הרכישה <span class="m">λ·c</span> הייתה קבועה, ולכן התעלמנו ממנה כשבחרנו כמות. עכשיו המחיר <span class="m">c</span> <b>תלוי בכמות</b>, ולכן חייבים להשוות את <b>העלות הכוללת</b>, כולל רכישה. והנוסחה כוללת גם את מלאי הביטחון:</p>
+  <div class="eq">G(Q) = (B + Q/2)·h + K·λ/Q + λ·c &nbsp;&nbsp;&nbsp; h = I·c</div>
+  <p>שימי לב לשתי השפעות של מחיר נמוך יותר:</p>
+  <ul class="mist">
+   <li><b>עלות הרכישה יורדת.</b> זו הסיבה לרצות את ההנחה.</li>
+   <li><b>גם עלות ההחזקה ליחידה יורדת</b>, כי <span class="m">h = I·c</span>: מחזיקים מוצר זול יותר. לכן בכל מדרגת מחיר יש כמות אופטימלית <b>אחרת</b>, קצת גדולה יותר.</li>
+  </ul>
+  <p>ההנחה כאן היא <b>הנחה על כל הכמות</b>: מי שמזמין 600 יחידות במדרגה של "500 ומעלה" משלם את המחיר הזול על <b>כל</b> 600 היחידות, לא רק על 100 האחרונות. זה הסוג שבמצגת, בתרגול 7 ובמבחנים.</p>
+  <details><summary>בדקי את עצמך: למה אי אפשר פשוט להזמין תמיד במדרגה הזולה ביותר?</summary><p>כי כדי להיכנס אליה צריך להזמין כמות גדולה, ואז המלאי הממוצע <span class="m">Q/2</span> גדל ועלות ההחזקה קופצת. אם ההנחה קטנה, החיסכון ברכישה לא מכסה את ההחזקה. בדוגמה מהמצגת המדרגה הזולה ביותר היא דווקא <b>היקרה ביותר</b> בסך הכול.</p></details>
+ </section>
+
+ <section id="algo">
+  <h2>שלבי הפתרון</h2>
+  <ol class="steps">
+   <li><b>מחלקים לתחומים</b> לפי טווחי הכמות שבהם המחיר משתנה.</li>
+   <li><b>מתחילים מהמחיר הגבוה</b> (דווקא לא חייבים, הסדר לא משנה את התוצאה), ובכל תחום מחשבים את הכמות האופטימלית עם המחיר של אותו תחום: <span class="m">Q<sub>i</sub>* = √(2Kλ / (I·c<sub>i</sub>))</span>.</li>
+   <li><b>בודקים איפה היא נמצאת</b> ביחס לתחום, לפי שלוש אפשרויות:
+    <ul>
+     <li><b>בתוך התחום:</b> לוקחים אותה כמו שהיא.</li>
+     <li><b>משמאל לתחום</b> (קטנה מהגבול התחתון): לוקחים את <b>הגבול השמאלי</b>, כלומר את הכמות הקטנה ביותר שמקבלת את המחיר הזה.</li>
+     <li><b>מימין לתחום</b> (גדולה מהגבול העליון): לוקחים את <b>הגבול הימני</b>.</li>
+    </ul></li>
+   <li><b>מחשבים עלות כוללת</b> <span class="m">G(Q<sub>i</sub>)</span> לכל אחת מהכמויות שהתקבלו, <b>כולל עלות הרכישה</b> <span class="m">λ·c<sub>i</sub></span>.</li>
+   <li><b>בוחרים</b> את הכמות עם העלות הכוללת הנמוכה ביותר.</li>
+  </ol>
+  <p>ההיגיון של "משמאל לתחום", : לכל מחיר יש פרבולה משלו. אם המינימום שלה יצא 400, אבל המחיר הזה תקף רק מ־500, אי אפשר ללכת שמאלה, כי המחיר משתנה. בתוך התחום הפרבולה רק עולה ימינה, ולכן הנקודה הכי נמוכה שמותרת היא הגבול, 500.</p>
+  <div class="fig"><svg viewBox="0 0 560 200" role="img" aria-label="שלוש האפשרויות: הכמות האופטימלית של התחום בתוכו, משמאלו או מימינו. הירוק הוא הכמות שלוקחים"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="50.0" y1="44.0" x2="430.0" y2="44.0" stroke="var(--soft)" stroke-width="1.4"/><rect x="180" y="37" width="150" height="14" rx="3" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.4"/><circle cx="250.0" cy="44.0" r="6" fill="var(--mag)" stroke="none" stroke-width="1.5"/><text x="250.0" y="30.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700" >Q*</text><circle cx="250.0" cy="44.0" r="4.5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><text x="548.0" y="49.0" text-anchor="end" style="fill:var(--ink);font-size:14px;font-weight:700" >בתוך התחום</text><line x1="50.0" y1="106.0" x2="430.0" y2="106.0" stroke="var(--soft)" stroke-width="1.4"/><rect x="180" y="99" width="150" height="14" rx="3" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.4"/><circle cx="110.0" cy="106.0" r="6" fill="var(--mag)" stroke="none" stroke-width="1.5"/><text x="110.0" y="92.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700" >Q*</text><line x1="118.0" y1="122.0" x2="172.0" y2="122.0" stroke="var(--grn)" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="180.0" cy="106.0" r="4.5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><text x="548.0" y="111.0" text-anchor="end" style="fill:var(--ink);font-size:14px;font-weight:700" >משמאל לתחום</text><line x1="50.0" y1="168.0" x2="430.0" y2="168.0" stroke="var(--soft)" stroke-width="1.4"/><rect x="180" y="161" width="150" height="14" rx="3" fill="var(--tint)" stroke="var(--blu)" stroke-width="1.4"/><circle cx="390.0" cy="168.0" r="6" fill="var(--mag)" stroke="none" stroke-width="1.5"/><text x="390.0" y="154.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700" >Q*</text><line x1="382.0" y1="184.0" x2="338.0" y2="184.0" stroke="var(--grn)" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="330.0" cy="168.0" r="4.5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><text x="548.0" y="173.0" text-anchor="end" style="fill:var(--ink);font-size:14px;font-weight:700" >מימין לתחום</text></svg></div>
+  <p class="cap">ציר הכמות עולה משמאל לימין. המלבן הוא התחום שבו המחיר תקף. ורוד: הכמות האופטימלית שחושבה. ירוק: הכמות שלוקחים לתחום הזה.</p>
+  <details><summary>בדקי את עצמך: תחום המחיר הוא 400 עד 800, והכמות האופטימלית עם המחיר הזה יצאה 520. ואם היא הייתה יוצאת 310?</summary><p>520 בתוך התחום, לכן לוקחים <b>520</b>. 310 משמאל לתחום, לכן לוקחים את הגבול השמאלי, <b>400</b>: הכמות הקטנה ביותר שעדיין מקבלת את המחיר.</p></details>
+ </section>
+
+ <section id="deck">
+  <h2>הדוגמה מהמצגת: משחת נעליים</h2>
+  <p class="q">ביקוש שנתי 400 קופסאות, עלות הזמנה 150 ₪, מקדם אחזקה 23%, אין מלאי ביטחון. מחירים: 13 ₪ עד 500 קופסאות, 12 ₪ מעל 500 ועד 1,000, 11 ₪ מעל 1,000 ועד 1,500, ו־10.5 ₪ מעל 1,500.</p>
+  <div class="scroll"><table class="data">
+   <tr><th>מחיר</th><th>תחום</th><th>כמות אופטימלית</th><th>איפה?</th><th>כמות לבדיקה</th><th>עלות כוללת</th></tr>
+   <tr><td>13</td><td>עד 500</td><td>200</td><td>בתוך</td><td>200</td><td>5,799</td></tr>
+   <tr><td>12</td><td>500 עד 1,000</td><td>209</td><td>משמאל</td><td>500</td><td><b class="ok">5,610</b></td></tr>
+   <tr><td>11</td><td>1,000 עד 1,500</td><td>218</td><td>משמאל</td><td>1,000</td><td>5,725</td></tr>
+   <tr><td>10.5</td><td>מעל 1,500</td><td>223</td><td>משמאל</td><td>1,500</td><td>6,051</td></tr>
+  </table></div>
+  <p>למשל, במחיר 12: <span class="m">h = 0.23 × 12 = 2.76</span>, ו־<span class="m long">Q* = √(2 × 400 × 150 / 2.76) ≈ 209</span>. זה משמאל לתחום, ולכן בודקים 500:</p>
+  <div class="eq">G(500) = 500/2 × 2.76 + 400/500 × 150 + 400 × 12 = 690 + 120 + 4,800 = 5,610</div>
+  <p><b>מסקנה:</b> מזמינים <b>500 קופסאות</b> בכל פעם, במחיר 12 ₪.</p>
+  <div class="fig"><svg viewBox="0 0 560 266" role="img" aria-label="העלות הכוללת לפי כמות ההזמנה, בדוגמה מהמצגת. כל מחיר תקף רק בתחום שלו, והנקודה הירוקה היא הזולה ביותר"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="55.0" y1="240.0" x2="548.0" y2="240.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="55.0" y1="240.0" x2="55.0" y2="18.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="61.0" y="12.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >עלות כוללת לשנה</text><line x1="55.0" y1="210.7" x2="540.0" y2="210.7" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="214.7" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >5,400</text><line x1="55.0" y1="152.1" x2="540.0" y2="152.1" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="156.1" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >5,800</text><line x1="55.0" y1="93.6" x2="540.0" y2="93.6" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="97.6" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >6,200</text><line x1="55.0" y1="35.0" x2="540.0" y2="35.0" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="39.0" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >6,600</text><text x="188.3" y="256.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >500</text><text x="321.7" y="256.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1,000</text><text x="455.0" y="256.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1,500</text><polyline points="71.0,80.4 76.8,114.6 82.6,132.5 88.4,142.4 94.2,148.1 100.0,151.0 105.8,152.2 111.6,152.1 117.4,151.2 123.2,149.7 129.0,147.6 134.8,145.1 140.6,142.4 146.4,139.3 152.2,136.1 158.0,132.7 163.8,129.2 169.6,125.5 175.4,121.7 181.2,117.8 187.0,113.9 192.8,109.9 198.6,105.8 204.4,101.7 210.2,97.5 216.0,93.3 221.8,89.0 227.6,84.7 233.4,80.4 239.2,76.1 245.0,71.7 250.8,67.3 256.6,62.9 262.4,58.4 268.2,54.0 274.0,49.5 279.8,45.0 285.6,40.5 291.4,36.0" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 4"/><polyline points="71.0,80.4 72.5,91.5 73.9,100.7 75.4,108.4 76.9,114.9 78.3,120.4 79.8,125.2 81.3,129.2 82.7,132.8 84.2,135.8 85.7,138.4 87.1,140.7 88.6,142.7 90.1,144.4 91.5,145.9 93.0,147.2 94.5,148.2 95.9,149.2 97.4,149.9 98.9,150.6 100.3,151.1 101.8,151.5 103.3,151.8 104.7,152.1 106.2,152.2 107.7,152.3 109.1,152.3 110.6,152.2 112.1,152.1 113.5,151.9 115.0,151.7 116.5,151.4 117.9,151.1 119.4,150.8 120.9,150.4 122.3,149.9 123.8,149.5 125.3,149.0 126.7,148.5 128.2,147.9 129.7,147.3 131.1,146.7 132.6,146.1 134.1,145.5 135.5,144.8 137.0,144.1 138.5,143.4 139.9,142.7 141.4,142.0 142.9,141.2 144.3,140.4 145.8,139.7 147.3,138.9 148.7,138.1 150.2,137.2 151.7,136.4 153.1,135.6 154.6,134.7 156.1,133.9 157.5,133.0 159.0,132.1 160.5,131.2 161.9,130.3 163.4,129.4 164.9,128.5 166.3,127.6 167.8,126.6 169.3,125.7 170.7,124.7 172.2,123.8 173.7,122.8 175.1,121.9 176.6,120.9 178.1,119.9 179.5,119.0 181.0,118.0 182.5,117.0 183.9,116.0 185.4,115.0 186.9,114.0 188.3,113.0" fill="none" stroke="var(--blu)" stroke-width="2.8"/><polyline points="71.0,140.0 76.8,174.6 82.6,192.8 88.4,203.1 94.2,209.1 100.0,212.4 105.8,214.0 111.6,214.3 117.4,213.7 123.2,212.5 129.0,210.8 134.8,208.7 140.6,206.3 146.4,203.7 152.2,200.8 158.0,197.8 163.8,194.6 169.6,191.3 175.4,187.9 181.2,184.4 187.0,180.8 192.8,177.1 198.6,173.4 204.4,169.7 210.2,165.9 216.0,162.0 221.8,158.1 227.6,154.2 233.4,150.3 239.2,146.3 245.0,142.3 250.8,138.2 256.6,134.2 262.4,130.1 268.2,126.0 274.0,121.9 279.8,117.8 285.6,113.7 291.4,109.5 297.2,105.4 303.0,101.2 308.8,97.0 314.6,92.8 320.4,88.6 326.2,84.4 332.0,80.2 337.8,76.0 343.6,71.8 349.4,67.5 355.2,63.3 361.0,59.0 366.8,54.8 372.6,50.5 378.4,46.3 384.2,42.0 390.0,37.7" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 4"/><polyline points="188.3,180.0 190.0,178.9 191.7,177.9 193.3,176.8 195.0,175.7 196.7,174.7 198.3,173.6 200.0,172.5 201.7,171.5 203.3,170.4 205.0,169.3 206.7,168.2 208.3,167.1 210.0,166.0 211.7,164.9 213.3,163.8 215.0,162.7 216.7,161.6 218.3,160.5 220.0,159.3 221.7,158.2 223.3,157.1 225.0,156.0 226.7,154.8 228.3,153.7 230.0,152.6 231.7,151.4 233.3,150.3 235.0,149.2 236.7,148.0 238.3,146.9 240.0,145.7 241.7,144.6 243.3,143.4 245.0,142.3 246.7,141.1 248.3,140.0 250.0,138.8 251.7,137.6 253.3,136.5 255.0,135.3 256.7,134.1 258.3,133.0 260.0,131.8 261.7,130.6 263.3,129.5 265.0,128.3 266.7,127.1 268.3,125.9 270.0,124.8 271.7,123.6 273.3,122.4 275.0,121.2 276.7,120.0 278.3,118.8 280.0,117.7 281.7,116.5 283.3,115.3 285.0,114.1 286.7,112.9 288.3,111.7 290.0,110.5 291.7,109.3 293.3,108.1 295.0,106.9 296.7,105.7 298.3,104.6 300.0,103.4 301.7,102.2 303.3,101.0 305.0,99.8 306.7,98.6 308.3,97.4 310.0,96.2 311.7,94.9 313.3,93.7 315.0,92.5 316.7,91.3 318.3,90.1 320.0,88.9 321.7,87.7" fill="none" stroke="var(--blu)" stroke-width="2.8"/><polyline points="71.0,199.6 76.8,234.5" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 4"/><polyline points="204.4,237.7 210.2,234.2 216.0,230.8 221.8,227.2 227.6,223.7 233.4,220.1 239.2,216.5 245.0,212.8 250.8,209.2 256.6,205.5 262.4,201.8 268.2,198.1 274.0,194.3 279.8,190.6 285.6,186.8 291.4,183.0 297.2,179.2 303.0,175.4 308.8,171.6 314.6,167.8 320.4,164.0 326.2,160.1 332.0,156.3 337.8,152.4 343.6,148.6 349.4,144.7 355.2,140.8 361.0,136.9 366.8,133.0 372.6,129.2 378.4,125.3 384.2,121.4 390.0,117.5 395.8,113.5 401.6,109.6 407.4,105.7 413.2,101.8 419.0,97.9 424.8,93.9 430.6,90.0 436.4,86.1 442.2,82.1 448.0,78.2 453.8,74.3 459.6,70.3 465.4,66.4 471.2,62.4 477.0,58.5 482.8,54.5 488.6,50.6 494.4,46.6 500.2,42.6 506.0,38.7" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 4"/><polyline points="321.7,163.1 323.3,162.0 325.0,160.9 326.7,159.8 328.3,158.7 330.0,157.6 331.7,156.5 333.3,155.4 335.0,154.3 336.7,153.2 338.3,152.1 340.0,151.0 341.7,149.8 343.3,148.7 345.0,147.6 346.7,146.5 348.3,145.4 350.0,144.3 351.7,143.2 353.3,142.1 355.0,140.9 356.7,139.8 358.3,138.7 360.0,137.6 361.7,136.5 363.3,135.4 365.0,134.3 366.7,133.1 368.3,132.0 370.0,130.9 371.7,129.8 373.3,128.7 375.0,127.5 376.7,126.4 378.3,125.3 380.0,124.2 381.7,123.1 383.3,121.9 385.0,120.8 386.7,119.7 388.3,118.6 390.0,117.5 391.7,116.3 393.3,115.2 395.0,114.1 396.7,113.0 398.3,111.8 400.0,110.7 401.7,109.6 403.3,108.5 405.0,107.3 406.7,106.2 408.3,105.1 410.0,104.0 411.7,102.8 413.3,101.7 415.0,100.6 416.7,99.4 418.3,98.3 420.0,97.2 421.7,96.1 423.3,94.9 425.0,93.8 426.7,92.7 428.3,91.5 430.0,90.4 431.7,89.3 433.3,88.2 435.0,87.0 436.7,85.9 438.3,84.8 440.0,83.6 441.7,82.5 443.3,81.4 445.0,80.2 446.7,79.1 448.3,78.0 450.0,76.8 451.7,75.7 453.3,74.6 455.0,73.4" fill="none" stroke="var(--blu)" stroke-width="2.8"/><polyline points="71.0,229.4" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 4"/><polyline points="262.4,237.6 268.2,234.1 274.0,230.5 279.8,227.0 285.6,223.4 291.4,219.8 297.2,216.2 303.0,212.5 308.8,208.9 314.6,205.3 320.4,201.6 326.2,198.0 332.0,194.3 337.8,190.6 343.6,187.0 349.4,183.3 355.2,179.6 361.0,175.9 366.8,172.2 372.6,168.5 378.4,164.8 384.2,161.0 390.0,157.3 395.8,153.6 401.6,149.9 407.4,146.1 413.2,142.4 419.0,138.6 424.8,134.9 430.6,131.2 436.4,127.4 442.2,123.6 448.0,119.9 453.8,116.1 459.6,112.4 465.4,108.6 471.2,104.8 477.0,101.1 482.8,97.3 488.6,93.5 494.4,89.8 500.2,86.0 506.0,82.2 511.8,78.4 517.6,74.6 523.4,70.9 529.2,67.1 535.0,63.3" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 4"/><polyline points="455.0,115.4 456.0,114.7 457.0,114.1 458.0,113.4 459.0,112.8 460.0,112.1 461.0,111.5 462.0,110.8 463.0,110.2 464.0,109.5 465.0,108.9 466.0,108.2 467.0,107.6 468.0,106.9 469.0,106.3 470.0,105.6 471.0,105.0 472.0,104.3 473.0,103.7 474.0,103.0 475.0,102.4 476.0,101.7 477.0,101.1 478.0,100.4 479.0,99.8 480.0,99.1 481.0,98.5 482.0,97.8 483.0,97.2 484.0,96.5 485.0,95.9 486.0,95.2 487.0,94.6 488.0,93.9 489.0,93.3 490.0,92.6 491.0,92.0 492.0,91.3 493.0,90.7 494.0,90.0 495.0,89.4 496.0,88.7 497.0,88.1 498.0,87.4 499.0,86.8 500.0,86.1 501.0,85.5 502.0,84.8 503.0,84.2 504.0,83.5 505.0,82.9 506.0,82.2 507.0,81.5 508.0,80.9 509.0,80.2 510.0,79.6 511.0,78.9 512.0,78.3 513.0,77.6 514.0,77.0 515.0,76.3 516.0,75.7 517.0,75.0 518.0,74.4 519.0,73.7 520.0,73.1 521.0,72.4 522.0,71.8 523.0,71.1 524.0,70.5 525.0,69.8 526.0,69.2 527.0,68.5 528.0,67.9 529.0,67.2 530.0,66.5 531.0,65.9 532.0,65.2 533.0,64.6 534.0,63.9 535.0,63.3" fill="none" stroke="var(--blu)" stroke-width="2.8"/><text x="143.0" y="129.1" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >c = 13</text><text x="271.0" y="151.7" text-anchor="start" style="fill:var(--blu);font-size:12px;font-weight:700" >c = 12</text><text x="359.0" y="165.6" text-anchor="start" style="fill:var(--blu);font-size:12px;font-weight:700" >c = 11</text><text x="505.7" y="109.6" text-anchor="start" style="fill:var(--blu);font-size:12px;font-weight:700" >c = 10.5</text><circle cx="108.4" cy="152.3" r="5" fill="var(--mag)" stroke="none" stroke-width="1.5"/><circle cx="188.3" cy="180.0" r="6.5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><circle cx="321.7" cy="163.1" r="5" fill="var(--mag)" stroke="none" stroke-width="1.5"/><circle cx="455.0" cy="115.4" r="5" fill="var(--mag)" stroke="none" stroke-width="1.5"/><text x="108.4" y="174.3" text-anchor="middle" style="fill:var(--mag);font-size:12px;font-weight:700" >5,799</text><text x="196.3" y="202.0" text-anchor="start" style="fill:var(--grn);font-size:13px;font-weight:700" >5,610</text><text x="321.7" y="185.1" text-anchor="middle" style="fill:var(--mag);font-size:12px;font-weight:700" >5,725</text><text x="447.0" y="135.4" text-anchor="end" style="fill:var(--mag);font-size:12px;font-weight:700" >6,051</text><text x="540.0" y="256.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:700" >Q</text></svg></div>
+  <p class="cap">כל קו הוא העלות הכוללת במחיר אחד, והקטע המודגש הוא התחום שבו המחיר הזה תקף. המספר ליד כל קטע הוא המחיר. העלות "קופצת" למטה בכל גבול תחום, ולכן המינימום נמצא לפעמים בדיוק על הגבול.</p>
+ </section>
+
+ <section id="notes">
+  <h2>דקויות שכדאי להכיר</h2>
+  <div class="box key"><p style="margin:0"><b>גבולות התחום במבחן.</b> במבחן לדוגמה 1 המדרגה הזולה כתובה "<span class="m">800 &lt; Q</span>", כלומר לכאורה 800 עצמו לא בתחום. ובכל זאת התשובה היא 800. אפשר להתלבט בין 500 ל־501, אבל בחישוב במצגת לקחנו 500. במבחן, הגבול השמאלי של תחום הוא הכמות שמקבלת את המחיר שלו, גם כשהסימן חזק.</p></div>
+  <div class="box"><p style="margin:0"><b>"מימין לתחום".</b> לומדים לקחת אז את הגבול הימני. בפועל, אם הכמות האופטימלית של מחיר גבוה גדולה מהתחום שלו, המדרגה הבאה, הזולה, תנצח אותה כמעט תמיד. אבל כדאי לחשב כך, כי זה מה שמופיע בפתרונות.</p></div>
+  <div class="box"><p style="margin:0"><b>מלאי ביטחון.</b> בנוסחה יש <span class="m">B·h</span>, ו־<span class="m">h</span> תלוי במחיר, לכן מלאי הביטחון זול יותר להחזקה במדרגה הזולה. כשמלאי הביטחון נתון, כללי אותו בעלות. ואחרי שבחרת כמות: <span class="m">I<sub>max</sub> = Q + B</span>.</p></div>
+  <div class="box"><p style="margin:0"><b>הנחה מדורגת.</b> בחומרים ישנים של הקורס יש גם סוג אחר: המחיר הזול חל <b>רק על היחידות שמעבר לסף</b>. הסוג הזה לא מופיע במצגת, בתרגול 7 או במבחנים לדוגמה. מספיק לדעת להבדיל בינו לבין הנחה על כל הכמות.</p></div>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: מתי ההנחה משתלמת</h2>
+  <p>מחיר הבסיס 20 ₪. קבעי מאיזו כמות מתחילה כל מדרגה, וכמה הנחה היא נותנת. הטבלה עושה את חמשת השלבים, והשורה הירוקה היא הבחירה.</p>
+  <p>נסי: (1) תני הנחה של 1% מעל 1,500 יחידות. משתלם? (2) הגדילי את ההנחה עד שהמדרגה הזו תנצח. (3) הגדילי את עלות ההזמנה. למה מדרגות של כמויות גדולות נעשות משתלמות יותר?</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="dlab" viewBox="0 0 560 240" role="img" aria-label="העלות הכוללת לפי כמות ההזמנה בשלוש מדרגות מחיר"></svg></div>
+    <div class="legend"><span><i style="background:var(--blu)"></i>עלות כוללת בתחום התקף</span><span><i style="background:var(--mag)"></i>כמות לבדיקה</span><span><i style="background:var(--grn)"></i>הבחירה</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="dl">ביקוש לשנה</label><input type="range" id="dl" min="1000" max="10000" step="500" value="4000"><output for="dl"></output>
+     <label for="dk">עלות הזמנה</label><input type="range" id="dk" min="50" max="400" step="10" value="120"><output for="dk"></output>
+     <label for="di">מקדם אחזקה</label><input type="range" id="di" min="10" max="40" step="1" value="20"><output for="di"></output>
+     <label for="dt2">מדרגה 2 מתחילה ב־</label><input type="range" id="dt2" min="100" max="1500" step="50" value="600"><output for="dt2"></output>
+     <label for="dd2">הנחה במדרגה 2</label><input type="range" id="dd2" min="0" max="10" step="0.5" value="2"><output for="dd2"></output>
+     <label for="dt3">מדרגה 3 מתחילה ב־</label><input type="range" id="dt3" min="200" max="3000" step="100" value="1500"><output for="dt3"></output>
+     <label for="dd3">הנחה במדרגה 3</label><input type="range" id="dd3" min="0" max="15" step="0.5" value="3"><output for="dd3"></output>
+    </div>
+    <div class="scroll"><table class="data" id="dtab"></table></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: שאלה בסגנון המבחן</h3>
+  <p class="q">צריכה שנתית 3,000 יחידות, עלות טיפול בהזמנה 150 ₪, מקדם אחזקה 20%. מחירים: 25 ₪ עד 500 יחידות, 24 ₪ מ־500 ועד 1,000, ו־23.5 ₪ מ־1,000 ומעלה. מלאי הביטחון שווה לחודש צריכה. מהי הכמות האופטימלית, ומהי רמת המלאי המרבית?</p>
+  <ol class="steps">
+   <li><b>מלאי ביטחון:</b> <span class="m">B = 3,000 / 12 = 250</span>.</li>
+   <li><b>מחיר 25:</b> <span class="m">h = 5</span>, <span class="m long">Q* = √(2 × 150 × 3,000 / 5) ≈ 424.26</span>. בתוך התחום.<br><span class="m long">G = (250 + 212.13) × 5 + 150 × 3,000 / 424.26 + 3,000 × 25 ≈ 2,310.66 + 1,060.66 + 75,000 = 78,371.32</span>.</li>
+   <li><b>מחיר 24:</b> <span class="m">h = 4.8</span>, <span class="m">Q* ≈ 433.01</span>. משמאל לתחום, לכן 500.<br><span class="m long">G = (250 + 250) × 4.8 + 150 × 3,000 / 500 + 3,000 × 24 = 2,400 + 900 + 72,000 = 75,300</span>.</li>
+   <li><b>מחיר 23.5:</b> <span class="m">h = 4.7</span>, <span class="m">Q* ≈ 437.59</span>. משמאל לתחום, לכן 1,000.<br><span class="m long">G = (250 + 500) × 4.7 + 150 × 3,000 / 1,000 + 3,000 × 23.5 = 3,525 + 450 + 70,500 = 74,475</span>.</li>
+   <li><b>הבחירה:</b> העלות הנמוכה ביותר, 74,475. מזמינים <span class="ok">1,000 יחידות</span>.</li>
+   <li><b>מלאי מרבי:</b> <span class="m">I<sub>max</sub> = 1,000 + 250 = </span><span class="ok">1,250 יחידות</span>.</li>
+  </ol>
+  <div class="box"><p style="margin:0"><b>בדיקה עם המבחנים לדוגמה.</b> באותה דרך יוצאת התשובה הראשונה בשאלה 6 בשני המבחנים: במבחן 1 הכמות 800 והמלאי המרבי כ־967 (מלאי ביטחון של חודש, <span class="m">2,000/12 ≈ 167</span>). במבחן 2 הכמות 500 והמלאי המרבי כ־2,167 (חודשיים, <span class="m">10,000/6 ≈ 1,667</span>).</p></div>
+
+  <h3>דוגמה 2: המדרגה הזולה לא תמיד מנצחת</h3>
+  <p class="q">ביקוש שנתי 6,000 יחידות, עלות הזמנה 150 ₪, מקדם אחזקה 25%, אין מלאי ביטחון. מחירים: 40 ₪ מתחת ל־600, 39.8 ₪ מ־600 ועד 2,000, ו־39 ₪ מ־2,000 ומעלה. מה מזמינים?</p>
+  <div class="scroll"><table class="data">
+   <tr><th>מחיר</th><th>כמות אופטימלית</th><th>כמות לבדיקה</th><th>החזקה</th><th>הזמנות</th><th>רכישה</th><th>סך הכול</th></tr>
+   <tr><td>40</td><td>424.26</td><td>424.26</td><td>2,121.32</td><td>2,121.32</td><td>240,000</td><td>244,242.64</td></tr>
+   <tr><td>39.8</td><td>425.33</td><td>600</td><td>2,985</td><td>1,500</td><td>238,800</td><td><b class="ok">243,285</b></td></tr>
+   <tr><td>39</td><td>429.67</td><td>2,000</td><td>9,750</td><td>450</td><td>234,000</td><td>244,200</td></tr>
+  </table></div>
+  <p>מזמינים <b>600 יחידות</b> במחיר 39.8. במדרגה הזולה החיסכון ברכישה הוא 4,800 ₪ לשנה, אבל ההחזקה של 2,000 יחידות מוסיפה יותר מ־6,700 ₪. ההנחה פשוט קטנה מדי.</p>
+
+  <h3>דוגמה 3: על כמה הנחה כדאי להתמקח?</h3>
+  <p class="q">ממשיכים עם דוגמה 2. מנהל הרכש רוצה לשכנע את הספק להוריד את המחיר במדרגה של 2,000 יחידות. מהו המחיר המרבי שבו הזמנה של 2,000 תהיה כדאית לפחות כמו המדיניות הנוכחית?</p>
+  <ol class="steps">
+   <li><b>העלות ב־2,000 כפונקציה של המחיר:</b> <span class="m long">G = (2,000/2) × 0.25·c + 150 × 6,000 / 2,000 + 6,000·c = 6,250·c + 450</span>.</li>
+   <li><b>משווים לעלות הטובה ביותר כרגע:</b> <span class="m">6,250·c + 450 = 243,285</span>.</li>
+   <li><b>פותרים:</b> <span class="m">c = 242,835 / 6,250 ≈ 38.85</span>. רק אם הספק יוריד את המחיר לכ־<b>38.85 ₪</b> או פחות, ההזמנה הגדולה תשתלם.</li>
+  </ol>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>עלות כוללת</td><td><span class="m long">G(Q) = (B + Q/2)·I·c + Kλ/Q + λc</span>. כולל רכישה!</td></tr>
+   <tr><td>בכל תחום</td><td><span class="m">Q<sub>i</sub>* = √(2Kλ / (I·c<sub>i</sub>))</span>. בתוך: לוקחים. משמאל: גבול שמאלי. מימין: גבול ימני.</td></tr>
+   <tr><td>בחירה</td><td>העלות הכוללת הנמוכה ביותר מבין הכמויות לבדיקה.</td></tr>
+   <tr><td>מלאי מרבי</td><td><span class="m">I<sub>max</sub> = Q + B</span>. חודש צריכה: <span class="m">B = λ/12</span>.</td></tr>
+   <tr><td>מחיר מרבי להתמקחות</td><td>משווים את העלות בכמות הסף, כפונקציה של <span class="m">c</span>, לעלות הטובה ביותר.</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>להשוות בלי עלות הרכישה.</b> בלי <span class="m">λc</span> המדרגה היקרה תמיד נראית הכי טובה. ההנחה היא כל הסיבה להשוואה.</li>
+   <li><b>לחשב <span class="m">h</span> אחד לכל המדרגות.</b> <span class="m">h = I·c</span> משתנה עם המחיר.</li>
+   <li><b>לבחור כמות שלא בתחום שלה.</b> 433 במחיר של "500 ומעלה" היא לא אפשרות. מזיזים לגבול.</li>
+   <li><b>לבחור את המחיר הזול ביותר בלי לבדוק.</b> ההחזקה עלולה לבלוע את ההנחה, כמו בדוגמה 2.</li>
+   <li><b>לשכוח את מלאי הביטחון</b> בעלות ובמלאי המרבי.</li>
+   <li><b>מלאי מרבי שווה לכמות בלבד.</b> המלאי המרבי הוא <span class="m">Q + B</span>.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">לפי המצגת, למה ספק מוכן לתת הנחה על הזמנות גדולות?</p>
+   <label><input type="radio" name="q1">כי מחיר גבוה ליחידה אסור לפי חוק</label>
+   <label><input type="radio" name="q1">כי כך הרווח שלו על כל יחידה גדל</label>
+   <label><input type="radio" name="q1">כי עלות ההזמנה של הלקוח יורדת</label>
+   <label><input type="radio" name="q1">כי כך הוא מעביר ללקוח את עלות ההחזקה ואת הסיכון להיתקע עם מלאי</label>
+   <label><input type="radio" name="q1">כי בהזמנה גדולה אין צורך במלאי ביטחון</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המצגת: החזקת מלאי עולה כסף ויש בה סיכון. הספק נותן הנחה, אבל "מעביר אלינו את הסיכון שבאחזקת המלאי".<ul><li>חוק: אין קשר.</li><li>רווח ליחידה: בהנחה הרווח ליחידה דווקא <b>יורד</b>.</li><li>עלות ההזמנה של הלקוח: זה יתרון ללקוח, לא הסיבה של הספק.</li><li>מלאי ביטחון: לא תלוי בגודל ההזמנה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">ביקוש שנתי 5,000, עלות הזמנה 90 ₪, מקדם אחזקה 25%. במדרגה של 1,000 עד 2,000 יחידות המחיר 18 ₪. איזו כמות בודקים במדרגה הזו?</p>
+   <label><input type="radio" name="q2">447</label>
+   <label><input type="radio" name="q2">1,000</label>
+   <label><input type="radio" name="q2">2,000</label>
+   <label><input type="radio" name="q2">1,447</label>
+   <label><input type="radio" name="q2">632</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">h = 4.5</span>, <span class="m long">Q* = √(2 × 90 × 5,000 / 4.5) ≈ 447</span>. זה משמאל לתחום, ולכן בודקים את הגבול השמאלי, 1,000.<ul><li>447: לא בתחום. במחיר הזה אי אפשר להזמין 447.</li><li>2,000: זה הגבול הימני. לוקחים אותו רק כשהכמות מימין לתחום.</li><li>1,447: אין סיבה לחבר את הכמות לגבול.</li><li>632: חילקת את <span class="m">h</span> בשתיים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">ביקוש שנתי 4,000, עלות הזמנה 100 ₪, מקדם אחזקה 20%. המחיר 30 ₪ תקף לכמויות שמתחת ל־300. איזו כמות בודקים במחיר הזה, לפי שלבי הפתרון?</p>
+   <label><input type="radio" name="q3">365</label>
+   <label><input type="radio" name="q3">0</label>
+   <label><input type="radio" name="q3">258</label>
+   <label><input type="radio" name="q3">183</label>
+   <label><input type="radio" name="q3">300</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">h = 6</span>, <span class="m long">Q* = √(2 × 100 × 4,000 / 6) ≈ 365</span>, מימין לתחום. לוקחים את הגבול הימני, 300.<ul><li>365: מחוץ לתחום. במחיר 30 אי אפשר להזמין 365.</li><li>0: לקחת את הגבול השמאלי במקום הימני.</li><li>258: הכפלת את <span class="m">h</span> בשתיים.</li><li>183: חילקת את הכמות בשתיים. זה המלאי הממוצע, לא הכמות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">ביקוש שנתי 2,400, עלות הזמנה 120 ₪, מחיר 10 ₪, מקדם אחזקה 20%, אין מלאי ביטחון. מהי העלות הכוללת השנתית בהזמנה של 800 יחידות?</p>
+   <label><input type="radio" name="q4">25,160 ₪</label>
+   <label><input type="radio" name="q4">1,160 ₪</label>
+   <label><input type="radio" name="q4">25,960 ₪</label>
+   <label><input type="radio" name="q4">24,840 ₪</label>
+   <label><input type="radio" name="q4">24,800 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">800/2 × 2 + 120 × 2,400/800 + 2,400 × 10 = 800 + 360 + 24,000 = 25,160</span>.<ul><li>1,160: שכחת את עלות הרכישה.</li><li>25,960: חישבת החזקה על כל 800 היחידות במקום על הממוצע, 400.</li><li>24,840: הפכת את עלות ההזמנות, <span class="m">K·Q/λ</span> במקום <span class="m">K·λ/Q</span>.</li><li>24,800: שכחת את עלות ההזמנות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">כשמשווים בין מדרגות מחיר, אילו עלויות חייבים לכלול?</p>
+   <label><input type="radio" name="q5">רק הזמנות והחזקה, כמו בשיעור 5</label>
+   <label><input type="radio" name="q5">רק רכישה</label>
+   <label><input type="radio" name="q5">הזמנות, החזקה ורכישה</label>
+   <label><input type="radio" name="q5">רק החזקה</label>
+   <label><input type="radio" name="q5">רק הזמנות</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המחיר שונה בין המדרגות, ולכן עלות הרכישה <span class="m">λc</span> כבר לא קבועה. חייבים את שלושתן.<ul><li>בלי רכישה: מתעלמים מכל היתרון של ההנחה.</li><li>רק רכישה: תמיד תבחרי את המדרגה הזולה, גם כשההחזקה בולעת את החיסכון.</li><li>רק החזקה או רק הזמנות: כל אחת מהן לבדה מטה את הבחירה לכיוון אחד.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">ביקוש שנתי 1,200, עלות הזמנה 150 ₪, מקדם אחזקה 25%. מחירים: 20 ₪ מתחת ל־300, 19 ₪ מ־300 ועד 600, ו־18.5 ₪ מ־600 ומעלה. מלאי הביטחון שווה לחודש צריכה. מהי הכמות האופטימלית ומהי רמת המלאי המרבית?</p>
+   <label><input type="radio" name="q6">כמות 600, מלאי מרבי 700</label>
+   <label><input type="radio" name="q6">כמות 268, מלאי מרבי 368</label>
+   <label><input type="radio" name="q6">כמות 600, מלאי מרבי 600</label>
+   <label><input type="radio" name="q6">כמות 300, מלאי מרבי 400</label>
+   <label><input type="radio" name="q6">כמות 279, מלאי מרבי 379</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">B = 100</span>. עלויות כוללות: במחיר 20 עם 268, כ־25,842. במחיר 19 עם 300, 24,587.5. במחיר 18.5 עם 600, 24,350, הנמוכה ביותר. <span class="m">I<sub>max</sub> = 600 + 100 = 700</span>.<ul><li>268: הכמות בלי הנחה. היא היקרה ביותר בסך הכול.</li><li>מלאי מרבי 600: שכחת את מלאי הביטחון.</li><li>300: המדרגה האמצעית יקרה ב־237.5 ₪ מהזולה.</li><li>279: הכמות האופטימלית של המחיר הזול, אבל היא משמאל לתחום. צריך להזיז אותה ל־600.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">המחיר ליחידה יורד ב־5%. מה קורה לכמות שיוצאת מנוסחת השורש, לפני שבודקים את התחום?</p>
+   <label><input type="radio" name="q7">יורדת מעט</label>
+   <label><input type="radio" name="q7">לא משתנה</label>
+   <label><input type="radio" name="q7">מתאפסת</label>
+   <label><input type="radio" name="q7">גדלה מעט</label>
+   <label><input type="radio" name="q7">גדלה ב־5%</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">מחיר נמוך יותר נותן <span class="m">h = I·c</span> נמוך יותר, ו־<span class="m">h</span> נמצא במכנה שבתוך השורש. הכמות גדלה פי <span class="m">√(1/0.95) ≈ 1.026</span>, כלומר בכ־2.6%.<ul><li>"יורדת": הכיוון הפוך. החזקה זולה יותר מעודדת להחזיק יותר.</li><li>"לא משתנה": נכון רק אם <span class="m">h</span> לא תלוי במחיר. כאן הוא תלוי.</li><li>"מתאפסת": אין לכך סיבה.</li><li>‎+5%: שכחת את השורש.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">מה פירוש "הנחה על כל הכמות"?</p>
+   <label><input type="radio" name="q8">המחיר הזול חל רק על היחידות שמעבר לסף</label>
+   <label><input type="radio" name="q8">המחיר קבוע לכל כמות</label>
+   <label><input type="radio" name="q8">ההנחה ניתנת על עלות המשלוח בלבד</label>
+   <label><input type="radio" name="q8">ההנחה ניתנת בסוף השנה, לפי סך הקניות</label>
+   <label><input type="radio" name="q8">מי שעובר את הסף משלם את המחיר הזול על כל היחידות בהזמנה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">זה הסוג שבמצגת, בתרגול 7 ובמבחנים: עוברים את הסף, וכל ההזמנה זולה יותר.<ul><li>"רק מעבר לסף": זו <b>הנחה מדורגת</b>, סוג אחר.</li><li>מחיר קבוע: אז אין הנחה בכלל.</li><li>משלוח או סוף השנה: הנחות כאלה לא נלמדות במודל הזה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">נבחרה כמות של 600 יחידות במחיר 18.5 ₪, עם מלאי ביטחון של 100 יחידות ומקדם אחזקה 25%. מהי עלות ההחזקה השנתית?</p>
+   <label><input type="radio" name="q9">1,387.5 ₪</label>
+   <label><input type="radio" name="q9">3,237.5 ₪</label>
+   <label><input type="radio" name="q9">1,850 ₪</label>
+   <label><input type="radio" name="q9">2,775 ₪</label>
+   <label><input type="radio" name="q9">7,400 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">מלאי ממוצע <span class="m">600/2 + 100 = 400</span>, ו־<span class="m">h = 0.25 × 18.5 = 4.625</span>. <span class="m">400 × 4.625 = 1,850</span>.<ul><li>1,387.5: שכחת את מלאי הביטחון.</li><li>3,237.5: השתמשת במלאי המרבי, 700, במקום בממוצע.</li><li>2,775: החזקה על כל 600 היחידות.</li><li>7,400: זה <b>ערך</b> המלאי הממוצע, <span class="m">400 × 18.5</span>, ולא עלות ההחזקה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">ביקוש שנתי 2,000, עלות הזמנה 100 ₪, מקדם אחזקה 20%, אין מלאי ביטחון. המדיניות הטובה ביותר כרגע עולה 42,200 ₪ לשנה. הספק מציע מדרגה חדשה מ־1,000 יחידות. מהו המחיר המרבי ליחידה שבו הזמנה של 1,000 כדאית לפחות כמו המדיניות הנוכחית?</p>
+   <label><input type="radio" name="q10">21.00 ₪</label>
+   <label><input type="radio" name="q10">20.00 ₪</label>
+   <label><input type="radio" name="q10">20.10 ₪</label>
+   <label><input type="radio" name="q10">19.09 ₪</label>
+   <label><input type="radio" name="q10">42.20 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">G = 500 × 0.2·c + 100 × 2,000/1,000 + 2,000·c = 2,100·c + 200</span>. משווים ל־42,200: <span class="m">c = 42,000 / 2,100 = 20</span>.<ul><li>21.00: שכחת את עלות ההחזקה.</li><li>20.10: שכחת את עלות ההזמנות.</li><li>19.09: חישבת החזקה על כל 1,000 היחידות במקום על 500.</li><li>42.20: חילקת את העלות הכוללת ב־1,000, וזה לא מחיר ליחידה.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson05.html">→ שיעור 5: ניהול מלאי וכמות ההזמנה הכלכלית</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson07.html">שיעור 7: מלאי עם מגבלת קיבולת ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- quantity discount lab ----------
+(function(){
+  const svg=document.getElementById('dlab'); if(!svg) return;
+  const ids=['dl','dk','di','dt2','dd2','dt3','dd3'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+  const suf={dl:'',dk:' ₪',di:'%',dt2:'',dd2:'%',dt3:'',dd3:'%'};
+  function draw(){
+    ids.forEach(i=>document.querySelector(`output[for=${i}]`).textContent=fmt(+el[i].value,i.startsWith('dd')?1:0)+suf[i]);
+    const L=+el.dl.value, K=+el.dk.value, I=+el.di.value/100, t2=+el.dt2.value;
+    const t3=Math.max(+el.dt3.value, t2+100);
+    const T=[[0,t2,20],[t2,t3,20*(1-el.dd2.value/100)],[t3,Infinity,20*(1-el.dd3.value/100)]];
+    const G=(q,c)=>K*L/q+I*c*q/2+L*c;
+    const rows=T.map(([a,b,c])=>{const q=Math.sqrt(2*K*L/(I*c)); let cand,pl;
+      if(q>=b){cand=b;pl='מימין';} else if(q<a){cand=a;pl='משמאל';} else {cand=q;pl='בתוך';}
+      return {a,b,c,q,cand,pl,g:G(cand,c)};});
+    const best=rows.reduce((m,r)=>r.g<m.g?r:m,rows[0]);
+    // chart
+    const qmax=Math.max(1.35*t3, 2.2*rows[0].q), X=q=>55+q/qmax*480;
+    const gs=rows.map(r=>r.g), gmin=Math.min(...gs), gmax=Math.max(...gs), sp=Math.max(gmax-gmin,0.004*gmin);
+    const lo=gmin-0.25*sp, hi=gmax+0.7*sp, Y=g=>205-(g-lo)/(hi-lo)*185;
+    let s=`<line x1="55" y1="205" x2="545" y2="205" stroke="var(--ink)"/><line x1="55" y1="205" x2="55" y2="14" stroke="var(--ink)"/>`;
+    [lo+(hi-lo)*0.25,lo+(hi-lo)*0.5,lo+(hi-lo)*0.75].forEach(v=>s+=`<line x1="55" y1="${Y(v)}" x2="545" y2="${Y(v)}" stroke="var(--grid)"/><text x="50" y="${Y(v)+4}" text-anchor="end" style="fill:var(--soft);font-size:11px">${fmt(v)}</text>`);
+    rows.forEach(r=>{const a=Math.max(r.a,qmax*0.01), b=Math.min(r.b,qmax); let cur=[];const segs=[];
+      for(let i=0;i<=100;i++){const q=a+(b-a)*i/100, g=G(q,r.c); if(g>=lo&&g<=hi) cur.push(X(q).toFixed(1)+','+Y(g).toFixed(1)); else if(cur.length){segs.push(cur);cur=[];}}
+      if(cur.length) segs.push(cur);
+      segs.forEach(sg=>s+=`<polyline points="${sg.join(' ')}" fill="none" stroke="var(--blu)" stroke-width="2.6"/>`);});
+    [t2,t3].forEach(t=>{ if(t<qmax) s+=`<line x1="${X(t)}" y1="205" x2="${X(t)}" y2="14" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${X(t)}" y="221" text-anchor="middle" style="fill:var(--soft);font-size:11px">${fmt(t)}</text>`;});
+    rows.forEach(r=>{const isB=r===best; if(r.g<=hi&&r.cand<=qmax) s+=`<circle cx="${X(r.cand)}" cy="${Y(r.g)}" r="${isB?7:5}" fill="var(--${isB?'grn':'mag'})"/>`;});
+    s+=`<text x="540" y="221" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:700">Q</text>`;
+    svg.innerHTML=s;
+    const rng=r=>r.b===Infinity?`${fmt(r.a)} ומעלה`:(r.a===0?`עד ${fmt(r.b)}`:`${fmt(r.a)} עד ${fmt(r.b)}`);
+    document.getElementById('dtab').innerHTML='<tr><th>מחיר</th><th>תחום</th><th>כמות אופטימלית</th><th>איפה?</th><th>כמות לבדיקה</th><th>עלות כוללת</th></tr>'+
+      rows.map(r=>`<tr${r===best?' style="color:var(--grn);font-weight:700"':''}><td>${fmt(r.c,2)}</td><td>${rng(r)}</td><td>${fmt(r.q,1)}</td><td>${r.pl}</td><td>${fmt(r.cand,1)}</td><td>${fmt(r.g,0)}</td></tr>`).join('');
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

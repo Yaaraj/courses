@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 9: הבעיה הדואלית</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a><h1>שיעור 9: הבעיה הדואלית</h1><p>לכל בעיה יש בעיה תאומה, שבה האילוצים הופכים למשתנים. בעזרתה אפשר להוכיח שפתרון הוא אופטימלי בלי לעשות אף טבלת סימפלקס.</p></div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#why">למה זה חשוב</a><a href="#idea">הרעיון</a><a href="#signs">טבלת הסימנים</a><a href="#lab">מעבדה</a><a href="#comp">החוק המשלים</a><a href="#twin">פתרון תאום</a><a href="#table">בטבלה</a><a href="#sis">תרגילים אחים</a><a href="#mist">טעויות נפוצות</a><a href="#rem">מה לזכור</a><a href="#check">בדקי את עצמך</a></nav>
+<p class="soonbar">עוד לא נלמד בכיתה (נכון ל־12.12). נבנה לפי דף הנוסחאות והפתרונות הרשמיים, ויעודכן אחרי ההרצאה.</p>
+<section id="why"><h2>למה זה חשוב</h2>
+<p class="lead">סעיף א של שאלה 2 הוא לעתים קרובות: "סטודנט טוען שהפתרון הזה אופטימלי. בדקי בלי לחשב את הפתרון האופטימלי". זה נפתר עם החוק המשלים, ושווה 8 נקודות.</p>
+<div class="exam-note"><p><b>הופיע ב:</b> תשפ"ג א, תשפ"ג סמסטר ב א, תשפ"ד א, תשפ"ה א. בשאלון נכתב שחישוב של הפתרון האופטימלי בדרך אחרת <b>לא יזכה בנקודות כלל</b>.</p></div>
+</section>
+<section id="idea"><h2>הרעיון: כמה שווים המשאבים</h2>
+<p>נחזור לסדנת הקרמיקה. מגיעה חברה ומציעה לשכור ממך את <b>כל המשאבים</b>: כל מקום בתנור ב־<span class="m">y<sub>1</sub></span> שקלים, כל שעת עבודה ב־<span class="m">y<sub>2</sub></span>, וכל יחידת ביקוש ב־<span class="m">y<sub>3</sub></span>.</p>
+<ul class="mist"><li><b>החברה רוצה לשלם כמה שפחות:</b> <span class="m">min W = 50y<sub>1</sub> + 80y<sub>2</sub> + 35y<sub>3</sub></span>.</li><li><b>את תסכימי רק אם זה לא פחות ממה שתרוויחי לבד.</b> קערה צורכת מקום אחד ושעתיים ומרוויחה 50, ולכן <span class="m">y<sub>1</sub> + 2y<sub>2</sub> ≥ 50</span>.</li><li><b>ספל</b> צורך מקום, שעה ויחידת ביקוש ומרוויח 40, ולכן <span class="m">y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub> ≥ 40</span>.</li></ul>
+<div class="two"><div class="box "><h3>הבעיה הפרימאלית</h3><div class="eq">max  z = 50x<sub>1</sub> + 40x<sub>2</sub><br>x<sub>1</sub> + x<sub>2</sub> ≤ 50<br>2x<sub>1</sub> + x<sub>2</sub> ≤ 80<br>x<sub>2</sub> ≤ 35<br>x<sub>1</sub>, x<sub>2</sub> ≥ 0</div></div><div class="box key"><h3>הבעיה הדואלית</h3><div class="eq">min  W = 50y<sub>1</sub> + 80y<sub>2</sub> + 35y<sub>3</sub><br>y<sub>1</sub> + 2y<sub>2</sub> ≥ 50<br>y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub> ≥ 40<br>y<sub>1</sub>, y<sub>2</sub>, y<sub>3</sub> ≥ 0</div></div></div>
+<div class="box key"><p><b>הכללים:</b> לכל <b>אילוץ</b> בפרימאלית יש <b>משתנה</b> בדואלית. לכל <b>משתנה</b> יש <b>אילוץ</b>. המקדמים של המטרה וצד ימין מתחלפים. כל <b>עמודה</b> הופכת ל<b>שורה</b>.</p></div>
+<p>הפתרון הדואלי הוא <span class="m">y<sub>1</sub> = 30, y<sub>2</sub> = 10, y<sub>3</sub> = 0</span>, והוא נותן <span class="m">W = 1500 + 800 = 2300</span>. אלה בדיוק <b>מחירי הצל</b> מהפלט של לינדו.</p>
+</section>
+<section id="signs"><h2>מה הסימן של כל משתנה ואילוץ</h2>
+<p>זו הטבלה מדף הנוסחאות. נכנסים אליה לפי הצד שבו נמצאת הבעיה שלך:</p>
+<div class="scroll"><table class="data wrap"><tr><th>בבעיית <span class="m">max</span></th><th>בבעיית <span class="m">min</span></th></tr><tr><td>אילוץ <span class="m">≤</span></td><td>משתנה <span class="m">≥ 0</span></td></tr><tr><td>אילוץ <span class="m">≥</span></td><td>משתנה <span class="m">≤ 0</span></td></tr><tr><td>אילוץ <span class="m">=</span></td><td>משתנה חופשי</td></tr><tr><td>משתנה <span class="m">≥ 0</span></td><td>אילוץ <span class="m">≥</span></td></tr><tr><td>משתנה <span class="m">≤ 0</span></td><td>אילוץ <span class="m">≤</span></td></tr><tr><td>משתנה חופשי</td><td>אילוץ <span class="m">=</span></td></tr></table></div>
+<div class="tip"><p><b>איך לזכור:</b> "רגיל" הולך עם "רגיל". במקסימום אילוץ רגיל הוא <span class="m">≤</span>, במינימום הוא <span class="m">≥</span>, ומשתנה רגיל הוא <span class="m">≥ 0</span>. מה שלא רגיל בצד אחד, לא רגיל גם בצד השני.</p></div>
+<h3>דוגמה עם סימנים מעורבים</h3>
+<div class="eq">max  z = 4x<sub>1</sub> + 7x<sub>2</sub> − x<sub>3</sub><br>2x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> ≤ 20<br>x<sub>1</sub> + 3x<sub>2</sub> = 15<br>x<sub>2</sub> − x<sub>3</sub> ≥ 2<br>x<sub>1</sub> ≥ 0,  x<sub>2</sub> ≥ 0,  x<sub>3</sub> <span class="h">חופשי</span></div>
+<details><summary>הבעיה הדואלית</summary>
+<ol class="steps"><li>שלושה אילוצים, לכן שלושה משתנים: <span class="m">y<sub>1</sub> ≥ 0</span> (מ־<span class="m">≤</span>), <span class="m">y<sub>2</sub></span> חופשי (מ־<span class="m">=</span>), <span class="m">y<sub>3</sub> ≤ 0</span> (מ־<span class="m">≥</span>).</li><li>המטרה מצדי ימין: <span class="m">min W = 20y<sub>1</sub> + 15y<sub>2</sub> + 2y<sub>3</sub></span>.</li><li>שורה לכל <span class="m">x</span>, לפי העמודה שלו:<div class="eq">x<sub>1</sub>:  2y<sub>1</sub> + y<sub>2</sub> ≥ 4</div><div class="eq">x<sub>2</sub>:  y<sub>1</sub> + 3y<sub>2</sub> + y<sub>3</sub> ≥ 7</div><div class="eq">x<sub>3</sub>:  y<sub>1</sub> − y<sub>3</sub> = −1</div></li></ol>
+<p>האילוץ האחרון הוא שוויון, כי <span class="m">x<sub>3</sub></span> חופשי.</p>
+</details>
+</section>
+<section id="lab"><h2>מעבדה: המחיר שהחברה מציעה</h2>
+<p>הזיזי את המחירים שהחברה מציעה לסדנה (<span class="m">y<sub>3</sub> = 0</span>). האם תסכימי? וכמה היא משלמת?</p>
+<div class="lab"><div class="ctl"><label for="k1">מחיר למקום בתנור</label><input type="range" id="k1" min="0" max="60" step="1" value="20"><label for="k2">מחיר לשעת עבודה</label><input type="range" id="k2" min="0" max="40" step="1" value="10"></div><svg class="mini" id="ks" viewBox="0 0 560 190" role="img" aria-label="השוואת ההצעה לרווח מכל מוצר"></svg><div class="read"><div><small>תשלום כולל W</small><b id="kw" dir="ltr"></b></div><div><small>הרווח שלך לבד</small><b dir="ltr">2300 ₪</b></div><div><small>ההצעה</small><b id="ko"></b></div></div><p class="cap" id="kc" aria-live="polite"></p></div>
+<div class="box key"><p><b>מה רואים?</b> כל הצעה שתסכימי לה עולה לחברה <b>לפחות</b> 2,300. וההצעה הכי זולה שלה היא בדיוק 2,300. בנקודת האופטימום <span class="m">z* = W*</span>.</p></div>
+</section>
+<section id="comp"><h2>החוק המשלים</h2>
+<div class="box key"><p><b>במילים:</b> אם משאב לא נוצל עד הסוף, המחיר שלו 0. ואם מוצר מיוצר, מה שהוא צורך שווה בדיוק למה שהוא מרוויח.</p></div>
+<p>בנוסחאות, לכל אילוץ <span class="m">i</span> ולכל משתנה <span class="m">j</span>:</p>
+<div class="eq">y<sub>i</sub> · (<span class="h">צריכה בפועל</span> − <span class="h">קיבולת</span>) = 0<br>x<sub>j</sub> · (<span class="h">שווי הצריכה</span> − <span class="h">רווח</span>) = 0</div>
+<p>מכפלה היא 0 רק אם אחד הגורמים הוא 0. לכן:</p>
+<div class="scroll"><table class="data wrap"><tr><th>אם ידוע</th><th>אז</th></tr><tr><td>אילוץ <span class="m">i</span> לא פעיל (נשאר חוסר)</td><td><span class="m">y<sub>i</sub> = 0</span></td></tr><tr><td><span class="m">x<sub>j</sub> > 0</span></td><td>האילוץ הדואלי <span class="m">j</span> הוא <b>שוויון</b></td></tr><tr><td><span class="m">y<sub>i</sub> > 0</span></td><td>אילוץ <span class="m">i</span> פעיל</td></tr><tr><td>האילוץ הדואלי <span class="m">j</span> לא שוויון</td><td><span class="m">x<sub>j</sub> = 0</span></td></tr></table></div>
+</section>
+<section id="twin"><h2>פתרון תאום, ואיך בודקים אופטימליות</h2>
+<p>לכל פתרון בסיסי בפרימאלית יש <b>פתרון תאום</b> בדואלית, שמחושב עם החוק המשלים.</p>
+<div class="box key"><p><b>מדף הנוסחאות:</b> מבין שני פתרונות תאומים, רק אחד אפשרי. היוצא מהכלל היחיד הוא הפתרון האופטימלי: שם <b>שניהם</b> אפשריים.</p></div>
+<h3>השיטה בחמישה צעדים</h3>
+<ol class="steps"><li><b>בודקים שהפתרון הנתון אפשרי</b> בפרימאלית. אם לא, הוא נפסל מיד.</li><li><b>כותבים את הבעיה הדואלית.</b></li><li><b>מהחוק המשלים:</b> אילוץ לא פעיל נותן <span class="m">y<sub>i</sub> = 0</span>. כל <span class="m">x<sub>j</sub> > 0</span> נותן משוואה.</li><li><b>פותרים את המשוואות</b> ומקבלים את ה־<span class="m">y</span>.</li><li><b>בודקים אם ה־<span class="m">y</span> אפשרי</b> בדואלית: אי־שליליות וכל האילוצים. אם כן, הפתרון אופטימלי. אם לא, הוא לא.</li></ol>
+<h3>דוגמה מלאה, כמו במבחן</h3>
+<div class="eq">max  z = 8x<sub>1</sub> + 14x<sub>2</sub> + 11x<sub>3</sub><br>4x<sub>1</sub> + 2x<sub>2</sub> + x<sub>3</sub> ≤ 55<br>5x<sub>1</sub> + 2x<sub>2</sub> + 2x<sub>3</sub> ≤ 70<br>x<sub>i</sub> ≥ 0</div>
+<p>נתונים שלושה פתרונות. מי מהם אופטימלי?</p>
+<div class="eq"><span class="h">א</span>:  x<sub>1</sub> = 10, x<sub>2</sub> = 10, x<sub>3</sub> = 5<br><span class="h">ב</span>:  x<sub>1</sub> = 0, x<sub>2</sub> = 0, x<sub>3</sub> = 35<br><span class="h">ג</span>:  x<sub>1</sub> = 0, x<sub>2</sub> = 20, x<sub>3</sub> = 15</div>
+<p><b>הבעיה הדואלית:</b></p>
+<div class="eq">min  W = 55y<sub>1</sub> + 70y<sub>2</sub><br>4y<sub>1</sub> + 5y<sub>2</sub> ≥ 8<br>2y<sub>1</sub> + 2y<sub>2</sub> ≥ 14<br>y<sub>1</sub> + 2y<sub>2</sub> ≥ 11<br>y<sub>1</sub>, y<sub>2</sub> ≥ 0</div>
+<div class="cards"><div class="box "><h3>פתרון א</h3><p>האילוץ הראשון: <span class="m">40 + 20 + 5 = 65</span>, יותר מ־55.</p>
+<p><b>לא אפשרי. נפסל.</b></p></div><div class="box "><h3>פתרון ב</h3><p>אילוץ 1: <span class="m">35 < 55</span>, לא פעיל, לכן <span class="m">y<sub>1</sub> = 0</span>.</p>
+<p>אילוץ 2: <span class="m">70 = 70</span>, פעיל.</p>
+<p><span class="m">x<sub>3</sub> > 0</span>: <span class="m">y<sub>1</sub> + 2y<sub>2</sub> = 11</span>, לכן <span class="m">y<sub>2</sub> = 5.5</span>.</p>
+<p>בדיקה: <span class="m">2 · 0 + 2 · 5.5 = 11</span>, וצריך לפחות 14.</p>
+<p><b>התאום לא אפשרי. לא אופטימלי.</b></p></div><div class="box good"><h3>פתרון ג</h3><p>אילוץ 1: <span class="m">40 + 15 = 55</span>, פעיל.</p>
+<p>אילוץ 2: <span class="m">40 + 30 = 70</span>, פעיל.</p>
+<p><span class="m">x<sub>2</sub> > 0</span>: <span class="m">2y<sub>1</sub> + 2y<sub>2</sub> = 14</span>.</p>
+<p><span class="m">x<sub>3</sub> > 0</span>: <span class="m">y<sub>1</sub> + 2y<sub>2</sub> = 11</span>.</p>
+<p>לכן <span class="m">y<sub>1</sub> = 3</span>, <span class="m">y<sub>2</sub> = 4</span>.</p>
+<p>בדיקה: <span class="m">12 + 20 = 32 ≥ 8</span>.</p>
+<p><b>התאום אפשרי. אופטימלי!</b></p></div></div>
+<p>בדיקה אחרונה: <span class="m">z = 14 · 20 + 11 · 15 = 445</span>, וגם <span class="m">W = 55 · 3 + 70 · 4 = 445</span>.</p>
+<div class="tip"><p><b>מצאת פתרון אופטימלי? אפשר לעצור.</b> בפתרון הרשמי של תשפ"ד אין צורך לבדוק את השאר, כי יש פתרון אופטימלי יחיד.</p></div>
+</section>
+<section id="table"><h2>איפה הדואלי מסתתר בטבלה</h2>
+<p>בשורה <span class="m">R<sub>0</sub></span> של הטבלה האופטימלית נמצא הפתרון הדואלי:</p>
+<ul class="mist"><li><b>בעמודות של <span class="m">s</span>:</b> ערכי ה־<span class="m">y</span>, כלומר מחירי הצל.</li><li><b>בעמודות של <span class="m">x</span>:</b> העודף של האילוצים הדואליים, כלומר המחיר המצומצם.</li></ul>
+<div class="scroll"><table class="lp"><tr><th></th><th></th><th><span class="m">z</span></th><th><span class="m">x<sub>1</sub></span></th><th><span class="m">x<sub>2</sub></span></th><th><span class="m">x<sub>3</sub></span></th><th><span class="m">s<sub>1</sub></span></th><th><span class="m">s<sub>2</sub></span></th><th>RHS</th></tr><tr class=ob><td class="rn"><span class="m">R<sub>0</sub></span></td><td class="bn"><span class="m">z</span></td><td>1</td><td>24</td><td>0</td><td>0</td><td>3</td><td>4</td><td class=rh>445</td></tr><tr><td class="rn"><span class="m">R<sub>1</sub></span></td><td class="bn"><span class="m">x<sub>2</sub></span></td><td>0</td><td>1.5</td><td>1</td><td>0</td><td>1</td><td>−0.5</td><td class=rh>20</td></tr><tr><td class="rn"><span class="m">R<sub>2</sub></span></td><td class="bn"><span class="m">x<sub>3</sub></span></td><td>0</td><td>1</td><td>0</td><td>1</td><td>−1</td><td>1</td><td class=rh>15</td></tr></table></div><p class="cap">הטבלה האופטימלית של הדוגמה</p>
+<p>כאן <span class="m">y<sub>1</sub> = 3</span>, <span class="m">y<sub>2</sub> = 4</span>. ובעמודה <span class="m">x<sub>1</sub></span> כתוב 24, כי <span class="m">4 · 3 + 5 · 4 − 8 = 24</span>.</p>
+<div class="exam-note"><p><b>תשפ"ה מועד א, סעיף א:</b> נתנו טבלה "אופטימלית" עם מקדמים שגויים ל־<span class="m">s<sub>1</sub></span> ו־<span class="m">s<sub>2</sub></span>, וביקשו להוכיח שהם שגויים ולמצוא את הנכונים. מציבים אותם כ־<span class="m">y</span> באילוצים הדואליים ורואים שמשהו נשבר. אחר כך פותרים את המשוואות מהחוק המשלים.</p></div>
+</section>
+<section id="sis"><h2>תרגילים אחים עם פתרון</h2>
+<h3>תרגיל 1: לכתוב דואלית לבעיית מינימום</h3>
+<div class="eq">min  z = 6x<sub>1</sub> + 5x<sub>2</sub><br>x<sub>1</sub> + 2x<sub>2</sub> ≥ 8<br>3x<sub>1</sub> + x<sub>2</sub> ≥ 9<br>x<sub>1</sub>, x<sub>2</sub> ≥ 0</div>
+<details><summary>פתרון</summary>
+<div class="eq">max  W = 8y<sub>1</sub> + 9y<sub>2</sub><br>y<sub>1</sub> + 3y<sub>2</sub> ≤ 6<br>2y<sub>1</sub> + y<sub>2</sub> ≤ 5<br>y<sub>1</sub>, y<sub>2</sub> ≥ 0</div>
+<p>הכול "רגיל": אילוץ <span class="m">≥</span> במינימום נותן משתנה <span class="m">≥ 0</span>, ומשתנה <span class="m">≥ 0</span> נותן אילוץ <span class="m">≤</span> במקסימום.</p>
+</details>
+<h3>תרגיל 2: לבדוק אופטימליות</h3>
+<p>באותה בעיה, האם <span class="m">x<sub>1</sub> = 2, x<sub>2</sub> = 3</span> אופטימלי?</p>
+<details><summary>פתרון</summary>
+<p><b>אפשרי:</b> <span class="m">2 + 6 = 8</span>, <span class="m">6 + 3 = 9</span>. שני האילוצים פעילים.</p>
+<p><b>תאום:</b> שני ה־<span class="m">x</span> חיוביים, לכן שני האילוצים הדואליים הם שוויונות: <span class="m">y<sub>1</sub> + 3y<sub>2</sub> = 6</span>, <span class="m">2y<sub>1</sub> + y<sub>2</sub> = 5</span>. מהשנייה <span class="m">y<sub>2</sub> = 5 − 2y<sub>1</sub></span>. מציבים: <span class="m">y<sub>1</sub> + 15 − 6y<sub>1</sub> = 6</span>, לכן <span class="m">y<sub>1</sub> = 1.8</span>, <span class="m">y<sub>2</sub> = 1.4</span>.</p>
+<p><b>אי־שליליים, לכן התאום אפשרי והפתרון אופטימלי.</b> בדיקה: <span class="m">z = 12 + 15 = 27</span>, <span class="m">W = 14.4 + 12.6 = 27</span>.</p>
+</details>
+<h3>תרגיל 3: למצוא את הטעות</h3>
+<p>בסדנת הקרמיקה מישהי טוענת שמחירי הצל הם <span class="m">y<sub>1</sub> = 25, y<sub>2</sub> = 10, y<sub>3</sub> = 0</span>. הוכיחי שהיא טועה, בלי לפתור.</p>
+<details><summary>פתרון</summary>
+<p>מציבים באילוץ של הקערה: <span class="m">25 + 2 · 10 = 45</span>, וצריך לפחות 50. <b>לא אפשרי</b>, ולכן לא ייתכן שאלה מחירי הצל.</p>
+<p>המחירים הנכונים: הביקוש לא פעיל, לכן <span class="m">y<sub>3</sub> = 0</span>. שני המוצרים מיוצרים, לכן <span class="m">y<sub>1</sub> + 2y<sub>2</sub> = 50</span> ו־<span class="m">y<sub>1</sub> + y<sub>2</sub> = 40</span>. מכאן <span class="m">y<sub>2</sub> = 10</span>, <span class="m">y<sub>1</sub> = 30</span>.</p>
+</details>
+</section>
+<section id="mist"><h2>טעויות נפוצות</h2>
+<ul class="mist"><li><b>לשכוח לבדוק קודם שהפתרון אפשרי.</b></li><li><b>לכתוב שורה דואלית משורה פרימאלית.</b> לוקחים <b>עמודות</b>.</li><li><b>להשוות לאפס אילוץ דואלי כש־<span class="m">x<sub>j</sub> = 0</span>.</b> במקרה הזה לא יודעים עליו כלום. בודקים אותו רק בסוף.</li><li><b>להתבלבל בסימן של אילוץ <span class="m">=</span>.</b> המשתנה שלו חופשי, לא 0.</li><li><b>לחשב את האופטימום בסימפלקס</b> כשהשאלה אוסרת זאת.</li></ul>
+</section>
+<section id="rem"><h2>מה לזכור</h2>
+<div class="scroll"><table class="data wrap"><tr><th></th><th></th></tr><tr><td>אילוץ <span class="m">i</span></td><td>משתנה <span class="m">y<sub>i</sub></span>, מחיר צל</td></tr><tr><td>עמודה <span class="m">j</span></td><td>אילוץ דואלי <span class="m">j</span></td></tr><tr><td>אופטימום</td><td><span class="m">z* = W*</span></td></tr><tr><td>אילוץ לא פעיל</td><td><span class="m">y<sub>i</sub> = 0</span></td></tr><tr><td><span class="m">x<sub>j</sub> > 0</span></td><td>האילוץ הדואלי <span class="m">j</span> הוא שוויון</td></tr><tr><td>תאום אפשרי</td><td>הפתרון אופטימלי</td></tr><tr><td>תאום לא אפשרי</td><td>הפתרון לא אופטימלי</td></tr></table></div>
+</section>
+<section id="check"><h2>בדקי את עצמך</h2>
+<div class="mcq" data-ans="2"><div class="qn">שאלה 1</div><p class="qt">בבעיית מקסימום יש 2 אילוצים ו־5 משתנים. כמה משתנים ואילוצים יש בדואלית?</p><label><input type="radio" name="q1"><span><b class="ol">א.</b> 5 משתנים ו־2 אילוצים</span></label><label><input type="radio" name="q1"><span><b class="ol">ב.</b> 2 משתנים ו־2 אילוצים</span></label><label><input type="radio" name="q1"><span><b class="ol">ג.</b> 2 משתנים ו־5 אילוצים</span></label><label><input type="radio" name="q1"><span><b class="ol">ד.</b> 7 משתנים</span></label><label><input type="radio" name="q1"><span><b class="ol">ה.</b> אי אפשר לדעת</span></label><p class="fb" aria-live="polite"></p><div class="why">אילוץ הופך למשתנה, ומשתנה הופך לאילוץ.<ul><li><b>א.</b> הם מתחלפים.</li><li><b>ב.</b> מספר האילוצים הוא מספר ה־<span class="m">x</span>.</li><li><b>ד.</b> לא מחברים.</li><li><b>ה.</b> תמיד יודעים.</li></ul></div></div>
+<div class="mcq" data-ans="1"><div class="qn">שאלה 2</div><p class="qt">בבעיית <span class="m">max</span> יש אילוץ <span class="m">=</span>. מה המשתנה הדואלי שלו?</p><label><input type="radio" name="q2"><span><b class="ol">א.</b> <span class="m">≥ 0</span></span></label><label><input type="radio" name="q2"><span><b class="ol">ב.</b> חופשי</span></label><label><input type="radio" name="q2"><span><b class="ol">ג.</b> <span class="m">≤ 0</span></span></label><label><input type="radio" name="q2"><span><b class="ol">ד.</b> 0</span></label><label><input type="radio" name="q2"><span><b class="ol">ה.</b> בינארי</span></label><p class="fb" aria-live="polite"></p><div class="why">שוויון מגביל משני הכיוונים, ולכן המחיר יכול להיות בכל סימן.<ul><li><b>א.</b> זה של אילוץ <span class="m">≤</span>.</li><li><b>ג.</b> זה של אילוץ <span class="m">≥</span>.</li><li><b>ד.</b> שוויון הוא פעיל, לכן המחיר לא חייב להיות 0.</li><li><b>ה.</b> אין קשר לבינאריים.</li></ul></div></div>
+<div class="mcq" data-ans="3"><div class="qn">שאלה 3</div><p class="qt">אילוץ 1 בפתרון האופטימלי: משמאל 18, מימין 25. מה <span class="m">y<sub>1</sub></span>?</p><label><input type="radio" name="q3"><span><b class="ol">א.</b> 7</span></label><label><input type="radio" name="q3"><span><b class="ol">ב.</b> 18</span></label><label><input type="radio" name="q3"><span><b class="ol">ג.</b> גדול מ־0</span></label><label><input type="radio" name="q3"><span><b class="ol">ד.</b> 0</span></label><label><input type="radio" name="q3"><span><b class="ol">ה.</b> לא ידוע</span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">y<sub>1</sub> · (18 − 25) = 0</span>, ולכן <span class="m">y<sub>1</sub> = 0</span>.<ul><li><b>א.</b> זה החוסר.</li><li><b>ב.</b> זו הצריכה בפועל.</li><li><b>ג.</b> רק לאילוץ פעיל מותר.</li><li><b>ה.</b> החוק המשלים קובע אותו.</li></ul></div></div>
+<div class="mcq" data-ans="0"><div class="qn">שאלה 4</div><p class="qt"><span class="m">x<sub>2</sub> = 12</span> בפתרון. מה יודעים על האילוץ הדואלי השני?</p><label><input type="radio" name="q4"><span><b class="ol">א.</b> הוא מתקיים בשוויון</span></label><label><input type="radio" name="q4"><span><b class="ol">ב.</b> הוא לא פעיל</span></label><label><input type="radio" name="q4"><span><b class="ol">ג.</b> <span class="m">y<sub>2</sub> = 0</span></span></label><label><input type="radio" name="q4"><span><b class="ol">ד.</b> הוא שווה 12</span></label><label><input type="radio" name="q4"><span><b class="ol">ה.</b> כלום</span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">x<sub>2</sub> · (<span class="h">שווי הצריכה</span> − c<sub>2</sub>) = 0</span> ו־<span class="m">x<sub>2</sub></span> אינו 0.<ul><li><b>ב.</b> הפוך.</li><li><b>ג.</b> <span class="m">y<sub>2</sub></span> שייך לאילוץ הפרימאלי השני, לא ל־<span class="m">x<sub>2</sub></span>.</li><li><b>ד.</b> הוא שווה לרווח <span class="m">c<sub>2</sub></span>.</li><li><b>ה.</b> החוק המשלים נותן מידע.</li></ul></div></div>
+<div class="mcq" data-ans="4"><div class="qn">שאלה 5</div><p class="qt">מצאת את הפתרון התאום והוא לא אפשרי. מה המסקנה?</p><label><input type="radio" name="q5"><span><b class="ol">א.</b> הפתרון הנתון לא אפשרי</span></label><label><input type="radio" name="q5"><span><b class="ol">ב.</b> הפתרון הנתון אופטימלי</span></label><label><input type="radio" name="q5"><span><b class="ol">ג.</b> לבעיה אין פתרון</span></label><label><input type="radio" name="q5"><span><b class="ol">ד.</b> יש אינסוף פתרונות</span></label><label><input type="radio" name="q5"><span><b class="ol">ה.</b> הפתרון הנתון לא אופטימלי</span></label><p class="fb" aria-live="polite"></p><div class="why">רק באופטימום שני התאומים אפשריים.<ul><li><b>א.</b> את זה בדקת בצעד הראשון.</li><li><b>ב.</b> רק אם גם התאום אפשרי.</li><li><b>ג.</b> מדובר רק בפתרון אחד.</li><li><b>ד.</b> אין קשר.</li></ul></div></div>
+<div class="mcq" data-ans="2"><div class="qn">שאלה 6</div><p class="qt">מה הדואלית של האילוץ המתאים ל־<span class="m">x<sub>1</sub></span>, אם בפרימאלית (max) הרווח שלו 9 והעמודה שלו היא 2 ו־5?</p><label><input type="radio" name="q6"><span><b class="ol">א.</b> <span class="m">2y<sub>1</sub> + 5y<sub>2</sub> ≤ 9</span></span></label><label><input type="radio" name="q6"><span><b class="ol">ב.</b> <span class="m">9y<sub>1</sub> ≥ 2 + 5</span></span></label><label><input type="radio" name="q6"><span><b class="ol">ג.</b> <span class="m">2y<sub>1</sub> + 5y<sub>2</sub> ≥ 9</span></span></label><label><input type="radio" name="q6"><span><b class="ol">ד.</b> <span class="m">2x<sub>1</sub> + 5x<sub>2</sub> ≥ 9</span></span></label><label><input type="radio" name="q6"><span><b class="ol">ה.</b> <span class="m">5y<sub>1</sub> + 2y<sub>2</sub> ≥ 9</span></span></label><p class="fb" aria-live="polite"></p><div class="why">שווי המשאבים שהמוצר צורך הוא לפחות הרווח ממנו.<ul><li><b>א.</b> ב־<span class="m">min</span> משתנה <span class="m">≥ 0</span> נותן <span class="m">≥</span>.</li><li><b>ב.</b> המקדמים והרווח התחלפו.</li><li><b>ד.</b> המשתנים הדואליים הם <span class="m">y</span>.</li><li><b>ה.</b> הסדר לפי מספר האילוץ.</li></ul></div></div>
+<div class="mcq" data-ans="0"><div class="qn">שאלה 7</div><p class="qt">פתרון פרימאלי אפשרי נותן <span class="m">z = 180</span>. פתרון דואלי אפשרי כלשהו נותן <span class="m">W = 200</span>. מה נכון על <span class="m">z*</span>?</p><label><input type="radio" name="q7"><span><b class="ol">א.</b> הוא בין 180 ל־200</span></label><label><input type="radio" name="q7"><span><b class="ol">ב.</b> הוא 180</span></label><label><input type="radio" name="q7"><span><b class="ol">ג.</b> הוא 200</span></label><label><input type="radio" name="q7"><span><b class="ol">ד.</b> הוא יותר מ־200</span></label><label><input type="radio" name="q7"><span><b class="ol">ה.</b> הוא 190</span></label><p class="fb" aria-live="polite"></p><div class="why">כל W אפשרי הוא חסם עליון, וכל z אפשרי הוא חסם תחתון.<ul><li><b>ב.</b> רק אם W היה 180.</li><li><b>ג.</b> רק אם היה פתרון פרימאלי עם 200.</li><li><b>ד.</b> W הוא תקרה ל־z במקסימום.</li><li><b>ה.</b> אין סיבה לממוצע.</li></ul></div></div>
+<div class="mcq" data-ans="1"><div class="qn">שאלה 8</div><p class="qt">בשורת <span class="m">R<sub>0</sub></span> האופטימלית: <span class="m">x<sub>1</sub>: 0, x<sub>2</sub>: 4, s<sub>1</sub>: 7, s<sub>2</sub>: 0</span>. מהו הפתרון הדואלי?</p><label><input type="radio" name="q8"><span><b class="ol">א.</b> <span class="m">y<sub>1</sub> = 0, y<sub>2</sub> = 4</span></span></label><label><input type="radio" name="q8"><span><b class="ol">ב.</b> <span class="m">y<sub>1</sub> = 7, y<sub>2</sub> = 0</span></span></label><label><input type="radio" name="q8"><span><b class="ol">ג.</b> <span class="m">y<sub>1</sub> = 4, y<sub>2</sub> = 7</span></span></label><label><input type="radio" name="q8"><span><b class="ol">ד.</b> <span class="m">y<sub>1</sub> = 0, y<sub>2</sub> = 7</span></span></label><label><input type="radio" name="q8"><span><b class="ol">ה.</b> אי אפשר לדעת מהטבלה</span></label><p class="fb" aria-live="polite"></p><div class="why">מחירי הצל נמצאים מתחת למשתני החוסר.<ul><li><b>א.</b> אלה העמודות של <span class="m">x</span>.</li><li><b>ג.</b> ערבוב של שתי העמודות.</li><li><b>ד.</b> הסדר לפי <span class="m">s<sub>1</sub></span> ואז <span class="m">s<sub>2</sub></span>.</li><li><b>ה.</b> כן אפשר, מהעמודות של <span class="m">s</span>.</li></ul></div></div>
+<div class="mcq" data-ans="4"><div class="qn">שאלה 9</div><p class="qt">למה לא מספיק לבדוק שהפתרון הנתון מנצל את כל האילוצים עד הסוף?</p><label><input type="radio" name="q9"><span><b class="ol">א.</b> כי אסור לנצל הכול</span></label><label><input type="radio" name="q9"><span><b class="ol">ב.</b> כי צריך גם מספרים שלמים</span></label><label><input type="radio" name="q9"><span><b class="ol">ג.</b> כי אז הפתרון מנוון</span></label><label><input type="radio" name="q9"><span><b class="ol">ד.</b> דווקא מספיק</span></label><label><input type="radio" name="q9"><span><b class="ol">ה.</b> כי גם פינה לא אופטימלית יכולה לנצל את שני האילוצים</span></label><p class="fb" aria-live="polite"></p><div class="why">ניצול מלא אומר שזה חיתוך של האילוצים. רק הבדיקה הדואלית מתחשבת ברווחים.<ul><li><b>א.</b> מותר, ולפעמים זה האופטימום.</li><li><b>ב.</b> לא נדרש.</li><li><b>ג.</b> לא בהכרח.</li><li><b>ד.</b> הרווחים קובעים, לא רק הניצול.</li></ul></div></div>
+<div class="mcq" data-ans="3"><div class="qn">שאלה 10</div><p class="qt">בבעיית <span class="m">min</span> עם אילוץ <span class="m">≤</span>, מה סימן המשתנה הדואלי?</p><label><input type="radio" name="q10"><span><b class="ol">א.</b> <span class="m">≥ 0</span></span></label><label><input type="radio" name="q10"><span><b class="ol">ב.</b> חופשי</span></label><label><input type="radio" name="q10"><span><b class="ol">ג.</b> <span class="m">= 0</span></span></label><label><input type="radio" name="q10"><span><b class="ol">ד.</b> <span class="m">≤ 0</span></span></label><label><input type="radio" name="q10"><span><b class="ol">ה.</b> בינארי</span></label><p class="fb" aria-live="polite"></p><div class="why">במינימום <span class="m">≤</span> הוא לא רגיל, ולכן גם המשתנה לא רגיל.<ul><li><b>א.</b> זה לאילוץ <span class="m">≥</span>, שהוא ה"רגיל" במינימום.</li><li><b>ב.</b> זה לשוויון.</li><li><b>ג.</b> הסימן לא קובע ערך.</li><li><b>ה.</b> אין קשר.</li></ul></div></div>
+<p class="score" id="score" aria-live="polite"></p></section>
+<footer><p><a href="lesson08.html">→ שיעור 8: מקרים חריגים והתאמת בעיה</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson10.html">שיעור 10: ניתוח רגישות ←</a></p></footer>
+</div>
+
+<script>
+document.querySelectorAll('ul.sort[data-opts]').forEach(ul => {
+  const opts = ul.dataset.opts.split('|');
+  ul.querySelectorAll('li').forEach(li => {
+    const say = li.querySelector('.say'), box = document.createElement('span'); box.className = 'opts';
+    opts.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; b.onclick = () => { const ok = i === +li.dataset.a; li.className = ok ? 'ok' : 'no'; }; box.appendChild(b); });
+    li.insertBefore(box, say);
+  });
+});
+const $ = id => document.getElementById(id);
+(function () {
+  function upd() {
+    const a = +$('k1').value, b = +$('k2').value, w = 50 * a + 80 * b, v = [a + 2 * b, a + b], c = [50, 40], n = ['קערה', 'ספל'], X = q => 20 + q * 3;
+    $('ks').innerHTML = v.map((q, i) => { const y = 18 + i * 84, ok = q >= c[i]; return `<text x="545" y="${y + 26}" text-anchor="start" direction="rtl" style="font-size:18px;font-weight:700">${n[i]}</text><rect x="20" y="${y}" width="${Math.max(2, q * 3)}" height="36" rx="5" fill="${ok ? 'var(--grn)' : 'var(--mag)'}" fill-opacity=".75"/><line x1="${X(c[i])}" y1="${y - 8}" x2="${X(c[i])}" y2="${y + 44}" stroke="var(--ink)" stroke-width="3"/><text x="${X(c[i])}" y="${y + 62}" text-anchor="middle" style="font-size:15px;font-weight:700">${c[i]}</text><text x="32" y="${y + 24}" style="font-size:16px;font-weight:700">${q}</text>`; }).join('');
+    const bad = n.filter((_, i) => v[i] < c[i]);
+    $('kw').textContent = w + ' ₪'; $('ko').textContent = bad.length ? 'לא מסכימה' : 'מסכימה';
+    $('kc').textContent = `מחירים ${a} ו־${b}: ` + (bad.length ? `על המשאבים של ${bad.join(' ושל ')} משלמים לך פחות מהרווח. עדיף לייצר לבד.` : w === 2300 ? 'זו ההצעה הזולה ביותר שתסכימי לה. W שווה ל־z, ואלה מחירי הצל.' : `שווה לך להסכים, אבל החברה משלמת ${w - 2300} ₪ יותר מהמינימום.`);
+  }
+  ['k1', 'k2'].forEach(i => $(i).addEventListener('input', upd)); upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq[data-ans]')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

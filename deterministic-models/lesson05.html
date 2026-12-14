@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 5: לינדו, כתיבה וקריאת פלט</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a><h1>שיעור 5: לינדו, כתיבה וקריאת פלט</h1><p>לינדו היא תוכנה שפותרת את המודל בשבילך. כאן לומדים איך להקליד מודל בלי שגיאות, ואיך לקרוא כל מספר בפלט. אותם מושגים חוזרים בנספח של המבחן.</p></div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#why">למה זה חשוב</a><a href="#type">איך מקלידים</a><a href="#out">הפלט המלא</a><a href="#part1">הפתרון ומחיר מצומצם</a><a href="#part2">חוסר ומחיר צל</a><a href="#part3">טווחים</a><a href="#lab">מעבדה</a><a href="#ask">שאלות על פלט</a><a href="#two">שני שינויים יחד</a><a href="#sis">תרגיל אח</a><a href="#mist">טעויות נפוצות</a><a href="#rem">מה לזכור</a><a href="#check">בדקי את עצמך</a></nav>
+<section id="why"><h2>למה זה חשוב</h2>
+<p class="lead">לשאלה 2 במבחן מצורף <b>נספח עם פלט לינדו</b>. סעיפים כמו "השלימי את הטבלה" ו"האם כדאי להגדיל את הקיבולת" נפתרים ממנו בדקה, למי שיודעת לקרוא אותו. הפלט נחוץ גם לפרויקט.</p>
+</section>
+<section id="type"><h2>איך מקלידים מודל</h2>
+<p>ניקח את סדנת הקרמיקה ונוסיף מוצר שלישי: <b>צלחות</b>, רווח 45 ₪, מקום אחד בתנור ו־3 שעות עבודה.</p>
+<div class="eq">max  z = 50x<sub>1</sub> + 40x<sub>2</sub> + 45x<sub>3</sub><br>x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> ≤ 50<br>2x<sub>1</sub> + x<sub>2</sub> + 3x<sub>3</sub> ≤ 80<br>x<sub>2</sub> ≤ 35<br>x<sub>i</sub> ≥ 0,  i = 1, 2, 3</div>
+<p>בלינדו מקלידים:</p>
+<pre class="lindo">MAX 50 X1 + 40 X2 + 45 X3
+ST
+X1 + X2 + X3 &lt;= 50
+2 X1 + X2 + 3 X3 &lt;= 80
+X2 &lt;= 35
+END</pre>
+<div class="scroll"><table class="data wrap"><tr><th>הכלל</th><th>נכון</th><th>לא נכון</th></tr><tr><td>בלי סוגריים</td><td><span class="m">2 X1 + 2 X2</span></td><td><span class="m">2(X1 + X2)</span></td></tr><tr><td>משתנים רק משמאל</td><td><span class="m">X1 − 0.5 X2 >= 0</span></td><td><span class="m">X1 >= 0.5 X2</span></td></tr><tr><td>מספר רק מימין</td><td><span class="m">X1 <= 30</span></td><td><span class="m">X1 − 10 <= 20</span></td></tr><tr><td>רווח בין מקדם למשתנה, בלי סימן כפל</td><td><span class="m">3 X1</span></td><td><span class="m">3*X1</span></td></tr><tr><td>אי־שליליות</td><td>לא מקלידים, התוכנה מניחה אותה</td><td><span class="m">X1 >= 0</span></td></tr></table></div>
+<div class="box key"><p><b>הסדר:</b> <span class="m">MAX</span> או <span class="m">MIN</span> ופונקציית המטרה, <span class="m">ST</span>, אילוץ בכל שורה, <span class="m">END</span>.</p></div>
+<h3>דוגמה: מסדרים אילוץ אחוז לפני ההקלדה</h3>
+<p><span class="m">x<sub>2</sub> ≥ 0.4(x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub>)</span>. פותחים סוגריים ומעבירים הכול שמאלה:</p>
+<div class="eq">x<sub>2</sub> − 0.4x<sub>1</sub> − 0.4x<sub>2</sub> − 0.4x<sub>3</sub> ≥ 0<br>−0.4x<sub>1</sub> + 0.6x<sub>2</sub> − 0.4x<sub>3</sub> ≥ 0</div>
+</section>
+<section id="out"><h2>הפלט המלא</h2>
+<pre class="lindo"> LP OPTIMUM FOUND AT STEP      2
+
+        OBJECTIVE FUNCTION VALUE
+        1)      2300.0000
+
+  VARIABLE        VALUE          REDUCED COST
+        X1       30.000000        0.000000
+        X2       20.000000        0.000000
+        X3        0.000000       15.000000
+
+       ROW   SLACK OR SURPLUS     DUAL PRICES
+        2)        0.000000       30.000000
+        3)        0.000000       10.000000
+        4)       15.000000        0.000000
+
+ RANGES IN WHICH THE BASIS IS UNCHANGED:
+
+                 OBJ COEFFICIENT RANGES
+ VARIABLE    CURRENT     ALLOWABLE     ALLOWABLE
+              COEF       INCREASE      DECREASE
+       X1    50.000000     30.000000      7.500000
+       X2    40.000000     10.000000     15.000000
+       X3    45.000000     15.000000      INFINITY
+
+                 RIGHTHAND SIDE RANGES
+      ROW    CURRENT     ALLOWABLE     ALLOWABLE
+               RHS       INCREASE      DECREASE
+        2    50.000000      7.500000     10.000000
+        3    80.000000     20.000000     15.000000
+        4    35.000000      INFINITY     15.000000</pre>
+<p>נעבור עליו חלק אחר חלק. שימי לב: <b>שורה 1 היא פונקציית המטרה</b>, ולכן האילוץ הראשון נמצא בשורה 2, השני בשורה 3, וכן הלאה.</p>
+<div class="scroll"><table class="data wrap"><tr><th>בפלט</th><th>בעברית</th></tr><tr><td><span class="m">OBJECTIVE FUNCTION VALUE</span></td><td>ערך פונקציית המטרה, z</td></tr><tr><td><span class="m">VALUE</span></td><td>הכמות האופטימלית של המשתנה</td></tr><tr><td><span class="m">REDUCED COST</span></td><td>מחיר מצומצם</td></tr><tr><td><span class="m">SLACK OR SURPLUS</span></td><td>חוסר או עודף</td></tr><tr><td><span class="m">DUAL PRICES</span></td><td>מחירי צל</td></tr><tr><td><span class="m">ALLOWABLE INCREASE / DECREASE</span></td><td>עלייה וירידה מותרות</td></tr><tr><td><span class="m">OBJ COEFFICIENT RANGES</span></td><td>טווחים של מקדמי המטרה</td></tr><tr><td><span class="m">RIGHTHAND SIDE RANGES</span></td><td>טווחים של צד ימין, הקיבולות</td></tr></table></div>
+</section>
+<section id="part1"><h2>הפתרון, ומחיר מצומצם</h2>
+<p>לפי הפלט: 30 קערות, 20 ספלים, 0 צלחות, ורווח 2,300 ₪.</p>
+<p><b>מחיר מצומצם</b> אומר בכמה צריך <b>להגדיל את הרווח ליחידה</b> כדי שיהיה כדאי לייצר את המוצר. משתנה שכבר מיוצר (בסיסי) מקבל 0.</p>
+<div class="box good"><p>לצלחות המחיר המצומצם הוא 15. הרווח היום 45 ₪. רק מרווח של <span class="m">45 + 15 = 60 ₪</span> לצלחת יהיה כדאי לייצר אותן.</p></div>
+<p><b>למה?</b> צלחת תופסת מקום אחד בתנור ששווה 30 ₪, ושלוש שעות ששוות 10 ₪ כל אחת. סך הכול היא "גוזלת" 60 ₪, ומחזירה רק 45.</p>
+</section>
+<section id="part2"><h2>חוסר, עודף ומחיר צל</h2>
+<div class="two"><div class="box "><h3>חוסר או עודף</h3><p>ההפרש בין שני צידי האילוץ. 0 פירושו <b>אילוץ פעיל</b>: המשאב נוצל עד הסוף. בשורה 4 נשארו 15, כי מוכרים 20 ספלים ואפשר 35.</p></div><div class="box key"><h3>מחיר צל</h3><p>בכמה ישתנה <span class="m">z</span> אם נגדיל את צד ימין ב<b>יחידה אחת</b>. מקום נוסף בתנור שווה 30 ₪. שעת עבודה נוספת שווה 10 ₪.</p></div></div>
+<div class="box key"><p><b>אילוץ לא פעיל: מחיר הצל תמיד 0.</b> אם יש מקום פנוי, עוד מקום לא שווה כלום.</p></div>
+<div class="warn"><p><b>בבעיית מינימום</b> מחיר צל חיובי בלינדו פירושו ש<b>המצב משתפר</b>, כלומר העלות יורדת. מחיר צל שלילי: העלות עולה. בבעיית מקסימום חיובי פירושו רווח גדל.</p></div>
+</section>
+<section id="part3"><h2>הטווחים המותרים</h2>
+<h3>מקדמי פונקציית המטרה</h3>
+<p>הרווח מקערה הוא 50. עלייה מותרת 30, ירידה מותרת 7.5. כל עוד הוא בין 42.5 ל־80, <b>הפתרון הבסיסי לא משתנה</b>, וממשיכים לייצר 30 קערות ו־20 ספלים. אבל <span class="m">z</span> כן משתנה:</p>
+<div class="eq">z<sub>new</sub> = 2300 + 30 · Δ</div>
+<p>לצלחות הירידה המותרת היא אינסוף (<span class="m">INFINITY</span>). הן לא כדאיות גם עכשיו, אז ודאי לא אם הרווח עליהן ירד.</p>
+<h3>צד ימין של האילוצים</h3>
+<p>התנור: 50 מקומות, עלייה מותרת 7.5 וירידה מותרת 10. בתוך הטווח 40 עד 57.5 מחיר הצל 30 נכון. מחוץ לו צריך לפתור מחדש.</p>
+<div class="box key"><p><b>פתרון בסיסי לא משתנה</b> פירושו: אותם משתנים נשארים בבסיס. הערכים שלהם כן יכולים להשתנות. </p></div>
+<div class="scroll"><table class="data wrap"><tr><th>מה משתנה</th><th>הכמויות</th><th>z</th></tr><tr><td>מקדם במטרה, בתוך הטווח</td><td>לא משתנות</td><td>משתנה: כמות כפול השינוי</td></tr><tr><td>צד ימין, בתוך הטווח</td><td><b>משתנות</b></td><td>משתנה: מחיר צל כפול השינוי</td></tr><tr><td>כל שינוי מחוץ לטווח</td><td>לא ידוע, פותרים מחדש</td><td>לא ידוע</td></tr></table></div>
+</section>
+<section id="lab"><h2>מעבדה: להגדיל את התנור</h2>
+<p>הזיזי את מספר המקומות בתנור. השאר קבוע (בלי הצלחות).</p>
+<div class="lab"><div class="ctl"><label for="e1">מקומות בתנור</label><input type="range" id="e1" min="30" max="70" step="0.5" value="50"></div><svg class="mini" id="es" viewBox="0 0 560 250" role="img" aria-label="הרווח כפונקציה של מספר המקומות"></svg><div class="read"><div><small>קערות / ספלים</small><b id="ex" dir="ltr"></b></div><div><small>הרווח</small><b id="ez" dir="ltr"></b></div><div><small>מחיר צל</small><b id="ey" dir="ltr"></b></div></div><p class="cap" id="ec" aria-live="polite"></p></div>
+</section>
+<section id="ask"><h2>איך עונים על שאלות מתוך הפלט</h2>
+<ol class="steps"><li><b>"משכירים לסדנה 5 מקומות נוספים בתנור ב־120 ₪. כדאי?"</b><br>5 קטן מ־7.5, אז מחיר הצל תקף. התוספת: <span class="m">5 · 30 = 150 ₪</span>. אחרי התשלום נשאר רווח של 30 ₪. <b>כדאי.</b></li><li><b>"כמה לכל היותר שווה לשלם על שעה נוספת?"</b> 10 ₪, מחיר הצל, עד 20 שעות נוספות.</li><li><b>"הרווח מספל ירד ל־30. מה הפתרון עכשיו?"</b><br>ירידה של 10, והמותר 15. הכמויות לא משתנות. <span class="m">z = 2300 − 10 · 20 = 2100</span>.</li><li><b>"מגדילים את התנור ב־10 מקומות. בכמה יעלה הרווח?"</b> 10 גדול מ־7.5. <b>אי אפשר לדעת מהפלט</b>, צריך לפתור מחדש.</li><li><b>"מורידים את הביקוש לספלים ל־25. מה יקרה?"</b> ירידה של 10, והמותר 15. מחיר הצל 0. כלום לא משתנה.</li></ol>
+<div class="exam-note"><p><b>תשובה של "לא ניתן לדעת" היא תשובה לגיטימית</b> בקורס, אם מסבירים למה. בתשפ"ד ובתשפ"ה היו סעיפים כאלה, כי לא ניתן נתון על הרווח.</p></div>
+</section>
+<section id="two"><h2>שני שינויים בבת אחת</h2>
+<p>הטווחים בפלט נכונים ל<b>שינוי אחד</b> כשכל השאר קבוע. אם שני צדי ימין משתנים יחד, כל טווח לחוד לא מספיק. בודקים ישירות עם הנוסחה <span class="m">b* = S*·b</span>, שנלמד בשיעור 10.</p>
+<div class="tip"><p>גם כשאותו מספר מופיע <b>גם</b> במטרה <b>וגם</b> באילוץ (למשל ניקוד של שאלה שמופיע גם בדרישת אחוז), הטווח של המקדם לא מוכיח שהבסיס יישמר. כך כתוב במצגת התרגול.</p></div>
+</section>
+<section id="sis"><h2>תרגיל אח עם פתרון</h2>
+<p>מפעל מייצר שלושה מוצרים. זה המודל וזה חלק מהפלט:</p>
+<div class="eq">max  z = 6x<sub>1</sub> + 9x<sub>2</sub> + 4x<sub>3</sub><br>x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> ≤ 40<br>2x<sub>1</sub> + 3x<sub>2</sub> + x<sub>3</sub> ≤ 90</div>
+<div class="scroll"><table class="data wrap"><tr><th></th><th>הכמות</th><th>מחיר מצומצם</th><th>עלייה מותרת במקדם</th><th>ירידה מותרת</th></tr><tr><td><span class="m">x<sub>1</sub></span></td><td>0</td><td>0.5</td><td>0.5</td><td>אינסוף</td></tr><tr><td><span class="m">x<sub>2</sub></span></td><td>25</td><td>0</td><td>3</td><td>1</td></tr><tr><td><span class="m">x<sub>3</sub></span></td><td>15</td><td>0</td><td>5</td><td>1</td></tr></table></div>
+<p>ובאילוצים:</p>
+<div class="scroll"><table class="data wrap"><tr><th></th><th>חוסר</th><th>מחיר צל</th><th>עלייה מותרת בצד ימין</th><th>ירידה מותרת</th></tr><tr><td>אילוץ 1</td><td>0</td><td>1.5</td><td>50</td><td>10</td></tr><tr><td>אילוץ 2</td><td>0</td><td>2.5</td><td>30</td><td>50</td></tr></table></div>
+<p>(א) מה z? (ב) מאיזה רווח כדאי לייצר את מוצר 1? (ג) מה יקרה ל־z אם הרווח ממוצר 2 יעלה ל־11? (ד) מציעים 20 יחידות נוספות ממשאב 2 במחיר 45. כדאי?</p>
+<details><summary>פתרון</summary>
+<p><b>(א)</b> <span class="m long">z = 6 · 0 + 9 · 25 + 4 · 15 = 285</span>. בדיקה ממחירי הצל: <span class="m">1.5 · 40 + 2.5 · 90 = 285</span>. תמיד יוצא אותו מספר.</p>
+<p><b>(ב)</b> מעל <span class="m">6 + 0.5 = 6.5</span>.</p>
+<p><b>(ג)</b> עלייה של 2, והמותר 3. הכמויות נשארות. <span class="m">z = 285 + 2 · 25 = 335</span>.</p>
+<p><b>(ד)</b> 20 קטן מ־30, אז מחיר הצל תקף: <span class="m">20 · 2.5 = 50</span>. זה יותר מ־45, ולכן כדאי, ברווח של 5.</p>
+</details>
+</section>
+<section id="mist"><h2>טעויות נפוצות</h2>
+<ul class="mist"><li><b>לשכוח ששורה 1 היא המטרה.</b> אילוץ 1 הוא שורה 2.</li><li><b>להשתמש במחיר צל מחוץ לטווח.</b> קודם בודקים את הטווח, ורק אז מכפילים.</li><li><b>לבלבל בין מחיר מצומצם למחיר צל.</b> מצומצם שייך למשתנה. צל שייך לאילוץ.</li><li><b>לחשוב שבשינוי צד ימין הכמויות נשארות.</b> הבסיס נשאר, הכמויות זזות.</li><li><b>להקליד סוגריים או משתנה בצד ימין.</b></li></ul>
+</section>
+<section id="rem"><h2>מה לזכור</h2>
+<div class="scroll"><table class="data wrap"><tr><th>הסימן</th><th>של מי</th><th>מתי הוא 0</th></tr><tr><td>מחיר מצומצם</td><td>משתנה</td><td>כשהמשתנה בסיסי</td></tr><tr><td>חוסר או עודף</td><td>אילוץ</td><td>כשהאילוץ פעיל</td></tr><tr><td>מחיר צל</td><td>אילוץ</td><td>כשהאילוץ לא פעיל</td></tr><tr><td>עלייה וירידה מותרות</td><td>מקדם או צד ימין</td><td>הגבולות שבהם הבסיס נשמר</td></tr></table></div>
+</section>
+<section id="check"><h2>בדקי את עצמך</h2>
+<div class="mcq" data-ans="2"><div class="qn">שאלה 1</div><p class="qt">איזו שורה כתובה נכון בלינדו?</p><label><input type="radio" name="q1"><span><b class="ol">א.</b> <span class="m">2 X1 >= X2</span></span></label><label><input type="radio" name="q1"><span><b class="ol">ב.</b> <span class="m">2(X1 + X2) <= 10</span></span></label><label><input type="radio" name="q1"><span><b class="ol">ג.</b> <span class="m">2 X1 - X2 >= 0</span></span></label><label><input type="radio" name="q1"><span><b class="ol">ד.</b> <span class="m">X1 + 5 <= 20</span></span></label><label><input type="radio" name="q1"><span><b class="ol">ה.</b> <span class="m">2*X1 <= 20</span></span></label><p class="fb" aria-live="polite"></p><div class="why">משתנים משמאל, קבועים מימין, בלי סוגריים ובלי כוכבית.<ul><li><b>א.</b> יש משתנה בצד ימין.</li><li><b>ב.</b> יש סוגריים.</li><li><b>ד.</b> המספר צריך לעבור ימינה.</li><li><b>ה.</b> לא כותבים סימן כפל.</li></ul></div></div>
+<div class="mcq" data-ans="0"><div class="qn">שאלה 2</div><p class="qt">המחיר המצומצם של <span class="m">x<sub>4</sub></span> הוא 8 והרווח ממנו 22. מתי יהיה כדאי לייצר אותו?</p><label><input type="radio" name="q2"><span><b class="ol">א.</b> כשהרווח יעלה מעל 30</span></label><label><input type="radio" name="q2"><span><b class="ol">ב.</b> כשהרווח יעלה מעל 8</span></label><label><input type="radio" name="q2"><span><b class="ol">ג.</b> כשהרווח ירד ל־14</span></label><label><input type="radio" name="q2"><span><b class="ol">ד.</b> כבר עכשיו, כי הוא חיובי</span></label><label><input type="radio" name="q2"><span><b class="ol">ה.</b> אף פעם</span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">22 + 8 = 30</span>.<ul><li><b>ב.</b> 8 הוא התוספת הדרושה, לא הרווח.</li><li><b>ג.</b> ירידה רק מרחיקה.</li><li><b>ד.</b> מחיר מצומצם חיובי אומר שלא כדאי עכשיו.</li><li><b>ה.</b> יש רווח שבו זה כדאי.</li></ul></div></div>
+<div class="mcq" data-ans="4"><div class="qn">שאלה 3</div><p class="qt">החוסר באילוץ הוא 12. מה מחיר הצל שלו?</p><label><input type="radio" name="q3"><span><b class="ol">א.</b> 12</span></label><label><input type="radio" name="q3"><span><b class="ol">ב.</b> 1/12</span></label><label><input type="radio" name="q3"><span><b class="ol">ג.</b> אי אפשר לדעת</span></label><label><input type="radio" name="q3"><span><b class="ol">ד.</b> אינסוף</span></label><label><input type="radio" name="q3"><span><b class="ol">ה.</b> 0</span></label><p class="fb" aria-live="polite"></p><div class="why">כשנשאר משאב פנוי, יחידה נוספת לא שווה כלום.<ul><li><b>א.</b> זה החוסר.</li><li><b>ב.</b> אין נוסחה כזאת.</li><li><b>ג.</b> אפשר. לאילוץ לא פעיל מחיר הצל הוא 0.</li><li><b>ד.</b> אינסוף יכול להיות בטווח העלייה, לא במחיר הצל.</li></ul></div></div>
+<div class="mcq" data-ans="1"><div class="qn">שאלה 4</div><p class="qt">מחיר הצל של שעת עבודה הוא 14, והעלייה המותרת 25 שעות. מגדילים ב־10 שעות שעולות 12 ₪ כל אחת. כמה מרוויחים?</p><label><input type="radio" name="q4"><span><b class="ol">א.</b> 140 ₪</span></label><label><input type="radio" name="q4"><span><b class="ol">ב.</b> 20 ₪</span></label><label><input type="radio" name="q4"><span><b class="ol">ג.</b> 120 ₪</span></label><label><input type="radio" name="q4"><span><b class="ol">ד.</b> אי אפשר לדעת</span></label><label><input type="radio" name="q4"><span><b class="ol">ה.</b> 2 ₪</span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">10 · (14 − 12) = 20</span>.<ul><li><b>א.</b> שכחת לשלם על השעות.</li><li><b>ג.</b> זו העלות.</li><li><b>ד.</b> 10 קטן מ־25, אז מחיר הצל תקף.</li><li><b>ה.</b> זה הרווח לשעה אחת.</li></ul></div></div>
+<div class="mcq" data-ans="3"><div class="qn">שאלה 5</div><p class="qt">מקדם של מוצר <b>בסיסי</b> השתנה בתוך הטווח המותר. מה קורה?</p><label><input type="radio" name="q5"><span><b class="ol">א.</b> הכמויות משתנות, ו־z נשאר</span></label><label><input type="radio" name="q5"><span><b class="ol">ב.</b> שניהם נשארים</span></label><label><input type="radio" name="q5"><span><b class="ol">ג.</b> שניהם משתנים</span></label><label><input type="radio" name="q5"><span><b class="ol">ד.</b> הכמויות נשארות, ו־z משתנה</span></label><label><input type="radio" name="q5"><span><b class="ol">ה.</b> צריך לפתור מחדש</span></label><p class="fb" aria-live="polite"></p><div class="why">ישר המטרה מסתובב קצת, אבל נשאר על אותה פינה.<ul><li><b>א.</b> הפוך.</li><li><b>ב.</b> הרווח על כל יחידה השתנה, אז z משתנה.</li><li><b>ג.</b> בתוך הטווח הפינה לא זזה.</li><li><b>ה.</b> רק מחוץ לטווח.</li></ul></div></div>
+<div class="mcq" data-ans="0"><div class="qn">שאלה 6</div><p class="qt">בשורה 3 בפלט החוסר הוא 0. באיזה אילוץ מדובר, ומה מצבו?</p><label><input type="radio" name="q6"><span><b class="ol">א.</b> האילוץ השני, והוא פעיל</span></label><label><input type="radio" name="q6"><span><b class="ol">ב.</b> האילוץ השלישי, והוא פעיל</span></label><label><input type="radio" name="q6"><span><b class="ol">ג.</b> האילוץ השני, והוא לא פעיל</span></label><label><input type="radio" name="q6"><span><b class="ol">ד.</b> פונקציית המטרה</span></label><label><input type="radio" name="q6"><span><b class="ol">ה.</b> האילוץ הרביעי, והוא פעיל</span></label><p class="fb" aria-live="polite"></p><div class="why">מספר השורה פחות אחת הוא מספר האילוץ.<ul><li><b>ב.</b> שורה 1 היא המטרה, אז שורה 3 היא אילוץ 2.</li><li><b>ג.</b> חוסר 0 פירושו פעיל.</li><li><b>ד.</b> היא שורה 1.</li><li><b>ה.</b> ההזזה היא לכיוון השני.</li></ul></div></div>
+<div class="mcq" data-ans="1"><div class="qn">שאלה 7</div><p class="qt">צד ימין של אילוץ הוא 60, עם עלייה מותרת 15 וירידה מותרת 10. מחיר הצל 4. מגדילים ל־80. מה השינוי ב־z?</p><label><input type="radio" name="q7"><span><b class="ol">א.</b> 80</span></label><label><input type="radio" name="q7"><span><b class="ol">ב.</b> לא ניתן לדעת מהפלט</span></label><label><input type="radio" name="q7"><span><b class="ol">ג.</b> 60</span></label><label><input type="radio" name="q7"><span><b class="ol">ד.</b> 0</span></label><label><input type="radio" name="q7"><span><b class="ol">ה.</b> 320</span></label><p class="fb" aria-live="polite"></p><div class="why">80 גדול מ־75. מחוץ לטווח צריך לפתור מחדש.<ul><li><b>א.</b> <span class="m">20 · 4</span>, אבל 20 מחוץ לטווח.</li><li><b>ג.</b> זה רק עבור 15 הראשונים. אחריהם מחיר הצל משתנה.</li><li><b>ד.</b> האילוץ פעיל ויש לו מחיר צל.</li><li><b>ה.</b> זה מחיר הצל כפול כל צד ימין.</li></ul></div></div>
+<div class="mcq" data-ans="4"><div class="qn">שאלה 8</div><p class="qt">איך מקלידים "<span class="m">x<sub>1</sub></span> הוא לכל היותר 30% מסך שני המוצרים"?</p><label><input type="radio" name="q8"><span><b class="ol">א.</b> <span class="m">X1 <= 0.3 X1 + 0.3 X2</span></span></label><label><input type="radio" name="q8"><span><b class="ol">ב.</b> <span class="m">0.3 X1 - 0.7 X2 <= 0</span></span></label><label><input type="radio" name="q8"><span><b class="ol">ג.</b> <span class="m">0.7 X1 - 0.3 X2 >= 0</span></span></label><label><input type="radio" name="q8"><span><b class="ol">ד.</b> <span class="m">X1 <= 0.3</span></span></label><label><input type="radio" name="q8"><span><b class="ol">ה.</b> <span class="m">0.7 X1 - 0.3 X2 <= 0</span></span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">x<sub>1</sub> − 0.3x<sub>1</sub> − 0.3x<sub>2</sub> ≤ 0</span>.<ul><li><b>א.</b> נכון במשמעות, אבל יש משתנים בצד ימין.</li><li><b>ב.</b> המקדמים התחלפו.</li><li><b>ג.</b> זה "לפחות 30%".</li><li><b>ד.</b> האחוז חסר בסיס.</li></ul></div></div>
+<div class="mcq" data-ans="3"><div class="qn">שאלה 9</div><p class="qt">מה פירוש עלייה מותרת אינסופית בצד ימין של אילוץ לא פעיל?</p><label><input type="radio" name="q9"><span><b class="ol">א.</b> הרווח יגדל לאינסוף</span></label><label><input type="radio" name="q9"><span><b class="ol">ב.</b> השטח לא חסום</span></label><label><input type="radio" name="q9"><span><b class="ol">ג.</b> חייבים להגדיל אותו</span></label><label><input type="radio" name="q9"><span><b class="ol">ד.</b> אפשר להגדיל אותו כמה שרוצים בלי לשנות את הפתרון</span></label><label><input type="radio" name="q9"><span><b class="ol">ה.</b> האילוץ שגוי</span></label><p class="fb" aria-live="polite"></p><div class="why">הוא כבר עכשיו לא מגביל. הרחבה נוספת לא משנה דבר.<ul><li><b>א.</b> מחיר הצל שלו 0.</li><li><b>ב.</b> זה לא אומר את זה.</li><li><b>ג.</b> זה רק מותר.</li><li><b>ה.</b> זה מצב רגיל.</li></ul></div></div>
+<div class="mcq" data-ans="2"><div class="qn">שאלה 10</div><p class="qt">איך בודקים ש־z בפלט נכון בעזרת מחירי הצל?</p><label><input type="radio" name="q10"><span><b class="ol">א.</b> מסכמים את מחירי הצל</span></label><label><input type="radio" name="q10"><span><b class="ol">ב.</b> מחיר צל כפול חוסר</span></label><label><input type="radio" name="q10"><span><b class="ol">ג.</b> מסכמים מחיר צל כפול צד ימין לכל אילוץ</span></label><label><input type="radio" name="q10"><span><b class="ol">ד.</b> מחיר מצומצם כפול כמות</span></label><label><input type="radio" name="q10"><span><b class="ol">ה.</b> אי אפשר</span></label><p class="fb" aria-live="polite"></p><div class="why">בסדנה: <span class="m long">30 · 50 + 10 · 80 + 0 · 35 = 2300</span>. בשיעור 9 נבין למה.<ul><li><b>א.</b> חסר הכפל בקיבולת.</li><li><b>ב.</b> זה תמיד יוצא 0.</li><li><b>ד.</b> גם זה תמיד 0.</li><li><b>ה.</b> אפשר, וזו בדיקה מצוינת.</li></ul></div></div>
+<p class="score" id="score" aria-live="polite"></p></section>
+<footer><p><a href="lesson04.html">→ שיעור 4: השיטה הגרפית</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson06.html">שיעור 6: סימפלקס קנוני ←</a></p></footer>
+</div>
+
+<script>
+document.querySelectorAll('ul.sort[data-opts]').forEach(ul => {
+  const opts = ul.dataset.opts.split('|');
+  ul.querySelectorAll('li').forEach(li => {
+    const say = li.querySelector('.say'), box = document.createElement('span'); box.className = 'opts';
+    opts.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; b.onclick = () => { const ok = i === +li.dataset.a; li.className = ok ? 'ok' : 'no'; }; box.appendChild(b); });
+    li.insertBefore(box, say);
+  });
+});
+const $ = id => document.getElementById(id);
+(function () {
+  const P = [[0, 0], [1, 0], [0, 1]], opt = b => { let m = [-1]; const V = [[0, 0], [Math.min(b, 40), 0], [0, Math.min(b, 35)], [80 - b, 2 * b - 80], [22.5, 35], [b - 35, 35]]; for (const [x, y] of V) if (x > -1e-9 && y > -1e-9 && x + y <= b + 1e-9 && 2 * x + y <= 80 + 1e-9 && y <= 35 + 1e-9) { const z = 50 * x + 40 * y; if (z > m[0] + 1e-9) m = [z, x, y]; } return m; };
+  const X = b => 60 + (b - 30) * 12, Y = z => 225 - (z - 1400) * .16, f = v => (+v.toFixed(2)).toString();
+  function upd() {
+    const b = +$('e1').value, [z, x, y] = opt(b), pts = [30, 40, 57.5, 70].map(v => X(v) + ',' + Y(opt(v)[0]).toFixed(1)).join(' ');
+    const p = b < 40 ? 50 : b < 57.5 ? 30 : 0;
+    $('es').innerHTML = `<rect x="${X(40)}" y="20" width="${X(57.5) - X(40)}" height="205" fill="var(--grn)" fill-opacity=".12"/><line x1="60" y1="225" x2="545" y2="225" stroke="var(--ink)" stroke-width="1.5"/><line x1="60" y1="225" x2="60" y2="12" stroke="var(--ink)" stroke-width="1.5"/><polyline points="${pts}" fill="none" stroke="var(--blu)" stroke-width="3.5"/>` + [30, 40, 50, 57.5, 70].map(v => `<text x="${X(v)}" y="243" text-anchor="middle" style="font-size:15px">${v}</text>`).join('') + `<text x="${X(48.7)}" y="40" text-anchor="middle" direction="rtl" style="font-size:15px;fill:var(--grn);font-weight:700">הטווח המותר</text><circle cx="${X(b)}" cy="${Y(z).toFixed(1)}" r="8" fill="var(--mag)"/><text x="72" y="26" style="font-size:16px;font-weight:700">z</text>`;
+    $('ex').textContent = f(x) + ' / ' + f(y); $('ez').textContent = f(z) + ' ₪'; $('ey').textContent = p + ' ₪';
+    $('ec').textContent = `${b} מקומות: ` + (b < 40 ? 'מתחת ל־40 כדאי רק קערות, וכל מקום שווה 50 ₪. זה כבר בסיס אחר.' : b < 57.5 ? 'בתוך הטווח. כל מקום נוסף מוסיף 30 ₪, והכמויות זזות: קערה פחות, שני ספלים יותר.' : 'מעל 57.5 הביקוש לספלים נגמר, והתנור כבר לא מגביל. מחיר הצל 0.');
+  }
+  $('e1').addEventListener('input', upd); upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq[data-ans]')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

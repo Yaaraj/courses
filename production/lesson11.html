@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 11: נקודת איזון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 11: נקודת איזון</h1>
+  <p>השיעור מבוסס על המצגת "שיווי משקל כלכלי", ועל שני קובצי התרגול שלו עם פתרונות: "תרגיל נקודת איזון" ו"תרגול מקסימום רווח ונקודת איזון". <b>ההרצאה על הנושא עוד לא הוקלטה</b>. השיעור יעודכן אחרי ההרצאה. נלמד מאיזו כמות מוצר מתחיל להרוויח, ואיך בוחרים בין כמה מכונות לפי הכמות שצריך לייצר.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#costs">עלויות קבועות ומשתנות</a><a href="#be">נקודת האיזון</a><a href="#profit">פונקציית הרווח</a><a href="#sens">ניתוח רגישות</a><a href="#alts">בחירה בין חלופות</a><a href="#resale">עלות מול רווח</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>מאפייה שוקלת להוסיף למדף חטיף זיתים. כל חטיף עולה לה 82 אגורות בחומרים ובעבודה, והיא תמכור אותו ב־7 ש"ח. נשמע משתלם. אבל המאפייה משלמת גם שכירות, ארנונה, חשמל ומשכורות, בלי קשר לכמה חטיפים תמכור. השאלה היא: כמה חטיפים צריך למכור בשנה כדי שהם יכסו גם את החלק שלהם בהוצאות האלה?</p></div>
+  <p class="lead">זו הדוגמה הפותחת של המצגת. לפי המצגת, משתמשים במודל בשני מקרים: <b>נקודת איזון בין הכנסות להוצאות</b> למוצר בודד, ו<b>שיווי משקל כלכלי בין השקעות שונות</b>, כלומר ניתוח כדאיות: איזו מכונה לקנות.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> בשני המבחנים לדוגמה אין שאלה על הנושא, אבל הוא בסילבוס ("מודל נקודת האיזון ככלי לקבלת החלטות בניהול הייצור"), ויש עליו שני קובצי תרגול. החישובים כאן הם הקצרים ביותר בקורס: משוואה אחת עם נעלם אחד.</div>
+ </section>
+
+ <section id="costs">
+  <h2>עלויות קבועות ועלויות משתנות</h2>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">עלות קבועה, <span class="m">F</span></h3><p style="margin:0">לא תלויה בכמות שמייצרים. במצגת: ארנונה, שכירות, חשמל, משכורות והוצאות פרסום. בבחירה בין מכונות, <span class="m">F</span> היא מחיר המכונה.</p></div>
+   <div class="box"><h3 style="margin-top:0">עלות משתנה ליחידה, <span class="m">V</span></h3><p style="margin:0">משלמים אותה על כל יחידה. במצגת: חומרי גלם, 32 אגורות, ושכר עבודה לייצור, 50 אגורות. ביחד <span class="m">V = 0.82</span> ש"ח.</p></div>
+  </div>
+  <p><b>חלוקת העלות הקבועה בין מוצרים.</b> למאפייה יש הוצאות קבועות של 1,082,120 ש"ח בשנה, לכל המוצרים יחד. איזה חלק מהן "שייך" לחטיף? המצגת מחלקת לפי <b>החלק של המוצר בהכנסות</b>: החטיף מביא 2% מההכנסות, ולכן:</p>
+  <div class="eq">F = 0.02 × 1,082,120 ≈ 21,642</div>
+  <details><summary>בדקי את עצמך: הוצאות קבועות של מפעל 600,000 ש"ח בשנה, ומוצר מסוים מביא 8% מההכנסות. מה העלות הקבועה של המוצר?</summary><p><span class="m">F = 0.08 × 600,000 = 48,000</span> ש"ח. זו דוגמה 1 למטה.</p></details>
+ </section>
+
+ <section id="be">
+  <h2>נקודת האיזון</h2>
+  <p>שתי פונקציות, לפי המצגת:</p>
+  <ul class="mist">
+   <li><b>פונקציית ההכנסות:</b> <span class="m">P·Q</span>, כאשר <span class="m">P</span> מחיר המכירה ליחידה ו־<span class="m">Q</span> הכמות.</li>
+   <li><b>פונקציית ההוצאות:</b> <span class="m">F + V·Q</span>.</li>
+  </ul>
+  <p>בנקודת האיזון ההכנסות שוות להוצאות. מעבירים אגפים ומקבלים:</p>
+  <div class="eq">P·Q = F + V·Q &nbsp;⇒&nbsp; Q* = F / (P − V)</div>
+  <p>ההפרש <span class="m">P − V</span> הוא כמה כל יחידה "תורמת" לכיסוי העלות הקבועה. מחלקים את העלות הקבועה בתרומה של יחידה, ומקבלים כמה יחידות צריך כדי לכסות אותה.</p>
+  <p class="q">החטיף מהמצגת: <span class="m">F = 21,642</span>, <span class="m">V = 0.82</span>, <span class="m">P = 7</span>.</p>
+  <div class="eq">Q* = 21,642 / (7 − 0.82) = 21,642 / 6.18 ≈ 3,502</div>
+  <div class="fig"><svg viewBox="0 0 560 250" role="img" aria-label="נקודת האיזון בדוגמה מהמצגת: קו ההכנסות חוצה את קו ההוצאות ב־3,502 יחידות. משמאל הפסד, מימין רווח. הביקוש 3,800 נמצא באזור הרווח"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="62.0" y1="220.0" x2="548.0" y2="220.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="62.0" y1="220.0" x2="62.0" y2="26.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="242.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >כמות</text><text x="68.0" y="20.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >₪</text><polygon points="62.0,220.0 62.0,102.8 384.2,87.2" fill="var(--mag)" fill-opacity="0.13"/><polygon points="384.2,87.2 522.0,30.4 522.0,80.6" fill="var(--grn)" fill-opacity="0.16"/><line x1="62.0" y1="102.8" x2="522.0" y2="102.8" stroke="var(--soft)" stroke-width="1" stroke-dasharray="4 3"/><line x1="62.0" y1="102.8" x2="522.0" y2="80.6" stroke="var(--mag)" stroke-width="2.6"/><line x1="62.0" y1="220.0" x2="522.0" y2="30.4" stroke="var(--blu)" stroke-width="2.6"/><line x1="384.2" y1="220.0" x2="384.2" y2="87.2" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="411.6" y1="220.0" x2="411.6" y2="75.9" stroke="var(--grn)" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="384.2" cy="87.2" r="4.5" fill="var(--ink)" stroke="none" stroke-width="1.5"/><text x="56.0" y="106.8" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:700" >21,642</text><text x="379.2" y="238.0" text-anchor="end" style="fill:var(--ink);font-size:12px;font-weight:700" >3,502</text><text x="416.6" y="238.0" text-anchor="start" style="fill:var(--grn);font-size:12px;font-weight:700" >3,800</text><text x="265.2" y="156.4" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700" >הכנסות</text><text x="117.2" y="91.1" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700" >הוצאות</text><text x="154.0" y="138.8" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >הפסד</text><text x="494.4" y="60.2" text-anchor="middle" style="fill:var(--grn);font-size:12px;font-weight:700" >רווח</text><text x="462.2" y="118.8" text-anchor="middle" style="fill:var(--soft);font-size:11px;font-weight:400" >הוצאות קבועות</text></svg></div>
+  <p class="cap">ציר הכמות עולה משמאל לימין, כמו בכל גרף מתמטי. קו ההוצאות מתחיל בגובה העלות הקבועה, וקו ההכנסות מתחיל מאפס ועולה מהר יותר. הם נפגשים בנקודת האיזון.</p>
+  <p>הביקוש בפועל 3,800, <b>מימין</b> לנקודת האיזון, כלומר באזור הרווח.</p>
+  <div class="box"><p style="margin:0"><b>על העיגול.</b> החישוב המדויק נותן 3,501.9. במצגת כתוב 3,502 בפתרון, ו־3,501 בטבלת הסיכום. כדי באמת לא להפסיד צריך 3,502: ב־3,501 יש הפסד קטן של כ־6 ש"ח. במבחן אמריקאי זה לא משנה, כי תופיע אחת משתיהן.</p></div>
+ </section>
+
+ <section id="profit">
+  <h2>פונקציית הרווח</h2>
+  <div class="eq">Π(Q) = P·Q − (F + V·Q) = (P − V)·Q − F</div>
+  <p>בחטיף: <span class="m long">Π(3,800) = 7 × 3,800 − 21,642 − 0.82 × 3,800 = 26,600 − 21,642 − 3,116 = 1,842</span> ש"ח. חיובי, כלומר רווח.</p>
+  <p>הצורה השנייה, <span class="m">(P − V)·Q − F</span>, מהירה יותר: <span class="m">6.18 × 3,800 − 21,642 = 1,842</span>.</p>
+  <details><summary>בדקי את עצמך: מה הרווח ב־3,000 חטיפים?</summary><p><span class="m">6.18 × 3,000 − 21,642 = −3,102</span>. הפסד, כי 3,000 משמאל לנקודת האיזון.</p></details>
+ </section>
+
+ <section id="sens">
+  <h2>ניתוח רגישות</h2>
+  <p>המצגת בודקת מה קורה לחטיף אם משהו משתנה. בכל פעם משנים נתון אחד, מחשבים מחדש את נקודת האיזון ואת הרווח בביקוש 3,800:</p>
+  <div class="scroll"><table class="data">
+   <tr><th>מצב</th><th>מה השתנה</th><th>נקודת איזון</th><th>רווח</th></tr>
+   <tr><td>המקורי</td><td>—</td><td>3,502</td><td>1,842</td></tr>
+   <tr><td>מחיר המכירה ירד ב־7%</td><td><span class="m">P = 6.51</span></td><td>3,803</td><td><b>−20</b></td></tr>
+   <tr><td>העלות הקבועה עלתה ב־5%</td><td><span class="m">F ≈ 22,724</span></td><td>3,677</td><td>760</td></tr>
+   <tr><td>חומרי הגלם עלו ב־8% והשכר ב־5%</td><td><span class="m long">V = 0.32×1.08 + 0.5×1.05 ≈ 0.871</span></td><td>3,531</td><td>1,648</td></tr>
+  </table></div>
+  <p><b>המסקנה של המצגת:</b> ירידה קטנה במחיר המכירה כבר יוצרת הפסד, ולכן צריך להיזהר עם הורדת מחירים. התייקרות קטנה בעלות הקבועה או במשתנה עדיין משאירה רווח.</p>
+  <p><b>למה המחיר רגיש כל כך?</b> ירידה של 7% במחיר מורידה 49 אגורות מהתרומה של כל יחידה, מ־6.18 ל־5.69. התייקרות של החומרים והשכר מורידה רק כ־5 אגורות, כי הם קטנים ביחס למחיר.</p>
+  <div class="box"><p style="margin:0"><b>שימי לב בשורה האחרונה:</b> כל רכיב של העלות המשתנה עולה באחוז שלו. לא מעלים את כל ה־0.82 באותו אחוז.</p></div>
+ </section>
+
+ <section id="alts">
+  <h2>בחירה בין חלופות: שיווי משקל כלכלי</h2>
+  <p>עכשיו משווים <b>הוצאות</b> של שתי חלופות, ולא הכנסות מול הוצאות. לכל חלופה פונקציית הוצאות משלה, <span class="m">F + V·Q</span>, כאשר <span class="m">F</span> היא גובה ההשקעה.</p>
+  <p class="q">הדוגמה מהמצגת: חלופה א, מכונה ב־600,000 ₪ ועלות ייצור 25 ₪ ליחידה. חלופה ב, מכונה ב־450,000 ₪ ועלות ייצור 32 ₪. הפרויקט 5 שנים, 5,000 יחידות בשנה.</p>
+  <ol class="steps">
+   <li><b>משווים:</b> <span class="m long">600,000 + 25·Q = 450,000 + 32·Q</span>, ולכן <span class="m">150,000 = 7·Q</span> ו־<span class="m">Q* ≈ 21,429</span>.</li>
+   <li><b>משמעות:</b> אם צריך יותר מ־21,429 יחידות, עדיפה חלופה א. פחות מזה, עדיפה ב.</li>
+   <li><b>כמה צריך?</b> הכמות <b>לכל הפרויקט</b>: <span class="m">5 × 5,000 = 25,000</span>. יותר מ־21,429, ולכן <b>חלופה א</b>.</li>
+  </ol>
+  <div class="box key"><p style="margin:0"><b>הכלל.</b> מימין לנקודת האיזון עדיפה החלופה עם <b>העלות המשתנה הנמוכה</b>, כלומר המכונה היקרה. משמאל לה עדיפה החלופה עם <b>ההשקעה הנמוכה</b>. ככל שמייצרים יותר, החיסכון ליחידה מצטבר ומכסה את ההשקעה הגבוהה.</p></div>
+  <h3>שלוש חלופות</h3>
+  <p>בקובץ התרגול יש שלוש מכונות. מחשבים נקודת איזון לכל זוג, ואז בודקים איזו חלופה זולה בכל טווח. בתרגול: בין א ל־ב 5,000, בין א ל־ג 6,250, ובין ב ל־ג 10,000. התוצאה: עד 5,000 עדיפה א, בין 5,000 ל־10,000 עדיפה ב, ומעל 10,000 עדיפה ג. נקודת האיזון בין א ל־ג, 6,250, לא משנה כלום: שם ב זולה משתיהן.</p>
+  <div class="fig"><svg viewBox="0 0 560 262" role="img" aria-label="שלוש חלופות: לכל כמות בוחרים את הקו הנמוך ביותר. עד 6,000 חלופה א, בין 6,000 ל־9,000 חלופה ב, ומעל 9,000 חלופה ג"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="70.0" y1="215.0" x2="548.0" y2="215.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="70.0" y1="215.0" x2="70.0" y2="26.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="237.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >כמות</text><text x="76.0" y="20.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >₪</text><line x1="70.0" y1="167.5" x2="530.0" y2="167.5" stroke="var(--grid)" stroke-width="1"/><text x="65.0" y="171.5" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >200,000</text><line x1="70.0" y1="120.0" x2="530.0" y2="120.0" stroke="var(--grid)" stroke-width="1"/><text x="65.0" y="124.0" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >400,000</text><line x1="70.0" y1="72.5" x2="530.0" y2="72.5" stroke="var(--grid)" stroke-width="1"/><text x="65.0" y="76.5" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >600,000</text><line x1="70.0" y1="191.2" x2="265.0" y2="120.0" stroke="var(--grn)" stroke-width="7"/><line x1="265.0" y1="120.0" x2="362.5" y2="91.5" stroke="var(--grn)" stroke-width="7"/><line x1="362.5" y1="91.5" x2="525.0" y2="55.9" stroke="var(--grn)" stroke-width="7"/><line x1="70.0" y1="191.2" x2="525.0" y2="25.0" stroke="var(--blu)" stroke-width="2.2"/><line x1="70.0" y1="177.0" x2="525.0" y2="44.0" stroke="var(--mag)" stroke-width="2.2"/><line x1="70.0" y1="155.6" x2="525.0" y2="55.9" stroke="var(--soft)" stroke-width="2.2"/><line x1="265.0" y1="215.0" x2="265.0" y2="40.0" stroke="var(--soft)" stroke-width="1" stroke-dasharray="4 3"/><text x="265.0" y="232.0" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:700" >6,000</text><line x1="362.5" y1="215.0" x2="362.5" y2="40.0" stroke="var(--soft)" stroke-width="1" stroke-dasharray="4 3"/><text x="362.5" y="232.0" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:700" >9,000</text><text x="167.5" y="249.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >א זולה</text><text x="313.8" y="249.0" text-anchor="middle" style="fill:var(--mag);font-size:12px;font-weight:700" >ב זולה</text><text x="443.8" y="249.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:700" >ג זולה</text><line x1="82.0" y1="26.0" x2="106.0" y2="26.0" stroke="var(--blu)" stroke-width="2.6"/><text x="112.0" y="30.0" text-anchor="start" style="fill:var(--blu);font-size:12px;font-weight:700" >חלופה א</text><line x1="82.0" y1="44.0" x2="106.0" y2="44.0" stroke="var(--mag)" stroke-width="2.6"/><text x="112.0" y="48.0" text-anchor="start" style="fill:var(--mag);font-size:12px;font-weight:700" >חלופה ב</text><line x1="82.0" y1="62.0" x2="106.0" y2="62.0" stroke="var(--soft)" stroke-width="2.6"/><text x="112.0" y="66.0" text-anchor="start" style="fill:var(--soft);font-size:12px;font-weight:700" >חלופה ג</text></svg></div>
+  <p class="cap">שלוש החלופות של דוגמה 4 למטה. ציר הכמות עולה משמאל לימין. הקו הירוק העבה הוא החלופה הזולה בכל כמות.</p>
+  <details><summary>בדקי את עצמך: איך יודעים בלי ציור מי זולה בטווח הראשון?</summary><p>בכמות קטנה מאוד כמעט כל העלות היא ההשקעה, ולכן זולה החלופה עם <span class="m">F</span> הנמוכה. בכמות גדולה מאוד קובעת העלות המשתנה, ולכן זולה החלופה עם <span class="m">V</span> הנמוכה.</p></details>
+ </section>
+
+ <section id="resale">
+  <h2>שיקול העלות מול שיקול הרווח</h2>
+  <p>בשני קובצי התרגול יש שאלת המשך: "מהי החלופה המועדפת ע"פ שיקול הרווח בסוף הפרויקט, אם ניתן למכור את המכונה...". שם המכונה <b>נמכרת</b> בסוף, ולכן ההוצאה עליה היא רק <b>מחיר הקנייה פחות מה שמקבלים במכירה</b>.</p>
+  <div class="eq">Π = P·Q − (F − R) − V·Q</div>
+  <p>כאן <span class="m">R</span> הוא הסכום שמקבלים כשמוכרים את המכונה בסוף הפרויקט.</p>
+  <p class="q">התרגיל: מחיר מכירה 1,800 ₪. חלופה 1: מכונה ב־3 מיליון ועלות 1,300 ליחידה. חלופה 2: מכונה ב־4 מיליון ועלות 1,200. 4,000 יחידות בשנה, לשנתיים. בסוף מוכרים את המכונה ב־30% פחות ממחיר הקנייה.</p>
+  <ol class="steps">
+   <li><b>שיקול העלות:</b> <span class="m">Q* = 1,000,000 / 100 = 10,000</span>. צריך 8,000, משמאל לנקודה, ולכן <b>חלופה 1</b>.</li>
+   <li><b>שיקול הרווח:</b> חלופה 1: <span class="m long">1,800 × 8,000 − 900,000 − 1,300 × 8,000 = 3,100,000</span>. חלופה 2: <span class="m long">14,400,000 − 1,200,000 − 9,600,000 = 3,600,000</span>. לכן <b>חלופה 2</b>.</li>
+  </ol>
+  <p><b>למה התשובות שונות?</b> ההכנסות זהות בשתי החלופות, אותה כמות ואותו מחיר. מה שהשתנה הוא רק ההוצאה על המכונה: בשיקול העלות סופרים את כל מחיר הקנייה, ובשיקול הרווח רק את ההפסד במכירה. חלופה 2 חוסכת 100 ש"ח ליחידה, כלומר 800,000 על 8,000 יחידות. לפי המחיר המלא היא יקרה ממנה במיליון, יותר מהחיסכון. אחרי המכירה בסוף, ההפרש בהוצאה על המכונות הוא רק 300,000, פחות מהחיסכון.</p>
+  <div class="box"><p style="margin:0"><b>שגיאות הקלדה בקבצים, התוצאות נכונות:</b> בתרגיל הזה כתוב <span class="m">8,000,000 × 1,300</span> במקום <span class="m">8,000 × 1,300</span>. בתרגול שלוש החלופות כתוב ביקוש 6,660 במקום 6,600, ובחישוב הרווח של חלופה ב כתוב סימן מינוס בתוך הסוגריים במקום פלוס. הרווחים שם, 7,400,000, 8,630,000 ו־8,790,000, נכונים.</p></div>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: נקודת האיזון</h2>
+  <p>הזיזי את המחיר, את העלויות ואת הביקוש. הקו הכחול הוא ההכנסות, והוורוד הוא ההוצאות.</p>
+  <p>נסי: (1) הורידי את המחיר בשקל אחד, והעלי את העלות המשתנה בשקל אחד. מה מזיז יותר את נקודת האיזון? (2) הקרבי את המחיר לעלות המשתנה. מה קורה לנקודת האיזון? (3) העלי את העלות הקבועה ב־10%. בכמה אחוז זזה נקודת האיזון?</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="elab" viewBox="0 0 560 230" role="img" aria-label="קווי ההכנסות וההוצאות ונקודת האיזון"></svg></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="ep">מחיר מכירה</label><input type="range" id="ep" min="2" max="100" step="1" value="40"><output for="ep"></output>
+     <label for="ev">עלות משתנה</label><input type="range" id="ev" min="1" max="90" step="0.5" value="24"><output for="ev"></output>
+     <label for="ef">עלות קבועה</label><input type="range" id="ef" min="5000" max="120000" step="1000" value="48000"><output for="ef"></output>
+     <label for="ed">ביקוש</label><input type="range" id="ed" min="0" max="10000" step="100" value="3600"><output for="ed"></output>
+    </div>
+    <p id="eread" class="cap" aria-live="polite"></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: נקודת האיזון והרווח</h3>
+  <p class="q">סדנה מייצרת ספלי קרמיקה. ההוצאות הקבועות שלה 600,000 ₪ בשנה, והספלים מביאים 8% מההכנסות. חומרים לספל 9 ₪, עבודה 15 ₪, ומחיר המכירה 40 ₪. הביקוש 3,600 ספלים בשנה. מהי נקודת האיזון, ומה הרווח?</p>
+  <ol class="steps">
+   <li><b>עלות קבועה:</b> <span class="m">F = 0.08 × 600,000 = 48,000</span>.</li>
+   <li><b>עלות משתנה:</b> <span class="m">V = 9 + 15 = 24</span>, ותרומה ליחידה <span class="m">40 − 24 = 16</span>.</li>
+   <li><b>נקודת איזון:</b> <span class="m">Q* = 48,000 / 16 = </span><span class="ok">3,000 ספלים</span>.</li>
+   <li><b>רווח:</b> <span class="m long">Π(3,600) = 16 × 3,600 − 48,000 = </span><span class="ok">9,600 ₪</span>. מימין לנקודה, רווח.</li>
+  </ol>
+
+  <h3>דוגמה 2: ניתוח רגישות</h3>
+  <p class="q">ממשיכים עם הספלים. מה קורה אם (א) המחיר יורד ב־10%? (ב) העלות הקבועה עולה ב־10%? (ג) החומרים מתייקרים ב־20%?</p>
+  <ol class="steps">
+   <li><b>(א)</b> <span class="m">P = 36</span>, תרומה 12. <span class="m">Q* = 48,000 / 12 = 4,000</span>, ו־<span class="m long">Π = 12 × 3,600 − 48,000 = −4,800</span>. <span class="ok">הפסד</span>.</li>
+   <li><b>(ב)</b> <span class="m">F = 52,800</span>. <span class="m">Q* = 52,800 / 16 = 3,300</span>, ו־<span class="m">Π = 57,600 − 52,800 = 4,800</span>.</li>
+   <li><b>(ג)</b> החומרים 10.8, ולכן <span class="m">V = 25.8</span> ותרומה 14.2. <span class="m">Q* = 48,000 / 14.2 ≈ 3,380.3</span>, כלומר 3,381. <span class="m long">Π = 14.2 × 3,600 − 48,000 = 3,120</span>.</li>
+   <li>כמו במצגת: ירידת המחיר היא היחידה שמביאה להפסד.</li>
+  </ol>
+
+  <h3>דוגמה 3: שתי מכונות</h3>
+  <p class="q">מכונה א עולה 200,000 ₪ ומייצרת ב־18 ₪ ליחידה. מכונה ב עולה 120,000 ₪ ומייצרת ב־26 ₪. הפרויקט 4 שנים, 3,000 יחידות בשנה. איזו לקנות לפי שיקול העלות?</p>
+  <ol class="steps">
+   <li><span class="m long">200,000 + 18·Q = 120,000 + 26·Q</span>, ולכן <span class="m">80,000 = 8·Q</span> ו־<span class="m">Q* = 10,000</span>.</li>
+   <li>צריך <span class="m">4 × 3,000 = 12,000</span>, מימין לנקודה. עדיפה העלות המשתנה הנמוכה: <span class="ok">מכונה א</span>.</li>
+   <li><b>בדיקה:</b> א: <span class="m">200,000 + 216,000 = 416,000</span>. ב: <span class="m">120,000 + 312,000 = 432,000</span>.</li>
+  </ol>
+
+  <h3>דוגמה 4: שלוש מכונות</h3>
+  <p class="q">א: <span class="m">100,000 + 50·Q</span>. ב: <span class="m">160,000 + 40·Q</span>. ג: <span class="m">250,000 + 30·Q</span>. צריך 8,000 יחידות לכל הפרויקט. איזו לבחור לפי שיקול העלות?</p>
+  <ol class="steps">
+   <li><b>א מול ב:</b> <span class="m">60,000 / 10 = 6,000</span>. <b>ב מול ג:</b> <span class="m">90,000 / 10 = 9,000</span>. <b>א מול ג:</b> <span class="m">150,000 / 20 = 7,500</span>.</li>
+   <li><b>טווחים:</b> עד 6,000 א, בין 6,000 ל־9,000 ב, ומעל 9,000 ג.</li>
+   <li>8,000 בטווח האמצעי: <span class="ok">מכונה ב</span>. בדיקה: א 500,000, ב 480,000, ג 490,000.</li>
+  </ol>
+
+  <h3>דוגמה 5: ואם מוכרים את המכונה בסוף?</h3>
+  <p class="q">אותן מכונות. כל מכונה נמכרת בסוף הפרויקט בחצי ממחיר הקנייה, ומחיר המכירה של יחידה 70 ₪. איזו לבחור לפי שיקול הרווח?</p>
+  <ol class="steps">
+   <li><b>הכנסות</b> זהות לכולן: <span class="m">70 × 8,000 = 560,000</span>.</li>
+   <li><b>הפסד על המכונה:</b> א 50,000, ב 80,000, ג 125,000.</li>
+   <li><b>רווח:</b> א: <span class="m long">560,000 − 50,000 − 400,000 = 110,000</span>. ב: <span class="m long">560,000 − 80,000 − 320,000 = 160,000</span>. ג: <span class="m long">560,000 − 125,000 − 240,000 = 195,000</span>.</li>
+   <li>לפי שיקול הרווח: <span class="ok">מכונה ג</span>. בדיוק כמו בתרגול: לפי עלות ב, לפי רווח ג.</li>
+  </ol>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>הכנסות והוצאות</td><td><span class="m">P·Q</span> מול <span class="m">F + V·Q</span></td></tr>
+   <tr><td>נקודת איזון</td><td><span class="m">Q* = F / (P − V)</span>. מימין רווח, משמאל הפסד.</td></tr>
+   <tr><td>רווח</td><td><span class="m">Π(Q) = (P − V)·Q − F</span></td></tr>
+   <tr><td>חלוקת עלות קבועה</td><td>החלק של המוצר בהכנסות × ההוצאות הקבועות הכוללות</td></tr>
+   <tr><td>שתי חלופות</td><td><span class="m">Q* = (F<sub>1</sub> − F<sub>2</sub>) / (V<sub>2</sub> − V<sub>1</sub>)</span>. מימין: <span class="m">V</span> נמוך. משמאל: <span class="m">F</span> נמוך.</td></tr>
+   <tr><td>כמה חלופות</td><td>נקודה לכל זוג, ואז החלופה הזולה בכל טווח.</td></tr>
+   <tr><td>כמות לבדיקה</td><td>ביקוש שנתי × שנות הפרויקט</td></tr>
+   <tr><td>שיקול רווח</td><td>הוצאה על המכונה = מחיר קנייה פחות ערך המכירה בסוף</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לחלק את <span class="m">F</span> במחיר בלבד</b>, בלי להחסיר את העלות המשתנה.</li>
+   <li><b>להשוות את נקודת האיזון לביקוש של שנה אחת</b>, כשהפרויקט כמה שנים.</li>
+   <li><b>להפוך את הכלל:</b> מימין לנקודה עדיפה דווקא המכונה היקרה, זו עם העלות המשתנה הנמוכה.</li>
+   <li><b>בשלוש חלופות, לבחור לפי נקודת איזון של זוג שלא רלוונטי</b>, כמו 6,250 בתרגול. בודקים מי הזולה בכל טווח.</li>
+   <li><b>בשיקול הרווח, לספור את כל מחיר המכונה</b>, כשהיא נמכרת בסוף.</li>
+   <li><b>בניתוח רגישות, להעלות את כל העלות המשתנה באותו אחוז</b>, כשרק רכיב אחד שלה השתנה.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">מחיר מכירה 50 ₪, עלות משתנה 30 ₪ ליחידה, ועלות קבועה 40,000 ₪. מהי נקודת האיזון?</p>
+   <label><input type="radio" name="q1">800</label>
+   <label><input type="radio" name="q1">1,333</label>
+   <label><input type="radio" name="q1">500</label>
+   <label><input type="radio" name="q1">2,000</label>
+   <label><input type="radio" name="q1">20</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">Q* = 40,000 / (50 − 30) = 2,000</span>.<ul><li>800: חילקת במחיר בלבד.</li><li>1,333: חילקת בעלות המשתנה.</li><li>500: חילקת בסכום, <span class="m">P + V</span>.</li><li>20: זו התרומה ליחידה, לא הכמות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">אותם נתונים. מה הרווח במכירה של 2,500 יחידות?</p>
+   <label><input type="radio" name="q2">10,000</label>
+   <label><input type="radio" name="q2">125,000</label>
+   <label><input type="radio" name="q2">85,000</label>
+   <label><input type="radio" name="q2">50,000</label>
+   <label><input type="radio" name="q2">−10,000</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">Π = 20 × 2,500 − 40,000 = 10,000</span>. 2,500 מימין לנקודת האיזון, ולכן רווח.<ul><li>125,000: אלה ההכנסות בלבד.</li><li>85,000: החסרת רק את העלות הקבועה.</li><li>50,000: שכחת את העלות הקבועה.</li><li>−10,000: טעות בסימן. מימין לנקודה יש רווח.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">איזו מההוצאות הבאות היא עלות קבועה?</p>
+   <label><input type="radio" name="q3">חומרי גלם לכל יחידה</label>
+   <label><input type="radio" name="q3">שכר עבודה לפי יחידה מיוצרת</label>
+   <label><input type="radio" name="q3">אריזה לכל יחידה</label>
+   <label><input type="radio" name="q3">עמלה לסוכן על כל יחידה שנמכרה</label>
+   <label><input type="radio" name="q3">שכירות המבנה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">שכירות משלמים בלי קשר לכמות. כך גם במצגת: ארנונה, שכירות, חשמל, משכורות ופרסום.<ul><li>חומרים, שכר לפי יחידה, אריזה ועמלה ליחידה: כל אלה גדלים עם הכמות, ולכן משתנים. במצגת חומרי הגלם והשכר לייצור הם העלות המשתנה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">מחיר המכירה יורד, וכל השאר נשאר. מה קורה לנקודת האיזון?</p>
+   <label><input type="radio" name="q4">יורדת</label>
+   <label><input type="radio" name="q4">עולה</label>
+   <label><input type="radio" name="q4">לא משתנה</label>
+   <label><input type="radio" name="q4">עולה רק אם הביקוש קטן ממנה</label>
+   <label><input type="radio" name="q4">אי אפשר לדעת בלי העלות הקבועה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">התרומה ליחידה <span class="m">P − V</span> קטנה, ולכן צריך יותר יחידות כדי לכסות את <span class="m">F</span>. במצגת: מ־3,502 ל־3,803.<ul><li>"יורדת": הפוך.</li><li>"לא משתנה": <span class="m">P</span> במכנה.</li><li>הביקוש לא משפיע על נקודת האיזון, רק על הרווח.</li><li>הכיוון לא תלוי בגודל של <span class="m">F</span>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">ההוצאות הקבועות של מפעל 900,000 ₪ בשנה. מוצר מסוים מביא 3% מההכנסות. לפי שיטת המצגת, מהי העלות הקבועה של המוצר?</p>
+   <label><input type="radio" name="q5">900,000</label>
+   <label><input type="radio" name="q5">300,000</label>
+   <label><input type="radio" name="q5">27,000</label>
+   <label><input type="radio" name="q5">2,700</label>
+   <label><input type="radio" name="q5">30,000</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">0.03 × 900,000 = 27,000</span>.<ul><li>900,000: לא חילקת בין המוצרים.</li><li>300,000: חילקת ב־3 במקום לכפול ב־3%.</li><li>2,700: כפלת ב־0.3%.</li><li>30,000: 3% ממיליון, לא מ־900,000.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">חלופה א: <span class="m">300,000 + 40·Q</span>. חלופה ב: <span class="m">180,000 + 55·Q</span>. מהי נקודת האיזון בין החלופות?</p>
+   <label><input type="radio" name="q6">8,000</label>
+   <label><input type="radio" name="q6">20,000</label>
+   <label><input type="radio" name="q6">12,000</label>
+   <label><input type="radio" name="q6">3,000</label>
+   <label><input type="radio" name="q6">2,182</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">120,000 = 15·Q</span>, ולכן <span class="m">Q* = 8,000</span>.<ul><li>20,000: חילקת את ההשקעה של א בלבד ב־15.</li><li>12,000: חילקת את ההשקעה של ב בלבד ב־15.</li><li>3,000: חילקת בעלות המשתנה של א.</li><li>2,182: חילקת בעלות המשתנה של ב.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">אותן חלופות. הפרויקט צריך 10,000 יחידות. מה בוחרים לפי שיקול העלות?</p>
+   <label><input type="radio" name="q7">את ב, כי ההשקעה בה קטנה</label>
+   <label><input type="radio" name="q7">את ב, כי העלות המשתנה שלה נמוכה</label>
+   <label><input type="radio" name="q7">אין הבדל ביניהן</label>
+   <label><input type="radio" name="q7">את א, כי מימין לנקודת האיזון עדיפה העלות המשתנה הנמוכה</label>
+   <label><input type="radio" name="q7">אי אפשר לדעת בלי מחיר המכירה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">10,000 גדול מ־8,000, ולכן א. בדיקה: א 700,000, ב 730,000.<ul><li>"ההשקעה קטנה": זה נכון רק משמאל לנקודה.</li><li>העלות המשתנה של ב היא 55, הגבוהה.</li><li>"אין הבדל": רק בדיוק ב־8,000.</li><li>מחיר המכירה זהה לשתיהן, ולא משפיע על הבחירה לפי עלות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">בין שלוש חלופות מצאו: עד 5,000 עדיפה א, בין 5,000 ל־10,000 עדיפה ב, ומעל 10,000 עדיפה ג. נקודת האיזון בין א ל־ג היא 6,250. צריך 12,000 יחידות. מה בוחרים?</p>
+   <label><input type="radio" name="q8">א</label>
+   <label><input type="radio" name="q8">ב</label>
+   <label><input type="radio" name="q8">א, כי 12,000 מימין ל־6,250</label>
+   <label><input type="radio" name="q8">אי אפשר לדעת בלי מחיר המכירה</label>
+   <label><input type="radio" name="q8">ג</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">12,000 מעל 10,000, ולכן ג. אלה בדיוק הטווחים מהתרגול.<ul><li>א: מתאימה רק עד 5,000.</li><li>ב: מתאימה בין 5,000 ל־10,000.</li><li>"א, כי מימין ל־6,250": מימין לנקודה הזו עדיפה מבין השתיים דווקא ג, וגם זה לא אומר שהיא הזולה מכולן.</li><li>מחיר המכירה זהה לכל החלופות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">בתרגולים, הבחירה לפי שיקול הרווח יצאה שונה מהבחירה לפי שיקול העלות. למה?</p>
+   <label><input type="radio" name="q9">כי ההכנסות שונות בין החלופות</label>
+   <label><input type="radio" name="q9">כי בשיקול הרווח לוקחים ביקוש של שנה אחת</label>
+   <label><input type="radio" name="q9">כי בשיקול הרווח המכונה נמכרת בסוף, וההוצאה עליה קטנה בשיעור שונה לכל חלופה</label>
+   <label><input type="radio" name="q9">כי בשיקול הרווח מחשבים ריבית</label>
+   <label><input type="radio" name="q9">כי מחיר המכירה משנה את נקודת האיזון בין החלופות</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">ההוצאה על המכונה היא מחיר הקנייה פחות ערך המכירה. כשמוכרים באחוז קבוע מהמחיר, המכונה היקרה "מחזירה" יותר כסף.<ul><li>ההכנסות זהות: אותה כמות ואותו מחיר.</li><li>הכמות היא של כל הפרויקט בשני השיקולים.</li><li>בתרגילים כתוב במפורש להתעלם מאינפלציה ומריבית.</li><li>נקודת האיזון בין חלופות לא תלויה במחיר המכירה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">בניתוח הרגישות במצגת, איזה שינוי הביא את החטיף להפסד?</p>
+   <label><input type="radio" name="q10">עלייה של 5% בעלות הקבועה</label>
+   <label><input type="radio" name="q10">ירידה של 7% במחיר המכירה</label>
+   <label><input type="radio" name="q10">התייקרות של חומרי הגלם והשכר</label>
+   <label><input type="radio" name="q10">כל השינויים הביאו להפסד</label>
+   <label><input type="radio" name="q10">אף שינוי לא הביא להפסד</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">ירידת המחיר העבירה את נקודת האיזון ל־3,803, מעט מעל הביקוש 3,800, והרווח ירד ל־20 ש"ח הפסד.<ul><li>העלות הקבועה: רווח של 760.</li><li>החומרים והשכר: רווח של 1,648.</li><li>"כל השינויים" או "אף אחד": רק אחד מהם.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson10.html">→ שיעור 10: בעיית מוכר העיתונים</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson12.html">שיעור 12: אחזקה מונעת ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- break-even lab ----------
+(function(){
+  const svg=document.getElementById('elab'); if(!svg) return;
+  const ids=['ep','ev','ef','ed'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+  function draw(){
+    let P=+el.ep.value; const V=+el.ev.value, F=+el.ef.value, D=+el.ed.value;
+    if(P<=V){P=Math.ceil(V+1); el.ep.value=P;}
+    document.querySelector('output[for=ep]').textContent=fmt(P)+' ₪';
+    document.querySelector('output[for=ev]').textContent=fmt(V,1)+' ₪';
+    document.querySelector('output[for=ef]').textContent=fmt(F);
+    document.querySelector('output[for=ed]').textContent=fmt(D);
+    const m=P-V, Qs=F/m, Pi=m*D-F;
+    const qmax=Math.max(Qs*1.6, D*1.15, 100), vmax=Math.max(P*qmax, F+V*qmax)*1.05;
+    const X=q=>60+q/qmax*470, Y=v=>200-v/vmax*185;
+    let s=`<line x1="60" y1="200" x2="545" y2="200" stroke="var(--ink)"/><line x1="60" y1="200" x2="60" y2="10" stroke="var(--ink)"/>`;
+    const qa=Math.min(Qs,qmax);
+    s+=`<polygon points="${X(0)},${Y(0)} ${X(0)},${Y(F)} ${X(qa)},${Y(F+V*qa)} ${X(qa)},${Y(P*qa)}" fill="var(--mag)" fill-opacity="0.13"/>`;
+    if(Qs<qmax) s+=`<polygon points="${X(Qs)},${Y(P*Qs)} ${X(qmax)},${Y(P*qmax)} ${X(qmax)},${Y(F+V*qmax)}" fill="var(--grn)" fill-opacity="0.16"/>`;
+    s+=`<line x1="${X(0)}" y1="${Y(F)}" x2="${X(qmax)}" y2="${Y(F+V*qmax)}" stroke="var(--mag)" stroke-width="2.6"/>`;
+    s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(qmax)}" y2="${Y(P*qmax)}" stroke="var(--blu)" stroke-width="2.6"/>`;
+    s+=`<line x1="${X(Qs)}" y1="200" x2="${X(Qs)}" y2="${Y(P*Qs)}" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    s+=`<circle cx="${X(Qs)}" cy="${Y(P*Qs)}" r="4.5" fill="var(--ink)"/>`;
+    s+=`<line x1="${X(D)}" y1="200" x2="${X(D)}" y2="${Y(Math.max(P*D,F+V*D))}" stroke="var(--grn)" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    const qLeft=Qs<=D;
+    s+=`<text x="${X(Qs)+(qLeft?-5:5)}" y="217" text-anchor="${qLeft?'end':'start'}" style="fill:var(--ink);font-size:12px;font-weight:700">${fmt(Math.ceil(Qs-1e-9))}</text>`;
+    s+=`<text x="${X(D)+(qLeft?5:-5)}" y="217" text-anchor="${qLeft?'start':'end'}" style="fill:var(--grn);font-size:12px;font-weight:700">${fmt(D)}</text>`;
+    svg.innerHTML=s;
+    document.getElementById('eread').innerHTML=`תרומה ליחידה <span class="m">P − V = ${fmt(m,1)}</span>. נקודת האיזון <span class="m">Q* = ${fmt(F)} / ${fmt(m,1)} ≈ ${fmt(Qs,1)}</span>, כלומר ${fmt(Math.ceil(Qs-1e-9))} יחידות.<br>בביקוש ${fmt(D)}: <span class="m">Π = ${fmt(m,1)} × ${fmt(D)} − ${fmt(F)} = ${Pi<0?'−':''}${fmt(Math.abs(Pi))}</span>. <b>${Pi>=0?'רווח':'הפסד'}</b>, כי הביקוש ${Pi>=0?'מימין':'משמאל'} לנקודת האיזון.`;
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

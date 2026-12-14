@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 10: מאמצים תחת מומנט כפיפה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 10: מאמצים תחת מומנט כפיפה</h1>
+  <p>השיעור העשירי של הקורס. עד עכשיו ידענו לחשב מאמץ רק מכוח צירי. כאן מגיעים למאמץ שנוצר כשקורה <b>מתכופפת</b>, ובונים צעד אחר צעד את הנוסחה החשובה ביותר בחלק הזה: <span class="m">σ = −M·y / I</span>. בדרך פוגשים את <b>הסיב הנייטרלי</b>, את <b>מרכז השטח</b> ואת <b>מומנט האינרציה</b>.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#recap">איפה עצרנו</a><a href="#bend">מה קורה בכפיפה</a><a href="#strain">העיבור בכל סיב</a><a href="#centroid">איפה הסיב הנייטרלי</a><a href="#formula">הנוסחה</a><a href="#inertia">מומנט אינרציה</a><a href="#yc">חישוב מרכז השטח</a><a href="#rect">מלבן: bh³/12</a><a href="#plank">קרש על הצד</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">דף הנוסחאות</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <!-- ===================== recap ===================== -->
+ <section id="recap">
+  <h2>איפה עצרנו</h2>
+  <p class="lead">בכל חתך של קורה יש שלושה גדלים: <span class="m">N</span>, הכוח הצירי שמותח; <span class="m">V</span>, כוח הגזירה, "כמו בגיליוטינה"; ו־<span class="m">M</span>, המומנט שמנסה לכופף. את שלושתם יודעים לחשב משיעור 7.</p>
+  <p>אבל בשיעורים 8 ו־9 ראינו שהחומר לא "מרגיש" כוח. הוא מרגיש <b>מאמץ</b>. בשביל <span class="m">N</span> כבר יש לנו נוסחה: <span class="m">σ = N/A</span>, וכל נקודה בחתך מרגישה אותו דבר. השאלה של השיעור הזה: איזה מאמץ יוצר <span class="m">M</span>? <span class="m">M</span> יותר חשוב לנו, <span class="m">V</span> פחות.</p>
+ </section>
+
+ <!-- ===================== bend ===================== -->
+ <section id="bend">
+  <h2>מה קורה בכפיפה: מקל ארטיק</h2>
+  <div class="story"><p style="margin:0">דמייני מקל של ארטיק ששוברים ביד. כשמכופפים את המקל, החלק העליון <b>נמתח</b> והתחתון <b>נלחץ</b>: אפשר לראות את הסיבים של העץ יוצאים החוצה בצד אחד ונדחסים זה לתוך זה בצד השני. הדגמנו גם עם הטלפון וגם עם הידיים: האצבעות למעלה מתרחקות זו מזו, הזרתות למטה מתקרבות.</p></div>
+  <p>זה שונה לגמרי ממתיחה. במתיחה "כל אחד מתאמץ באותו אופן". בכפיפה כל <b>סיב</b>, כל שכבה בגובה אחר, מרגיש משהו אחר.</p>
+  <div class="fig"><svg viewBox="0 0 660 230" role="img" aria-label="קורה שמתכופפת כמו חיוך: הסיבים העליונים מתקצרים ונלחצים, התחתונים מתארכים ונמתחים, והסיב הנייטרלי באמצע לא משתנה"><defs><marker id="bdi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="bdg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="bdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="bds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><path d="M578.7 37.0 A610 610 0 0 1 81.3 37.0 L56.8 91.8 A670 670 0 0 0 603.2 91.8 Z" fill="var(--line)" stroke="var(--ink)" stroke-width="1.8"/><path d="M591.0 64.4 A640 640 0 0 1 69.0 64.4" fill="none" stroke="var(--grn)" stroke-width="2.4" stroke-dasharray="9 6"/><text x="330.0" y="129.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">הסיב הנייטרלי</text><line x1="180.0" y1="80.0" x2="225.0" y2="86.0" stroke="var(--mag)" stroke-width="3" marker-end="url(#bdm)"/><line x1="480.0" y1="80.0" x2="435.0" y2="86.0" stroke="var(--mag)" stroke-width="3" marker-end="url(#bdm)"/><text x="330.0" y="72.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">למעלה: לחיצה, הסיבים מתקצרים</text><line x1="225.0" y1="164.0" x2="180.0" y2="156.0" stroke="var(--blu)" stroke-width="3" marker-end="url(#bdb)"/><line x1="435.0" y1="164.0" x2="480.0" y2="156.0" stroke="var(--blu)" stroke-width="3" marker-end="url(#bdb)"/><text x="330.0" y="190.0" text-anchor="middle" style="fill:var(--blu);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">למטה: מתיחה, הסיבים מתארכים</text><path d="M31.3 81.1 A26 26 0 1 1 71.2 81.1" fill="none" stroke="var(--ink)" stroke-width="2.6" marker-end="url(#bdi)"/><path d="M628.7 81.1 A26 26 0 1 0 588.8 81.1" fill="none" stroke="var(--ink)" stroke-width="2.6" marker-end="url(#bdi)"/><text x="15.3" y="40.4" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">M</text><text x="644.7" y="40.4" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">M</text></svg></div>
+  <p class="cap">כאן מומנט חיובי לפי כלל הסימנים: חיוך. הסיבים העליונים מתקצרים, התחתונים מתארכים.</p>
+  <p>ועכשיו טיעון פשוט: למעלה יש לחיצה, למטה מתיחה. אם השינוי רציף, אז איפשהו באמצע יש גובה שבו <b>אין לא לחיצה ולא מתיחה</b>. זה משפט ערך הביניים. הסיב הזה נקרא <b>הסיב הנייטרלי</b>. הוא לא מתארך ולא מתקצר, וגם לא מרגיש שום מאמץ.</p>
+ </section>
+
+ <!-- ===================== strain ===================== -->
+ <section id="strain">
+  <h2>שלב 1: העיבור בכל סיב</h2>
+  <p class="lead">קטע קטן של קורה מכופפת נראה כמו קשת של מעגל. לרדיוס שלה קוראים <b>רדיוס העקמומיות</b> <span class="m">r</span>. ככל שהקורה מתכופפת יותר חזק, <span class="m">r</span> קטן יותר. בקורה ישרה הוא אינסופי.</p>
+  <div class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="פרוסה דקה של קורה מכופפת: מרכז העקמומיות O, רדיוס r עד הסיב הנייטרלי, וסיב בגובה y מעליו שאורכו r פחות y כפול דלתא תטא"><defs><marker id="eei" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="eem" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="eeg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="eeb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="ees" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="330.0" y1="30.0" x2="280.9" y2="315.8" stroke="var(--soft)" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="330.0" y1="30.0" x2="379.1" y2="315.8" stroke="var(--soft)" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M291.1 256.7 A230 230 0 0 0 368.9 256.7" fill="none" stroke="var(--grn)" stroke-width="3"/><text x="380.9" y="261.7" text-anchor="start" style="fill:var(--grn);font-size:14px;font-weight:700">ds = r · dθ</text><path d="M297.9 217.3 A190 190 0 0 0 362.1 217.3" fill="none" stroke="var(--blu)" stroke-width="3"/><text x="374.1" y="222.3" text-anchor="start" style="fill:var(--blu);font-size:14px;font-weight:700">ds(y) = (r − y) · dθ</text><circle cx="330.0" cy="30.0" r="4.5" fill="var(--ink)"/><text x="320.0" y="34.0" text-anchor="end" style="fill:var(--ink);font-size:14px;font-weight:700">O</text><path d="M319.8 89.1 A60 60 0 0 0 340.2 89.1" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="330.0" y="110.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700">dθ</text><text x="298.6" y="154.7" text-anchor="end" style="fill:var(--grn);font-size:17px;font-weight:700;font-style:italic">r</text><line x1="268.6" y1="255.9" x2="276.1" y2="216.6" stroke="var(--ink)" stroke-width="1.6"/><text x="260.6" y="241.2" text-anchor="end" style="fill:var(--ink);font-size:15px;font-weight:700;font-style:italic">y</text><text x="480.0" y="290.0" text-anchor="end" style="fill:var(--grn);font-size:13px;direction:rtl;unicode-bidi:embed">הסיב הנייטרלי</text><text x="480.0" y="198.0" text-anchor="end" style="fill:var(--blu);font-size:13px;direction:rtl;unicode-bidi:embed">סיב בגובה y</text></svg></div>
+  <p>הקטע ש"רואים" ממרכז העקמומיות בזווית קטנה <span class="m">dθ</span>:</p>
+  <ul>
+   <li>הסיב הנייטרלי באורך <span class="m">ds = r·dθ</span>. אורך קשת: רדיוס כפול זווית.</li>
+   <li>סיב בגובה <span class="m">y</span> מעליו קרוב יותר למרכז, ולכן קצר יותר: <span class="m">(r − y)·dθ</span>.</li>
+  </ul>
+  <p>לפני הכיפוף, כשהקורה הייתה ישרה, כל הסיבים היו באותו אורך: האורך של הסיב הנייטרלי, שלא השתנה. ההתארכות של הסיב בגובה <span class="m">y</span>:</p>
+  <div class="eq">(r − y)·dθ − r·dθ = −y·dθ</div>
+  <p>ומחלקים באורך המקורי כדי לקבל עיבור:</p>
+  <div class="eq">ε = −y·dθ / (r·dθ) = −y / r</div>
+  <p>מינוס, כי הסיבים מעל הסיב הנייטרלי מתקצרים. תמיד מחשבים התארכות, ומינוס פירושו התקצרות. ועכשיו חוק הוק:</p>
+  <div class="eq">σ = E · ε = −E · y / r</div>
+  <p>יש כאן כבר מה שרצינו: המאמץ <b>תלוי בגובה</b> <span class="m">y</span>. אבל יש בעיה: <span class="m">r</span>. למדוד עם סרגל כמה הקורה התעקמה זה לא מעשי, והוא גם משתנה מחתך לחתך. צריך להחליף את <span class="m">r</span> במשהו שאנחנו יודעים: כוחות ומומנטים.</p>
+ </section>
+
+ <!-- ===================== centroid ===================== -->
+ <section id="centroid">
+  <h2>שלב 2: איפה עובר הסיב הנייטרלי</h2>
+  <p class="lead">בכפיפה טהורה אין כוח צירי: <span class="m">N = 0</span>. אבל <span class="m">N</span> הוא סכום כל המאמצים הקטנים בחתך, כל אחד כפול השטח שלו:</p>
+  <div class="eq">N = ∫ σ dA = −(E / r) · ∫ y dA = 0 &nbsp;⟹&nbsp; ∫ y dA = 0</div>
+  <p><span class="m">E</span> ו־<span class="m">r</span> קבועים בחתך אחד, ולכן אפשר להוציא אותם מהאינטגרל. מה שנשאר הוא תנאי גאומטרי טהור, ואין בו שום דבר פיזיקלי.</p>
+  <div class="box key"><p style="margin:0"><b>מה הוא אומר:</b> נסביר בניסוי מחשבתי. חותכים פרוסה דקה מהקורה, משכיבים אותה, ומניחים אותה על מאזניים לאורך הקו <span class="m">y = 0</span>. המומנט של המשקל שלה סביב הקו הזה יוצא פרופורציוני בדיוק ל־<span class="m">∫ y dA</span>. אם הוא אפס, הפרוסה מאוזנת. כלומר: <b>הסיב הנייטרלי עובר דרך מרכז השטח של החתך</b>, "מרכז המסה" של הפרוסה. ואת <span class="m">y</span> מודדים ממנו.</p></div>
+  <p>בחתך סימטרי, כמו מלבן או עיגול, הוא באמצע. בחתך לא סימטרי, כמו האות T, צריך לחשב. עוד מעט.</p>
+ </section>
+
+ <!-- ===================== formula ===================== -->
+ <section id="formula">
+  <h2>שלב 3: הנוסחה</h2>
+  <p class="lead">עכשיו משתמשים במומנט. כל כוח קטן <span class="m">σ dA</span> בגובה <span class="m">y</span> יוצר מומנט סביב הסיב הנייטרלי. הסכום שלהם הוא <span class="m">M</span>:</p>
+  <div class="eq">M = −∫ y · σ dA = (E / r) · ∫ y² dA</div>
+  <p>(המינוס מגיע מכיוון המומנט החיובי לפי כלל הסימנים.) לאינטגרל החדש נותנים שם:</p>
+  <div class="eq">I = ∫ y² dA &nbsp; &nbsp;<span class="h">מומנט האינרציה של החתך</span></div>
+  <p>אז <span class="m">M = E·I / r</span>, כלומר <span class="m">E / r = M / I</span>. מציבים את זה ב־<span class="m">σ = −E·y/r</span>, ו־<span class="m">r</span> נעלם:</p>
+  <div class="eq" style="font-size:20px">σ(x, y) = − M(x) · y / I(x)</div>
+  <ul>
+   <li><span class="m">M(x)</span>: מומנט הכפיפה בחתך, ממהלכי הכוחות והמומנטים של שיעור 7.</li>
+   <li><span class="m">y</span>: הגובה של הנקודה שמעניינת אותנו, <b>מעל הסיב הנייטרלי</b>.</li>
+   <li><span class="m">I(x)</span>: מומנט האינרציה של החתך. תכונה גאומטרית בלבד.</li>
+  </ul>
+  <div class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="פיזור המאמצים לאורך הגובה של החתך במומנט חיובי: לחיצה למעלה, מתיחה למטה, אפס בסיב הנייטרלי, וגדל בקו ישר לכיוון הקצוות"><defs><marker id="dsi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="dsm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="dsg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="dsb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="dss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="220" y="40" width="40" height="180" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><line x1="190.0" y1="130.0" x2="460.0" y2="130.0" stroke="var(--grn)" stroke-width="1.8" stroke-dasharray="8 5"/><text x="182.0" y="135.0" text-anchor="start" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">סיב נייטרלי</text><line x1="400.0" y1="40.0" x2="262.0" y2="40.0" stroke="var(--mag)" stroke-width="2.2" marker-end="url(#dsm)"/><line x1="376.7" y1="55.0" x2="262.0" y2="55.0" stroke="var(--mag)" stroke-width="2.2" marker-end="url(#dsm)"/><line x1="353.3" y1="70.0" x2="262.0" y2="70.0" stroke="var(--mag)" stroke-width="2.2" marker-end="url(#dsm)"/><line x1="330.0" y1="85.0" x2="262.0" y2="85.0" stroke="var(--mag)" stroke-width="2.2" marker-end="url(#dsm)"/><line x1="306.7" y1="100.0" x2="262.0" y2="100.0" stroke="var(--mag)" stroke-width="2.2" marker-end="url(#dsm)"/><line x1="283.3" y1="115.0" x2="262.0" y2="115.0" stroke="var(--mag)" stroke-width="2.2" marker-end="url(#dsm)"/><line x1="262.0" y1="145.0" x2="283.3" y2="145.0" stroke="var(--blu)" stroke-width="2.2" marker-end="url(#dsb)"/><line x1="262.0" y1="160.0" x2="306.7" y2="160.0" stroke="var(--blu)" stroke-width="2.2" marker-end="url(#dsb)"/><line x1="262.0" y1="175.0" x2="330.0" y2="175.0" stroke="var(--blu)" stroke-width="2.2" marker-end="url(#dsb)"/><line x1="262.0" y1="190.0" x2="353.3" y2="190.0" stroke="var(--blu)" stroke-width="2.2" marker-end="url(#dsb)"/><line x1="262.0" y1="205.0" x2="376.7" y2="205.0" stroke="var(--blu)" stroke-width="2.2" marker-end="url(#dsb)"/><line x1="262.0" y1="220.0" x2="400.0" y2="220.0" stroke="var(--blu)" stroke-width="2.2" marker-end="url(#dsb)"/><polyline points="400,40 260,130.0 400,220" fill="none" stroke="var(--soft)" stroke-width="1"/><text x="410.0" y="45.0" text-anchor="end" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">לחיצה מרבית</text><text x="410.0" y="225.0" text-anchor="end" style="fill:var(--blu);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">מתיחה מרבית</text><text x="480.0" y="100.0" text-anchor="start" style="fill:var(--ink);font-size:16px;font-weight:700">σ = − M · y / I</text><text x="480.0" y="122.0" text-anchor="end" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">קו ישר: אפס באמצע,</text><text x="480.0" y="140.0" text-anchor="end" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">הכי גדול בקצוות</text><text x="240.0" y="244.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">חתך הקורה, מהצד</text></svg></div>
+  <p class="cap">המאמץ משתנה בקו ישר לאורך הגובה: אפס בסיב הנייטרלי, והכי גדול בסיבים הקיצוניים, הכי רחוקים ממנו.</p>
+  <div class="box good"><p style="margin:0"><b>מה לקחת מהנוסחה:</b> (1) המאמץ הגדול ביותר נמצא <b>בפאה העליונה או התחתונה</b>, שם <span class="m">|y|</span> הכי גדול. (2) עם מומנט חיובי, חיוך, למעלה (<span class="m">y &gt; 0</span>) המאמץ שלילי, כלומר לחיצה, ולמטה מתיחה. (3) כדי להקטין מאמץ מגדילים את <span class="m">I</span>.</p></div>
+  <p style="margin-top:12px">בדף הנוסחאות הנוסחה כתובה יחד עם הכוח הצירי: <span class="m">σ = N/A − M·y/I</span>. כשיש גם כוח צירי וגם כפיפה, פשוט מחברים את שני המאמצים.</p>
+ </section>
+
+ <!-- ===================== inertia ===================== -->
+ <section id="inertia">
+  <h2>מה זה מומנט אינרציה</h2>
+  <p>ראינו סרטון של רקדנית, ואחר כך של רקדן, שמסתובבים. כשהם פורשים את הידיים, הם מסתובבים <b>לאט</b>. כשהם מקרבים אותן לגוף, הם מסתובבים מהר. המסה לא השתנתה. השתנה <b>המרחק</b> שלה מציר הסיבוב.</p>
+  <p>זה בדיוק מה ש־<span class="m">∫ y² dA</span> מודד: כמה "חומר" יש, ו<b>כמה רחוק</b> הוא מהציר, כשהמרחק בריבוע. הריבוע גם דואג שחומר מעל הציר וחומר מתחת לו יתרמו שניהם בחיוב.</p>
+  <div class="two">
+   <div class="box"><p style="margin:0"><b>בתנועה:</b> <span class="m">F = m·a</span> לתנועה בקו ישר, ו־<span class="m">M = I·α</span> לסיבוב. מסה גדולה קשה להזיז; מומנט אינרציה גדול קשה לסובב. מוט ארוך שמסובבים מהאמצע, כמו בסרטים של ברוס לי, הרבה יותר קשה לסובב מאשר לסובב אותו סביב הציר הארוך שלו.</p></div>
+   <div class="box"><p style="margin:0"><b>בכפיפה:</b> שום דבר לא מסתובב, אבל ההיגיון זהה. <span class="m">I</span> גדול פירושו קורה שקשה לכופף, ומאמצים קטנים יותר. היחידות: אורך בחזקת ארבע, למשל <span class="m">mm⁴</span>. זה תמיד יהיו מספרים מאוד גדולים.</p></div>
+  </div>
+ </section>
+
+ <!-- ===================== yc ===================== -->
+ <section id="yc">
+  <h2>איך מוצאים את הסיב הנייטרלי בחתך לא סימטרי</h2>
+  <p class="lead">מחלקים את החתך לחלקים פשוטים, למשל מלבנים, שלכל אחד ברור איפה המרכז שלו. אז:</p>
+  <div class="eq">y<sub>c</sub> = Σ A<sub>i</sub> · y<sub>i</sub> / Σ A<sub>i</sub></div>
+  <ul>
+   <li><span class="m">A<sub>i</sub></span>: השטח של חלק <span class="m">i</span>.</li>
+   <li><span class="m">y<sub>i</sub></span>: המרחק של מרכז החלק מקו ייחוס. בהרצאה: מהפאה העליונה. אפשר כל קו, העיקר שכולם יימדדו מאותו קו.</li>
+  </ul>
+  <p>זה <b>ממוצע משוקלל</b> של המרכזים, כשהמשקל הוא השטח. חלק רחוק עם שטח זעיר כמעט לא משפיע. חלק רחוק עם שטח גדול מושך את מרכז השטח אליו.</p>
+  <p>הגענו לנוסחה מאותו ניסוי מחשבתי של מאזניים: שני עותקים של החתך משני צדי ציר, ומשווים מומנטים. בהרצאה זה היה חתך בצורת T בגובה <span class="m">100 mm</span>, שיצא לו <span class="m">y<sub>c</sub> ≈ 33 mm</span>. כאן דוגמה אחות:</p>
+  <div class="fig"><svg viewBox="0 0 680 296" role="img" aria-label="חתך בצורת T: כנף עליונה של 80 על 10 מילימטר, וגוף של 10 על 60 מילימטר. הסיב הנייטרלי 20 מילימטר מתחת לפאה העליונה"><defs><marker id="tsi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="tsm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="tsg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="tsb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="tss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="210" y="46" width="256.0" height="32.0" fill="var(--blu)" fill-opacity=".22" stroke="var(--ink)" stroke-width="1.8"/><rect x="322.0" y="78.0" width="32.0" height="192.0" fill="var(--mag)" fill-opacity=".18" stroke="var(--ink)" stroke-width="1.8"/><text x="338.0" y="67.0" text-anchor="middle" style="fill:var(--blu);font-size:15px;font-weight:700">1</text><text x="338.0" y="179.0" text-anchor="middle" style="fill:var(--mag);font-size:15px;font-weight:700">2</text><line x1="210.0" y1="34.0" x2="466.0" y2="34.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="210.0" y1="29.0" x2="210.0" y2="39.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="466.0" y1="29.0" x2="466.0" y2="39.0" stroke="var(--soft)" stroke-width="1.3"/><text x="338.0" y="27.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">80</text><line x1="486.0" y1="46.0" x2="486.0" y2="78.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="481.0" y1="46.0" x2="491.0" y2="46.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="481.0" y1="78.0" x2="491.0" y2="78.0" stroke="var(--soft)" stroke-width="1.3"/><text x="494.0" y="67.0" text-anchor="start" style="fill:var(--soft);font-size:13px">10</text><line x1="486.0" y1="78.0" x2="486.0" y2="270.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="481.0" y1="78.0" x2="491.0" y2="78.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="481.0" y1="270.0" x2="491.0" y2="270.0" stroke="var(--soft)" stroke-width="1.3"/><text x="494.0" y="179.0" text-anchor="start" style="fill:var(--soft);font-size:13px">60</text><line x1="322.0" y1="290.0" x2="354.0" y2="290.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="322.0" y1="285.0" x2="322.0" y2="295.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="354.0" y1="285.0" x2="354.0" y2="295.0" stroke="var(--soft)" stroke-width="1.3"/><text x="338.0" y="283.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">10</text><line x1="170.0" y1="110.0" x2="472.0" y2="110.0" stroke="var(--grn)" stroke-width="2" stroke-dasharray="8 5"/><circle cx="338.0" cy="110.0" r="5" fill="var(--grn)"/><line x1="180.0" y1="46.0" x2="180.0" y2="110.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="175.0" y1="46.0" x2="185.0" y2="46.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="175.0" y1="110.0" x2="185.0" y2="110.0" stroke="var(--soft)" stroke-width="1.3"/><text x="172.0" y="83.0" text-anchor="end" style="fill:var(--soft);font-size:13px"></text><text x="170.0" y="83.0" text-anchor="end" style="fill:var(--grn);font-size:15px;font-weight:700;font-style:italic">y<tspan dy="5" font-size="12">c</tspan> = 20</text><text x="516.0" y="260.0" text-anchor="end" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">מידות במילימטרים</text></svg></div>
+  <div class="eq">A<sub>1</sub> = 80·10 = 800 mm², &nbsp; y<sub>1</sub> = 5 mm<br>
+   A<sub>2</sub> = 10·60 = 600 mm², &nbsp; y<sub>2</sub> = 10 + 30 = 40 mm<br>
+   y<sub>c</sub> = (800·5 + 600·40) / (800 + 600) = 28000 / 1400 = 20 mm</div>
+  <p>הסיב הנייטרלי <span class="m">20 mm</span> מתחת לפאה העליונה. קרוב לכנף הרחבה, כצפוי: שם רוב השטח.</p>
+ </section>
+
+ <!-- ===================== rect ===================== -->
+ <section id="rect">
+  <h2>מומנט האינרציה של מלבן</h2>
+  <p class="lead">מלבן ברוחב <span class="m">b</span> ובגובה <span class="m">h</span>. הסיב הנייטרלי באמצע. חישבנו את האינטגרל פעם אחת, ובתקווה שלא נצטרך אותו יותר.</p>
+  <div class="fig"><svg viewBox="0 0 660 270" role="img" aria-label="מלבן ברוחב b ובגובה h, עם רצועה דקה בגובה y מעל הסיב הנייטרלי, ששטחה b כפול dy"><defs><marker id="rci" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="rcm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="rcg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="rcb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="rcs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="250" y="40" width="160" height="200" fill="var(--line)" stroke="var(--ink)" stroke-width="1.8"/><line x1="220.0" y1="140.0" x2="440.0" y2="140.0" stroke="var(--grn)" stroke-width="1.8" stroke-dasharray="8 5"/><text x="214.0" y="145.0" text-anchor="start" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">סיב נייטרלי</text><rect x="250" y="90" width="160" height="12" fill="var(--blu)" fill-opacity=".35" stroke="var(--blu)" stroke-width="1.4"/><text x="422.0" y="100.0" text-anchor="start" style="fill:var(--blu);font-size:14px;font-weight:700">dA = b · dy</text><line x1="330.0" y1="140.0" x2="330.0" y2="96.0" stroke="var(--ink)" stroke-width="1.6"/><text x="338.0" y="123.0" text-anchor="start" style="fill:var(--ink);font-size:15px;font-weight:700;font-style:italic">y</text><line x1="250.0" y1="262.0" x2="410.0" y2="262.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="250.0" y1="257.0" x2="250.0" y2="267.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="410.0" y1="257.0" x2="410.0" y2="267.0" stroke="var(--soft)" stroke-width="1.3"/><text x="330.0" y="255.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">b</text><line x1="190.0" y1="40.0" x2="190.0" y2="240.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="185.0" y1="40.0" x2="195.0" y2="40.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="185.0" y1="240.0" x2="195.0" y2="240.0" stroke="var(--soft)" stroke-width="1.3"/><text x="182.0" y="145.0" text-anchor="end" style="fill:var(--soft);font-size:13px">h</text></svg></div>
+  <p>כל הנקודות ברצועה אופקית דקה נמצאות באותו גובה <span class="m">y</span>, ולכן לוקחים את כל הרצועה כאלמנט אחד: <span class="m">dA = b·dy</span>. כמו לולאה במחשב: מתחילים מ־<span class="m">−h/2</span> וקופצים ב־<span class="m">dy</span> עד <span class="m">h/2</span>.</p>
+  <div class="eq">I = ∫<sub>−h/2</sub><sup>h/2</sup> y² · b dy = b · [y³ / 3]<sub>−h/2</sub><sup>h/2</sup> = b · h³ / 12</div>
+  <div class="box key"><p style="margin:0"><b>שימי לב לחזקה השלישית:</b> הגובה <span class="m">h</span> נכנס בשלישית, והרוחב <span class="m">b</span> רק בראשונה. גובה כפול נותן <span class="m">I</span> גדול פי <b>שמונה</b>. רוחב כפול נותן רק פי שניים. זו אבן הבניין: בשיעור הבא מרכיבים ממנה חתכים מורכבים, עם משפט שטיינר.</p></div>
+ </section>
+
+ <!-- ===================== plank ===================== -->
+ <section id="plank">
+  <h2>למה קורה של בית עומדת על הצד</h2>
+  <p>שאלה לסיום: שני חתכים עם אותו שטח, אחד שוכב ואחד עומד. "איפה יתפתחו יותר מאמצים"?</p>
+  <div class="fig"><svg viewBox="0 0 660 260" role="img" aria-label="קרש של 20 על 100 מילימטר: מימין עומד על הצד, עם מומנט אינרציה גדול פי 25 ומאמץ מרבי קטן פי 5; משמאל שוכב שטוח"><defs><marker id="pki" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="pkm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="pkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="pkb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="pks" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="500.0" y="28.0" text-anchor="middle" style="fill:var(--grn);font-size:15px;font-weight:700;direction:rtl;unicode-bidi:embed">על הצד</text><rect x="485" y="50" width="30" height="150" fill="var(--line)" stroke="var(--ink)" stroke-width="1.8"/><line x1="460.0" y1="125.0" x2="540.0" y2="125.0" stroke="var(--grn)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="500.0" y="228.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700">I = 20 · 100³ / 12 ≈ 1.67 · 10⁶ mm⁴</text><text x="500.0" y="248.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">מאמץ מרבי קטן פי 5</text><text x="170.0" y="28.0" text-anchor="middle" style="fill:var(--mag);font-size:15px;font-weight:700;direction:rtl;unicode-bidi:embed">שטוח</text><rect x="95" y="110" width="150" height="30" fill="var(--line)" stroke="var(--ink)" stroke-width="1.8"/><line x1="70.0" y1="125.0" x2="270.0" y2="125.0" stroke="var(--grn)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="170.0" y="228.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700">I = 100 · 20³ / 12 ≈ 6.7 · 10⁴ mm⁴</text><text x="170.0" y="248.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">אותו שטח, I קטן פי 25</text></svg></div>
+  <p>קרש של <span class="m">20 × 100 mm</span>. כשהוא שוכב, <span class="m">h = 20</span>, והקצה רחוק <span class="m">10 mm</span> מהסיב הנייטרלי. כשהוא עומד, <span class="m">h = 100</span>, והקצה רחוק <span class="m">50 mm</span>. המאמץ המרבי <span class="m">M·c/I</span>, כש־<span class="m">c</span> הוא המרחק לסיב הקיצוני:</p>
+  <div class="eq"><span class="h">שוכב:</span> &nbsp; c / I = 10 / 66,667 ≈ 1.5 · 10<sup>−4</sup><br>
+   <span class="h">עומד:</span> &nbsp; c / I = 50 / 1,666,667 = 3 · 10<sup>−5</sup></div>
+  <p>אותו חומר, אותו משקל, ומאמץ קטן <b>פי חמישה</b>. לכן קורה של בית מציבים על הצד הצר. אפילו רק לסובב אותה ב־90 מעלות זה כבר הרבה יותר טוב. מאותה סיבה לפרופילי פלדה יש צורת I: את רוב החומר שמים רחוק מהסיב הנייטרלי.</p>
+ </section>
+
+ <!-- ===================== play ===================== -->
+ <section id="play">
+  <h2>מעבדה: חתך מלבני תחת מומנט</h2>
+  <p>בחרי רוחב, גובה ומומנט, וראי את פיזור המאמצים לאורך הגובה. כחול זה מתיחה, מג'נטה לחיצה. אפשר גם לסובב את החתך ב־90 מעלות.</p>
+  <p>נסי: (1) <b>הכפילי את הגובה.</b> <span class="m">I</span> גדל פי 8, והמאמץ המרבי קטן פי 4. (2) <b>הכפילי את הרוחב.</b> המאמץ קטן רק פי 2. (3) <b>הפכי את סימן המומנט.</b> הלחיצה והמתיחה מתחלפות.</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="mlab" viewBox="0 0 560 300" role="img" aria-label="חתך מלבני ופיזור המאמצים לאורך הגובה שלו"></svg></div>
+    <div class="legend"><span><i style="background:var(--blu)"></i>מתיחה</span><span><i style="background:var(--mag)"></i>לחיצה</span><span><i style="background:var(--grn)"></i>סיב נייטרלי</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="mb">רוחב b (מ"מ)</label><input type="range" id="mb" min="10" max="150" step="5" value="50"><output for="mb"></output>
+     <label for="mh">גובה h (מ"מ)</label><input type="range" id="mh" min="10" max="200" step="5" value="100"><output for="mh"></output>
+     <label for="mM">מומנט M (קילוניוטון־מטר)</label><input type="range" id="mM" min="-10" max="10" step="0.5" value="4"><output for="mM"></output>
+     <label for="mr">סיבוב החתך</label><input type="range" id="mr" min="0" max="1" step="1" value="0"><output for="mr"></output>
+    </div>
+    <div class="read" id="mread"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ===================== examples ===================== -->
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+  <p>נסי לפתור לבד לפני שאת פותחת את הפתרון.</p>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 1: מה המאמץ המרבי בקורה</h3>
+   <p>קורת פלדה באורך <span class="m">4 m</span> נשענת על שני סמכים, ובאמצעה תלוי <span class="m">10 kN</span>. החתך מלבני: רוחב <span class="m">100 mm</span>, גובה <span class="m">200 mm</span>. מה המאמץ המרבי, ואיפה? ומה אם מניחים את הקורה על הצד הרחב?</p>
+   <details><summary>פתרון מלא</summary>
+    <p><b>מומנט מרבי:</b> כל סמך נושא <span class="m">5 kN</span>, והמומנט הגדול ביותר באמצע: <span class="m">M = 5 · 2 = 10 kN·m</span>, חיובי (חיוך).</p>
+    <p><b>מומנט אינרציה:</b></p>
+    <div class="eq">I = 100 · 200³ / 12 = 6.67 · 10<sup>7</sup> mm⁴</div>
+    <p><b>מאמץ:</b> הסיב הקיצוני במרחק <span class="m">100 mm</span> מהסיב הנייטרלי. עובדים בניוטון ובמילימטר, ואז המאמץ יוצא ב־<span class="m">N/mm² = MPa</span>:</p>
+    <div class="eq">|σ|<sub>max</sub> = M · c / I = 10·10<sup>6</sup> · 100 / 6.67·10<sup>7</sup> = 15 MPa</div>
+    <p>באמצע הקורה, בפאה העליונה לחיצה של <span class="m">15 MPa</span>, ובתחתונה מתיחה של <span class="m">15 MPa</span>.</p>
+    <p><b>על הצד הרחב</b> (<span class="m">b = 200</span>, <span class="m">h = 100</span>): <span class="m">I = 1.67·10<sup>7</sup></span>, <span class="m">c = 50</span>, ו־<span class="m">σ = 30 MPa</span>. פי שניים.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 2: מאמץ בנקודה מסוימת</h3>
+   <p>בחתך מסוים <span class="m">M = 6 kN·m</span> (חיובי), ו־<span class="m">I = 4·10<sup>6</sup> mm⁴</span>. מה המאמץ בנקודה <span class="m">30 mm</span> מעל הסיב הנייטרלי, ובנקודה <span class="m">50 mm</span> מתחתיו?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq">y = +30: &nbsp; σ = −6·10<sup>6</sup> · 30 / 4·10<sup>6</sup> = −45 MPa &nbsp;<span class="h">(לחיצה)</span><br>
+     y = −50: &nbsp; σ = −6·10<sup>6</sup> · (−50) / 4·10<sup>6</sup> = +75 MPa &nbsp;<span class="h">(מתיחה)</span></div>
+    <p>הנקודה הרחוקה יותר מהסיב הנייטרלי מרגישה מאמץ גדול יותר, בדיוק לפי היחס בין המרחקים: <span class="m">75 / 45 = 50 / 30</span>.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 3: עיבור מרדיוס העקמומיות</h3>
+   <p>קורת פלדה (<span class="m">E = 200 GPa</span>) בגובה <span class="m">40 mm</span> מכופפת לקשת ברדיוס <span class="m">10 m</span>, כמו חיוך. מה העיבור והמאמץ בפאה העליונה?</p>
+   <details><summary>פתרון מלא</summary>
+    <p>החתך סימטרי, ולכן הפאה העליונה <span class="m">20 mm</span> מעל הסיב הנייטרלי:</p>
+    <div class="eq">ε = −y / r = −20 / 10000 = −0.002<br>
+     σ = E · ε = 200000 · (−0.002) = −400 MPa</div>
+    <p>לחיצה של <span class="m">400 MPa</span>: יותר ממאמץ הכניעה של פלדה רגילה. קורה כזו כבר לא תחזור ישרה. ברוב הקורות רדיוס העקמומיות הוא "עשרה קילומטר" ואפילו לא רואים את הכיפוף.</p>
+   </details>
+  </div>
+ </section>
+
+ <!-- ===================== sheet ===================== -->
+ <section id="sheet">
+  <h2>מה כתוב בדף הנוסחאות, ומה זה אומר</h2>
+  <table class="sheet">
+   <tr><th>בדף</th><th>מה זה אומר</th><th>איפה בשיעור</th></tr>
+   <tr><td><span class="m">σ = N/A − M·y/I</span> [Pa]</td><td>המאמץ בגובה <span class="m">y</span> מעל הסיב הנייטרלי, מכוח צירי ומכפיפה יחד</td><td><a href="#formula">הנוסחה</a></td></tr>
+   <tr><td>"זהו מאמץ המתיחה בגובה y מהסיב הנייטרלי, בחתך בעל מומנט אינרציה I, הנובע ממומנט כפיפה M"</td><td>מאמץ חיובי הוא מתיחה. עם מומנט חיובי, מעל הסיב הנייטרלי המאמץ שלילי: לחיצה</td><td><a href="#formula">הנוסחה</a></td></tr>
+   <tr><td><span class="m">τ = V/A</span></td><td>מאמץ הגזירה הממוצע בחתך, מכוח הגזירה. "פחות חשוב לנו"</td><td><a href="#recap">איפה עצרנו</a></td></tr>
+   <tr><td>הוראות לפתרון שאלה עם מומנט אינרציה, שבעה שלבים, כולל <span class="m">y<sub>c</sub> = (A<sub>1</sub>y<sub>1</sub> + A<sub>2</sub>y<sub>2</sub> + …)/(A<sub>1</sub> + A<sub>2</sub> + …)</span> ו־<span class="m">bh³/12</span></td><td>מרכז השטח כממוצע משוקלל, ומומנט האינרציה של מלבן. שאר השלבים, עם משפט שטיינר, <a href="lesson11.html">בשיעור 11</a></td><td><a href="#yc">מרכז השטח</a>, <a href="#rect">מלבן</a></td></tr>
+  </table>
+  <p style="margin-top:12px">בדף יש גם טבלה קטנה של מומנטי אינרציה: מלבן, משולש ועיגול (<span class="m">πd⁴/64</span>). מה <b>לא</b> כתוב בדף: הפיתוח עצמו, ו־<span class="m">ε = −y/r</span>. גם לא כתוב שהמאמץ המרבי בסיבים הקיצוניים. אבל במבחן יכולים לשאול על כל דבר.</p>
+ </section>
+
+ <!-- ===================== mistakes ===================== -->
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>למדוד את <span class="m">y</span> מהפאה התחתונה.</b> <span class="m">y</span> נמדד מהסיב הנייטרלי, שעובר דרך מרכז השטח.</li>
+   <li><b>להניח שהסיב הנייטרלי תמיד באמצע הגובה.</b> רק בחתך סימטרי. בחתך T או L מחשבים <span class="m">y<sub>c</sub></span>.</li>
+   <li><b>לבלבל בין <span class="m">b</span> ל־<span class="m">h</span> ב־<span class="m">bh³/12</span>.</b> <span class="m">h</span> הוא הממד <b>בכיוון הכיפוף</b>, בניצב לסיב הנייטרלי. הוא בחזקה שלישית.</li>
+   <li><b>לערבב יחידות.</b> מומנט בקילוניוטון־מטר עם <span class="m">I</span> במילימטר בחזקת ארבע. המירי לניוטון־מילימטר: <span class="m">1 kN·m = 10<sup>6</sup> N·mm</span>, ואז המאמץ יוצא במגה־פסקל.</li>
+   <li><b>לחשוב שהמאמץ הגדול באמצע החתך.</b> באמצע הוא אפס. הגדול ביותר בפאות.</li>
+   <li><b>לשכוח את המינוס.</b> הוא אומר איפה לחיצה ואיפה מתיחה. עם מומנט חיובי: למעלה לחיצה.</li>
+   <li><b>לחבר את <span class="m">N/A</span> רק בנקודה אחת.</b> המאמץ מהכוח הצירי זהה בכל החתך, ומתווסף בכל נקודה.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== exam ===================== -->
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>המבחן הסופי אמריקאי: 12 שאלות, לכל אחת חמש תשובות. בחרי תשובה וקבלי משוב והסבר מיד.</p>
+  <div id="quiz">
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 1</div>
+    <p class="qt">קורה מתכופפת כמו חיוך (מומנט חיובי לפי כלל הסימנים). מה קורה לסיבים העליונים?</p>
+    <label><input type="radio" name="q1">הם נמתחים</label>
+    <label><input type="radio" name="q1">הם לא מרגישים כלום</label>
+    <label><input type="radio" name="q1">הם נלחצים</label>
+    <label><input type="radio" name="q1">הם נגזרים</label>
+    <label><input type="radio" name="q1">זה תלוי בחומר</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">בחיוך החלק העליון של הקשת קצר יותר: הסיבים מתקצרים, כלומר לחיצה. ובנוסחה: <span class="m">y &gt; 0</span> ו־<span class="m">M &gt; 0</span> נותנים <span class="m">σ &lt; 0</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 2</div>
+    <p class="qt">מהו הסיב הנייטרלי?</p>
+    <label><input type="radio" name="q2">הסיב שבו המאמץ אפס, והוא עובר דרך מרכז השטח של החתך</label>
+    <label><input type="radio" name="q2">הסיב שבו המאמץ הכי גדול</label>
+    <label><input type="radio" name="q2">הפאה התחתונה של הקורה</label>
+    <label><input type="radio" name="q2">הסיב שבו מתחיל השבר</label>
+    <label><input type="radio" name="q2">תמיד באמצע הגובה, בכל חתך</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">הוא לא מתארך ולא מתקצר, ולכן אין בו מאמץ. מהתנאי <span class="m">N = 0</span> נובע שהוא עובר דרך מרכז השטח. באמצע הגובה הוא רק בחתך סימטרי.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 3 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">מאיזה תנאי נובע שהסיב הנייטרלי עובר דרך מרכז השטח?</p>
+    <label><input type="radio" name="q3">מכך שהמומנט בחתך אפס</label>
+    <label><input type="radio" name="q3">מכך שכוח הגזירה אפס</label>
+    <label><input type="radio" name="q3">מחוק הוק בלבד</label>
+    <label><input type="radio" name="q3">מכך שהכוח הצירי בכפיפה טהורה אפס, ולכן <span class="m">∫ y dA = 0</span></label>
+    <label><input type="radio" name="q3">ממשפט ערך הביניים</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">N = ∫σ dA = −(E/r)∫y dA = 0</span>. משפט ערך הביניים רק אומר שיש סיב נייטרלי. המומנט, להפך, לא אפס: ממנו בא <span class="m">I</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 4</div>
+    <p class="qt">איך משתנה המאמץ מכפיפה לאורך הגובה של החתך?</p>
+    <label><input type="radio" name="q4">הוא קבוע בכל החתך</label>
+    <label><input type="radio" name="q4">בקו ישר: אפס בסיב הנייטרלי, הכי גדול בפאות</label>
+    <label><input type="radio" name="q4">הכי גדול בסיב הנייטרלי</label>
+    <label><input type="radio" name="q4">בפרבולה</label>
+    <label><input type="radio" name="q4">הוא תלוי רק ברוחב של החתך</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">σ = −M·y/I</span>: ליניארי ב־<span class="m">y</span>. קבוע בחתך הוא המאמץ מכוח צירי, <span class="m">N/A</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 5</div>
+    <p class="qt">מה מומנט האינרציה של חתך מלבני ברוחב <span class="m">50 mm</span> ובגובה <span class="m">100 mm</span>, סביב הסיב הנייטרלי האופקי?</p>
+    <label><input type="radio" name="q5"><span class="m">5000 mm⁴</span></label>
+    <label><input type="radio" name="q5"><span class="m">1.04·10<sup>6</sup> mm⁴</span></label>
+    <label><input type="radio" name="q5"><span class="m">4.17·10<sup>4</sup> mm⁴</span></label>
+    <label><input type="radio" name="q5"><span class="m">5·10<sup>7</sup> mm⁴</span></label>
+    <label><input type="radio" name="q5"><span class="m">4.17·10<sup>6</sup> mm⁴</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">I = 50·100³/12 ≈ 4.17·10<sup>6</sup> mm⁴</span>, שזה <span class="m">4.17·10<sup>−6</sup> m⁴</span>. התשובה <span class="m">1.04·10<sup>6</sup></span> מתקבלת כשמחליפים בין <span class="m">b</span> ל־<span class="m">h</span>. מספר כזה הופיע כאחת התשובות במבחן האמריקאי של 2024, בשאלה על חתך אחר.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 6</div>
+    <p class="qt">מכפילים את הגובה של קורה מלבנית, ומשאירים את הרוחב ואת המומנט. מה קורה למאמץ המרבי?</p>
+    <label><input type="radio" name="q6">קטן פי 2</label>
+    <label><input type="radio" name="q6">קטן פי 8</label>
+    <label><input type="radio" name="q6">קטן פי 4</label>
+    <label><input type="radio" name="q6">גדל פי 2</label>
+    <label><input type="radio" name="q6">לא משתנה</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">I</span> גדל פי 8 (גובה בשלישית), אבל גם המרחק לפאה <span class="m">c</span> גדל פי 2. <span class="m">σ = M·c/I</span>: פי <span class="m">2/8 = 1/4</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 7 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">קרש של <span class="m">20 × 100 mm</span> צריך לשמש קורה שנושאת משקל מלמעלה. איך עדיף להניח אותו?</p>
+    <label><input type="radio" name="q7">על הצד, כשהגובה <span class="m">100 mm</span></label>
+    <label><input type="radio" name="q7">שטוח, כשהגובה <span class="m">20 mm</span></label>
+    <label><input type="radio" name="q7">זה לא משנה, השטח זהה</label>
+    <label><input type="radio" name="q7">שטוח, כי הוא יציב יותר</label>
+    <label><input type="radio" name="q7">תלוי רק בחומר</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">על הצד <span class="m">I</span> גדול פי 25, והמאמץ המרבי קטן פי 5. אפילו רק להפוך את זה ב־90 מעלות זה כבר הרבה יותר טוב.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 8</div>
+    <p class="qt">בחתך <span class="m">M = 2 kN·m</span> ו־<span class="m">I = 8·10<sup>6</sup> mm⁴</span>. מה גודל המאמץ בנקודה <span class="m">40 mm</span> מהסיב הנייטרלי?</p>
+    <label><input type="radio" name="q8"><span class="m">0.01 MPa</span></label>
+    <label><input type="radio" name="q8"><span class="m">10 Pa</span></label>
+    <label><input type="radio" name="q8"><span class="m">100 MPa</span></label>
+    <label><input type="radio" name="q8"><span class="m">10 MPa</span></label>
+    <label><input type="radio" name="q8"><span class="m">1 MPa</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">M = 2·10<sup>6</sup> N·mm</span>. <span class="m">σ = 2·10<sup>6</sup>·40 / 8·10<sup>6</sup> = 10 N/mm² = 10 MPa</span>. <span class="m">0.01</span> זה כשלא ממירים קילוניוטון־מטר לניוטון־מילימטר.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 9</div>
+    <p class="qt">חתך מורכב משני מלבנים: שטח <span class="m">600 mm²</span> שמרכזו <span class="m">5 mm</span> מתחת לפאה העליונה, ושטח <span class="m">400 mm²</span> שמרכזו <span class="m">40 mm</span> מתחתיה. איפה הסיב הנייטרלי?</p>
+    <label><input type="radio" name="q9"><span class="m">22.5 mm</span> מתחת לפאה העליונה</label>
+    <label><input type="radio" name="q9"><span class="m">19 mm</span> מתחת לפאה העליונה</label>
+    <label><input type="radio" name="q9"><span class="m">26 mm</span> מתחת לפאה העליונה</label>
+    <label><input type="radio" name="q9"><span class="m">45 mm</span> מתחת לפאה העליונה</label>
+    <label><input type="radio" name="q9"><span class="m">5 mm</span> מתחת לפאה העליונה</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">y<sub>c</sub> = (600·5 + 400·40)/(600 + 400) = 19000/1000 = 19 mm</span>. <span class="m">22.5</span> הוא ממוצע פשוט, בלי משקל של השטחים.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 10</div>
+    <p class="qt">קורה מכופפת לקשת ברדיוס <span class="m">10 m</span>. מה העיבור בסיב שנמצא <span class="m">20 mm</span> מעל הסיב הנייטרלי, כשמרכז העקמומיות מעל הקורה?</p>
+    <label><input type="radio" name="q10"><span class="m">+2</span></label>
+    <label><input type="radio" name="q10"><span class="m">+0.002</span> (התארכות)</label>
+    <label><input type="radio" name="q10"><span class="m">−0.5</span></label>
+    <label><input type="radio" name="q10">אפס, כי הסיב הנייטרלי לא משתנה</label>
+    <label><input type="radio" name="q10"><span class="m">−0.002</span> (התקצרות)</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">ε = −y/r = −20/10000 = −0.002</span>. הסיב קרוב יותר למרכז העקמומיות, ולכן מתקצר. צריך להמיר מטרים למילימטרים לפני החלוקה.</div>
+   </div>
+
+  </div>
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson09.html">→ שיעור 9: ניסוי מתיחה, כניעה ומקדם ביטחון</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson11.html">שיעור 11: מומנט אינרציה של חתך מורכב, ומחברים ←</a></p>
+ </footer>
+</div>
+<script>
+// ---------- bending stress lab ----------
+(function(){
+  const svg=document.getElementById('mlab'); if(!svg) return;
+  const ids=['mb','mh','mM','mr'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const f=(v,d)=>{const p=10**d, r=Math.round(v*p)/p; return (r<0?'−':'')+Math.abs(r)};
+  const sci=v=>{ if(v===0) return '0'; const e=Math.floor(Math.log10(Math.abs(v))), m=v/10**e; return `${(Math.round(m*100)/100)}·10<sup>${e}</sup>`; };
+  function draw(){
+    let b=+el.mb.value, h=+el.mh.value; const M=+el.mM.value, rot=+el.mr.value;
+    document.querySelector('output[for=mb]').textContent=b;
+    document.querySelector('output[for=mh]').textContent=h;
+    document.querySelector('output[for=mM]').textContent=f(M,1);
+    document.querySelector('output[for=mr]').textContent=rot?'מסובב':'רגיל';
+    if(rot){const t=b;b=h;h=t;}
+    const I=b*h**3/12, c=h/2, smax=Math.abs(M)*1e6*c/I;
+    const S=1.1, cx=150, cy=150;               // section drawing (px per mm)
+    const W=b*S, H=h*S;
+    let s=`<rect x="${cx-W/2}" y="${cy-H/2}" width="${W}" height="${H}" fill="var(--line)" stroke="var(--ink)" stroke-width="1.8"/>`;
+    s+=`<line x1="${cx-W/2-24}" y1="${cy}" x2="${520}" y2="${cy}" stroke="var(--grn)" stroke-width="1.8" stroke-dasharray="8 5"/>`;
+    s+=`<text x="${cx}" y="${cy+H/2+22}" text-anchor="middle" style="fill:var(--soft);font-size:13px">${b} × ${h} mm</text>`;
+    // stress profile on the right, scaled so the largest stress fits 120 px
+    const x0=370, scale=120/Math.max(smax,1);
+    const top=-M*1e6*(c)/I, bot=-M*1e6*(-c)/I;     // sigma at top (y=+c) and bottom
+    const yT=cy-H/2, yB=cy+H/2;
+    s+=`<line x1="${x0}" y1="${yT-10}" x2="${x0}" y2="${yB+10}" stroke="var(--soft)" stroke-width="1.2"/>`;
+    const col=v=>v>0?'var(--blu)':'var(--mag)';
+    s+=`<polygon points="${x0},${cy} ${x0+top*scale},${yT} ${x0},${yT}" fill="${col(top)}" fill-opacity=".3" stroke="${col(top)}" stroke-width="1.6"/>`;
+    s+=`<polygon points="${x0},${cy} ${x0+bot*scale},${yB} ${x0},${yB}" fill="${col(bot)}" fill-opacity=".3" stroke="${col(bot)}" stroke-width="1.6"/>`;
+    const lab=(v,y)=>`<text x="${x0+v*scale+(v>=0?8:-8)}" y="${y+5}" text-anchor="${v>=0?'start':'end'}" style="fill:${col(v)};font-weight:700;font-size:13px">${f(v,1)} MPa</text>`;
+    if(M!==0) s+=lab(top,yT)+lab(bot,yB);
+    s+=`<text x="${x0}" y="${yT-16}" text-anchor="middle" style="fill:var(--soft);font-size:13px">σ</text>`;
+    svg.innerHTML=s;
+    const R=(t,v)=>`<div><small>${t}</small><b class="m">${v}</b></div>`;
+    let note = M===0?'בלי מומנט אין מאמץ מכפיפה':(M>0?'מומנט חיובי (חיוך): לחיצה למעלה, מתיחה למטה':'מומנט שלילי: מתיחה למטה הפכה ללחיצה, ולהפך');
+    document.getElementById('mread').innerHTML=
+      R('מומנט אינרציה I = bh³/12',`${sci(I)} mm⁴`)+
+      R('מרחק לסיב הקיצוני c',`${f(c,1)} mm`)+
+      R('מאמץ מרבי M·c/I',`${f(smax,1)} MPa`)+
+      R('מה רואים',`<span style="font-size:16px">${note}</span>`);
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות.`;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ניתוח נתונים: קורס קריאה מלא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="../index.html">→ לכל הקורסים</a>
+  <h1>ניתוח נתונים: קורס קריאה מלא</h1>
+  <p>שיעור קריאה לכל נושא בקורס: הסבר מאפס, איורים, קוד אמיתי עם הפלט שלו, דוגמאות פתורות, מעבדה אינטראקטיבית, שאלות קריאת קוד בסגנון המבחן ומחברת תרגול עם בדיקה אוטומטית. בנוי לפי המחברות, התרגולים והרצאות הווידאו מהשנה שעברה.</p>
+  <div class="count">
+   <div><small>המבחן הסופי</small><b>יום רביעי, 3 בפברואר 2027</b></div>
+   <div><small>ימים שנשארו</small><b id="days">60</b></div>
+   <div><small>שיעורים מוכנים</small><b id="ready">9 מתוך 9</b></div>
+  </div>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="sheet.html">דף הנוסחאות</a><a href="#lessons">השיעורים</a><a href="#exam">מה צריך לדעת על המבחן</a><a href="#how">איך ללמוד מכל שיעור</a>
+ </nav>
+
+ <div class="sheet-link"><b>📋 <a href="sheet.html">דף הנוסחאות של הקורס</a></b><span>כל 172 הפקודות של הקורס, מסודרות לפי נושא, עם חיפוש וקישור לשיעור שמסביר כל אחת. כדאי לעבור עליו כבר עכשיו, כדי לדעת מה יש בקורס ולאן לפנות.</span></div>
+
+ <section id="lessons">
+  <h2>השיעורים</h2>
+  <p>הסדר הוא סדר היחידות בקורס, וכל שיעור נשען על הקודם. שיעורים 1 עד 3 מכסים את מה שנלמד בהרצאות עד עכשיו. שיעורים 4 עד 9 נבנים לפי המחברות של היחידות הבאות ולפי ההרצאות, ויעודכנו אחרי שיילמדו. כל תשעת השיעורים מוכנים, ואחריהם פרק חזרה עם מבחן תרגול מלא.</p>
+  <ol class="lessons">
+   <li class="is-ready"><span class="n">1</span><span><a href="lesson01.html">מחברות ג'ופיטר ואבני הבניין של טבלה</a><span class="sub">המחברת והקרנל, תאי קוד ותאי טקסט, רשימות ופונקציות, מערכי נאמפיי, סדרה וטבלה בפנדס, ספירה בעזרת ערכי אמת ושקר</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">2</span><span><a href="lesson02.html">קריאה, תיאור ובחירה של נתונים</a><span class="sub">קריאת קובץ, סיכום ראשון של טבלה, ערכים חסרים, בחירת שורות ועמודות לפי שם ולפי מיקום, סינון בתנאים, ספירת ערכים</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">3</span><span><a href="lesson03.html">הצגה גרפית תיאורית</a><span class="sub">היסטוגרמה, תרשים קופסה, ספירת קטגוריות, תרשים פיזור, איזה גרף מתאים לאיזו שאלה, חריג או טעות, כמה גרפים בציור אחד</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">4</span><span><a href="lesson04.html">עיבוד נתונים: תאריכים וקיבוץ</a><span class="sub">חיבור קבצים, המרה לתאריך ומלכודת היום והחודש, שליפת חודש ויום בשבוע, קיבוץ וסיכום לפי קבוצות, כמה חישובים בבת אחת, משתנה מבלבל</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">5</span><span><a href="lesson05.html">מתאמים וקידוד משתנים</a><span class="sub">מתאם פירסון, ספירמן וקנדל, מה המתאם לא אומר, מפת חום, קידוד לפי סדר ועמודה לכל ערך, סולם לוגריתמי, מתאם אינו סיבה</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">6</span><span><a href="lesson06.html">ניתוח נתונים חוקר על נתוני שיווק</a><span class="sub">ניקוי קובץ, שלושה סוגי משתנים, טבלה ארוכה עם melt, מילוי חוסרים בזהירות, ערכים חריגים, עמודות מסכמות, ממצאים כתובים</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">7</span><span><a href="lesson07.html">ניתוח נתונים חוקר על נתוני סקר</a><span class="sub">מיפוי תשובות למספרים במילון, חיבור עמודות דמה, גרפים עם צבע לפי קבוצה, פיצול תשובות עם כמה בחירות, חיבור טבלאות עם merge, טבלה רחבה וארוכה</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">8</span><span><a href="lesson08.html">עקרונות של הצגה גרפית</a><span class="sub">ספירה, ממוצע ונקודה לכל שורה, פיזור לצדדים, שני צירים, סולם לוגריתמי, ספירה מול אחוזים, מה על הציר ומה בצבע, סדר, תוויות, גבולות הציר וגרפים שמטעים</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">9</span><span><a href="lesson09.html">חיזוי בעזרת עצי החלטה</a><span class="sub">תכונות ומטרה, עץ החלטה, חלוקה לאימון ובדיקה, אימון וחיזוי, דיוק, מטריצת בלבול, חשיבות התכונות, עמודות טקסט בתכונות</span></span><span class="st ready">מוכן</span></li>
+  </ol>
+  <div class="box key" style="margin-top:16px"><p style="margin:0"><b>אחרי השיעורים: <a href="review.html">פרק החזרה למבחן</a>.</b> סוגי השאלות שצפויות במבחן, איך לעבוד בשעתיים של המבחן, מה להדפיס לחומר העזר, ומבחן תרגול מלא במחברת עם בדיקה אוטומטית ופתרון. יש בו גם שלושה כלים נוספים מחומרי הקורס, וכל חומר העזר בדף אחד להדפסה.</p></div>
+ </section>
+
+ <section id="exam">
+  <h2>מה צריך לדעת על המבחן</h2>
+  <div class="rules">
+   <div class="box"><h3>המבנה</h3><p>מבחן ממוחשב במעבדת המחשבים, בג'ופיטר לאב של אנקונדה. מורידים מהמודל קובץ נתונים ומחברת תשובות עם תא לכל שאלה, שומרים את שניהם באותה תיקייה בכונן D, ובסוף מגישים את המחברת במודל. בדרך כלל חמש שאלות, עם שניים או שלושה סעיפים.</p></div>
+   <div class="box"><h3>חומר עזר</h3><p>מותר <b>כל חומר מודפס</b>, וגם דיסק און קי. טלפון אסור. לכן בכל שיעור כאן יש פרק "מה להכניס לחומר העזר": דוגמאות קוד קצרות שאפשר להעתיק ולהתאים מהר.</p></div>
+   <div class="box"><h3>זמן</h3><p>במבחן של השנה שעברה היו שעתיים, והוא תוכנן לשעה וחצי. כלומר יש מרווח, אבל לא הרבה: מי שמחפשת כל פקודה מאפס לא תספיק.</p></div>
+   <div class="box"><h3>הרכב הציון</h3><p>בקורס בשנה שעברה: 25% פרויקט, עד 5% תרגילי בית, והשאר המבחן. החלוקה לא פורסמה בדף הסילבוס, כדאי לברר. יש גם פרויקט סופי עם הצגה.</p></div>
+  </div>
+  <div class="exam-note"><b>מה ידוע על המבחן.</b> מותר להשתמש <b>רק בפונקציות שלמדנו</b>. פונקציה שלא נלמדה בקורס לא נחשבת, גם אם היא נותנת תשובה נכונה. ואין הפתעות: השאלות דומות למה שעשינו בכיתה. כשמניחים הנחה, כותבים אותה בתא טקסט, ולעולם לא פותחים את קובץ הנתונים באקסל, כי זה עלול לשבש אותו.</div>
+  <p>מבחנים קודמים לא נמצאו באתר הקורס. סוגי השאלות כאן נבנו לפי תרגילי הבית, התרגולים, מה שנאמר בשיעורים, ודף העזר שסטודנטים מהשנה שעברה כתבו (שלא נבדק על ידי צוות הקורס). הוא מרמז שבמבחן הופיעו קיבוץ, טבלת ציר, חיבור טבלאות ועצי החלטה.</p>
+ </section>
+
+ <section id="how">
+  <h2>איך ללמוד מכל שיעור</h2>
+  <ol class="steps">
+   <li><b>קוראים לפי הסדר.</b> כל שיעור מתחיל ב"למה זה חשוב", כי קל יותר לזכור משהו כשיודעים בשביל מה הוא.</li>
+   <li><b>מריצים את הקוד בעצמך.</b> כל קטע קוד בשיעור הורץ באמת, והפלט שמתחתיו הוא הפלט האמיתי. הקלידי אותו במחברת משלך ובדקי שקיבלת אותו דבר. זה האימון שהכי דומה למבחן.</li>
+   <li><b>עוצרים בכל "בדקי את עצמך".</b> קודם עונים בראש או על דף, ורק אחר כך פותחים.</li>
+   <li><b>משחקים במעבדה.</b> מזיזים כל מחוון ושואלים: מה השתנה, ולמה?</li>
+   <li><b>מסיימים בשאלות המבחן ובמחברת התרגול.</b> שאלות קריאת הקוד בודקות הבנה. מחברת התרגול בודקת שאת יודעת לכתוב קוד לבד, ותא הבדיקה אומר אם צדקת בלי לגלות את התשובה.</li>
+   <li><b>אוספים לחומר העזר.</b> פרק "מה להכניס לחומר העזר" אומר מה שווה להדפיס, כדי שבמבחן תמצאי כל דבר תוך שניות. <a href="sheet.html">דף הנוסחאות</a> מרכז את כל הפרקים האלה במקום אחד, לפי נושא.</li>
+  </ol>
+ </section>
+
+
+</div>
+<script>
+(function(){
+  const exam=new Date(2027,1,3), now=new Date(); now.setHours(0,0,0,0);
+  const d=Math.round((exam-now)/864e5); const el=document.getElementById('days');
+  if(el) el.textContent = d>0 ? d : (d===0 ? 'היום!' : 'עבר');
+  const all=document.querySelectorAll('.lessons li').length, ok=document.querySelectorAll('.lessons li.is-ready').length;
+  document.getElementById('ready').textContent=`${ok} מתוך ${all}`;
+})();
+</script>
+</body>
+</html>

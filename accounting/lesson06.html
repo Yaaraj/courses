@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 6: תמחיר הזמנה עם מחלקות, ואחוז הסטייה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 6: תמחיר הזמנה עם מחלקות, ואחוז הסטייה</h1>
+  <p>השיעור מבוסס על תרגול 6 (23.11.26), על לשונית 23.11 בקובץ האקסל ועל תרגילים 3 ו־4 בחוברת "תמחיר הזמנה" עם הפתרונות. זה שיעור של חיבור: תעריף מחלקתי משיעור 4 ותמחיר הזמנה משיעור 5, ועוד שלושה דברים חדשים. תעריף שמחושב מנתוני השנה הקודמת, העמסה של חודש אחד, ו<b>אחוז הסטייה</b>.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#past">תעריף מנתוני העבר</a><a href="#month">העמסה של חודש</a><a href="#order">הזמנה בכמה מחלקות</a><a href="#pct">אחוז הסטייה</a><a href="#profit">סטייה ורווח</a><a href="#nobase">כשאין בסיס בפועל</a><a href="#lab">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לזכור בעל פה</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <p class="lead">שאלות על הפרשים חוזרות על עצמן, גם בחוברת התרגילים, גם במבחן הדוגמה וגם במבחן האמיתי. סטייה בעקיפות היא כנראה הנושא שהכי שווה לשלוט בו. בשיעור הזה נראה אותה בצורה המלאה: לכל מחלקה, לפי חודש ולפי שנה, כסכום וכאחוז, ואיך היא משפיעה על הרווח.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> תרחיש של שתי מחלקות עם בסיסים שונים, ושאלות על כל שלב. מהו התעריף של כל מחלקה? כמה עקיפות הועמסו בחודש מסוים? מהי עלות של הזמנה? מה הסטייה בכל מחלקה, ומה אחוז הסטייה? ומה ההשפעה על הרווח?</div>
+ </section>
+
+ <section id="past">
+  <h2>תעריף מנתוני העבר</h2>
+  <p>בתרגיל 3 בחוברת החברה ריכזה בינואר את הנתונים של <b>השנה הקודמת</b>, כדי להיערך לשנה החדשה. סך עלויות עקיפות (לפי מה שהיה בשנת 2020). כלומר, את האומדן לשנה הבאה מבססים על מה שקרה בפועל בשנה שעברה.</p>
+  <p>זה מתאים לסיכום משיעור 3: החברה קובעת את העקיפות הצפויות על סמך ניסיון העבר, ניסיון הענף, צפי ייצור ושיקולים נוספים. החישוב עצמו לא משתנה:</p>
+  <div class="eq"><span class="h">תעריף המחלקה</span> = <span class="h">עקיפות של המחלקה (מנתוני העבר)</span> / <span class="h">הבסיס של המחלקה (מנתוני העבר)</span></div>
+  <div class="warn"><b>שימי לב לטבלאות.</b> בתרגיל כזה יש שלוש טבלאות: נתוני השנה הקודמת (לתעריף), נתוני חודש מסוים (להעמסה החודשית), ונתוני סוף השנה (לסטייה). לפני שמתחילים, כדאי לסמן לכל טבלה לאיזו שאלה היא שייכת.</div>
+ </section>
+
+ <section id="month">
+  <h2>העמסה של חודש אחד</h2>
+  <p>העקיפות מועמסות לאורך כל השנה, לא רק בסוף. בתרגיל 3 נשאלה השאלה: אילו עקיפות יועמסו על המחלקות בגלל הייצור של חודש אפריל? התשובה היא <b>התעריף השנתי</b> כפול <b>הבסיס בפועל של החודש</b>, בכל מחלקה בנפרד:</p>
+  <div class="eq"><span class="h">עקיפות שהועמסו בחודש</span> = <span class="h">תעריף המחלקה</span> × <span class="h">בסיס המחלקה בפועל באותו חודש</span></div>
+  <p>בפתרון: מחלקה אחת לפי שעות מכונה, <span class="m">14 × 5,000 = 70,000</span>. השנייה לפי שכר ישיר, <span class="m">4 × 24,000 = 96,000</span>.</p>
+  <div class="tip"><b>לא מחלקים ב־12.</b> העקיפות הצפויות לשנה חלקי 12 הן לא ההעמסה של חודש. ההעמסה תלויה בכמה עבדו באותו חודש בפועל.</div>
+ </section>
+
+ <section id="order">
+  <h2>הזמנה שעוברת בכמה מחלקות</h2>
+  <p>בתרגיל 4 בחוברת, הזמנה 300 עברה בשתי מחלקות. הפתרון בנוי כמו בשיעור 4: טבלה עם עמודה לכל מחלקה. בכל עמודה: חומרים, שכר ישיר, ועקיפות לפי התעריף והבסיס <b>של אותה מחלקה</b>. בסוף סוכמים את העמודות. כתבנו שורה נפרדת "סך העלויות העקיפות שהועמסו על הזמנה 300", כי הייתה שאלה נפרדת רק על העקיפות.</p>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 308" role="img" aria-label="כרטיס הזמנה 640: גזירה 3,790 ₪, גימור 2,500 ₪, סך הכול 6,290 ₪"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="14.0" y1="250.0" x2="746.0" y2="250.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="492.2" y="125.2" width="110.0" height="124.8" rx="2" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="547.2" y="192.6" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:13px;font-weight:700" >חומרים 2,400</text><rect x="492.2" y="78.4" width="110.0" height="46.8" rx="2" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="547.2" y="106.8" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:13px;font-weight:700" >שכר ישיר 900</text><rect x="492.2" y="52.9" width="110.0" height="25.5" rx="2" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="547.2" y="70.7" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:700" >עקיפות 490</text><text x="547.2" y="42.9" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700" >3,790 ₪</text><text x="547.2" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >מחלקת גזירה</text><rect x="157.8" y="234.4" width="110.0" height="15.6" rx="2" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="273.8" y="247.2" text-anchor="end" direction="rtl" style="fill:var(--c-d);font-size:12px;font-weight:700" >חומרים 300</text><rect x="157.8" y="151.2" width="110.0" height="83.2" rx="2" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="212.8" y="197.8" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:13px;font-weight:700" >שכר ישיר 1,600</text><rect x="157.8" y="120.0" width="110.0" height="31.2" rx="2" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="212.8" y="140.6" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:700" >עקיפות 600</text><text x="212.8" y="110.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700" >2,500 ₪</text><text x="212.8" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >מחלקת גימור</text><text x="380.0" y="296.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:14px;font-weight:700" >עלות ההזמנה: 3,790 + 2,500 = 6,290 ₪</text></svg><svg class="n" viewBox="0 0 380 308" role="img" aria-label="כרטיס הזמנה 640: גזירה 3,790 ₪, גימור 2,500 ₪, סך הכול 6,290 ₪"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="14.0" y1="250.0" x2="366.0" y2="250.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="233.6" y="125.2" width="80.0" height="124.8" rx="2" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="273.6" y="192.6" text-anchor="middle" direction="rtl" style="fill:var(--c-d);font-size:12px;font-weight:700" >חומרים 2,400</text><rect x="233.6" y="78.4" width="80.0" height="46.8" rx="2" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="273.6" y="106.8" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:12px;font-weight:700" >שכר ישיר 900</text><rect x="233.6" y="52.9" width="80.0" height="25.5" rx="2" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="273.6" y="70.7" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:12px;font-weight:700" >עקיפות 490</text><text x="273.6" y="42.9" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700" >3,790 ₪</text><text x="273.6" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >מחלקת גזירה</text><rect x="66.4" y="234.4" width="80.0" height="15.6" rx="2" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1.6"/><text x="152.4" y="247.2" text-anchor="end" direction="rtl" style="fill:var(--c-d);font-size:12px;font-weight:700" >חומרים 300</text><rect x="66.4" y="151.2" width="80.0" height="83.2" rx="2" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="106.4" y="197.8" text-anchor="middle" direction="rtl" style="fill:var(--c-iv);font-size:12px;font-weight:700" >שכר ישיר 1,600</text><rect x="66.4" y="120.0" width="80.0" height="31.2" rx="2" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="106.4" y="140.6" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:12px;font-weight:700" >עקיפות 600</text><text x="106.4" y="110.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700" >2,500 ₪</text><text x="106.4" y="270.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >מחלקת גימור</text><text x="190.0" y="296.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:14px;font-weight:700" >עלות ההזמנה: 3,790 + 2,500 = 6,290 ₪</text></svg></div>
+  <p class="cap">כרטיס הזמנה 640 מדוגמה 2. כל עמודה היא מחלקה, וסוכמים אותן לעלות ההזמנה.</p>
+  <p>עשינו כאן הבחנה נוספת: בתוך כל מחלקה, ההזמנה רשומה עם כל גורמי הייצור שלה (שעות עבודה, שעות מכונה), אבל מכפילים בתעריף <b>רק את הבסיס של המחלקה</b>. המספרים האחרים הם מסיחים.</p>
+ </section>
+
+ <section id="pct">
+  <h2>אחוז הסטייה</h2>
+  <p>בסוף תרגיל 4 הוספנו באקסל שורה בשם "אחוז הסטייה". הנוסחה שלו:</p>
+  <div class="eq"><span class="h">אחוז הסטייה</span> = <span class="h">הסטייה</span> / <span class="h">העקיפות בפועל</span></div>
+  <p>אצלו יצא 1,000 / 63,000 במחלקה אחת, ו־500 / 100,500 בשנייה. סטייה של חצי אחוז עד אחוז היא סטנדרטית, לא משהו דרמטי. האחוז נותן מושג כמה התעריף היה מדויק.</p>
+  <div class="warn"><b>מכנה:</b> בקורס המכנה הוא <b>העקיפות בפועל</b>. לא העקיפות שהועמסו ולא העקיפות הצפויות. במבחן שלוש האפשרויות יופיעו כתשובות.</div>
+  <div class="box key"><p><b>ומה עם "מהותי"?</b> במסגרת הקורס לא נידרש להחליט אם סטייה מהותית או לא: יכול להיות שיגידו שהסטייה היא מהותית. השאלה תגיד לך. האחוז הוא רק מדד.</p></div>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 308" role="img" aria-label="סטייה לפי מחלקה בדוגמה 1: גזירה העמסת יתר 3,600, גימור העמסת חסר 7,500"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="14.0" y1="236.0" x2="746.0" y2="236.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="569.8" y="91.2" width="74.0" height="144.8" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="606.8" y="83.2" text-anchor="middle" style="fill:var(--c-d);font-size:14px;font-weight:700" >131,600</text><text x="606.8" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >הועמסו</text><rect x="481.0" y="95.2" width="74.0" height="140.8" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="518.0" y="87.2" text-anchor="middle" style="fill:var(--c-if);font-size:14px;font-weight:700" >128,000</text><text x="518.0" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >בפועל</text><text x="562.4" y="20.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >מחלקת גזירה</text><text x="562.4" y="278.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:14px;font-weight:700" >סטייה ⁦+3,600⁩</text><text x="562.4" y="298.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:13px;font-weight:600" >יתר, 2.81%</text><rect x="205.0" y="61.1" width="74.0" height="174.9" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="242.0" y="53.1" text-anchor="middle" style="fill:var(--c-d);font-size:14px;font-weight:700" >159,000</text><text x="242.0" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >הועמסו</text><rect x="116.2" y="52.8" width="74.0" height="183.2" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="153.2" y="44.8" text-anchor="middle" style="fill:var(--c-if);font-size:14px;font-weight:700" >166,500</text><text x="153.2" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >בפועל</text><text x="197.6" y="20.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >מחלקת גימור</text><text x="197.6" y="278.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:14px;font-weight:700" >סטייה ⁦−7,500⁩</text><text x="197.6" y="298.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:13px;font-weight:600" >חסר, 4.50%</text></svg><svg class="n" viewBox="0 0 380 308" role="img" aria-label="סטייה לפי מחלקה בדוגמה 1: גזירה העמסת יתר 3,600, גימור העמסת חסר 7,500"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="14.0" y1="236.0" x2="366.0" y2="236.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="286.4" y="91.2" width="52.0" height="144.8" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="312.4" y="83.2" text-anchor="middle" style="fill:var(--c-d);font-size:13px;font-weight:700" >131,600</text><text x="312.4" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >הועמסו</text><rect x="224.0" y="95.2" width="52.0" height="140.8" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="250.0" y="87.2" text-anchor="middle" style="fill:var(--c-if);font-size:13px;font-weight:700" >128,000</text><text x="250.0" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >בפועל</text><text x="281.2" y="20.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >מחלקת גזירה</text><text x="281.2" y="278.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:14px;font-weight:700" >סטייה ⁦+3,600⁩</text><text x="281.2" y="298.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:13px;font-weight:600" >יתר, 2.81%</text><rect x="104.0" y="61.1" width="52.0" height="174.9" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="130.0" y="53.1" text-anchor="middle" style="fill:var(--c-d);font-size:13px;font-weight:700" >159,000</text><text x="130.0" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >הועמסו</text><rect x="41.6" y="52.8" width="52.0" height="183.2" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="67.6" y="44.8" text-anchor="middle" style="fill:var(--c-if);font-size:13px;font-weight:700" >166,500</text><text x="67.6" y="254.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >בפועל</text><text x="98.8" y="20.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >מחלקת גימור</text><text x="98.8" y="278.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:14px;font-weight:700" >סטייה ⁦−7,500⁩</text><text x="98.8" y="298.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:13px;font-weight:600" >חסר, 4.50%</text></svg></div>
+  <p class="cap">דוגמה 1 בתרשים. מימין, בגזירה הועמס יותר מבפועל: העמסת יתר של 3,600, שהם 2.81% מהעקיפות בפועל. משמאל, בגימור הועמס פחות: העמסת חסר של 7,500, שהם 4.50%.</p>
+ </section>
+
+ <section id="profit">
+  <h2>הסטייה והרווח</h2>
+  <p>בתרגיל 3 נשאלה השאלה מה ההשפעה של הסטייה על עלות המכר ועל הרווח הגולמי. כתבנו באקסל את הכלל:</p>
+  <div class="two">
+   <div class="box good"><h3>העמסת יתר</h3><p>עקיפות שהועמסו גדולות מהעקיפות בפועל. ולכן עלות הייצור <b>קטנה</b> והרווח <b>גדל</b>.</p></div>
+   <div class="box key"><h3>העמסת חסר</h3><p>עקיפות שהועמסו קטנות מהעקיפות בפועל. ולכן עלות הייצור <b>גדלה</b> והרווח <b>קטן</b>.</p></div>
+  </div>
+  <p>כשיש כמה מחלקות, ההשפעה הכוללת על הרווח היא לפי <b>הסטייה הכוללת</b>: סכום הסטיות של המחלקות, עם הסימנים. אם מחלקה אחת ביתר והשנייה בחסר, הן מקזזות זו את זו בחלקן.</p>
+ </section>
+
+ <section id="nobase">
+  <h2>כשאין בסיס בפועל</h2>
+  <p>בתרגיל 4 בחוברת נתנו בסוף השנה רק את העקיפות בפועל, בלי שעות בפועל. בפתרון לקחנו כ"עקיפות שהועמסו" את העקיפות <b>הצפויות</b>, 64,000 ו־100,000. כלומר, הוא הניח שהפעילות בפועל הייתה בדיוק כמתוכנן, ולכן מה שהועמס שווה לאומדן.</p>
+  <div class="tip"><b>במבחן:</b> אם לא נתון שום בסיס בפועל, הסטייה היא העקיפות הצפויות פחות העקיפות בפועל. אבל אם נתון בסיס בפועל, תמיד מחשבים: תעריף כפול הבסיס בפועל.</div>
+ </section>
+
+ <section id="lab">
+  <h2>מעבדה: סטייה ואחוז הסטייה</h2>
+  <div class="lab">
+   <p>מחלקת גימור מדוגמה 1: התעריף הוא 15 ₪ לשעת עבודה ישירה. הזיזי את שעות העבודה בפועל ואת העקיפות בפועל בסוף השנה.</p>
+   <div class="ctl">
+    <label for="hh">שעות עבודה בפועל</label><input id="hh" type="range" min="9000" max="12500" step="50" value="10600">
+    <label for="aa">עקיפות בפועל</label><input id="aa" type="range" min="150000" max="180000" step="500" value="166500">
+   </div>
+   <div class="read">
+    <div><small>עקיפות שהועמסו</small><b class="d" id="ra"></b></div>
+    <div><small>סטייה</small><b id="rv"></b></div>
+    <div><small>אחוז הסטייה</small><b id="rp"></b></div>
+   </div>
+   <p id="labsay" class="cap" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: שתי מחלקות, חודש ושנה</h3>
+  <p>חברת "רקמה" מייצרת וילונות לפי הזמנה, בשתי מחלקות. במחלקת <b>גזירה</b> העקיפות מועמסות לפי <b>שעות מכונה</b>, ובמחלקת <b>גימור</b> לפי <b>שעות עבודה ישירה</b>. בינואר ריכזה את נתוני השנה הקודמת:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>שנה קודמת</th><th>גזירה</th><th>גימור</th></tr>
+   <tr><td>עקיפות (₪)</td><td class="n">126,000</td><td class="n">165,000</td></tr>
+   <tr><td>שעות מכונה</td><td class="n">9,000</td><td class="n">1,500</td></tr>
+   <tr><td>שעות עבודה ישירה</td><td class="n">3,000</td><td class="n">11,000</td></tr>
+  </table></div>
+  <p>בחודש מרץ עבדו בגזירה 820 שעות מכונה, ובגימור 960 שעות עבודה. בסוף השנה: בגזירה 9,400 שעות מכונה ועקיפות בפועל של 128,000 ₪. בגימור 10,600 שעות עבודה ועקיפות בפועל של 166,500 ₪.</p>
+  <ol class="steps">
+   <li><b>תעריפים:</b> גזירה <span class="m">126,000 / 9,000 = 14</span> ₪ לשעת מכונה. גימור <span class="m">165,000 / 11,000 = 15</span> ₪ לשעת עבודה. שעות העבודה של גזירה ושעות המכונה של גימור לא משתתפות בחישוב.</li>
+   <li><b>העמסה במרץ:</b> גזירה <span class="m">14 × 820 = 11,480</span>. גימור <span class="m">15 × 960 = 14,400</span>. סך הכול 25,880 ₪.</li>
+   <li><b>הועמסו בשנה:</b> גזירה <span class="m">14 × 9,400 = 131,600</span>. גימור <span class="m">15 × 10,600 = 159,000</span>.</li>
+   <li><b>סטייה:</b> גזירה <span class="m">131,600 − 128,000 = +3,600</span>, העמסת יתר. גימור <span class="m">159,000 − 166,500 = −7,500</span>, העמסת חסר.</li>
+   <li><b>אחוז הסטייה:</b> גזירה <span class="m">3,600 / 128,000 = 2.81%</span>. גימור <span class="m">7,500 / 166,500 = 4.50%</span>.</li>
+   <li><b>סך הכול:</b> <span class="m">3,600 − 7,500 = −3,900</span>. העמסת חסר בסך הכול: עלות הייצור בפועל גדולה ב־3,900 ממה שהועמס, והרווח קטן ב־3,900.</li>
+  </ol>
+  <details><summary>בדקי את עצמך: מהו אחוז הסטייה של החברה כולה?</summary>
+   <p><span class="m long">3,900 / (128,000 + 166,500) = 3,900 / 294,500 = 1.32%</span>. שימי לב שהוא קטן משני האחוזים של המחלקות, כי הן מקזזות זו את זו.</p>
+  </details>
+
+  <h3>דוגמה 2: הזמנה בשתי מחלקות</h3>
+  <p>באותה שנה "רקמה" השלימה את הזמנה 640 ומכרה אותה ב־7,500 ₪. נתוני ההזמנה:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>הזמנה 640</th><th>גזירה</th><th>גימור</th></tr>
+   <tr><td>חומרי גלם (₪)</td><td class="n">2,400</td><td class="n">300</td></tr>
+   <tr><td>שכר ישיר (₪)</td><td class="n">900</td><td class="n">1,600</td></tr>
+   <tr><td>שעות מכונה</td><td class="n">35</td><td class="n">3</td></tr>
+   <tr><td>שעות עבודה ישירה</td><td class="n">12</td><td class="n">40</td></tr>
+  </table></div>
+  <ol class="steps">
+   <li><b>עקיפות שהועמסו:</b> גזירה, לפי שעות מכונה: <span class="m">14 × 35 = 490</span>. גימור, לפי שעות עבודה: <span class="m">15 × 40 = 600</span>. סך העקיפות של ההזמנה: 1,090 ₪.</li>
+   <li><b>עלות לפי מחלקה:</b> גזירה <span class="m">2,400 + 900 + 490 = 3,790</span>. גימור <span class="m">300 + 1,600 + 600 = 2,500</span>.</li>
+   <li><b>עלות ההזמנה:</b> <span class="m">3,790 + 2,500 = 6,290</span> ₪.</li>
+   <li><b>רווח:</b> <span class="m">7,500 − 6,290 = 1,210</span> ₪, לפני הטיפול בסטייה.</li>
+  </ol>
+  <details><summary>בדקי את עצמך: מה הייתה העלות אם בגזירה היו מכפילים בטעות את שעות העבודה (12) ב־14?</summary>
+   <p>העקיפות בגזירה היו <span class="m">14 × 12 = 168</span> במקום 490, ועלות ההזמנה הייתה <span class="m">6,290 − 322 = 5,968</span> ₪.</p>
+  </details>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לזכור בעל פה</h2>
+  <div class="scroll"><table class="data wrap sheet">
+   <tr><th>מה</th><th>מה לזכור</th></tr>
+   <tr><td>תעריף מנתוני עבר</td><td>אותה נוסחה. העקיפות והבסיס נלקחים מהשנה הקודמת</td></tr>
+   <tr><td>העמסה בחודש</td><td>תעריף המחלקה כפול הבסיס בפועל של החודש. לא חלקי 12</td></tr>
+   <tr><td>הזמנה בכמה מחלקות</td><td>עמודה לכל מחלקה: חומרים + שכר + (תעריף × בסיס המחלקה). אחר כך סוכמים</td></tr>
+   <tr><td>סטייה במחלקה</td><td>תעריף × בסיס בפועל של השנה, פחות העקיפות בפועל</td></tr>
+   <tr><td>אחוז הסטייה</td><td>הסטייה חלקי העקיפות <b>בפועל</b></td></tr>
+   <tr><td>אין בסיס בפועל</td><td>הועמסו = הצפויות (פעילות כמתוכנן)</td></tr>
+   <tr><td>יתר</td><td>עלות הייצור קטנה, הרווח גדל</td></tr>
+   <tr><td>חסר</td><td>עלות הייצור גדלה, הרווח קטן</td></tr>
+   <tr><td>מהותי?</td><td>השאלה תגיד. לא מחליטים לבד</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לחשב את ההעמסה החודשית כחלק השנתי חלקי 12.</b> ההעמסה היא לפי הבסיס בפועל של החודש.</li>
+   <li><b>לחלק את הסטייה בעקיפות שהועמסו או בצפויות,</b> כשמבקשים אחוז סטייה. בקורס המכנה הוא העקיפות בפועל.</li>
+   <li><b>להשתמש בנתוני החודש או בנתוני סוף השנה כדי לחשב תעריף.</b> התעריף נקבע מראש, מהטבלה של השנה הקודמת או מהאומדן.</li>
+   <li><b>לחבר את הסטיות של המחלקות בלי הסימנים.</b> יתר של 3,600 וחסר של 7,500 הם יחד חסר של 3,900, לא 11,100.</li>
+   <li><b>להכפיל את התעריף בגורם ייצור שאינו הבסיס של המחלקה.</b></li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>שאלות 1 עד 4 הן תרחיש אחד. <b>חברת "פלדה"</b> מייצרת לפי הזמנות בשתי מחלקות. מחלקת <b>חריטה</b> מעמיסה לפי <b>שעות מכונה</b>: עקיפות צפויות 180,000 ₪, 12,000 שעות מכונה. מחלקת <b>הרכבה</b> מעמיסה לפי <b>שעות עבודה ישירה</b>: עקיפות צפויות 112,000 ₪, 16,000 שעות עבודה. במאי עבדו בחריטה 1,100 שעות מכונה ובהרכבה 1,250 שעות עבודה. בסוף השנה: בחריטה 11,600 שעות מכונה ועקיפות בפועל של 171,000 ₪. בהרכבה 16,400 שעות עבודה ועקיפות בפועל של 118,900 ₪.</p>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">מהו תעריף ההעמסה של מחלקת הרכבה?</p>
+   <label><input type="radio" name="q1">15 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q1">9.33 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q1">7 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q1">10.43 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q1">0.14 ₪ לשעת עבודה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">112,000 / 16,000 = 7</span>.<ul><li>15: זה התעריף של חריטה.</li><li>9.33: חילקת את עקיפות ההרכבה בשעות המכונה של חריטה.</li><li>10.43: זה תעריף מפעלי (292,000 / 28,000). השאלה היא על מחלקה.</li><li>0.14: הפכת את השבר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">כמה עקיפות הועמסו בחודש מאי, בשתי המחלקות יחד?</p>
+   <label><input type="radio" name="q2">24,333 ₪</label>
+   <label><input type="radio" name="q2">24,507 ₪</label>
+   <label><input type="radio" name="q2">26,450 ₪</label>
+   <label><input type="radio" name="q2">16,500 ₪</label>
+   <label><input type="radio" name="q2">25,250 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">חריטה <span class="m">15 × 1,100 = 16,500</span>. הרכבה <span class="m">7 × 1,250 = 8,750</span>. סך הכול 25,250.<ul><li>24,333: חילקת את העקיפות השנתיות הצפויות ב־12.</li><li>24,507: השתמשת בתעריף מפעלי.</li><li>26,450: החלפת בין הבסיסים של המחלקות.</li><li>16,500: רק חריטה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">מהו אחוז הסטייה במחלקת חריטה?</p>
+   <label><input type="radio" name="q3">1.75%</label>
+   <label><input type="radio" name="q3">1.72%</label>
+   <label><input type="radio" name="q3">1.67%</label>
+   <label><input type="radio" name="q3">5.00%</label>
+   <label><input type="radio" name="q3">3.51%</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הועמסו <span class="m">15 × 11,600 = 174,000</span>. סטייה <span class="m">174,000 − 171,000 = 3,000</span>, העמסת יתר. אחוז: <span class="m">3,000 / 171,000 = 1.75%</span>.<ul><li>1.72%: חילקת בעקיפות שהועמסו.</li><li>1.67%: חילקת בעקיפות הצפויות.</li><li>5.00%: חישבת צפויות פחות בפועל (9,000) חלקי הצפויות.</li><li>3.51%: חישבת צפויות פחות שהועמסו (6,000) חלקי בפועל.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">הסטייה לא מהותית, וכל הייצור נמכר. מה ההשפעה הכוללת של הסטיות על הרווח הגולמי?</p>
+   <label><input type="radio" name="q4">הרווח גדל ב־1,100 ₪</label>
+   <label><input type="radio" name="q4">הרווח קטן ב־7,100 ₪</label>
+   <label><input type="radio" name="q4">הרווח גדל ב־3,000 ₪</label>
+   <label><input type="radio" name="q4">הרווח קטן ב־1,100 ₪</label>
+   <label><input type="radio" name="q4">הרווח קטן ב־4,100 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הרכבה: הועמסו <span class="m">7 × 16,400 = 114,800</span>, סטייה <span class="m">114,800 − 118,900 = −4,100</span>. סך הכול <span class="m">3,000 − 4,100 = −1,100</span>: העמסת חסר. עלות המכר גדלה ב־1,100, והרווח קטן ב־1,100.<ul><li>הכיוון הפוך. בסך הכול יש חסר.</li><li>7,100: חיברת בלי הסימנים.</li><li>3,000: רק חריטה.</li><li>4,100: רק הרכבה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">איך חישבנו את "אחוז הסטייה"?</p>
+   <label><input type="radio" name="q5">הסטייה חלקי העקיפות הצפויות.</label>
+   <label><input type="radio" name="q5">הסטייה חלקי העקיפות בפועל.</label>
+   <label><input type="radio" name="q5">הסטייה חלקי העקיפות שהועמסו.</label>
+   <label><input type="radio" name="q5">העקיפות בפועל חלקי העקיפות הצפויות.</label>
+   <label><input type="radio" name="q5">הסטייה חלקי הבסיס בפועל.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">באקסל: "אחוז הסטייה = J76/J75", כלומר הסטייה חלקי העקיפות בפועל.<ul><li>המכנה הוא הבפועל, לא הצפויות.</li><li>המכנה הוא הבפועל, לא שהועמסו.</li><li>זה יחס, לא אחוז סטייה.</li><li>זה ₪ לשעה, לא אחוז.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">חברה קובעת בינואר את תעריף ההעמסה לפי העקיפות והשעות שהיו לה בפועל בשנה הקודמת. מה נכון?</p>
+   <label><input type="radio" name="q6">זה אסור. התעריף חייב להיות מחושב מנתוני השנה הנוכחית בפועל.</label>
+   <label><input type="radio" name="q6">כך לא תהיה סטייה בסוף השנה.</label>
+   <label><input type="radio" name="q6">התעריף יכלול רק עקיפות קבועות.</label>
+   <label><input type="radio" name="q6">צריך לחשב את התעריף מחדש בכל חודש.</label>
+   <label><input type="radio" name="q6">זה בסדר. האומדן יכול להתבסס על ניסיון העבר, וזה מה שנעשה בתרגיל 3 בחוברת.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הסיכום אומר שהאומדן נקבע על סמך ניסיון העבר, ובתרגיל 3 השתמשנו ב"מה שהיה בשנת 2020".<ul><li>את הנתונים בפועל של השנה הנוכחית יודעים רק בסופה.</li><li>תמיד תהיה סטייה.</li><li>עקיפות של שנה קודמת כוללות גם משתנות וגם קבועות.</li><li>התעריף נקבע פעם אחת לתקופה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">במחלקה צפו עקיפות של 80,000 ₪. בסוף השנה התברר שהעקיפות בפועל היו 82,400 ₪. לא נתון שום בסיס בפועל. לפי הפתרונות, מהי הסטייה?</p>
+   <label><input type="radio" name="q7">2,400 ₪, העמסת יתר</label>
+   <label><input type="radio" name="q7">אי אפשר לחשב בלי הבסיס בפועל</label>
+   <label><input type="radio" name="q7">2,400 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q7">82,400 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q7">2.91 ₪, העמסת חסר</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">כשאין בסיס בפועל, לוקחים כ"הועמסו" את העקיפות הצפויות (כמו בתרגיל 4 בחוברת). <span class="m">80,000 − 82,400 = −2,400</span>: העמסת חסר.<ul><li>הסימן הפוך. בפועל היה יותר ממה שהועמס.</li><li>בפתרון כן מחשבים.</li><li>82,400 הן העקיפות בפועל עצמן.</li><li>2.91 הוא אחוז הסטייה (2.91%), לא סכום בשקלים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">ב"פלדה", הזמנה צרכה בחריטה חומרים ב־1,500 ₪, שכר ישיר ב־700 ₪, 20 שעות מכונה ו־6 שעות עבודה. בהרכבה: חומרים ב־200 ₪, שכר ישיר ב־1,100 ₪, 35 שעות עבודה ו־2 שעות מכונה. מהי עלות ההזמנה?</p>
+   <label><input type="radio" name="q8">4,045 ₪</label>
+   <label><input type="radio" name="q8">3,500 ₪</label>
+   <label><input type="radio" name="q8">3,604 ₪</label>
+   <label><input type="radio" name="q8">3,928 ₪</label>
+   <label><input type="radio" name="q8">4,325 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">עקיפות: <span class="m long">15 × 20 + 7 × 35 = 300 + 245 = 545</span>. עלות: <span class="m long">1,500 + 700 + 200 + 1,100 + 545 = 4,045</span>.<ul><li>3,500: שכחת את העקיפות.</li><li>3,604: הכפלת בגורמים הלא נכונים, שעות עבודה בחריטה ושעות מכונה בהרכבה.</li><li>3,928: השתמשת בתעריף מפעלי של 10.43 על 41 שעות עבודה.</li><li>4,325: השתמשת בתעריף 15 בשתי המחלקות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">בסוף השנה נמצא שבמחלקה מסוימת העקיפות שהועמסו גדולות מהעקיפות בפועל. מה המשמעות?</p>
+   <label><input type="radio" name="q9">העמסת חסר. עלות הייצור גדלה והרווח קטן.</label>
+   <label><input type="radio" name="q9">העמסת יתר. עלות הייצור גדלה והרווח קטן.</label>
+   <label><input type="radio" name="q9">הבסיס בפועל היה בהכרח גבוה מהצפוי.</label>
+   <label><input type="radio" name="q9">העמסת יתר. עלות הייצור בפועל קטנה ממה שהועמס, והרווח גדל.</label>
+   <label><input type="radio" name="q9">אין לזה השפעה על הרווח.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">באקסל כתוב: "עקיפות שהועמסו > עקיפות בפועל: העמסת יתר. ולכן עלות הייצור קטנה והרווח גדל."<ul><li>זו הגדרה של חסר, והמצב הפוך.</li><li>ביתר העלות קטנה, לא גדלה.</li><li>יתר יכולה לקרות גם כשהבסיס כמתוכנן, אם העקיפות בפועל נמוכות.</li><li>יש השפעה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">איך מחשבים את העקיפות שיועמסו על מחלקה בגלל הייצור של חודש מסוים?</p>
+   <label><input type="radio" name="q10">העקיפות הצפויות לשנה חלקי 12.</label>
+   <label><input type="radio" name="q10">תעריף המחלקה כפול הבסיס בפועל של המחלקה באותו חודש.</label>
+   <label><input type="radio" name="q10">העקיפות בפועל של החודש.</label>
+   <label><input type="radio" name="q10">תעריף מפעלי כפול כל השעות של החודש.</label>
+   <label><input type="radio" name="q10">מחכים לסוף השנה ומעמיסים הכול בבת אחת.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בתרגיל 3: <span class="m">14 × 5,000</span> לשעות המכונה של אפריל, ו־<span class="m">4 × 24,000</span> לשכר הישיר של אפריל.<ul><li>ההעמסה תלויה בפעילות בפועל של החודש.</li><li>העקיפות בפועל של החודש עוד לא ידועות. בגלל זה יש תעריף.</li><li>כשיש מחלקות עם תעריפים, עובדים לפי מחלקה.</li><li>הרעיון של תעריף הוא להעמיס לאורך השנה.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson05.html">→ שיעור 5: מערכת תמחיר הזמנה</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson07.html">שיעור 7: מחלקות שירות ←</a></p>
+ </footer>
+</div>
+
+<script>
+(function () {
+  const hh = document.getElementById('hh'), aa = document.getElementById('aa');
+  if (!hh) return;
+  const f = n => Math.round(n).toLocaleString('en-US');
+  function upd() {
+    const h = +hh.value, act = +aa.value, app = 15 * h, v = app - act, p = v / act * 100;
+    document.getElementById('ra').textContent = f(app) + ' ₪';
+    const rv = document.getElementById('rv'), rp = document.getElementById('rp');
+    rv.dir = 'ltr'; rp.dir = 'ltr';
+    rv.textContent = (v > 0 ? '+' : v < 0 ? '−' : '') + f(Math.abs(v)) + ' ₪';
+    rp.textContent = (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(p).toFixed(2) + '%';
+    const c = v > 0 ? 'var(--grn)' : v < 0 ? 'var(--mag)' : 'var(--ink)';
+    rv.style.color = c; rp.style.color = c;
+    let say = 'הועמסו ⁦' + '15 × ' + f(h) + ' = ' + f(app) + '⁩ ₪. ';
+    if (v === 0) say += 'אין סטייה.';
+    else say += (v > 0 ? 'העמסת יתר' : 'העמסת חסר') + ' של ' + f(Math.abs(v)) + ' ₪. אחוז הסטייה: ⁦' +
+      f(Math.abs(v)) + ' / ' + f(act) + ' = ' + Math.abs(p).toFixed(2) + '%⁩, כלומר הסטייה חלקי העקיפות בפועל.';
+    document.getElementById('labsay').textContent = say;
+  }
+  hh.addEventListener('input', upd); aa.addEventListener('input', upd); upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

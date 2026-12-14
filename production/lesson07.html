@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 7: מלאי עם מגבלת קיבולת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 7: מלאי עם מגבלת קיבולת</h1>
+  <p>השיעור מבוסס על המצגת "ניהול מלאי למספר מוצרים עם אילוצי קיבולת", בגרסה המעודכנת שכוללת תרגול בסוף. <b>ההרצאה על הנושא עוד לא הוקלטה</b>, ולכן אין כאן עדיין ציטוטים מהכיתה. השיעור יעודכן אחרי ההרצאה. נלמד מה עושים כשהכמויות הכלכליות של כמה פריטים לא נכנסות יחד למחסן, או לתקציב.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#idea">הבעיה</a><a href="#algo">שלבי הפתרון</a><a href="#cond">התנאי</a><a href="#deck">הדוגמאות מהמצגת</a><a href="#base">מקסימום או ממוצע</a><a href="#cost">כמה עולה האילוץ</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>מחסן קירור מחזיק שלושה מוצרים. לכל אחד חישבת, לפי שיעור 5, את הכמות הכלכלית להזמנה. כל כמות לבדה הגיונית. אבל כשמחברים את הנפחים, יוצא שצריך מחסן של 13,751 מטר מעוקב, ויש רק 12,000. משהו צריך לקטון. השאלה היא <b>מה</b>, ובכמה.</p></div>
+  <p class="lead">עד עכשיו כל פריט חי לבד: הכמות שלו נקבעה רק לפי הביקוש, עלות ההזמנה ועלות ההחזקה שלו. בפועל לפריטים יש משאב משותף: מקום במחסן, מקום בקירור, או תקציב שההנהלה מוכנה לקשור במלאי. השיעור הזה מלמד את השיטה לחלק את המשאב בין הפריטים.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> בשני המבחנים לדוגמה אין שאלה על אילוץ קיבולת. אבל הנושא הוא מצגת שלמה בקורס, ובמצגת יש תרגיל עם פתרון. החישוב קצר, ולכן כדאי לדעת אותו היטב. אם תופיע שאלה, היא תהיה כנראה בנוסח של הדוגמאות כאן.</div>
+ </section>
+
+ <section id="idea">
+  <h2>הבעיה: כמה פריטים, משאב אחד</h2>
+  <p>לפי המצגת, רוצים לתכנן מדיניות רכישה ל־<span class="m">n</span> מוצרים. לכל מוצר <span class="m">i</span> יש ביקוש <span class="m">λ<sub>i</sub></span>, מחיר <span class="m">c<sub>i</sub></span> ועלות הזמנה <span class="m">K<sub>i</sub></span>. ויש מגבלה על הכמות הכוללת:</p>
+  <div class="eq">α₁·Q₁ + α₂·Q₂ + … + α<sub>n</sub>·Q<sub>n</sub> ≤ A</div>
+  <ul class="mist">
+   <li><span class="m">A</span> הוא <b>גודל המשאב</b>: נפח המחסן, או הערך המרבי של מלאי שמותר להחזיק.</li>
+   <li><span class="m">α<sub>i</sub></span> הוא <b>כמה מהמשאב תופסת יחידה אחת</b> של פריט <span class="m">i</span>: הנפח שלה, או המחיר שלה. במצגת קוראים לו "הפרמטר של האילוץ".</li>
+   <li>המכפלה <span class="m">α<sub>i</sub>·Q<sub>i</sub></span> היא כמה מהמשאב תופסת ההזמנה של פריט <span class="m">i</span>. האילוץ אומר שסך כל ההזמנות לא יעבור את המשאב.</li>
+  </ul>
+  <p>למשל, אם יחידה של פריט תופסת 0.5 מטר מעוקב ומזמינים 200 יחידות, ההזמנה תופסת <span class="m">0.5 × 200 = 100</span> מטר מעוקב.</p>
+  <details><summary>בדקי את עצמך: ההנהלה קבעה שאסור להחזיק מלאי בשווי של יותר מ־50,000 ₪. מה כאן <span class="m">A</span>, ומה <span class="m">α<sub>i</sub></span>?</summary><p><span class="m">A = 50,000</span> ₪. היחידה של המשאב היא שקל, ולכן כל יחידה של פריט "תופסת" את המחיר שלה: <span class="m">α<sub>i</sub> = c<sub>i</sub></span>.</p></details>
+ </section>
+
+ <section id="algo">
+  <h2>שלבי הפתרון</h2>
+  <ol class="steps">
+   <li><b>מחשבים לכל פריט בנפרד</b> את הכמות הכלכלית, בדיוק כמו בשיעור 5: <span class="m">EOQ<sub>i</sub> = √(2K<sub>i</sub>λ<sub>i</sub> / h<sub>i</sub>)</span>.</li>
+   <li><b>בודקים את האילוץ:</b> כמה מהמשאב תופסות הכמויות האלה יחד? <span class="m">Σ α<sub>i</sub>·EOQ<sub>i</sub></span>.
+    <ul>
+     <li>אם הסכום <b>לא עובר</b> את <span class="m">A</span>, האילוץ "לא פעיל". הכמויות הכלכליות הן הפתרון, וסיימנו.</li>
+     <li>אם הסכום <b>עובר</b> את <span class="m">A</span>, האילוץ "פעיל". ממשיכים.</li>
+    </ul></li>
+   <li><b>בודקים את התנאי</b> שהיחס <span class="m">α<sub>i</sub>/h<sub>i</sub></span> שווה בכל הפריטים. הסבר בפרק הבא.</li>
+   <li><b>מחשבים את מקדם ההקטנה</b>, היחס בין המשאב שיש לבין המשאב שהכמויות דורשות:
+    <div class="eq">m = A / Σ α<sub>i</sub>·EOQ<sub>i</sub></div></li>
+   <li><b>מקטינים את כל הכמויות באותו יחס:</b> <span class="m">Q<sub>i</sub>* = m × EOQ<sub>i</sub></span>.</li>
+  </ol>
+  <p>כלומר, אם המחסן קטן ב־13% ממה שהכמויות הכלכליות דורשות, כל פריט מקבל הזמנה קטנה ב־13%. אף פריט לא "מוותר" יותר מהאחרים.</p>
+  <div class="fig"><svg viewBox="0 0 560 262" role="img" aria-label="הכמות הכלכלית של כל פריט, מקווקו, מול הכמות אחרי ההקטנה, בכחול. כל הכמויות קטנות באותו אחוז"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="40.0" y1="230.0" x2="548.0" y2="230.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="40.0" y1="230.0" x2="40.0" y2="20.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="46.0" y="14.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >כמות להזמנה</text><line x1="40.0" y1="182.5" x2="540.0" y2="182.5" stroke="var(--grid)" stroke-width="1"/><text x="34.0" y="186.5" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >50</text><line x1="40.0" y1="135.0" x2="540.0" y2="135.0" stroke="var(--grid)" stroke-width="1"/><text x="34.0" y="139.0" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >100</text><line x1="40.0" y1="87.5" x2="540.0" y2="87.5" stroke="var(--grid)" stroke-width="1"/><text x="34.0" y="91.5" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >150</text><line x1="40.0" y1="40.0" x2="540.0" y2="40.0" stroke="var(--grid)" stroke-width="1"/><text x="34.0" y="44.0" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >200</text><rect x="444.0" y="120.8" width="40" height="109.2" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="396.0" y="135.0" width="40.0" height="95.0" rx="2" fill="var(--blu)" fill-opacity="1" stroke="var(--blu)" stroke-width="1"/><text x="464.0" y="113.8" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:700" >115</text><text x="416.0" y="128.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >100</text><text x="440.0" y="252.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700" >פריט 1</text><rect x="294.0" y="96.1" width="40" height="133.9" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="246.0" y="113.2" width="40.0" height="116.8" rx="2" fill="var(--blu)" fill-opacity="1" stroke="var(--blu)" stroke-width="1"/><text x="314.0" y="89.1" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:700" >141</text><text x="266.0" y="106.2" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >123</text><text x="290.0" y="252.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700" >פריט 2</text><rect x="144.0" y="61.8" width="40" height="168.2" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="96.0" y="83.7" width="40.0" height="146.3" rx="2" fill="var(--blu)" fill-opacity="1" stroke="var(--blu)" stroke-width="1"/><text x="164.0" y="54.8" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:700" >177</text><text x="116.0" y="76.7" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >154</text><text x="140.0" y="252.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700" >פריט 3</text></svg></div>
+  <p class="cap">הדוגמה מהמצגת, סעיף ב. המלבן המקווקו הוא הכמות הכלכלית, והכחול הוא הכמות אחרי ההקטנה, <span class="m">m = 0.8727</span>. פריט 1 מימין.</p>
+  <details><summary>בדקי את עצמך: מה <span class="m">m</span> אם הכמויות הכלכליות תופסות 8,000 מטר מעוקב והמחסן 10,000?</summary><p>האילוץ לא פעיל: <span class="m">8,000 ≤ 10,000</span>. אין הקטנה, והכמויות הכלכליות הן הפתרון. אם תחשבי <span class="m">10,000/8,000 = 1.25</span>, תקבלי <b>הגדלה</b> של ההזמנות. זו טעות: הגדלה רק מייקרת את ניהול המלאי. <span class="m">m</span> משמש רק כשהוא קטן מ־1.</p></details>
+ </section>
+
+ <section id="cond">
+  <h2>התנאי: למה דווקא אותו יחס לכולם?</h2>
+  <p>המצגת דורשת שיתקיים:</p>
+  <div class="eq">α₁/h₁ = α₂/h₂ = … = α<sub>n</sub>/h<sub>n</sub></div>
+  <p>ולצידו ההסבר: הסיבה לתנאי זה היא שמודל ה־EOQ מקיים מינימום עלות אחזקת מלאי. הנה המשמעות, מאפס.</p>
+  <p>כל יחידה שמחזיקים עולה <span class="m">h<sub>i</sub></span> לשנה, ובנוסף תופסת <span class="m">α<sub>i</sub></span> מהמשאב הצפוף. כשהמשאב צפוף, למקום שלו יש "מחיר" נוסף. אם היחס <span class="m">α<sub>i</sub>/h<sub>i</sub></span> שווה לכל הפריטים, המחיר הנוסף הזה מוסיף <b>אותו אחוז</b> לעלות ההחזקה של כל פריט. ואם עלות ההחזקה של כל הפריטים עולה באותו אחוז, נוסחת השורש מקטינה את כל הכמויות באותו יחס. זה בדיוק <span class="m">m</span>.</p>
+  <div class="box key"><p style="margin:0"><b>מתי התנאי מתקיים מעצמו?</b> כשהאילוץ הוא על <b>שווי</b> המלאי. אז <span class="m">α<sub>i</sub> = c<sub>i</sub></span>, ו־<span class="m">h<sub>i</sub> = I·c<sub>i</sub></span>, ולכן <span class="m">α<sub>i</sub>/h<sub>i</sub> = 1/I</span> לכל הפריטים. במצגת: "היחס קבוע ללא תלות במחיר, לכן התנאי מתקיים". כשהאילוץ הוא על <b>נפח</b>, חייבים לבדוק: בדוגמה מהמצגת <span class="m">33.6/12 = 42/15 = 22.4/8 = 2.8</span>.</p></div>
+  <div class="box"><p style="margin:0"><b>ואם התנאי לא מתקיים?</b> המצגת קוראת לתוצאה של <span class="m">Q<sub>i</sub>* = m × EOQ<sub>i</sub></span> "פתרון <b>אפשרי</b>". כלומר, הכמויות נכנסות למחסן, אבל לא בטוח שזו החלוקה הזולה ביותר. במצגת אין שיטה למקרה הזה. אם תישאלי, התשובה היא שהפתרון אפשרי, אבל לא בהכרח אופטימלי.</p></div>
+  <details><summary>בדקי את עצמך: שני פריטים. לראשון נפח 2 ועלות החזקה 8, לשני נפח 3 ועלות החזקה 12. התנאי מתקיים?</summary><p><span class="m">2/8 = 0.25</span> ו־<span class="m">3/12 = 0.25</span>. כן, היחס שווה, ולכן ההקטנה באותו יחס נותנת את הפתרון האופטימלי.</p></details>
+ </section>
+
+ <section id="deck">
+  <h2>הדוגמאות מהמצגת</h2>
+  <h3>דוגמה 1: אילוץ על שווי המלאי</h3>
+  <p class="q">שלושה מוצרים מוחזקים במחסן. ביקושים 1,850, 1,150 ו־800. מחירים 50, 350 ו־85. עלויות הזמנה 100, 150 ו־50. הריבית 25%. ההנהלה קבעה שאסור להחזיק מלאי בשווי של יותר מ־30,000.</p>
+  <ol class="steps">
+   <li><b>כמויות כלכליות:</b> <span class="m long">EOQ₁ = √(2 × 100 × 1,850 / (0.25 × 50)) ≈ 172</span>, <span class="m">EOQ₂ ≈ 63</span>, <span class="m">EOQ₃ ≈ 61</span>.</li>
+   <li><b>האילוץ:</b> <span class="m long">50 × 172 + 350 × 63 + 85 × 61 = 35,835 &gt; 30,000</span>. פעיל.</li>
+   <li><b>התנאי:</b> <span class="m">c<sub>i</sub>/h<sub>i</sub> = 1/I</span> לכולם. מתקיים.</li>
+   <li><b>מקדם:</b> <span class="m">m = 30,000 / 35,835 = 0.83717</span>.</li>
+   <li><b>כמויות:</b> <span class="m">Q₁* = 0.83717 × 172 ≈ 144</span>, <span class="m">Q₂* ≈ 53</span>, <span class="m">Q₃* ≈ 51</span>.</li>
+  </ol>
+  <p>המצגת מדגישה: "האילוץ הוא על <b>שווי המוצרים</b> ולא על עלות אחזקתם". כלומר כופלים במחיר <span class="m">c</span>, ולא ב־<span class="m">h</span>.</p>
+  <div class="box"><p style="margin:0"><b>עיגול.</b> המצגת מעגלת את הכמויות הכלכליות לפני שהיא מחשבת את <span class="m">m</span>. בלי עיגול יוצא <span class="m">m ≈ 0.8381</span>, והכמויות הסופיות זהות אחרי עיגול: 144, 53 ו־51. במבחן אמריקאי ההבדל הזה לא משנה את התשובה.</p></div>
+
+  <h3>דוגמה 2: אילוץ על נפח</h3>
+  <p class="q">שלושה מוצרים בקירור, במחסן של 12,000 מטר מעוקב. ביקושים 800, 1,000 ו־55. עלויות הזמנה 100, 150 ו־50. עלויות החזקה 12, 15 ו־8. נפח ליחידה 33.6, 42 ו־22.4.</p>
+  <ol class="steps">
+   <li><b>כמויות כלכליות:</b> 115, 141 ו־26.</li>
+   <li><b>האילוץ:</b> <span class="m long">33.6 × 115 + 42 × 141 + 22.4 × 26 ≈ 10,368 &lt; 12,000</span>. <b>לא פעיל</b>, והכמויות הכלכליות הן הפתרון.</li>
+   <li><b>סעיף ב, הביקוש למוצר 3 קופץ ל־2,500:</b> <span class="m long">EOQ₃ = √(2 × 50 × 2,500 / 8) ≈ 177</span>. עכשיו <span class="m long">33.6 × 115 + 42 × 141 + 22.4 × 177 ≈ 13,751 &gt; 12,000</span>. פעיל.</li>
+   <li><b>התנאי:</b> <span class="m">w<sub>i</sub>/h<sub>i</sub> = 2.8</span> לכולם. מתקיים.</li>
+   <li><b>מקדם וכמויות:</b> <span class="m">m = 12,000 / 13,751 = 0.8727</span>, ולכן 100, 123 ו־154.</li>
+  </ol>
+  <div class="box key"><p style="margin:0"><b>שתי טעויות הקלדה בשקפים.</b> (1) בשקף הפתרון של דוגמה 2 כתוב <span class="m">2 × 100 × 8,000</span> עבור מוצר 1, אבל בטבלה הביקוש 800. התוצאה, 115, נכונה ל־800. (2) בתרגיל שבסוף המצגת, בסעיף ב, הכמות של פריט C חושבה עם עלות ההזמנה ועלות ההחזקה של פריט B: <span class="m">√(2 × 1,440 × 180 / 35)</span>. לפי הנתונים של C צריך <span class="m">√(2 × 1,440 × 140 / 32) ≈ 112</span>, ולא 122. זה משנה את סכום הנפח ואת <span class="m">m</span>. אם תפתרי את התרגיל לתרגול, חשבי בעצמך עם הנתונים הנכונים.</p></div>
+ </section>
+
+ <section id="base">
+  <h2>מקסימום או ממוצע? לקרוא את הנוסח</h2>
+  <p>בשתי הדוגמאות שבמצגת האילוץ נבדק על <span class="m">Q</span>, כלומר על <b>המלאי המרבי</b>: הרגע שבו ההזמנה מגיעה והמחסן הכי מלא. ההנחה כאן זהירה: כל ההזמנות עלולות להגיע יחד, ואז המחסן צריך להכיל את כולן.</p>
+  <p>בתרגיל שבסוף המצגת האילוץ אחר: "נפח מלאי מדף", ובמפורש "נפח שמתקבל באחזקה של כמות ממוצעת במלאי". שם כל פריט תופס בממוצע <span class="m">α<sub>i</sub>·Q<sub>i</sub>/2</span>, ולכן:</p>
+  <div class="eq">m = A / Σ α<sub>i</sub>·EOQ<sub>i</sub>/2</div>
+  <div class="scroll"><table class="data">
+   <tr><th>הנוסח בשאלה</th><th>כמה תופס כל פריט</th></tr>
+   <tr><td>נפח המחסן, מלאי בשווי של לכל היותר, הזמנה מרבית</td><td><span class="m">α<sub>i</sub>·Q<sub>i</sub></span></td></tr>
+   <tr><td>מלאי מדף ממוצע, כמות ממוצעת במלאי</td><td><span class="m">α<sub>i</sub>·Q<sub>i</sub>/2</span></td></tr>
+  </table></div>
+  <details><summary>בדקי את עצמך: אותם פריטים, אותו מחסן. באיזה נוסח האילוץ "פעיל" מוקדם יותר?</summary><p>בנוסח של המלאי המרבי. שם כל פריט תופס פי שניים יותר מהמשאב, ולכן אותו מחסן מתמלא בביקושים קטנים יותר.</p></details>
+ </section>
+
+ <section id="cost">
+  <h2>כמה עולה האילוץ?</h2>
+  <p>הכמויות החדשות קטנות מהכמויות הכלכליות, ולכן ניהול המלאי עולה יותר: מזמינים יותר פעמים. בכמה? כאן חוזרת נוסחת הרגישות משיעור 5:</p>
+  <div class="eq">G/G* = ½ · (Q*/Q + Q/Q*)</div>
+  <p>אצלנו <span class="m">Q/Q* = m</span> לכל הפריטים, ולכן <b>עלות ניהול המלאי של כל פריט, וגם של כולם יחד, עולה פי</b> <span class="m">½ · (m + 1/m)</span>.</p>
+  <div class="fig"><svg viewBox="0 0 560 248" role="img" aria-label="בכמה אחוזים עולה עלות ניהול המלאי של כל פריט, לפי מקדם ההקטנה m. עד הקטנה של 20 אחוז התוספת קטנה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="55.0" y1="220.0" x2="548.0" y2="220.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="55.0" y1="220.0" x2="55.0" y2="20.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="242.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >m</text><text x="61.0" y="14.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >תוספת לעלות</text><line x1="55.0" y1="183.5" x2="540.0" y2="183.5" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="187.5" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >5%</text><line x1="55.0" y1="146.9" x2="540.0" y2="146.9" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="150.9" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >10%</text><line x1="55.0" y1="110.4" x2="540.0" y2="110.4" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="114.4" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >15%</text><line x1="55.0" y1="73.8" x2="540.0" y2="73.8" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="77.8" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >20%</text><line x1="55.0" y1="37.3" x2="540.0" y2="37.3" stroke="var(--grid)" stroke-width="1"/><text x="50.0" y="41.3" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >25%</text><text x="55.0" y="238.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1</text><text x="149.0" y="238.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >0.9</text><text x="243.0" y="238.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >0.8</text><text x="337.0" y="238.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >0.7</text><text x="431.0" y="238.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >0.6</text><text x="525.0" y="238.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >0.5</text><polyline points="55.0,220.0 59.7,220.0 64.4,220.0 69.1,219.9 73.8,219.9 78.5,219.8 83.2,219.7 87.9,219.5 92.6,219.4 97.3,219.2 102.0,219.0 106.7,218.8 111.4,218.6 116.1,218.3 120.8,218.1 125.5,217.8 130.2,217.5 134.9,217.1 139.6,216.7 144.3,216.4 149.0,215.9 153.7,215.5 158.4,215.0 163.1,214.5 167.8,214.0 172.5,213.5 177.2,212.9 181.9,212.3 186.6,211.7 191.3,211.0 196.0,210.3 200.7,209.6 205.4,208.9 210.1,208.1 214.8,207.3 219.5,206.4 224.2,205.6 228.9,204.7 233.6,203.7 238.3,202.7 243.0,201.7 247.7,200.7 252.4,199.6 257.1,198.5 261.8,197.3 266.5,196.1 271.2,194.9 275.9,193.6 280.6,192.3 285.3,191.0 290.0,189.6 294.7,188.1 299.4,186.6 304.1,185.1 308.8,183.5 313.5,181.9 318.2,180.2 322.9,178.5 327.6,176.7 332.3,174.9 337.0,173.0 341.7,171.1 346.4,169.1 351.1,167.1 355.8,165.0 360.5,162.8 365.2,160.6 369.9,158.3 374.6,156.0 379.3,153.6 384.0,151.1 388.7,148.6 393.4,146.0 398.1,143.3 402.8,140.6 407.5,137.8 412.2,134.9 416.9,131.9 421.6,128.9 426.3,125.8 431.0,122.6 435.7,119.3 440.4,115.9 445.1,112.4 449.8,108.9 454.5,105.2 459.2,101.5 463.9,97.6 468.6,93.7 473.3,89.6 478.0,85.5 482.7,81.2 487.4,76.8 492.1,72.3 496.8,67.7 501.5,63.0 506.2,58.1 510.9,53.1 515.6,48.0 520.3,42.7 525.0,37.3" fill="none" stroke="var(--mag)" stroke-width="2.8"/><circle cx="149.0" cy="215.9" r="5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="141.0" y="205.9" text-anchor="end" style="fill:var(--blu);font-size:12px;font-weight:700" >0.6%</text><circle cx="243.0" cy="201.7" r="5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="235.0" y="191.7" text-anchor="end" style="fill:var(--blu);font-size:12px;font-weight:700" >2.5%</text><circle cx="337.0" cy="173.0" r="5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="329.0" y="163.0" text-anchor="end" style="fill:var(--blu);font-size:12px;font-weight:700" >6.4%</text><circle cx="431.0" cy="122.6" r="5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="423.0" y="112.6" text-anchor="end" style="fill:var(--blu);font-size:12px;font-weight:700" >13.3%</text></svg></div>
+  <p class="cap">ככל שמקטינים יותר, התוספת גדלה, ובקצב הולך וגדל. הקטנה של 10% עולה רק כ־0.6%. בגלל השטיחות הזו, אילוץ מתון כמעט לא פוגע.</p>
+  <p>בדוגמה 1 מהמצגת, <span class="m">½ · (0.838 + 1/0.838) ≈ 1.016</span>: האילוץ על שווי המלאי מייקר את ניהול המלאי בכ־1.6% בלבד.</p>
+  <details><summary>בדקי את עצמך: מנהל רוצה לחצות את המחסן, ולכן <span class="m">m = 0.5</span>. בכמה תעלה עלות ניהול המלאי?</summary><p><span class="m">½ · (0.5 + 2) = 1.25</span>. עלייה של 25%. הקטנה גדולה כבר מורגשת.</p></details>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: מחסן משותף לשלושה פריטים</h2>
+  <p>שלושה פריטים עם אותו יחס בין נפח לעלות החזקה, כך שהתנאי מתקיים. העמודות המקווקוות הן הכמויות הכלכליות, והכחולות הן הכמויות אחרי ההקטנה.</p>
+  <p>נסי: (1) הקטיני את המחסן עד שהאילוץ נעשה פעיל. (2) הגדילי את הביקוש לפריט 3. מה קורה לשני הפריטים האחרים, שהביקוש שלהם לא השתנה? (3) עברי לאילוץ על מלאי ממוצע. מה קורה ל־<span class="m">m</span>?</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="clab" viewBox="0 0 560 250" role="img" aria-label="הכמות הכלכלית והכמות אחרי ההקטנה של שלושה פריטים"></svg></div>
+    <div class="legend"><span><i style="background:var(--line)"></i>כמות כלכלית</span><span><i style="background:var(--blu)"></i>אחרי ההקטנה</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="ca">גודל המחסן</label><input type="range" id="ca" min="500" max="8000" step="100" value="4000"><output for="ca"></output>
+     <label for="cl3">ביקוש לפריט 3</label><input type="range" id="cl3" min="500" max="8000" step="100" value="2000"><output for="cl3"></output>
+     <label for="ck">עלות הזמנה (לכולם)</label><input type="range" id="ck" min="50" max="400" step="10" value="150"><output for="ck"></output>
+     <label for="cb">על מה האילוץ</label><input type="range" id="cb" min="0" max="1" step="1" value="0"><output for="cb"></output>
+    </div>
+    <p id="cread" class="cap" aria-live="polite"></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: תקציב למלאי בבית מרקחת</h3>
+  <p class="q">בית מרקחת מחזיק שלושה פריטים. ביקושים שנתיים 2,400, 900 ו־3,600. מחירים 30, 120 ו־15 ₪. עלויות הזמנה 80, 100 ו־60 ₪. מקדם אחזקה 20%. ההנהלה קבעה שערך המלאי לא יעלה על 18,000 ₪. מהן הכמויות להזמנה, ובכמה עולה עלות ניהול המלאי בגלל האילוץ?</p>
+  <ol class="steps">
+   <li><b>עלויות החזקה:</b> <span class="m">h = 0.2 × c</span>, כלומר 6, 24 ו־3.</li>
+   <li><b>כמויות כלכליות:</b> <span class="m long">EOQ₁ = √(2 × 80 × 2,400 / 6) ≈ 252.98</span>, <span class="m long">EOQ₂ = √(2 × 100 × 900 / 24) ≈ 86.60</span>, <span class="m long">EOQ₃ = √(2 × 60 × 3,600 / 3) ≈ 379.47</span>.</li>
+   <li><b>האילוץ, על שווי, ולכן כופלים במחיר:</b> <span class="m long">30 × 252.98 + 120 × 86.60 + 15 × 379.47 ≈ 7,589 + 10,392 + 5,692 = 23,674 &gt; 18,000</span>. פעיל.</li>
+   <li><b>התנאי:</b> האילוץ על שווי, ולכן <span class="m">c/h = 1/0.2 = 5</span> לכולם. מתקיים.</li>
+   <li><b>מקדם:</b> <span class="m">m = 18,000 / 23,674 ≈ 0.7603</span>.</li>
+   <li><b>כמויות:</b> <span class="m">0.7603 × 252.98 ≈ 192.35</span>, <span class="m">0.7603 × 86.60 ≈ 65.85</span>, <span class="m">0.7603 × 379.47 ≈ 288.53</span>. בעיגול: <span class="ok">192, 66 ו־289</span>.</li>
+   <li><b>בדיקה:</b> <span class="m long">30 × 192.35 + 120 × 65.85 + 15 × 288.53 ≈ 18,000</span>. המשאב מנוצל עד הסוף.</li>
+   <li><b>מחיר האילוץ:</b> <span class="m long">½ · (0.7603 + 1/0.7603) ≈ 1.0378</span>. עלות ניהול המלאי של שלושת הפריטים יחד עולה מכ־4,734.77 ₪ לכ־4,913.62 ₪, כלומר בכ־3.8%.</li>
+  </ol>
+
+  <h3>דוגמה 2: מלאי מדף ממוצע</h3>
+  <p class="q">שלושה פריטים במחסן. נפח מלאי המדף, לפי הכמות הממוצעת במלאי, מוגבל ל־1,500 מטר מעוקב. ביקושים 1,200, 800 ו־3,000. עלויות הזמנה 150, 200 ו־90. עלויות החזקה 10, 16 ו־6. נפח ליחידה 5, 8 ו־3. (א) מהן הכמויות? (ב) ואם הביקוש לפריט 3 עולה ל־5,400?</p>
+  <ol class="steps">
+   <li><b>התנאי:</b> <span class="m">5/10 = 8/16 = 3/6 = 0.5</span>. מתקיים.</li>
+   <li><b>כמויות כלכליות:</b> <span class="m long">√(2 × 150 × 1,200 / 10) ≈ 189.74</span>, <span class="m">√(2 × 200 × 800 / 16) ≈ 141.42</span>, <span class="m">√(2 × 90 × 3,000 / 6) = 300</span>.</li>
+   <li><b>(א) האילוץ, על הממוצע, ולכן חצי מהכמות:</b> <span class="m long">(5 × 189.74 + 8 × 141.42 + 3 × 300) / 2 ≈ 1,490.03 ≤ 1,500</span>. <b>לא פעיל.</b> מזמינים את הכמויות הכלכליות: <span class="ok">190, 141 ו־300</span>.</li>
+   <li><b>(ב) כמות חדשה לפריט 3:</b> <span class="m">√(2 × 90 × 5,400 / 6) ≈ 402.49</span>.</li>
+   <li><b>האילוץ שוב:</b> <span class="m long">(948.7 + 1,131.36 + 3 × 402.49) / 2 ≈ 1,643.77 &gt; 1,500</span>. פעיל.</li>
+   <li><b>מקדם:</b> <span class="m">m = 1,500 / 1,643.77 ≈ 0.9125</span>.</li>
+   <li><b>כמויות:</b> <span class="m">0.9125 × 189.74 ≈ 173.14</span>, <span class="m">0.9125 × 141.42 ≈ 129.05</span>, <span class="m">0.9125 × 402.49 ≈ 367.29</span>. בעיגול: <span class="ok">173, 129 ו־367</span>.</li>
+  </ol>
+  <p>שימי לב: הביקוש לפריטים 1 ו־2 לא השתנה, ובכל זאת ההזמנות שלהם קטנו. הם חולקים מחסן עם פריט 3, שגדל.</p>
+
+  <h3>דוגמה 3: כל הביקושים עולים יחד</h3>
+  <p class="q">במחסן שני פריטים, והכמויות הכלכליות שלהם ממלאות אותו בדיוק, <span class="m">m = 1</span>. הביקוש לשני הפריטים עולה ב־44%. מה יקרה לכמויות להזמנה?</p>
+  <ol class="steps">
+   <li><b>הכמויות הכלכליות:</b> הביקוש בתוך השורש, ולכן כל כמות גדלה פי <span class="m">√1.44 = 1.2</span>.</li>
+   <li><b>האילוץ:</b> גם המשאב שהן תופסות גדל פי 1.2, ולכן <span class="m">m = 1/1.2</span>.</li>
+   <li><b>כמויות:</b> <span class="m">(1/1.2) × 1.2 = 1</span>, כלומר כל כמות חוזרת בדיוק לכמות הכלכלית שהייתה לפני העלייה. <b>הכמויות לא משתנות.</b> מה שמשתנה הוא מספר ההזמנות בשנה: הוא גדל ב־44%, ואיתו עלות ההזמנות.</li>
+  </ol>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>אילוץ</td><td><span class="m">Σ α<sub>i</sub>·Q<sub>i</sub> ≤ A</span>. שווי: <span class="m">α = c</span>. נפח: <span class="m">α = w</span>.</td></tr>
+   <tr><td>שלבים</td><td>כמות כלכלית לכל פריט. האילוץ פעיל? התנאי. <span class="m">m</span>. הקטנה.</td></tr>
+   <tr><td>מקדם</td><td><span class="m">m = A / Σ α<sub>i</sub>·EOQ<sub>i</sub></span>, ו־<span class="m">Q<sub>i</sub>* = m·EOQ<sub>i</sub></span>. רק אם <span class="m">m &lt; 1</span>.</td></tr>
+   <tr><td>מלאי ממוצע</td><td>אם האילוץ על הכמות הממוצעת: <span class="m">m = A / Σ α<sub>i</sub>·EOQ<sub>i</sub>/2</span>.</td></tr>
+   <tr><td>תנאי</td><td><span class="m">α<sub>i</sub>/h<sub>i</sub></span> שווה לכולם. בשווי: תמיד, <span class="m">1/I</span>. אחרת: פתרון אפשרי בלבד.</td></tr>
+   <tr><td>מחיר האילוץ</td><td>העלות עולה פי <span class="m">½·(m + 1/m)</span>.</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>להכפיל בעלות ההחזקה במקום במחיר</b> כשהאילוץ על שווי. המצגת מדגישה: "על שווי המוצרים ולא על עלות אחזקתם".</li>
+   <li><b>להפוך את המקדם:</b> <span class="m">m</span> הוא המשאב <b>הזמין</b> חלקי המשאב <b>הנדרש</b>, ולכן קטן מ־1.</li>
+   <li><b>להגדיל כמויות כשהאילוץ לא פעיל.</b> אם יש מקום פנוי, נשארים עם הכמויות הכלכליות.</li>
+   <li><b>לשכוח את החצי</b> כשהאילוץ על הכמות הממוצעת, או להוסיף חצי כשהוא על המלאי המרבי.</li>
+   <li><b>להקטין רק את הפריט ש"אשם".</b> בשיטה כל הפריטים קטנים באותו יחס.</li>
+   <li><b>לדלג על בדיקת התנאי</b> כשהאילוץ על נפח. בלי התנאי הפתרון אפשרי, לא אופטימלי.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">מתי אילוץ הקיבולת "פעיל"?</p>
+   <label><input type="radio" name="q1">כשיש יותר משני פריטים במחסן</label>
+   <label><input type="radio" name="q1">כשהיחס בין המשאב לעלות ההחזקה שווה בכל הפריטים</label>
+   <label><input type="radio" name="q1">כשהכמויות הכלכליות יחד דורשות יותר מהמשאב שיש</label>
+   <label><input type="radio" name="q1">כשהכמויות הכלכליות יחד דורשות פחות מהמשאב שיש</label>
+   <label><input type="radio" name="q1">תמיד, כי למחסן יש גודל סופי</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בודקים את <span class="m">Σ α<sub>i</sub>·EOQ<sub>i</sub></span>. רק אם הוא עובר את <span class="m">A</span>, צריך לשנות את הכמויות.<ul><li>מספר הפריטים: לא קשור. גם שני פריטים יכולים לחרוג.</li><li>היחס השווה: זה <b>התנאי</b> לאופטימליות, לא מה שקובע אם האילוץ פעיל.</li><li>"פחות מהמשאב": אז האילוץ <b>לא</b> פעיל.</li><li>"תמיד": בדוגמה 2 מהמצגת, בסעיף א, האילוץ לא פעיל.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">שני פריטים. הכמויות הכלכליות 200 ו־300. יחידה של הראשון תופסת 2 מטר מעוקב, ושל השני 4. נפח המחסן, לפי ההזמנה המרבית, 1,200 מטר מעוקב. התנאי מתקיים. מהו מקדם ההקטנה?</p>
+   <label><input type="radio" name="q2">0.75</label>
+   <label><input type="radio" name="q2">1.33</label>
+   <label><input type="radio" name="q2">1.5</label>
+   <label><input type="radio" name="q2">0.6</label>
+   <label><input type="radio" name="q2">1</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">2 × 200 + 4 × 300 = 1,600</span>, ו־<span class="m">m = 1,200 / 1,600 = 0.75</span>.<ul><li>1.33: הפכת את היחס.</li><li>1.5: חילקת בשתיים, כאילו האילוץ על הממוצע.</li><li>0.6: חילקת את המחסן בסכום הכמויות כפול 4, בלי לכפול כל פריט בנפח שלו.</li><li>1: האילוץ פעיל, כי 1,600 גדול מ־1,200.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">לפי המצגת, מה התנאי לכך שהקטנה של כל הכמויות באותו יחס נותנת את הפתרון האופטימלי?</p>
+   <label><input type="radio" name="q3">שהביקושים של כל הפריטים שווים</label>
+   <label><input type="radio" name="q3">שעלויות ההזמנה של כל הפריטים שוות</label>
+   <label><input type="radio" name="q3">שהמחסן גדול מסכום הכמויות</label>
+   <label><input type="radio" name="q3">שהמחירים של כל הפריטים שווים</label>
+   <label><input type="radio" name="q3">שהיחס בין המשאב שתופסת יחידה לבין עלות ההחזקה שלה שווה בכל הפריטים</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">α₁/h₁ = α₂/h₂ = … = α<sub>n</sub>/h<sub>n</sub></span>. אז "המחיר" של המקום הצפוף מוסיף אותו אחוז לעלות ההחזקה של כל פריט.<ul><li>ביקושים, עלויות הזמנה או מחירים שווים: לא נדרש. בדוגמאות מהמצגת כולם שונים.</li><li>מחסן גדול מהסכום: אז האילוץ לא פעיל, ואין מה להקטין.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">ההנהלה מגבילה את ערך המלאי. למה התנאי מתקיים תמיד במקרה הזה?</p>
+   <label><input type="radio" name="q4">כי במגבלת ערך אין צורך בכמות כלכלית</label>
+   <label><input type="radio" name="q4">כי <span class="m">α<sub>i</sub> = c<sub>i</sub></span> ו־<span class="m">h<sub>i</sub> = I·c<sub>i</sub></span>, ולכן היחס הוא <span class="m">1/I</span> לכולם</label>
+   <label><input type="radio" name="q4">כי כל הפריטים באותו מחיר</label>
+   <label><input type="radio" name="q4">כי האילוץ על ערך אף פעם לא פעיל</label>
+   <label><input type="radio" name="q4">הוא לא מתקיים תמיד. צריך לבדוק כל פעם</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המחיר מצטמצם: <span class="m">c<sub>i</sub>/(I·c<sub>i</sub>) = 1/I</span>. במצגת: "היחס קבוע ללא תלות במחיר".<ul><li>"אין צורך בכמות כלכלית": השלב הראשון הוא דווקא לחשב אותה.</li><li>אותו מחיר: בדוגמה מהמצגת המחירים 50, 350 ו־85.</li><li>"אף פעם לא פעיל": בדוגמה מהמצגת הוא פעיל, <span class="m">35,835 &gt; 30,000</span>.</li><li>"צריך לבדוק": נכון באילוץ נפח, לא באילוץ ערך כשהחזקה היא אחוז מהמחיר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">שני פריטים. הכמויות הכלכליות 200 ו־300. נפח ליחידה 2 ו־4 מטר מעוקב. נפח מלאי המדף, לפי <b>הכמות הממוצעת</b> במלאי, מוגבל ל־900 מטר מעוקב. מה מזמינים?</p>
+   <label><input type="radio" name="q5">112.5 ו־168.75</label>
+   <label><input type="radio" name="q5">150 ו־225</label>
+   <label><input type="radio" name="q5">225 ו־337.5</label>
+   <label><input type="radio" name="q5">200 ו־300</label>
+   <label><input type="radio" name="q5">100 ו־150</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בממוצע: <span class="m long">(2 × 200 + 4 × 300) / 2 = 800 ≤ 900</span>. האילוץ לא פעיל, ומזמינים את הכמויות הכלכליות.<ul><li>112.5 ו־168.75: בדקת את האילוץ על הכמות המלאה, <span class="m">m = 900/1,600</span>. הנוסח מדבר על הממוצע.</li><li>150 ו־225: הקטנה ב־0.75, ממקרה אחר.</li><li>225 ו־337.5: הגדלת את הכמויות לפי <span class="m">900/800</span>. כשיש מקום פנוי לא מגדילים.</li><li>100 ו־150: חילקת את הכמויות עצמן בשתיים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">בגלל אילוץ קיבולת, <span class="m">m = 0.8</span>. בכמה אחוזים עולה עלות ניהול המלאי (הזמנות והחזקה) של הפריטים?</p>
+   <label><input type="radio" name="q6">2.5%</label>
+   <label><input type="radio" name="q6">20%</label>
+   <label><input type="radio" name="q6">25%</label>
+   <label><input type="radio" name="q6">0%</label>
+   <label><input type="radio" name="q6">11.8%</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">½ · (0.8 + 1/0.8) = ½ · 2.05 = 1.025</span>. עלייה של 2.5%.<ul><li>20%: הנחת שהעלות יורדת או עולה כמו הכמות. העקומה שטוחה ליד המינימום.</li><li>25%: לקחת רק את <span class="m">1/m</span>.</li><li>0%: העלות עולה תמיד כשזזים מהכמות הכלכלית.</li><li>11.8%: חישבת <span class="m">1/√0.8</span>. אין שורש בנוסחה הזו.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">בדקת את האילוץ, והכמויות הכלכליות תופסות 9,200 מתוך 10,000 מטר מעוקב. מה עושים?</p>
+   <label><input type="radio" name="q7">מגדילים את כל הכמויות פי 10,000/9,200</label>
+   <label><input type="radio" name="q7">מקטינים את כל הכמויות פי 9,200/10,000</label>
+   <label><input type="radio" name="q7">מזמינים את הכמויות הכלכליות</label>
+   <label><input type="radio" name="q7">מגדילים רק את הפריט הזול ביותר</label>
+   <label><input type="radio" name="q7">בודקים את התנאי ומקטינים לפיו</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">האילוץ לא פעיל, והכמויות הכלכליות הן הפתרון. במצגת: "כאשר תנאי הקיבולת לא מופר, זהו הפתרון האופטימלי".<ul><li>הגדלה: מייקרת את ניהול המלאי, ואין לה סיבה.</li><li>הקטנה: אין חריגה, אז אין מה להקטין.</li><li>"הפריט הזול": אין לכך בסיס.</li><li>התנאי: בודקים אותו רק כשהאילוץ פעיל.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">האילוץ על נפח, והוא פעיל, אבל היחס בין הנפח לעלות ההחזקה שונה בין הפריטים. מה אפשר לומר על <span class="m">Q<sub>i</sub>* = m × EOQ<sub>i</sub></span>?</p>
+   <label><input type="radio" name="q8">זה הפתרון האופטימלי</label>
+   <label><input type="radio" name="q8">הכמויות לא נכנסות למחסן</label>
+   <label><input type="radio" name="q8">חייבים להזמין את הכמויות הכלכליות</label>
+   <label><input type="radio" name="q8">צריך לחשב את <span class="m">m</span> בלי הנפחים</label>
+   <label><input type="radio" name="q8">זה פתרון אפשרי, אבל לא בהכרח אופטימלי</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המצגת קוראת לתוצאה במקרה הכללי "פתרון <b>אפשרי</b>": היא עומדת באילוץ, אבל רק כשהתנאי מתקיים מובטח שהיא הזולה ביותר.<ul><li>"אופטימלי": רק כשהתנאי מתקיים.</li><li>"לא נכנסות": הן נכנסות בדיוק, זו המטרה של <span class="m">m</span>.</li><li>כמויות כלכליות: הן חורגות מהמחסן.</li><li>בלי הנפחים: האילוץ <b>הוא</b> על נפח.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">הכמויות הכלכליות של כל הפריטים ממלאות את המחסן בדיוק. הביקוש של <b>כל</b> הפריטים עולה ב־44%. מה קורה לכמויות להזמנה?</p>
+   <label><input type="radio" name="q9">גדלות ב־44%</label>
+   <label><input type="radio" name="q9">לא משתנות</label>
+   <label><input type="radio" name="q9">גדלות ב־20%</label>
+   <label><input type="radio" name="q9">קטנות ב־20%</label>
+   <label><input type="radio" name="q9">קטנות ב־44%</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">כל כמות כלכלית גדלה פי <span class="m">√1.44 = 1.2</span>, ולכן <span class="m">m = 1/1.2</span>. המכפלה: <span class="m">1.2 × (1/1.2) = 1</span>. המחסן מלא, אז הכמויות לא יכולות לגדול. מה שגדל הוא מספר ההזמנות.<ul><li>‎+44%: שכחת את השורש וגם את המחסן.</li><li>‎+20%: זו הכמות הכלכלית החדשה, אבל היא לא נכנסת למחסן.</li><li>‎−20% או ‎−44%: הכמויות לא קטנות מתחת למה שהיה, כי המחסן לא השתנה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">שני פריטים. מחירים 40 ו־100 ₪. כמויות כלכליות 150 ו־90. אסור להחזיק מלאי בשווי של יותר מ־9,000 ₪, לפי ההזמנה המרבית. כמה מזמינים מהפריט השני?</p>
+   <label><input type="radio" name="q10">90</label>
+   <label><input type="radio" name="q10">32.4</label>
+   <label><input type="radio" name="q10">108</label>
+   <label><input type="radio" name="q10">54</label>
+   <label><input type="radio" name="q10">36</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">40 × 150 + 100 × 90 = 15,000 &gt; 9,000</span>. <span class="m">m = 9,000 / 15,000 = 0.6</span>, ו־<span class="m">0.6 × 90 = 54</span>.<ul><li>90: לא הקטנת. האילוץ פעיל.</li><li>32.4: הכפלת ב־<span class="m">m</span> פעמיים.</li><li>108: חישבת את האילוץ על הממוצע, קיבלת <span class="m">9,000/7,500 = 1.2</span> והגדלת. גם על הממוצע לא מגדילים.</li><li>36: הכפלת ב־<span class="m">1 − m = 0.4</span>. המקדם הוא החלק שנשאר, לא החלק שמורידים.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson06.html">→ שיעור 6: הנחות לכמויות</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson08.html">שיעור 8: ביקוש משתנה ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- shared warehouse lab ----------
+(function(){
+  const svg=document.getElementById('clab'); if(!svg) return;
+  const ids=['ca','cl3','ck','cb'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+  const H=[10,16,6], W=[5,8,3];
+  function draw(){
+    const A=+el.ca.value, K=+el.ck.value, avg=+el.cb.value===1, L=[1500,1000,+el.cl3.value];
+    document.querySelector('output[for=ca]').textContent=fmt(A)+' מ"ק';
+    document.querySelector('output[for=cl3]').textContent=fmt(L[2]);
+    document.querySelector('output[for=ck]').textContent=fmt(K)+' ₪';
+    document.querySelector('output[for=cb]').textContent=avg?'מלאי ממוצע':'מלאי מרבי';
+    const E=L.map((l,i)=>Math.sqrt(2*K*l/H[i]));
+    const use=E.reduce((s,e,i)=>s+W[i]*e*(avg?0.5:1),0);
+    const m=Math.min(1,A/use), Q=E.map(e=>m*e);
+    const top=Math.max(...E)*1.15, Y=q=>215-q/top*190;
+    let s=`<line x1="40" y1="215" x2="545" y2="215" stroke="var(--ink)"/>`;
+    const xs=[440,290,140];
+    xs.forEach((x,i)=>{
+      s+=`<rect x="${x+4}" y="${Y(E[i])}" width="40" height="${215-Y(E[i])}" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+      s+=`<rect x="${x-44}" y="${Y(Q[i])}" width="40" height="${215-Y(Q[i])}" rx="2" fill="var(--blu)"/>`;
+      s+=`<text x="${x+24}" y="${Y(E[i])-7}" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:700">${fmt(E[i])}</text>`;
+      s+=`<text x="${x-24}" y="${Y(Q[i])-7}" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700">${fmt(Q[i])}</text>`;
+      s+=`<text x="${x}" y="236" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700">פריט ${i+1}</text>`;
+    });
+    svg.innerHTML=s;
+    const inc=(0.5*(m+1/m)-1)*100;
+    document.getElementById('cread').innerHTML = use<=A
+      ? `הכמויות הכלכליות תופסות ${fmt(use)} מתוך ${fmt(A)} מ"ק. <b>האילוץ לא פעיל</b>, ומזמינים את הכמויות הכלכליות.`
+      : `הכמויות הכלכליות תופסות ${fmt(use)} מ"ק, יותר מ־${fmt(A)}. <b>האילוץ פעיל</b>: m = ${fmt(m,4)}. עלות ניהול המלאי עולה ב־${fmt(inc,1)}%.`;
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

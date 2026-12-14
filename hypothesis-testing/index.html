@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור בדיקת השערות</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<style>
+/* VOICE everyday learning: calm, exact, a patient lecturer's notebook
+   IDEA a scientific plate: one bell curve in two inks, red for rejection, blue for what the sample says
+   PICTURE a live Gauss bell: move the statistic, watch K, the rejection region and the p-value area
+   COLOUR white / night ink, carmine for rejecting H0, prussian blue for the statistic and p-value
+   TYPE Frank Ruhl Libre for titles, Assistant for text, STIX Two for math
+   LAYOUT title band, then curve (2/3) beside readout (1/3); stacks on phones as title, curve, controls */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mut:light-dark(#596070,#9ca5b4);--rule:light-dark(#e2e5eb,#272c36);--panel:light-dark(#f3f5f8,#161b23);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#72b4ff);--band:light-dark(#0b4f8a,#0d2338);--ok:light-dark(#1d6b3a,#6fd99a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:21px}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--band);color:#fff;padding-bottom:22px}
+.top p{color:#dce8f5;font-size:18px}
+.m{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.mb{display:block;text-align:center;font-family:"STIX Two Text",Cambria,serif;font-size:20px;margin:.6em 0;overflow-x:auto;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.r{color:var(--red)}.b{color:var(--blue)}.mut{color:var(--mut)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:15px}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--rule)}
+nav.scroll a:hover{border-color:var(--blue);color:var(--blue)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.sim{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.sm{min-height:230px}.fig.xs{min-height:190px}
+svg text{font:13px Assistant,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ctl>span{font-weight:700;margin-inline-end:4px;min-width:6.5em}
+button.ch{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+button.ch:hover{border-color:var(--blue)}
+button.ch[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--blue);height:44px}
+.out{border:1px solid var(--rule);border-radius:14px;padding:18px;background:var(--panel)}
+.verdict{font-family:"Frank Ruhl Libre",serif;font-size:24px;line-height:1.2;margin-bottom:12px}
+.out dl{display:grid;grid-template-columns:auto auto;gap:6px 14px;margin:0;font-size:15px}
+.out dt{color:var(--mut)}.out dd{margin:0;text-align:left}
+.calc{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin-top:4px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-inline-end:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--rule);border-radius:14px;padding:18px;background:var(--bg)}
+.tint{background:var(--panel)}
+.key{border-inline-start:4px solid var(--red);padding:10px 16px;background:color-mix(in srgb,var(--red) 7%,var(--bg));border-radius:10px 0 0 10px;margin:14px 0;max-width:72ch}
+.key.bl{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;margin:20px 0}
+.route li{list-style:none;position:relative;padding:62px 10px 0;text-align:center}
+.route li::before{content:attr(data-n);position:absolute;top:0;inset-inline-start:50%;transform:translateX(50%);width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font:700 22px/48px "Frank Ruhl Libre",serif}
+.route li:last-child::before{background:var(--red)}
+.route li::after{content:"";position:absolute;top:23px;inset-inline-start:calc(50% + 28px);width:calc(100% - 56px);height:2px;background:var(--rule)}
+.route li:last-child::after{display:none}
+.route b{display:block;font-size:17px}.route small{color:var(--mut);font-size:14px;display:block}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.route li{padding:4px 64px 16px 0;text-align:start;min-height:60px}.route li::before{inset-inline-start:0;transform:none}.route li::after{display:none}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ex{display:none}.ex.on{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.ex.on{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.ex .side{position:sticky;top:70px}}
+ol.st{margin:0;padding-inline-start:1.3em}ol.st>li{margin-bottom:12px;padding-inline-start:4px}ol.st>li::marker{font-weight:700;color:var(--blue)}
+.q{font-weight:700;margin-top:18px}
+.cil{position:relative;margin:18px 0 6px}
+.cil .row{position:relative;height:46px}
+.cil .bar{position:absolute;top:18px;height:10px;border-radius:5px;background:var(--blue)}
+.cil .bar.open{border-radius:5px 0 0 5px;background:linear-gradient(to left,transparent,var(--blue) 40px)}
+.cil .lab{position:absolute;top:-2px;font-size:14px;white-space:nowrap;color:var(--mut)}
+.cil .ax{position:relative;height:30px;border-top:1px solid var(--ink)}
+.cil .tk{position:absolute;top:4px;font-size:13px;transform:translateX(50%);color:var(--mut);white-space:nowrap;direction:ltr}
+.cil .mk{position:absolute;top:0;bottom:0;width:2px;background:var(--red)}
+.cil .mkl{position:absolute;bottom:-26px;transform:translateX(50%);color:var(--red);font-weight:700;font-size:14px;white-space:nowrap;direction:ltr}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:start;vertical-align:top}
+th{font-weight:700;background:var(--panel)}
+.quiz li{list-style:none;margin:0 0 22px}
+.quiz ol{padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button.ch.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.ch.bad{background:var(--red);border-color:var(--red);color:#fff}
+.why{font-size:15px;color:var(--mut);display:none;max-width:72ch}.why.on{display:block}
+.score{font-family:"Frank Ruhl Libre",serif;font-size:22px}
+footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mut);flex:none;max-width:40%}}
+</style>
+<style>@media(max-width:600px){li .m,p .m,td .m,.read b,.read b.m,.read b span{white-space:normal}}</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+<p style="margin:0 0 10px"><a style="color:#fff;font-weight:600" href="../statistics/index.html">→ לקורס סטטיסטיקה</a> · <a style="color:#fff;font-weight:600" href="../index.html">לכל הקורסים</a></p>
+<h1>בדיקת השערות על פרמטר של אוכלוסייה אחת</h1>
+<p>שיעור מלא שבנוי על המצגת (Lec8) ועל הדף. מתחילים מהפעמון: בוחרים תרגיל מהשיעור, מזיזים את תוצאת המדגם ורואים מתי דוחים את <span class="m">H₀</span> ולמה.</p>
+</div></header>
+
+<nav class="scroll" aria-label="פרקים">
+<a href="#sim">הפעמון</a><a href="#idea">מה זו השערה</a><a href="#models">שלושה מבחנים</a><a href="#steps">חמשת השלבים</a><a href="#k">ערך קריטי</a><a href="#pv">p-value</a><a href="#ex">שישה תרגילים</a><a href="#cases">פרופורציה ותוחלת</a><a href="#n">גודל המדגם</a><a href="#ci">רווח סמך</a><a href="#quiz">בדיקה עצמית</a><a href="#sum">דף סיכום</a>
+</nav>
+
+<section class="band" id="sim"><div class="wrap">
+<div class="ctl" id="presets"><span>תרגיל מהשיעור</span></div>
+<div class="sim">
+ <div>
+  <div class="fig" id="main"><svg aria-label="פעמון גאוס עם אזור הדחייה והסטטיסטי"></svg></div>
+  <div class="legend"><span><i class="sw" style="background:color-mix(in srgb,var(--red) 30%,transparent);border:1px solid var(--red)"></i>אזור הדחייה (השטח שלו = α)</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--blue) 0 2px,transparent 2px 5px)"></i>השטח שהוא ה־p-value</span><span><i class="sw" style="background:var(--blue)"></i>הסטטיסטי מהמדגם</span></div>
+  <label class="ctl" for="slider" style="display:block"><span id="slLab">הזיזו את הסטטיסטי</span>
+   <input type="range" id="slider"></label>
+ </div>
+ <div>
+  <div class="out" aria-live="polite">
+   <div class="verdict" id="vd"></div>
+   <dl id="dl"></dl>
+   <div class="calc" id="calc"></div>
+  </div>
+  <div class="ctl" id="types"><span>סוג המבחן</span></div>
+  <div class="ctl" id="alphas"><span>רמת מובהקות α</span></div>
+ </div>
+</div>
+</div></section>
+
+<section class="band tint" id="idea"><div class="wrap two">
+<div>
+<h2>השערה היא נקודת מוצא, והמבחן בודק אם יש מספיק ראיות לעזוב אותה</h2>
+<p>עד עכשיו למדנו על המדגם וניסינו להכליל לגבי האוכלוסייה בעזרת <b>אומדים</b> (חסר הטיה, נראות מקסימלית) ובעזרת <b>רווחי סמך</b>. עכשיו נכליל בדרך נוספת: <b>בדיקת השערות</b>.</p>
+<p>לפי החומר בקורס, השערה (היפותזה) היא הצהרה על ערכו של משתנה או על תלות של משתנה אחד באחר. בדיקת השערות קובעת באופן סטטיסטי אם נכון לקבל את ההשערה לגבי האוכלוסייה <b>ברמת מובהקות מסוימת (α)</b>. הרעיון: לבדוק אם יש מספיק ראיות סטטיסטיות.</p>
+<p>כמו בחיים, תמיד יש לנו <b>נקודת מוצא</b>, ואנחנו בודקים אם היא עדיין נכונה:</p>
+<ul>
+<li><span class="m">H₀</span> (השערת האפס, השערת המוצא) מתארת את <b>המצב הקיים</b>.</li>
+<li><span class="m">H₁</span> (ההשערה האלטרנטיבית) מתארת את <b>מה שאנחנו חושדים שקרה</b>.</li>
+</ul>
+</div>
+<div class="card">
+<h3>הדוגמה מהמצגת</h3>
+<p><span class="m r">H₀</span>: סטודנטים שמשחקים כל היום במשחקי מחשב יכשלו במבחן בסטטיסטיקה.</p>
+<p><span class="m r">H₁</span>: סטודנטים שמשחקים כל היום במשחקי מחשב לא בהכרח יכשלו במבחן בסטטיסטיקה.</p>
+<h3 style="margin-top:18px">ובשפה של פרמטרים</h3>
+<p>כשבודקים פרמטר <span class="m">θ</span> של אוכלוסייה אחת, נקודת המוצא היא שערכו לא השתנה ונשאר <span class="m">a</span>:</p>
+<div class="mb" dir="ltr">H₀: θ = a &nbsp;&nbsp;&nbsp; H₁: θ ≠ a (או &lt; או &gt;)</div>
+<p class="mut">הפרמטר יכול להיות פרופורציה <span class="m">p</span> (למשל אחוז התומכים) או תוחלת <span class="m">μ</span> (למשל מחיר ממוצע).</p>
+</div>
+</div></section>
+
+<section class="band" id="models"><div class="wrap">
+<h2>שלושה סוגי מבחנים, ו־H₁ קובעת איפה אזור הדחייה</h2>
+<p>שואלים מה אנחנו חושדים שקרה לפרמטר, ומזה נגזר באיזה צד של הפעמון נחפש תוצאה קיצונית.</p>
+<div class="three">
+ <div class="card"><h3>מבחן שמאלי</h3><div class="mb" dir="ltr">H₀: θ = a, &nbsp;H₁: θ <span class="r">&lt;</span> a</div><div class="fig xs" data-o='{"c":0,"se":1,"t":"L","a":0.05,"cl":"a","kl":["K"],"np":1}'><svg></svg></div><p>טוענים שהפרמטר <b class="r">קטן</b>. מחפשים ערך <b>קטן מאוד</b> במדגם, שיוכיח שהפרמטר השתנה בצורה קיצונית (מובהקת).</p><p class="mut">מילים בשאלה: פחות, ירד, קטן, נמוך יותר</p></div>
+ <div class="card"><h3>מבחן ימני</h3><div class="mb" dir="ltr">H₀: θ = a, &nbsp;H₁: θ <span class="r">&gt;</span> a</div><div class="fig xs" data-o='{"c":0,"se":1,"t":"R","a":0.05,"cl":"a","kl":["K"],"np":1}'><svg></svg></div><p>טוענים שהפרמטר <b class="r">גדל</b>. מחפשים ערך <b>גדול מאוד</b> במדגם.</p><p class="mut">מילים בשאלה: יותר, עלה, גדל, גבוה יותר</p></div>
+ <div class="card"><h3>מבחן דו־צדדי</h3><div class="mb" dir="ltr">H₀: θ = a, &nbsp;H₁: θ <span class="r">≠</span> a</div><div class="fig xs" data-o='{"c":0,"se":1,"t":"T","a":0.05,"cl":"a","kl":["K₁","K₂"],"np":1}'><svg></svg></div><p>טוענים שהפרמטר <b class="r">השתנה</b>, בלי לדעת אם גדל או קטן. מחפשים ערך גדול מאוד <b>או</b> קטן מאוד. בכל צד יש <span class="m">α/2</span>.</p><p class="mut">מילים בשאלה: שינוי, השתנה, שונה</p></div>
+</div>
+<div class="key"><b>מלכודת מהמצגת (תרגיל האננסים):</b> במדגם יצא <span class="m">0.52 &gt; 0.474</span>, אבל לתוצאת המדגם אין שום קשר לניסוח ההשערות. השאלה שאלה אם <i>היה שינוי</i>, ולכן המבחן דו־צדדי. את כיוון המבחן קובע הניסוח של השאלה, לא מה שיצא במדגם.</div>
+</div></section>
+
+<section class="band tint" id="steps"><div class="wrap">
+<h2>כל תרגיל נפתר באותם חמישה שלבים</h2>
+<p>נשתמש בתבנית הזו בכל התרגילים של בדיקת השערות.</p>
+<ol class="route">
+ <li data-n="1"><b>זיהוי הפרמטרים</b><small>אוכלוסייה אחת? פרופורציה <span class="m">p</span> או תוחלת <span class="m">μ</span>?</small></li>
+ <li data-n="2"><b>ניסוח ההשערות</b><small><span class="m">H₀</span> היא המצב הקיים, <span class="m">H₁</span> היא החשד</small></li>
+ <li data-n="3"><b>רישום נתונים נוספים</b><small><span class="m">n</span>, הסטטיסטי (<span class="m">P̂</span> או <span class="m">X̄</span>), <span class="m">α</span></small></li>
+ <li data-n="4"><b>ההתפלגות תחת H₀</b><small>מניחים ש־<span class="m">H₀</span> נכונה, בודקים תנאים, מחשבים <span class="m">SE</span></small></li>
+ <li data-n="5"><b>החלטה</b><small>לפי ערך קריטי <span class="m">K</span> או לפי p-value</small></li>
+</ol>
+<div class="key bl"><b>כשלא נתונה רמת מובהקות בשאלה, מניחים <span class="m">α = 5%</span>.</b> כך כתוב במצגת.</div>
+<p><b>למה "תחת H₀"?</b> בשלב 4 אנחנו פועלים בהנחה ש־<span class="m">H₀</span> היא מה שקורה במציאות, למשל ש־<span class="m">p = 0.55</span>, בלי קשר למה שיצא במדגם. לכן מרכז הפעמון הוא תמיד הערך של <span class="m">H₀</span>, וגם <span class="m">SE</span> של פרופורציה מחושב עם ה־<span class="m">p</span> של <span class="m">H₀</span>.</p>
+</div></section>
+
+<section class="band" id="k"><div class="wrap two">
+<div>
+<h2>שיטה ראשונה: ערך קריטי K הוא הגבול בין קבלה לדחייה</h2>
+<p><span class="m">K</span> הוא הנקודה על ציר הסטטיסטי שמפרידה בין אזור הקבלה לאזור הדחייה. גודל אזור הדחייה שווה ל־<span class="m">α</span>. מוצאים את <span class="m">K</span> בתקנון:</p>
+<div class="mb" dir="ltr">Z = <span class="fr"><span>K − מרכז ההתפלגות</span><span>SE</span></span> &nbsp;⟹&nbsp; K = מרכז + Z · SE</div>
+<p>איזה <span class="m">Z</span> לוקחים תלוי בסוג המבחן:</p>
+<ul>
+<li><b>שמאלי:</b> <span class="m">Z<sub>α</sub></span>, ערך שמשמאלו <span class="m">α</span> מהשטח. למשל <span class="m" dir="ltr">Z<sub>0.05</sub> = −Z<sub>0.95</sub> = −1.645</span>.</li>
+<li><b>ימני:</b> <span class="m">Z<sub>1−α</sub></span>, למשל <span class="m" dir="ltr">Z<sub>0.95</sub> = 1.645</span>.</li>
+<li><b>דו־צדדי:</b> שני ערכים, <span class="m" dir="ltr">K₁</span> עם <span class="m" dir="ltr">Z<sub>α/2</sub></span> ו־<span class="m" dir="ltr">K₂</span> עם <span class="m" dir="ltr">Z<sub>1−α/2</sub></span>. ב־5%: <span class="m" dir="ltr">±1.96</span>.</li>
+</ul>
+<p><b>ההחלטה:</b> אם הסטטיסטי נופל באזור הדחייה, דוחים את <span class="m">H₀</span>. "באופן פורמלי נוכל לומר שכיוון ש־<span class="m">P̂</span> נמצא באזור הדחייה, <span class="m">H₀</span> נדחית בצורה מובהקת (כלומר קיצונית)."</p>
+</div>
+<div class="card tint">
+<h3>ערכי Z שחוזרים בשיעור</h3>
+<div class="scroll"><table>
+<thead><tr><th>α</th><th>חד־צדדי <span class="m">Z<sub>1−α</sub></span></th><th>דו־צדדי <span class="m">Z<sub>1−α/2</sub></span></th></tr></thead>
+<tbody>
+<tr><td>10%</td><td class="m">1.28</td><td class="m">1.645</td></tr>
+<tr><td>5%</td><td class="m">1.645</td><td class="m">1.96</td></tr>
+<tr><td>2%</td><td class="m">2.05</td><td class="m">2.326</td></tr>
+<tr><td>1%</td><td class="m">2.326</td><td class="m">2.576</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:10px">במבחן שמאלי לוקחים את אותו מספר עם מינוס, כי <span class="m" dir="ltr">Z<sub>α</sub> = −Z<sub>1−α</sub></span> (הפעמון סימטרי). ערכי 10% ו־1% הם מטבלת Z רגילה, והשאר מופיעים במצגת.</p>
+<h3 style="margin-top:16px">במונחי Z (שקף 35)</h3>
+<p><b>שמאלי:</b> <span class="m">Z<sub>stat</sub> &lt; Z<sub>α</sub></span> ⇐ דוחים. אחרת מקבלים.</p>
+<p><b>ימני:</b> <span class="m">Z<sub>stat</sub> &gt; Z<sub>1−α</sub></span> ⇐ דוחים. אחרת מקבלים.</p>
+</div>
+</div></section>
+
+<section class="band tint" id="pv"><div class="wrap two">
+<div>
+<h2>שיטה שנייה: p-value מודד כמה קיצונית התוצאה שלנו</h2>
+<p>p-value הוא <b>רמת המובהקות של תוצאות המדגם</b>: אחוז השטח מהסטטיסטי שקיבלנו ועד הקצה של הפעמון, בכיוון של <span class="m">H₁</span>.</p>
+<p>בפועל, לפי המצגת:</p>
+<ol class="st">
+<li>מציירים פעמון גאוס. המרכז הוא הערך של <span class="m">H₀</span>.</li>
+<li>מציבים על הפעמון את הסטטיסטי (<span class="m">Stat</span>).</li>
+<li>מחשבים את השטח מהסטטיסטי ועד קצה ההתפלגות, בתקנון:</li>
+</ol>
+<div class="mb" dir="ltr">שמאלי: Φ(z) &nbsp;&nbsp;|&nbsp;&nbsp; ימני: 1 − Φ(z) &nbsp;&nbsp;&nbsp; z = <span class="fr"><span>Stat − מרכז</span><span>SE</span></span></div>
+<p><b>ההחלטה:</b> אם <span class="m">p-value ≤ α</span>, אנחנו באזור הדחייה ודוחים את <span class="m">H₀</span>.</p>
+<p><b>דו־צדדי, כמו בשיעור:</b> מחשבים את השטח בצד שבו נפל הסטטיסטי ומשווים ל־<span class="m">α/2</span>. בתרגיל האננסים: <span class="m">0.0197 &gt; 0.01</span>, ולכן לא דוחים.</p>
+<p class="mut">זה שקול להכפיל את השטח פי 2 ולהשוות ל־<span class="m">α</span>. התוצאה תמיד זהה, אז מומלץ לכתוב במבחן כך.</p>
+</div>
+<div>
+<div class="key bl"><b>היתרון לעומת ערך קריטי (שקף 17):</b> עם ערך קריטי ידענו רק <i>שהסטטיסטי נופל</i> באזור הדחייה. עם p-value יודעים <i>כמה עמוק</i> הוא נפל בתוכו.</div>
+<div class="key bl"><b>יתרון נוסף (שקף 22):</b> כשמשנים את <span class="m">α</span> לא צריך לחשב שום דבר מחדש. ה־p-value לא משתנה, ורק משווים אותו ל־<span class="m">α</span> החדש.</div>
+<div class="key"><b>שאלה ממבחנים (שקף 35):</b> מהי רמת המובהקות הקטנה ביותר שבה היינו דוחים את השערת המוצא?<br><b>תשובה: ה־p-value.</b> בקורס מניחים שאם הסטטיסטי נופל בדיוק על <span class="m">K</span>, אנחנו באזור הדחייה.</div>
+<div class="key"><b>שימו לב:</b> התשובה לפי p-value זהה תמיד לתשובה לפי ערך קריטי, ולהפך.</div>
+</div>
+</div></section>
+
+<section class="band" id="ex"><div class="wrap">
+<h2>שישה תרגילים מהשיעור, פתורים שלב אחר שלב</h2>
+<p>כל המספרים כאן מועתקים מהשקפים. כדאי לפתור לבד לפני שקוראים את הפתרון, ואז להשוות.</p>
+<div class="tabs" id="exTabs" role="tablist"></div>
+
+<article class="ex" data-name="נשק: פרופורציה, שמאלי">
+<div>
+<p><b>התרגיל:</b> ב־2018, 55% מהאוכלוסייה בארה״ב היו בעד החופש לשאת נשק. אחרי פסק דין של בית המשפט העליון, קיים חשש שמספר התומכים קטן. דגמו 400 אזרחים, ו־190 מתוכם תומכים. האם אחוז התומכים באוכלוסייה קטן?</p>
+<ol class="st">
+<li><b>פרמטרים:</b> אוכלוסייה אחת. הפרמטר הוא הפרופורציה <span class="m">p</span> של התומכים באוכלוסייה כולה.</li>
+<li><b>השערות</b> (מבחן שמאלי): <span class="m" dir="ltr">H₀: p = 0.55 &nbsp; H₁: p &lt; 0.55</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 400, &nbsp;P̂ = 190/400 = 0.475, &nbsp;α = 0.05</span></li>
+<li><b>התפלגות תחת H₀:</b> <span class="m" dir="ltr">X ~ B(400, 0.55)</span>. תנאי המעבר לנורמלית: <span class="m" dir="ltr">400·0.55 = 220 &gt; 5</span>, <span class="m" dir="ltr">400·0.45 = 180 &gt; 5</span>. לכן לפי משפט הגבול המרכזי <span class="m" dir="ltr">P̂ ~ N(0.55, SE²)</span>, כאשר
+<div class="mb" dir="ltr">SE = √(0.55·0.45 / 400) = 0.02487</div></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">(K − 0.55)/0.02487 = Z<sub>0.05</sub> = −1.645 ⟹ K = 0.509</span>.<br><span class="m">0.475 &lt; 0.509</span>: הסטטיסטי מתחת לערך הקריטי, ולכן <b class="r">דוחים את H₀</b>. כלומר לא מתקיים שפרופורציית התומכים עדיין 55%.</li>
+</ol>
+<p class="q">ולפי p-value</p>
+<div class="mb" dir="ltr">Φ((0.475 − 0.55)/0.024875) = Φ(−3.02) = 1 − Φ(3.02) = 1 − 0.9987 = 0.0013</div>
+<p>השטח משמאל הוא 0.13%. מכיוון ש־<span class="m">0.0013 ≤ 0.05</span>, <b class="r">דוחים את H₀</b>.</p>
+</div>
+<div class="side"><div class="fig sm" data-o='{"c":0.55,"se":0.02487,"t":"L","a":0.05,"s":0.475,"sl":"P̂ = 0.475","kl":["K = 0.509"]}'><svg></svg></div></div>
+</article>
+
+<article class="ex" data-name="ימניים: פרופורציה, ימני">
+<div>
+<p><b>התרגיל:</b> 85% מהאנשים ימניים. יש חשש שהורים כופים על ילדיהם להפוך לימניים. דגמו 2,000 בוגרים, ו־1,730 מהם ימניים. (א) האם הורים כופים? ענו לפי ערך קריטי וגם לפי p-value. (ב) האם התשובה משתנה ברמת מובהקות של 2%?</p>
+<ol class="st">
+<li><b>פרמטרים:</b> פרופורציית הימניים באוכלוסייה, <span class="m">p = 0.85</span>.</li>
+<li><b>השערות</b> (מבחן ימני): <span class="m" dir="ltr">H₀: p = 0.85 &nbsp; H₁: p &gt; 0.85</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 2,000, &nbsp;P̂ = 1,730/2,000 = 0.865, &nbsp;α = 0.05</span></li>
+<li><b>התפלגות:</b> <span class="m" dir="ltr">2,000·0.85 = 1,700 &gt; 5</span>, <span class="m" dir="ltr">2,000·0.15 = 300 &gt; 5</span> ⟸ <span class="m" dir="ltr">P̂ ~ N(0.85, SE²)</span>, <span class="m" dir="ltr">SE = √(0.85·0.15/2,000) = 0.007984</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">(K − 0.85)/0.007984 = Z<sub>0.95</sub> = 1.645 ⟹ K = 0.863</span>.<br><span class="m">0.865 &gt; 0.863</span>: נמצאים באזור הדחייה, <b class="r">דוחים את H₀</b>. ההורים אכן כופים.</li>
+</ol>
+<p class="q">ולפי p-value (השטח מימין ל־0.865)</p>
+<div class="mb" dir="ltr">1 − Φ((0.865 − 0.85)/0.007984) = 1 − Φ(1.88) = 1 − 0.9699 = 0.0301</div>
+<p><span class="m">0.0301 &lt; 0.05</span> ⟸ <b class="r">דוחים את H₀</b> (מקבלים את <span class="m">H₁</span>).</p>
+<p class="q">(ב) ברמת מובהקות 2%</p>
+<p>אזור הדחייה קטן ל־0.02. משתמשים באותו p-value: <span class="m">0.0301 &gt; 0.02</span>, ולכן <b class="b">לא דוחים את H₀</b>. בסעיף הזה רואים את היתרון של p-value: לא חישבנו כלום מחדש.</p>
+</div>
+<div class="side"><div class="fig sm" data-o='{"c":0.85,"se":0.007984,"t":"R","a":0.05,"s":0.865,"sl":"P̂ = 0.865","kl":["K = 0.863"]}'><svg></svg></div><p class="mut">הסטטיסטי והערך הקריטי קרובים מאוד: 0.865 לעומת 0.863. לכן ה־p-value הוא כ־3%, לא רחוק מ־5%: נפלנו רק טיפה בתוך אזור הדחייה.</p></div>
+</article>
+
+<article class="ex" data-name="אננסים: פרופורציה, דו־צדדי">
+<div>
+<p><b>התרגיל:</b> 47.4% מהאננסים שמגיעים לארץ מגיעים מהאיים הקריביים. בעקבות סופות באזור, בדקו 500 אננסים, ו־260 מהם יובאו מהאיים הקריביים. (א) האם יש שינוי באחוז? ב־5%, לפי ערך קריטי. (ב) האם התשובה משתנה ב־10%? ענו בלי חישוב. (ג) ומה ב־2%, לפי p-value?</p>
+<ol class="st">
+<li><b>פרמטרים:</b> פרופורציית האננסים מהאיים הקריביים, <span class="m">p = 0.474</span>.</li>
+<li><b>השערות</b> (מבחן דו־צדדי, כי שואלים על "שינוי"): <span class="m" dir="ltr">H₀: p = 0.474 &nbsp; H₁: p ≠ 0.474</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 500, &nbsp;P̂ = 260/500 = 0.52, &nbsp;α = 0.05</span></li>
+<li><b>התפלגות:</b> <span class="m" dir="ltr">500·0.474 = 237 &gt; 5</span>, <span class="m" dir="ltr">500·0.526 = 263 &gt; 5</span> ⟸ <span class="m" dir="ltr">SE = √(0.474·0.526/500) = 0.02233</span></li>
+<li><b>ערך קריטי:</b> שני אזורי דחייה, 2.5% בכל צד.<br><span class="m" dir="ltr">(K₂ − 0.474)/0.02233 = Z<sub>0.975</sub> = 1.96 ⟹ K₂ = 0.518</span><br>את <span class="m">K₁</span> אפשר למצוא בשתי דרכים: <span class="m" dir="ltr">Z<sub>0.025</sub> = −1.96 ⟹ K₁ = 0.43</span>, או לפי סימטריה: <span class="m" dir="ltr">0.518 − 0.474 = 0.044</span>, ולכן <span class="m" dir="ltr">0.474 − 0.044 = 0.43</span>.<br><span class="m">P̂ = 0.52 &gt; 0.518</span>: נמצאים באזור הדחייה הימני, <b class="r">דוחים את H₀</b>.</li>
+</ol>
+<p class="q">(ב) ב־10%, בלי חישוב</p>
+<p><b>לא משתנה.</b> רמת מובהקות גדולה יותר יוצרת אזור דחייה גדול יותר. כבר עכשיו אנחנו באזור הדחייה, אז אם נגדיל אותו בוודאי ניפול בו שוב.</p>
+<p class="q">(ג) ב־2%, לפי p-value</p>
+<p>כאן כבר אי אפשר לענות בלי חישוב, כי הקטנו את אזור הדחייה. הסטטיסטי נפל מימין למרכז, ולכן מחשבים את השטח בצד ימין:</p>
+<div class="mb" dir="ltr">p-value = 1 − Φ((0.52 − 0.474)/0.02233) = 1 − Φ(2.06) = 1 − 0.9803 = 0.0197</div>
+<p>משווים ל־<span class="m" dir="ltr">α/2 = 0.01</span>: <span class="m">0.0197 &gt; 0.01</span> ⟸ <b class="b">לא דוחים את H₀</b>. כאן התשובה כן השתנתה: רמת המובהקות יכולה להשפיע על המסקנה הסופית.</p>
+</div>
+<div class="side"><div class="fig sm" data-o='{"c":0.474,"se":0.02233,"t":"T","a":0.05,"s":0.52,"sl":"P̂ = 0.52","kl":["K₁ = 0.43","K₂ = 0.518"]}'><svg></svg></div></div>
+</article>
+
+<article class="ex" data-name="השמלה של עדן: תוחלת, שמאלי">
+<div>
+<p><b>התרגיל:</b> המחיר הממוצע של פריט ברשת "השמלה של עדן" הוא 30 ₪. בעלת הרשת חוששת שזכיינים גובים מחיר נמוך יותר. היא דגמה 60 פריטים ומצאה מחיר ממוצע של 29.5. סטיית התקן ידועה ושווה ל־1.5. (א) מה המסקנה ב־5%? (ב) האם יחול שינוי ב־2%?</p>
+<ol class="st">
+<li><b>פרמטרים:</b> תוחלת מחיר פריט, <span class="m">μ</span>.</li>
+<li><b>השערות</b> (מבחן שמאלי): <span class="m" dir="ltr">H₀: μ = 30 &nbsp; H₁: μ &lt; 30</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 60, &nbsp;X̄ = 29.5, &nbsp;σ = 1.5, &nbsp;α = 0.05</span></li>
+<li><b>התפלגות:</b> המדגם גדול, ולכן לפי משפט הגבול המרכזי <span class="m" dir="ltr">X̄ ~ N(30, SE²)</span>, <span class="m" dir="ltr">SE = √(1.5²/60) = 0.19365</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">(K − 30)/0.19365 = Z<sub>0.05</sub> = −1.645 ⟹ K = 29.68</span>.<br><span class="m">29.5 &lt; 29.68</span> ⟸ <b class="r">דוחים את H₀</b>.</li>
+</ol>
+<p class="q">(ב) ב־2%, בשתי דרכים</p>
+<p><b>דרך 1, p-value:</b> <span class="m" dir="ltr">Φ((29.5 − 30)/0.19365) = Φ(−2.58) = 1 − 0.9951 = 0.0049</span>. <span class="m">0.49% ≤ 2%</span> ⟸ <b class="r">דוחים</b>.</p>
+<p><b>דרך 2, ערך קריטי חדש:</b> <span class="m" dir="ltr">(K − 30)/0.19365 = Z<sub>0.02</sub> = −2.05 ⟹ K = 29.60</span>. <span class="m">29.5 &lt; 29.60</span> ⟸ <b class="r">דוחים גם כאן</b>.</p>
+</div>
+<div class="side"><div class="fig sm" data-o='{"c":30,"se":0.19365,"t":"L","a":0.05,"s":29.5,"sl":"X̄ = 29.5","kl":["K = 29.68"]}'><svg></svg></div></div>
+</article>
+
+<article class="ex" data-name="אלון: תוחלת, ימני">
+<div>
+<p><b>התרגיל:</b> בשנה שעברה אלון צפה בממוצע ב־4 סרטונים בשעה, וסטיית התקן היא 2.5. ההורים חושדים שהממוצע גדל. ב־30 שעות אקראיות הוא צפה בממוצע ב־5. (א) לפי ערך קריטי ולפי p-value. (ב) ב־1%? (ג) מה יקרה לערך הקריטי אם <span class="m">n = 50</span>?</p>
+<ol class="st">
+<li><b>פרמטרים:</b> תוחלת מספר הסרטונים בשעה, <span class="m">μ</span>.</li>
+<li><b>השערות</b> (מבחן ימני): <span class="m" dir="ltr">H₀: μ = 4 &nbsp; H₁: μ &gt; 4</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 30, &nbsp;X̄ = 5, &nbsp;σ = 2.5, &nbsp;α = 0.05</span></li>
+<li><b>התפלגות:</b> <span class="m">n ≥ 30</span> ⟸ <span class="m" dir="ltr">X̄ ~ N(4, SE²)</span>, <span class="m" dir="ltr">SE = √(2.5²/30) = 0.4564</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">(K − 4)/0.4564 = Z<sub>0.95</sub> = 1.645 ⟹ K = 4.75</span>. <span class="m">5 &gt; 4.75</span> ⟸ <b class="r">דוחים את H₀</b>.</li>
+</ol>
+<p><b>p-value:</b> <span class="m" dir="ltr">1 − Φ((5 − 4)/0.4564) = 1 − Φ(2.19) = 1 − 0.9857 = 0.0143</span>. <span class="m">0.0143 &lt; 0.05</span> ⟸ <b class="r">דוחים</b>.</p>
+<p class="q">(ב) ב־1%</p>
+<p>ה־p-value לא השתנה, ורק בודקים איפה הוא נופל ביחס ל־<span class="m">α</span> החדש: <span class="m">0.0143 &gt; 0.01</span> ⟸ אנחנו באזור הקבלה, ולכן <b class="b">לא דוחים את H₀</b>.</p>
+<p class="q">(ג) <span class="m">n = 50</span></p>
+<p><span class="m" dir="ltr">SE = √(2.5²/50) = 0.3536</span>, כלומר טעות התקן קטנה. הפעמון צר יותר ויש פחות ערכים בשוליים: <span class="m" dir="ltr">K = 4 + 1.645·0.3536 = 4.58</span>. הערך הקריטי ירד מ־4.75 ל־4.58, ועכשיו קל יותר לדחות את השערת האפס. <a href="#n">ראו את הגרף למטה</a>.</p>
+</div>
+<div class="side"><div class="fig sm" data-o='{"c":4,"se":0.4564,"t":"R","a":0.05,"s":5,"sl":"X̄ = 5","kl":["K = 4.75"]}'><svg></svg></div></div>
+</article>
+
+<article class="ex" data-name="גובה נשים: σ לא ידועה (t)">
+<div>
+<p><b>התרגיל:</b> ישראל רוצה לשלב בקמפיין את העובדה שתוחלת הגובה של נשים בה היא הגבוהה במזרח התיכון. דגמו 24 נשים: ממוצע 172 ס״מ, סטיית תקן מדגמית 2.5. (א) האם הנשים בישראל גבוהות יותר מהנשים באיראן (171)? ב־5%. (ב) חוקר נוסף דגם 100 נשים וקיבל אותו ממוצע. מה תהיה מסקנתו? ענו בלי חישוב.</p>
+<ol class="st">
+<li><b>פרמטרים:</b> תוחלת הגובה, <span class="m">μ</span>. סטיית התקן באוכלוסייה <b>לא ידועה</b>.</li>
+<li><b>השערות</b> (מבחן ימני; כך במצגת): <span class="m" dir="ltr">H₀: μ ≤ 171 &nbsp; H₁: μ &gt; 171</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 24, &nbsp;X̄ = 172, &nbsp;S = 2.5, &nbsp;α = 0.05</span></li>
+<li><b>התפלגות:</b> מניחים <span class="m">μ = 171</span>. מעריכים את טעות התקן בעזרת <span class="m">S</span>: <span class="m" dir="ltr">SE ≈ √(2.5²/24) = 0.5103</span>, ועובדים עם <span class="m">t</span> עם <span class="m" dir="ltr">n − 1 = 23</span> דרגות חופש.</li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">(K − 171)/0.5103 = t<sub>0.95</sub><sup>23</sup> = 1.714 ⟹ K = 171.87</span>. <span class="m">172 &gt; 171.87</span> ⟸ <b class="r">דוחים את H₀</b>.</li>
+</ol>
+<p class="q">(ב) מדגם של 100</p>
+<p>השינוי היחיד הוא גודל המדגם. מדגם גדול יותר מקטין את השונות, והערכים מתפרשים על שטח מצומצם יותר, ולכן <span class="m">K</span> מתקרב ל־171. חוקר א׳, עם המדגם הקטן, כבר דחה. לכן חוקר ב׳, שדחק את <span class="m">K</span> פנימה, <b class="r">ידחה גם הוא</b>.</p>
+<p class="q">ואם רוצים לעבוד עם p-value?</p>
+<p><span class="m" dir="ltr">(172 − 171)/0.5103 = 1.9595</span>. בטבלת <span class="m">t</span> עם 23 דרגות חופש אין את הערך המדויק, אבל יש <span class="m">1.714</span> (אחוזון 95) ו־<span class="m">2.069</span> (אחוזון 97.5), והערך שלנו ביניהם. לכן <span class="m" dir="ltr">2.5% &lt; p-value &lt; 5%</span>. ב־<span class="m">α = 5%</span> דוחים.</p>
+<p><b>ב־<span class="m">α = 4%</span>?</b> אי אפשר לדעת חד־משמעית אם p-value גדול או קטן מ־4%. כאן עדיף לעבוד עם ערך קריטי או עם מחשבון סטטיסטי. <b>ב־<span class="m">α = 2%</span>?</b> ברור ש־p-value גדול מ־α, ולכן בוודאות מקבלים את <span class="m">H₀</span>.</p>
+</div>
+<div class="side"><div class="fig sm" data-o='{"c":171,"se":0.5103,"t":"R","a":0.05,"zc":1.714,"s":172,"sl":"X̄ = 172","kl":["K = 171.87"]}'><svg></svg></div><p class="mut">הציור הוא פעמון נורמלי להמחשה. בחישוב משתמשים בערך <span class="m">t</span> ולא ב־<span class="m">Z</span>.</p></div>
+</article>
+</div></section>
+
+<section class="band tint" id="cases"><div class="wrap two">
+<div>
+<h2>פרופורציה או תוחלת: מה משתנה בשלב 4</h2>
+<h3>פרופורציה</h3>
+<p>מספר המצליחים מתפלג בינומית, <span class="m" dir="ltr">X ~ B(n, p)</span>. כדי לעבור לנורמלית, שהרבה יותר קל לעבוד איתה, בודקים את התנאים עם ה־<span class="m">p</span> של <span class="m">H₀</span>:</p>
+<div class="mb" dir="ltr">np ≥ 5 &nbsp;&nbsp;&nbsp; n(1 − p) ≥ 5</div>
+<p>אם התנאים מתקיימים, לפי משפט הגבול המרכזי:</p>
+<div class="mb" dir="ltr">P̂ ~ N(p, p(1−p)/n), &nbsp;&nbsp; SE = √(p(1−p)/n)</div>
+<p class="mut"><span class="m">X</span> הוא <b>מספר</b> המצליחים, ו־<span class="m">P̂</span> הוא <b>האחוז</b> במדגם.</p>
+</div>
+<div>
+<h3>תוחלת: ארבעה מקרים (שקף 30)</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>מדגם גדול (<span class="m">n ≥ 30</span>)</th><th>מדגם קטן (<span class="m">n &lt; 30</span>)</th></tr></thead>
+<tbody>
+<tr><td data-l="מקרה"><b>σ ידועה</b></td><td data-l="n ≥ 30">משפט הגבול המרכזי. ציון <span class="m">z</span>, טעות התקן מחושבת עם <span class="m">σ</span></td><td data-l="n < 30">מניחים שהאוכלוסייה נורמלית. ציון <span class="m">z</span> עם <span class="m">σ</span></td></tr>
+<tr><td data-l="מקרה"><b>σ לא ידועה</b></td><td data-l="n ≥ 30">משפט הגבול המרכזי. ציון <span class="m">t</span>, מעריכים את טעות התקן עם <span class="m">S</span></td><td data-l="n < 30">מניחים שהאוכלוסייה נורמלית. ציון <span class="m">t</span> עם <span class="m">S</span></td></tr>
+</tbody></table></div>
+<div class="mb" dir="ltr">SE = σ/√n &nbsp;&nbsp;או&nbsp;&nbsp; SE ≈ S/√n, &nbsp; t עם n − 1 דרגות חופש</div>
+<p>בחיי היום־יום כמעט אף פעם לא יודעים את סטיית התקן של האוכלוסייה בלי לדעת גם את התוחלת שלה. לכן המקרה הנפוץ יותר הוא מבחן <span class="m">t</span>.</p>
+</div>
+</div></section>
+
+<section class="band" id="n"><div class="wrap two">
+<div>
+<h2>מדגם גדול יותר מצר את הפעמון ומקרב את K למרכז</h2>
+<p>בתרגיל של אלון, אותה תוצאה <span class="m" dir="ltr">X̄ = 5</span> עם שני גדלי מדגם:</p>
+<ul>
+<li><span class="m" dir="ltr">n = 30</span>: <span class="m" dir="ltr">SE = 0.4564</span>, <span class="m" dir="ltr">K = 4.75</span></li>
+<li><span class="m" dir="ltr">n = 50</span>: <span class="m" dir="ltr">SE = 0.3536</span>, <span class="m" dir="ltr">K = 4.58</span></li>
+</ul>
+<p><b>הכלל מהמצגת:</b> ערך התקן מתקרב למרכז הפעמון. במבחן ימני ערך התקן קטן, ובמבחן שמאלי ערך התקן גדל.</p>
+<div class="key">ככל שנגדיל את המדגם, טעות התקן תקטן. לכן גם ערכים שאינם קיצוניים ממש ייחשבו מובהקים מספיק כדי לדחות את השערת האפס.</div>
+</div>
+<div><div class="fig" id="nfig" style="min-height:300px"><svg aria-label="שני פעמונים: n=30 רחב ונמוך, n=50 צר וגבוה"></svg></div></div>
+</div></section>
+
+<section class="band tint" id="ci"><div class="wrap">
+<h2>רווח סמך ובדיקת השערות הם אותה שאלה, מנקודות מבט הפוכות</h2>
+<div class="two">
+<div>
+<p><b>ברווח סמך</b> המרכז הוא הסטטיסטי (<span class="m">P̂</span>), ובודקים איפה נופל הפרמטר של <span class="m">H₀</span>. אם הוא בתוך הרווח, מקבלים את <span class="m">H₀</span>. אחרת דוחים.</p>
+<p><b>בבדיקת השערות</b> המרכז הוא הפרמטר (<span class="m">p</span>), ובודקים איפה נופל הסטטיסטי: באזורי הדחייה או באזור הקבלה (במרכז).</p>
+<p>המרחק בשני המקרים הוא אותו <span class="m" dir="ltr">Z·SE</span>, ולכן המסקנה זהה, <b>בתנאי שרמת הביטחון ונוסח המבחן מתאימים</b>: רמת ביטחון <span class="m" dir="ltr">1 − α</span>, ומבחן דו־צדדי עם רווח דו־צדדי.</p>
+<h3>בקורס: האננסים</h3>
+<p>95%: <span class="m" dir="ltr">0.52 ± 1.96·0.02233 = (0.476, 0.564)</span>. הערך 0.474 מחוץ לרווח, ולכן <b class="r">דוחים</b>, כמו בסעיף א.</p>
+<p>98%: <span class="m" dir="ltr">0.52 ± 2.326·0.02233 = (0.468, 0.572)</span>. הערך 0.474 בתוך הרווח, ולכן <b class="b">מקבלים</b>, כמו בסעיף ג (מובהקות 2%).</p>
+<div class="cil" id="ci1"></div>
+</div>
+<div>
+<h3>בקורס: מתי מבחן חד־צדדי ודו־צדדי לא מסכימים</h3>
+<p><span class="m" dir="ltr">n = 30, X̄ = 53.2, σ = 10, H₀: μ = 50</span>, ביטחון 95%. <span class="m" dir="ltr">SE = 10/√30 ≈ 1.83</span>.</p>
+<p><b>רווח דו־צדדי</b> עם <span class="m" dir="ltr">Z<sub>0.975</sub> = 1.96</span>:</p>
+<div class="mb" dir="ltr">49.61 = 53.2 − 1.96·1.83 ≤ μ ≤ 53.2 + 1.96·1.83 = 56.79</div>
+<p>הערך 50 בתוך <span class="m" dir="ltr">(49.61, 56.79)</span> ⟸ <b class="b">לא דוחים</b> במבחן דו־צדדי.</p>
+<p><b>אם <span class="m" dir="ltr">H₁: μ &gt; 50</span></b>, בונים רווח חד־צדדי, כלומר <b>חסם תחתון</b>, עם <span class="m" dir="ltr">Z<sub>0.05</sub> = −1.64</span>:</p>
+<div class="mb" dir="ltr">50.19 = 53.2 − 1.64·1.83 ≤ μ</div>
+<p>הערך 50 מחוץ ל־<span class="m" dir="ltr">(50.19, ∞)</span> ⟸ <b class="r">דוחים</b> במבחן חד־צדדי.</p>
+<div class="cil" id="ci2"></div>
+</div>
+</div>
+<div class="key"><b>למה זה קורה?</b> במבחן דו־צדדי ה־5% מתחלקים ל־2.5% בכל צד, ולכן <span class="m">Z = 1.96</span>. במבחן חד־צדדי כל ה־5% נמצאים בצד אחד, ולכן <span class="m">Z = 1.645</span> קטן יותר. החסם מתקרב לממוצע, וקל יותר לדחות בכיוון שבחרנו. ממוצע של 53.2 לא מספיק רחוק מ־50 כדי לשכנע ש"השתנה", אבל מספיק רחוק כדי לשכנע ש"גדל".</div>
+<div class="scroll"><table class="stack" style="margin-top:12px">
+<thead><tr><th>ההשערה האלטרנטיבית</th><th>רווח הסמך המתאים</th><th>דוחים את H₀ כאשר</th></tr></thead>
+<tbody>
+<tr><td data-l="H₁"><span class="m">μ ≠ μ₀</span></td><td data-l="רווח"><span class="m" dir="ltr">X̄ ± Z<sub>1−α/2</sub>·SE</span></td><td data-l="דוחים כאשר"><span class="m">μ₀</span> מחוץ לרווח</td></tr>
+<tr><td data-l="H₁"><span class="m">μ &gt; μ₀</span></td><td data-l="רווח">חסם תחתון: <span class="m" dir="ltr">(X̄ − Z<sub>1−α</sub>·SE, ∞)</span></td><td data-l="דוחים כאשר"><span class="m">μ₀</span> מתחת לחסם</td></tr>
+<tr><td data-l="H₁"><span class="m">μ &lt; μ₀</span></td><td data-l="רווח">חסם עליון: <span class="m" dir="ltr">(−∞, X̄ + Z<sub>1−α</sub>·SE)</span></td><td data-l="דוחים כאשר"><span class="m">μ₀</span> מעל החסם</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:8px">השורה האחרונה (חסם עליון) לא מופיעה בדף התרגול. היא נבנית באותו היגיון, בכיוון ההפוך.</p>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<h2>בדיקה עצמית: עשר שאלות</h2>
+<p>לחצו על תשובה כדי לראות אם צדקתם ולמה. <span class="score" id="score"></span></p>
+<ol class="quiz" id="qz"></ol>
+<button class="ch" id="qreset">להתחיל מחדש</button>
+</div></section>
+
+<section class="band tint" id="sum"><div class="wrap">
+<h2>דף סיכום למבחן</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>מבחן</th><th>H₁</th><th>אזור דחייה</th><th>ערך קריטי</th><th>p-value</th><th>דוחים את H₀ כאשר</th></tr></thead>
+<tbody>
+<tr><td data-l="מבחן"><b>שמאלי</b></td><td data-l="H₁" class="m">θ &lt; a</td><td data-l="אזור דחייה">משמאל, שטח α</td><td data-l="ערך קריטי"><span class="m" dir="ltr">K = a + Z<sub>α</sub>·SE</span></td><td data-l="p-value"><span class="m" dir="ltr">Φ(z)</span>, השטח משמאל</td><td data-l="דוחים כאשר"><span class="m">Stat &lt; K</span> או <span class="m">p ≤ α</span></td></tr>
+<tr><td data-l="מבחן"><b>ימני</b></td><td data-l="H₁" class="m">θ &gt; a</td><td data-l="אזור דחייה">מימין, שטח α</td><td data-l="ערך קריטי"><span class="m" dir="ltr">K = a + Z<sub>1−α</sub>·SE</span></td><td data-l="p-value"><span class="m" dir="ltr">1 − Φ(z)</span>, השטח מימין</td><td data-l="דוחים כאשר"><span class="m">Stat &gt; K</span> או <span class="m">p ≤ α</span></td></tr>
+<tr><td data-l="מבחן"><b>דו־צדדי</b></td><td data-l="H₁" class="m">θ ≠ a</td><td data-l="אזור דחייה">α/2 בכל צד</td><td data-l="ערך קריטי"><span class="m" dir="ltr">K₁,₂ = a ∓ Z<sub>1−α/2</sub>·SE</span></td><td data-l="p-value">השטח בצד של הסטטיסטי</td><td data-l="דוחים כאשר">מחוץ ל־<span class="m">[K₁, K₂]</span> או <span class="m">p ≤ α/2</span></td></tr>
+</tbody></table></div>
+<div class="three" style="margin-top:22px">
+<div class="card"><h3>נוסחאות</h3><p><span class="m" dir="ltr">z = (Stat − a)/SE</span></p><p>פרופורציה: <span class="m" dir="ltr">SE = √(p(1−p)/n)</span>, עם p של H₀</p><p>תוחלת: <span class="m" dir="ltr">SE = σ/√n</span>, או <span class="m" dir="ltr">S/√n</span> עם <span class="m" dir="ltr">t(n−1)</span></p></div>
+<div class="card"><h3>שינוי α</h3><p>α גדל ⟸ אזור הדחייה גדל. אם דחינו קודם, נדחה גם עכשיו, בלי חישוב.</p><p>α קטן ⟸ צריך לבדוק מחדש. עם p-value זו רק השוואה.</p></div>
+<div class="card"><h3>שינוי n</h3><p>n גדל ⟸ SE קטן ⟸ הפעמון צר ⟸ K מתקרב למרכז ⟸ קל יותר לדחות.</p><p>כיוון המבחן נקבע לפי ניסוח השאלה, לא לפי מה שיצא במדגם.</p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>מקורות: המצגת "בדיקת השערות (על פרמטרים של אוכלוסייה אחת)", Lec8, והדף "שקילות רווח סמך ומבחני השערות". כל ההחלטות בפעמון שבראש הדף מחושבות מחדש בכל הזזה, ולכן ייתכנו הבדלים קטנים בספרה האחרונה לעומת ערכי טבלה.</p>
+</div></footer>
+
+<script>
+{
+const Phi=z=>{const t=1/(1+0.3275911*Math.abs(z)/Math.SQRT2);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-(z**2)/2);return z>=0?(1+y)/2:(1-y)/2};
+const qn=p=>{const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)};
+const dig=se=>se<0.1?3:2;
+const f=(v,se)=>(+v).toFixed(dig(se));
+let uid=0;
+const zcrit=o=>o.t==='L'?(o.zc?-o.zc:qn(o.a)):o.t==='R'?(o.zc||qn(1-o.a)):(o.zc||qn(1-o.a/2));
+function draw(el){
+ const o=el._o,s=el.querySelector('svg');if(!o||!s)return;
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const id='h'+(el._id||(el._id=++uid));
+ const m={l:16,r:16,t:o.sl?34:12,b:58};
+ const lo=o.dom?o.dom[0]:o.c-4*o.se,hi=o.dom?o.dom[1]:o.c+4*o.se;
+ const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),base=H-m.b;
+ const curves=o.multi||[o];
+ let g=`<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="var(--blue)"/></pattern></defs>`;
+ curves.forEach((k,ci)=>{
+  const hs=k.hs||1,Y=v=>base-hs*Math.exp(-(((v-k.c)/k.se)**2)/2)*(base-m.t);
+  const area=(a,b)=>{a=Math.max(a,lo);b=Math.min(b,hi);if(b<=a)return'';let p=`M${X(a)},${base}`;for(let i=0;i<=60;i++){const v=a+(b-a)*i/60;p+=`L${X(v).toFixed(1)},${Y(v).toFixed(1)}`}return p+`L${X(b)},${base}Z`};
+  const zc=zcrit(k),K=k.t==='T'?[k.c-zc*k.se,k.c+zc*k.se]:[k.c+zc*k.se];
+  const rej=k.t==='L'?[[lo,K[0]]]:k.t==='R'?[[K[0],hi]]:[[lo,K[0]],[K[1],hi]];
+  if(!k.noRej)rej.forEach(r=>g+=`<path d="${area(r[0],r[1])}" fill="var(--red)" fill-opacity="${k.ro||.22}"/>`);
+  if(k.s!=null&&!k.np){const pa=(k.t==='L'||(k.t==='T'&&k.s<k.c))?[lo,k.s]:[k.s,hi];g+=`<path d="${area(pa[0],pa[1])}" fill="url(#${id})" opacity=".75"/>`}
+  let d='';for(let i=0;i<=160;i++){const v=lo+(hi-lo)*i/160;d+=(i?'L':'M')+X(v).toFixed(1)+','+Y(v).toFixed(1)}
+  g+=`<path d="${d}" fill="none" stroke="${k.stroke||'var(--ink)'}" stroke-width="2"/>`;
+  g+=`<line x1="${X(k.c)}" x2="${X(k.c)}" y1="${base}" y2="${Y(k.c)}" stroke="var(--mut)" stroke-dasharray="4 4"/>`;
+  K.forEach((v,i)=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${base}" y2="${Y(v)-6}" stroke="${k.stroke||'var(--red)'}" stroke-width="2" stroke-dasharray="5 3"/>`;
+   const lab=k.kl?k.kl[i]:'K'+(K.length>1?(i?'₂':'₁'):'')+' = '+f(v,k.se);
+   const yy=ci?base+38:base+18;
+   g+=`<text x="${X(v)}" y="${yy}" text-anchor="middle" style="direction:ltr;fill:${k.stroke||'var(--red)'};font-weight:700">${lab}</text>`});
+  if(!ci){g+=`<text x="${X(k.c)}" y="${base+18}" text-anchor="middle" style="direction:ltr;fill:var(--mut)">${o.cl??f(k.c,k.se)}</text>`;
+   if(!o.multi){const R=rej.map(r=>[Math.max(r[0],lo),Math.min(r[1],hi)]);const acc=k.t==='L'?[K[0],hi]:k.t==='R'?[lo,K[0]]:[K[0],K[1]];
+    R.forEach(r=>g+=`<text x="${(X(r[0])+X(r[1]))/2}" y="${base+42}" text-anchor="middle" style="direction:rtl;fill:var(--red)">דחייה</text>`);
+    g+=`<text x="${(X(acc[0])+X(acc[1]))/2}" y="${base+42}" text-anchor="middle" style="direction:rtl;fill:var(--mut)">קבלת H₀</text>`}}
+ });
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${base}" y2="${base}" stroke="var(--ink)"/>`;
+ if(o.s!=null&&o.sl){const xs=X(o.s);const tx=Math.min(Math.max(xs,50),W-50);
+  g+=`<line x1="${xs}" x2="${xs}" y1="${base}" y2="${m.t-8}" stroke="var(--blue)" stroke-width="3"/><circle cx="${xs}" cy="${base}" r="5" fill="var(--blue)"/>`;
+  g+=`<text x="${tx}" y="${m.t-14}" text-anchor="middle" style="direction:ltr;fill:var(--blue);font-weight:700">${o.sl}</text>`}
+ s.innerHTML=g;
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
+document.querySelectorAll('.fig[data-o]').forEach(el=>{el._o=JSON.parse(el.dataset.o);ro.observe(el)});
+
+/* simulator */
+const P=[
+ {n:'נשק (שמאלי)',par:'p',c:.55,se:.02487,t:'L',s:.475,sym:'P̂'},
+ {n:'ימניים (ימני)',par:'p',c:.85,se:.007984,t:'R',s:.865,sym:'P̂'},
+ {n:'אננסים (דו־צדדי)',par:'p',c:.474,se:.02233,t:'T',s:.52,sym:'P̂'},
+ {n:'השמלה של עדן (שמאלי)',par:'μ',c:30,se:.19365,t:'L',s:29.5,sym:'X̄'},
+ {n:'אלון (ימני)',par:'μ',c:4,se:.4564,t:'R',s:5,sym:'X̄'}];
+const T={L:'שמאלי',R:'ימני',T:'דו־צדדי'},A=[.01,.02,.05,.1];
+const st={p:0,t:'L',a:.05,s:.475};
+const main=document.getElementById('main'),sl=document.getElementById('slider');
+const mk=(box,items,on)=>{const b=document.getElementById(box);items.forEach((it,i)=>{const e=document.createElement('button');e.className='ch';e.type='button';e.textContent=it.label;e.dataset.i=i;e.addEventListener('click',()=>on(i));b.appendChild(e)})};
+const press=(box,i)=>document.querySelectorAll('#'+box+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+mk('presets',P.map(p=>({label:p.n})),i=>{st.p=i;st.t=P[i].t;st.a=.05;st.s=P[i].s;setup()});
+mk('types',['L','R','T'].map(k=>({label:T[k]})),i=>{st.t=['L','R','T'][i];render()});
+mk('alphas',A.map(a=>({label:(a*100)+'%'})),i=>{st.a=A[i];render()});
+sl.addEventListener('input',()=>{st.s=+sl.value;render()});
+function setup(){const p=P[st.p];sl.min=p.c-4*p.se;sl.max=p.c+4*p.se;sl.step=p.se/200;sl.value=st.s;render()}
+function render(){
+ const p=P[st.p],se=p.se,c=p.c,s=st.s,t=st.t,a=st.a,z=(s-c)/se;
+ press('presets',st.p);press('types',['L','R','T'].indexOf(t));press('alphas',A.indexOf(a));
+ document.getElementById('slLab').textContent=`הזיזו את הסטטיסטי ${p.sym} = ${f(s,se)}`;
+ const o={c,se,t,a,s,sl:`${p.sym} = ${f(s,se)}`};main._o=o;draw(main);
+ const zc=zcrit(o);let K,rej,pv,cmp,cl;
+ if(t==='L'){K=[c+zc*se];rej=s<=K[0];pv=Phi(z);cmp=a;cl=`Z<sub>${a}</sub> = ${zc.toFixed(3)}`}
+ else if(t==='R'){K=[c+zc*se];rej=s>=K[0];pv=1-Phi(z);cmp=a;cl=`Z<sub>${+(1-a).toFixed(3)}</sub> = ${zc.toFixed(3)}`}
+ else{K=[c-zc*se,c+zc*se];rej=s<=K[0]||s>=K[1];pv=s<c?Phi(z):1-Phi(z);cmp=a/2;cl=`Z<sub>${+(1-a/2).toFixed(3)}</sub> = ${zc.toFixed(3)}`}
+ const h1={L:'&lt;',R:'&gt;',T:'≠'}[t];
+ document.getElementById('vd').innerHTML=rej?`<span class="r">דוחים את H₀</span>`:`<span class="b">לא דוחים את H₀</span>`;
+ const rows=[['השערות',`<span class="m" dir="ltr">H₀: ${p.par} = ${f(c,se)}, H₁: ${p.par} ${h1} ${f(c,se)}</span>`],['מרכז הפעמון (H₀)',`<span class="m">${f(c,se)}</span>`],['טעות תקן SE',`<span class="m">${se}</span>`],[K.length>1?'ערכים קריטיים':'ערך קריטי K',`<span class="m r" dir="ltr">${K.map(k=>f(k,se)).join(' , ')}</span>`],['Z של הסטטיסטי',`<span class="m" dir="ltr">${z.toFixed(2)}</span>`],[t==='T'?'p-value (צד אחד)':'p-value',`<span class="m b">${pv.toFixed(4)}</span>`],['משווים ל־',`<span class="m" dir="ltr">${t==='T'?'α/2 = ':'α = '}${+cmp.toFixed(3)}</span>`]];
+ document.getElementById('dl').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+ const kk=t==='T'?`K₂ = ${f(c,se)} + ${zc.toFixed(3)}·${se} = ${f(K[1],se)}`:`K = ${f(c,se)} + (${zc.toFixed(3)})·${se} = ${f(K[0],se)}`;
+ const L=x=>`<span class="m" dir="ltr">${x}</span>`;
+ const why=rej?(t==='T'?`הסטטיסטי מחוץ ל־${L('[K₁, K₂]')}, וגם ${L('p-value ≤ α/2')}.`:`הסטטיסטי באזור הדחייה, וגם ${L('p-value ≤ α')}.`):(t==='T'?`הסטטיסטי בין ${L('K₁')} ל־${L('K₂')}, וגם ${L('p-value &gt; α/2')}.`:`הסטטיסטי באזור הקבלה, וגם ${L('p-value &gt; α')}.`);
+ document.getElementById('calc').innerHTML=`<div class="m" dir="ltr" style="white-space:normal">${cl}<br>${kk}</div><p style="margin:8px 0 0">${why}</p>`;
+}
+setup();
+
+/* examples tabs */
+const exs=[...document.querySelectorAll('.ex')],tb=document.getElementById('exTabs');
+exs.forEach((e,i)=>{const b=document.createElement('button');b.className='ch';b.type='button';b.textContent=e.dataset.name;b.dataset.i=i;b.setAttribute('role','tab');b.addEventListener('click',()=>showEx(i));tb.appendChild(b)});
+function showEx(i){exs.forEach((e,j)=>e.classList.toggle('on',i===j));press('exTabs',i)}
+showEx(0);
+
+/* sample size figure */
+const nf=document.getElementById('nfig');
+nf._o={c:4,se:.4564,t:'R',a:.05,s:5,sl:'X̄ = 5',dom:[2.2,5.8],cl:'4',multi:[{c:4,se:.4564,t:'R',a:.05,hs:.3536/.4564,noRej:1,stroke:'var(--mut)',kl:['n=30: K = 4.75']},{c:4,se:.3536,t:'R',a:.05,ro:.22,np:1,stroke:'var(--red)',kl:['n=50: K = 4.58']}]};
+ro.observe(nf);
+
+/* CI lines */
+function cil(id,lo,hi,ticks,mark,ml,rows){const el=document.getElementById(id),P=v=>((v-lo)/(hi-lo)*100);
+ el.innerHTML=rows.map(r=>`<div class="row"><span class="lab" style="right:${100-P(r.b>hi?hi:r.b)}%">${r.l}</span><div class="bar${r.b>hi?' open':''}" style="left:${P(r.a)}%;right:${100-P(Math.min(r.b,hi))}%"></div></div>`).join('')+
+ `<div class="ax">${ticks.map(t=>`<span class="tk" style="right:${100-P(t)}%">${t}</span>`).join('')}</div>`+
+ `<div class="mk" style="left:${P(mark)}%"></div><span class="mkl" style="right:${100-P(mark)}%">${ml}</span>`;el.style.paddingBottom='30px'}
+cil('ci1',.44,.6,[.45,.5,.55,.6],.474,'0.474',[{a:.476,b:.564,l:'<span dir="ltr">95%: (0.476, 0.564)</span>'},{a:.468,b:.572,l:'<span dir="ltr">98%: (0.468, 0.572)</span>'}]);
+cil('ci2',48,60,[48,52,56,60],50,'μ₀ = 50',[{a:49.61,b:56.79,l:'דו־צדדי: <span dir="ltr">(49.61, 56.79)</span>'},{a:50.19,b:99,l:'חסם תחתון: <span dir="ltr">(50.19, ∞)</span>'}]);
+
+/* quiz */
+const Q=[
+ ['מפעל טוען שמשקל ממוצע של שקית הוא 500 גרם. צרכנים חושדים שהשקיות שוקלות פחות. איזה מבחן?',['שמאלי','ימני','דו־צדדי'],0,'החשד הוא "פחות", כלומר H₁: μ < 500, ולכן אזור הדחייה משמאל.'],
+ ['במדגם יצא p̂ = 0.60, ו־H₀ היא p = 0.5. השאלה: "האם חל שינוי בשיעור?" איזה מבחן?',['ימני, כי 0.60 > 0.5','דו־צדדי','שמאלי'],1,'כמו בתרגיל האננסים: לתוצאת המדגם אין קשר לניסוח ההשערות. "שינוי" פירושו ≠, ולכן המבחן דו־צדדי.'],
+ ['במבחן ימני יצא p-value = 0.0301. מה המסקנה ב־α = 5% וב־α = 2%?',['דוחים בשניהם','דוחים ב־5%, לא דוחים ב־2%','לא דוחים בשניהם'],1,'0.0301 < 0.05, ולכן דוחים. 0.0301 > 0.02, ולכן לא דוחים (תרגיל הימניים).'],
+ ['מבחן דו־צדדי ב־α = 5%. השטח מהסטטיסטי ועד קצה הפעמון, בצד שלו, הוא 0.02. מה המסקנה?',['דוחים, כי 0.02 < α/2 = 0.025','לא דוחים, כי 0.02 > α/2 = 0.01','אי אפשר לדעת בלי ערך קריטי'],0,'בדו־צדדי משווים את השטח בצד אחד ל־α/2. ב־5% זה 0.025, ו־0.02 קטן ממנו.'],
+ ['דחינו את H₀ ברמת מובהקות 5%. מה יקרה ב־10%?',['בוודאי נדחה גם כן','בוודאי לא נדחה','חייבים לחשב מחדש'],0,'α גדול יותר יוצר אזור דחייה גדול יותר. כבר היינו בתוכו, ולכן נישאר בו (אננסים, סעיף ב).'],
+ ['במבחן ימני הגדלנו את המדגם מ־30 ל־50, ושאר הנתונים זהים. מה קורה ל־K?',['מתרחק מהמרכז (גדל)','מתקרב למרכז (קטן)','לא משתנה'],1,'SE קטן, הפעמון צר, ו־K מתקרב למרכז: אצל אלון ירד מ־4.75 ל־4.58. קל יותר לדחות.'],
+ ['סטיית התקן באוכלוסייה לא ידועה, ו־n = 24. במה משתמשים?',['Z עם σ','t עם 23 דרגות חופש, ו־SE ≈ S/√n','t עם 24 דרגות חופש'],1,'σ לא ידועה, ולכן t עם n − 1 = 23 דרגות חופש. מעריכים את SE עם S (תרגיל הגובה).'],
+ ['רווח סמך 95% לפרופורציה יצא (0.476, 0.564). H₀: p = 0.474 מול H₁: p ≠ 0.474 ב־5%. מה המסקנה?',['מקבלים את H₀','דוחים את H₀','אי אפשר לדעת מרווח סמך'],1,'הערך 0.474 מחוץ לרווח, ולכן דוחים. זו אותה מסקנה כמו בבדיקה לפי ערך קריטי.'],
+ ['בדף התרגול, רווח הסמך הדו־צדדי מכיל את 50, אבל החסם התחתון החד־צדדי הוא 50.19. מה נכון?',['יש טעות, זה לא ייתכן','בדו־צדדי לא דוחים, ובחד־צדדי (H₁: μ > 50) דוחים','בשני המבחנים דוחים'],1,'בחד־צדדי כל ה־5% בצד אחד: 1.645 במקום 1.96. החסם קרוב יותר לממוצע, ולכן 50 נשאר מחוצה לו.'],
+ ['איזה p מציבים בתנאים np ≥ 5, n(1 − p) ≥ 5 וב־SE של פרופורציה?',['את p̂ מהמדגם','את p של H₀','את 0.5'],1,'עובדים תחת H₀. למשל 400·0.55 = 220, ו־SE = √(0.55·0.45/400).']];
+const qz=document.getElementById('qz'),sc=document.getElementById('score');let res={};
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function quiz(){res={};qz.innerHTML=Q.map((q,i)=>`<li><div><b>${i+1}.</b> ${esc(q[0])}</div><div class="opts">${q[1].map((o,j)=>`<button class="ch" type="button" data-q="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="why" id="w${i}">${esc(q[3])}</div></li>`).join('');score()}
+function score(){const n=Object.keys(res).length,g=Object.values(res).filter(Boolean).length;sc.textContent=n?`${g} נכונות מתוך ${n}`:''}
+qz.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,j=+b.dataset.j;if(i in res)return;res[i]=j===Q[i][2];
+ qz.querySelectorAll(`button[data-q="${i}"]`).forEach(x=>{if(+x.dataset.j===Q[i][2])x.classList.add('good');else if(x===b)x.classList.add('bad')});
+ document.getElementById('w'+i).classList.add('on');score()});
+document.getElementById('qreset').addEventListener('click',quiz);
+quiz();
+}
+</script>
+</body>
+</html>

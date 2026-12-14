@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 2: התנהגות עלויות כשהיקף הייצור משתנה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 2: התנהגות עלויות כשהיקף הייצור משתנה</h1>
+  <p>השיעור מבוסס על הרצאה 2 ותרגול 2 (26.10.26), על הסיכום "התנהגות ומיון עלויות", על לשונית 26.10 בקובץ האקסל ועל תרגילים 3 עד 5 בחוברת. בשיעור 1 מיינו עלויות בכמות אחת. עכשיו נשאל <b>מה קורה כשמייצרים יותר או פחות</b>: אילו מספרים זזים ואילו לא. נלמד גם לפצל <b>עלות מעורבת</b>, ולמצוא את החלק הקבוע ואת החלק המשתנה בעזרת <b>שיטת הגבוה והנמוך</b>.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#behavior">סך הכול מול ליחידה</a><a href="#method">חישוב בכמות חדשה</a><a href="#mixed">עלות מעורבת</a><a href="#control">הבקרה</a><a href="#range">גבולות הקבוע</a><a href="#highlow">הגבוה והנמוך</a><a href="#lab">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לזכור בעל פה</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>דוגמה: אולם אירועים. מי שמזמין חתונה של 120 איש לא מקבל מחיר טוב למנה, כי רק לפתוח את האולם כבר עולה הרבה: חשמל, תאורה, ניקיון, מלצרים. בחתונה של 500 איש בעל האולם פתאום מוכן לתת הנחה. אותן עלויות קבועות מתחלקות על הרבה יותר מנות, ולכן כל מנה עולה לו פחות. וגם הפוך: אם הובטחו 400 אורחים והגיעו 200, בעל האולם לא סופג את זה, כי עכשיו כל מנה עולה לו יותר.</p></div>
+  <p class="lead">השיעור הזה עונה על שאלה אחת: <b>כשהכמות משתנה, מה קורה לכל אחת משש העלויות ליחידה?</b> התשובה הקצרה: העלויות המשתנות זזות בסך הכול ונשארות זהות ליחידה. העלויות הקבועות לא זזות בסך הכול ומשתנות ליחידה.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> זה בדיוק מה שישאלו, "as is": מה העלות הישירה ליחידה, מה העלות המשתנה ליחידה, מה העלות הקבועה ליחידה ומה סך עלות הייצור ליחידה. בדרך כלל שואלים על שתי כמויות. על <b>תרגיל 4 בחוברת</b> הופיע בעבר בבחינה. זה תרחיש עם הערות שמפצלות עלויות, בדיוק מה שנלמד כאן.</div>
+ </section>
+
+ <section id="behavior">
+  <h2>סך הכול מול ליחידה</h2>
+  <p>בשיעור 1 ראינו את הגרפים של <b>סך העלות</b>: עלות משתנה עולה בקו ישר, ועלות קבועה היא קו אופקי. עכשיו מסתכלים על אותן עלויות <b>ליחידה אחת</b>, ושם התמונה מתהפכת. אלה הגרפים מהסיכום:</p>
+  <div class="two">
+   <div class="fig"><img src="img/l2_var_unit.png" alt="גרף: עלות משתנה ממוצעת ליחידה היא קו אופקי בגובה 3 ₪" width="719" height="315" loading="lazy"></div>
+   <div class="fig"><img src="img/l2_fixed_unit.png" alt="גרף: עלות קבועה ממוצעת ליחידה היא עקומה יורדת" width="719" height="329" loading="lazy"></div>
+  </div>
+  <p class="cap">מימין: <b>עלות משתנה ליחידה</b> היא קו אופקי. בדוגמה 3 ₪ ליחידה, לא משנה כמה מייצרים. משמאל: <b>עלות קבועה ליחידה</b> היא עקומה שיורדת. ככל שמייצרים יותר, אותו סכום קבוע מתחלק על יותר יחידות.</p>
+  <p>הדוגמה: חומר הגלם של מגש פיצה עולה נגיד 3 ₪. אם מייצרים מגש אחד, חומר הגלם עולה 3 ₪. אם מייצרים 30 מגשים, כל מגש עדיין עולה 3 ₪ בחומר גלם, רק שבסך הכול שילמנו 90 ₪. לעומת זאת, את הארנונה ואת השכירות הפיצרייה משלמת אותו דבר בין שהכינה 50 מגשים ובין שהכינה 700. ב־700 מגשים החלק של כל מגש בארנונה קטן בהרבה.</p>
+  <div class="fig"><img src="img/l2_total.png" alt="גרף: סך העלויות מתחיל בגובה העלות הקבועה (1,000 ₪) ועולה בקו ישר" width="719" height="344" loading="lazy"></div>
+  <p class="cap">הגרף השלישי מהסיכום: <b>סך כל העלויות</b>. הקו לא מתחיל מאפס. הוא מתחיל בגובה העלויות הקבועות (1,000 ₪, הקו המקווקו), כי אותן משלמים גם בלי ייצור. מעליהן העלויות המשתנות עולות עם הייצור.</p>
+
+  <h3>המסקנות</h3>
+  <p>בלשונית 26.10 כתבנו מסקנה לכל קבוצה. כדאי לדעת אותן בעל פה, כי מהן בנויות השאלות העיוניות:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>כשהיקף הייצור גדל</th><th>סך הכול</th><th>ליחידה</th></tr>
+   <tr class="cd"><td><span class="pill d">ישירה</span></td><td>עולה באופן יחסי לייצור</td><td>ללא שינוי</td></tr>
+   <tr class="civ"><td><span class="pill iv">עקיפה משתנה</span></td><td>עולה באופן יחסי לייצור</td><td>ללא שינוי</td></tr>
+   <tr class="cif"><td><span class="pill if">עקיפה קבועה</span></td><td>ללא שינוי</td><td><b>קטנה</b></td></tr>
+   <tr><td><b>עלות הייצור</b></td><td>עולה (אבל לא באופן יחסי)</td><td><b>קטנה</b></td></tr>
+  </table></div>
+  <p>וכשהיקף הייצור <b>קטן</b>, הכול הפוך: הקבועה ליחידה <b>גדלה</b>, ולכן גם עלות הייצור ליחידה גדלה. זה האולם עם 200 האורחים במקום 400.</p>
+  <div class="tip"><b>עוד משפט:</b> כל עלות קבועה היא בהכרח עקיפה. זה אותו כלל משיעור 1 מהכיוון השני: אין עלות ישירה קבועה.</div>
+ </section>
+
+ <section id="method">
+  <h2>איך מחשבים בכמות חדשה</h2>
+  <p>נתוני העלויות בשאלה תמיד שייכים לכמות מסוימת, למשל "העלויות הנ"ל נתונות לרמת תפוקה של 10,000 יחידות". כשהשאלה עוברת לכמות אחרת, עובדים כך:</p>
+  <ol class="steps">
+   <li><b>ממיינים ומסכמים בכמות המקורית</b>, בדיוק כמו בשיעור 1: ישירות, עקיפות משתנות, עקיפות קבועות.</li>
+   <li><b>מעדכנים את סכומי המשתנות לפי היחס בין הכמויות.</b> כתבנו באקסל <span class="m">600,000 × 20,000 / 10,000</span>. אפשר גם לחשב קודם את היחס, <span class="m">40,000 / 30,000</span>, ולהכפיל בו.</li>
+   <li><b>משאירים את סכום הקבועות כמו שהוא.</b> קל מאוד להכפיל בטעות גם אותו. העלויות העקיפות הקבועות לא משתנות.</li>
+   <li><b>מחלקים כל קבוצה בכמות החדשה.</b></li>
+  </ol>
+  <div class="eq">
+   <span class="h">סך משתנות חדש</span> = <span class="h">סך משתנות ישן</span> × Q<sub>new</sub> / Q<sub>old</sub><br>
+   <span class="h">סך קבועות חדש</span> = <span class="h">סך קבועות ישן</span>
+  </div>
+  <div class="tip"><b>קיצור דרך:</b> העלות הישירה ליחידה והעלות העקיפה המשתנה ליחידה לא משתנות, אז אפשר להעתיק אותן. צריך לחשב מחדש רק את <span class="m long">עקיפה קבועה ליחידה = סך הקבועות / Q<sub>new</sub></span>, ואז לחבר. בכל זאת, אם ישאלו מה סך העלויות המשתנות, תצטרכי לתת את זה. לכן כדאי לדעת לחשב גם את סכומי המשתנות החדשים.</div>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 334" role="img" aria-label="עלות ליחידה ב-24,000 וב-30,000 יחידות: רק החלק הקבוע קטן"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="20.0" y1="300.0" x2="740.0" y2="300.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="472.0" y="166.6" width="120.0" height="133.4" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="532.0" y="238.3" text-anchor="middle" style="fill:var(--c-d);font-size:15px;font-weight:700" >29</text><rect x="472.0" y="134.4" width="120.0" height="32.2" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="532.0" y="155.5" text-anchor="middle" style="fill:var(--c-iv);font-size:15px;font-weight:700" >7</text><rect x="472.0" y="65.4" width="120.0" height="69.0" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="532.0" y="104.9" text-anchor="middle" style="fill:var(--c-if);font-size:15px;font-weight:700" >15</text><text x="532.0" y="55.4" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >סך הכול 51 ₪</text><text x="532.0" y="322.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:600" >24,000 יחידות</text><rect x="168.0" y="166.6" width="120.0" height="133.4" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="228.0" y="238.3" text-anchor="middle" style="fill:var(--c-d);font-size:15px;font-weight:700" >29</text><rect x="168.0" y="134.4" width="120.0" height="32.2" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="228.0" y="155.5" text-anchor="middle" style="fill:var(--c-iv);font-size:15px;font-weight:700" >7</text><rect x="168.0" y="79.2" width="120.0" height="55.2" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="228.0" y="111.8" text-anchor="middle" style="fill:var(--c-if);font-size:15px;font-weight:700" >12</text><text x="228.0" y="69.2" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >סך הכול 48 ₪</text><text x="228.0" y="322.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:600" >30,000 יחידות</text><rect x="373.0" y="189.0" width="14.0" height="14.0" rx="2" fill="var(--c-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1"/><text x="366.0" y="200.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >עקיפה קבועה</text><rect x="373.0" y="215.0" width="14.0" height="14.0" rx="2" fill="var(--c-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1"/><text x="366.0" y="226.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >עקיפה משתנה</text><rect x="373.0" y="241.0" width="14.0" height="14.0" rx="2" fill="var(--c-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1"/><text x="366.0" y="252.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >ישירה</text><line x1="464.0" y1="99.9" x2="296.0" y2="106.8" stroke="var(--mag)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ah)"/></svg><svg class="n" viewBox="0 0 380 362" role="img" aria-label="עלות ליחידה ב-24,000 וב-30,000 יחידות: רק החלק הקבוע קטן"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="20.0" y1="300.0" x2="360.0" y2="300.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="221.0" y="166.6" width="90.0" height="133.4" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="266.0" y="238.3" text-anchor="middle" style="fill:var(--c-d);font-size:15px;font-weight:700" >29</text><rect x="221.0" y="134.4" width="90.0" height="32.2" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="266.0" y="155.5" text-anchor="middle" style="fill:var(--c-iv);font-size:15px;font-weight:700" >7</text><rect x="221.0" y="65.4" width="90.0" height="69.0" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="266.0" y="104.9" text-anchor="middle" style="fill:var(--c-if);font-size:15px;font-weight:700" >15</text><text x="266.0" y="55.4" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >סך הכול 51 ₪</text><text x="266.0" y="322.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:600" >24,000 יחידות</text><rect x="69.0" y="166.6" width="90.0" height="133.4" rx="3" fill="var(--t-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="2"/><text x="114.0" y="238.3" text-anchor="middle" style="fill:var(--c-d);font-size:15px;font-weight:700" >29</text><rect x="69.0" y="134.4" width="90.0" height="32.2" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="2"/><text x="114.0" y="155.5" text-anchor="middle" style="fill:var(--c-iv);font-size:15px;font-weight:700" >7</text><rect x="69.0" y="79.2" width="90.0" height="55.2" rx="3" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="2"/><text x="114.0" y="111.8" text-anchor="middle" style="fill:var(--c-if);font-size:15px;font-weight:700" >12</text><text x="114.0" y="69.2" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >סך הכול 48 ₪</text><text x="114.0" y="322.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:14px;font-weight:600" >30,000 יחידות</text><rect x="346.0" y="337.0" width="14.0" height="14.0" rx="2" fill="var(--c-d)" fill-opacity="1" stroke="var(--c-d)" stroke-width="1"/><text x="340.0" y="348.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >ישירה</text><rect x="226.0" y="337.0" width="14.0" height="14.0" rx="2" fill="var(--c-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1"/><text x="220.0" y="348.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >עקיפה משתנה</text><rect x="106.0" y="337.0" width="14.0" height="14.0" rx="2" fill="var(--c-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1"/><text x="100.0" y="348.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >עקיפה קבועה</text><line x1="213.0" y1="99.9" x2="167.0" y2="106.8" stroke="var(--mag)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ah)"/></svg></div>
+  <p class="cap">דוגמה 1 שבהמשך, בשתי כמויות. מימין 24,000 יחידות, משמאל 30,000. הישירה (29) והעקיפה המשתנה (7) לא זזות. רק החלק הקבוע ליחידה קטן מ־15 ל־12, ולכן עלות הייצור ליחידה יורדת מ־51 ל־48.</p>
+ </section>
+
+ <section id="mixed">
+  <h2>עלות מעורבת: מפצלים לפי ההערה</h2>
+  <p>בשיעור 1 הזכרנו עלויות שחלק מהן קבוע וחלק משתנה, כמו חשבון חשמל או גז. בתרגיל 4 בחוברת מופיעות עלויות כאלה, ולידן <b>הערות</b> שאומרות בדיוק איך לפצל. לא רצים לקבוע ששמן מכונות הוא עקיפה משתנה. לא. קודם קוראים את ההערה.</p>
+  <p>שתי צורות של הערות שהופיעו בתרגיל 4:</p>
+  <ul class="mist">
+   <li><b>נותנים את החלק הקבוע.</b> למשל: "בכל חודש מחליפים את השמן ללא קשר לפעילות הייצור", ובסך הכול זה סכום מסוים לשנה. החלק הזה <span class="pill if">עקיף קבוע</span>, ו<b>השאר</b> (סך העלות פחות החלק הקבוע) <span class="pill iv">עקיף משתנה</span>.</li>
+   <li><b>נותנים את החלק המשתנה.</b> למשל: "מרכיב העלות המשתנה בשכר המנהל הוא X". זה יכול להיות שעות נוספות או בונוסים. X הוא <span class="pill iv">עקיף משתנה</span>, והשאר <span class="pill if">עקיף קבוע</span>.</li>
+  </ul>
+  <p>שאר ההערות בתרגיל 4 פשוט אומרות לאיזו קבוצה העלות שייכת: "תלויה בהיקף הייצור" פירושו משתנה. אינן תלויות בהיקף הכמות המיוצרת, סכום זהה בכל חודש או "איננה גדלה ואיננה קטנה" פירושם קבועה. פשוט מפצלים, וזה לא מסובך.</p>
+  <h3>ומה כשאין הערה? ברירות המחדל</h3>
+  <div class="scroll"><table class="data wrap">
+   <tr><th>עלות</th><th>ברירת המחדל בקורס</th></tr>
+   <tr><td>חומרי עזר</td><td>עקיפה משתנה ("ברירת המחדל זה משתנה")</td></tr>
+   <tr><td>שכר של מנהל, מזכיר החברה, מחסנאי</td><td>עקיפה קבועה ("שכר בגדול לא מושפע מהיקף הייצור, אלא אם כן זה פועלי הייצור")</td></tr>
+   <tr><td>אחזקת מבנים (ניקיון, שמירה, תיקוני מבנה)</td><td>עקיפה קבועה</td></tr>
+   <tr><td>אחזקה ותיקונים של מכונות הייצור, כשהם תלויים בייצור</td><td>עקיפה משתנה</td></tr>
+   <tr><td>הוצאות דואר, טלפון, צורכי משרד</td><td>עקיפה קבועה (בתרגילים 2 ו־3 בחוברת)</td></tr>
+   <tr><td>פחת</td><td>עקיפה קבועה (תרגיל 3)</td></tr>
+  </table></div>
+  <p>לא יהיה מתחכם. במבחן תהיה הכוונה ברורה אם עלות מושפעת מהייצור או לא.</p>
+ </section>
+
+ <section id="control">
+  <h2>הבקרה: לפני שמחלקים</h2>
+  <p><b>חייבים לבצע בקרה</b>. אחרי המיון מחברים את שלוש העמודות, ובודקים שהסכום שווה לסך כל העלויות שבנתונים, "על השקל". אם פספסת שורה או הקלדת אפס מיותר, תגלי את זה כאן ולא אחרי ששש התשובות כבר יצאו לא נכונות.</p>
+  <p>בתרגיל 4, למשל: <span class="m long">932,000 + 148,000 + 601,000 = 1,681,000</span>, בדיוק סך כל העלויות. רק אחרי זה מחלקים.</p>
+  <div class="tip"><b>במבחן:</b> הבקרה לוקחת חצי דקה עם מחשבון. התשובות אמריקאיות, ולכן לכל טעות נפוצה (פיצול שנשכח, שורה שדולגה) מחכה מסיח. הבקרה היא ההגנה שלך מפניהם.</div>
+ </section>
+
+ <section id="range">
+  <h2>עד איפה הקבוע קבוע?</h2>
+  <p>הסתייגות: עלות קבועה קבועה רק בטווח הפעילות של המפעל. אם במקום 2,000 יחידות מייצרים 700,000, יכול להיות שנצטרך עוד מחסן, עוד מפעל, עוד מכונות, עוד דמי שכירות, עוד ארנונה. אז העלויות הקבועות קופצות לרמה חדשה. במבחן, כל עוד לא כתוב אחרת, הקבועות נשארות באותו סכום גם בכמות החדשה.</p>
+ </section>
+
+ <section id="highlow">
+  <h2>שיטת הגבוה והנמוך</h2>
+  <p>לפעמים לא אומרים לך מה קבוע ומה משתנה. במקום זה נותנים את סך העלויות בשתי רמות תפוקה: <b>נמוכה</b> ו<b>גבוהה</b>. זה תרגיל 5 בחוברת. הרעיון פשוט: <b>ההפרש בעלות נוצר רק מהיחידות הנוספות</b>. העלויות הקבועות זהות בשתי הרמות, ולכן הן מתבטלות בהפרש.</p>
+  <ol class="steps">
+   <li><b>עלות משתנה ליחידה:</b> הפרש העלויות חלקי הפרש היחידות.</li>
+   <li><b>סך העלויות המשתנות בכל רמה:</b> העלות המשתנה ליחידה כפול הכמות.</li>
+   <li><b>סך העלויות הקבועות:</b> סך העלויות פחות המשתנות. חייב לצאת אותו סכום בשתי הרמות, וזו הבקרה.</li>
+   <li><b>קבועה ליחידה:</b> הקבועות חלקי הכמות, בכל רמה בנפרד.</li>
+  </ol>
+  <div class="eq">
+   <span class="h">משתנה ליחידה</span> = (C<sub>high</sub> − C<sub>low</sub>) / (Q<sub>high</sub> − Q<sub>low</sub>)<br>
+   <span class="h">קבועות</span> = C<sub>low</sub> − <span class="h">משתנה ליחידה</span> × Q<sub>low</sub>
+  </div>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 316" role="img" aria-label="שיטת הגבוה והנמוך: קו דרך שתי נקודות, החיתוך עם הציר הוא העלות הקבועה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="56.0" y1="270.0" x2="736.0" y2="270.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="56.0" y1="270.0" x2="56.0" y2="24.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="56.0" y1="270.0" x2="56.0" y2="275.0" stroke="var(--ink)" stroke-width="1"/><text x="56.0" y="290.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >0</text><line x1="192.0" y1="270.0" x2="192.0" y2="275.0" stroke="var(--ink)" stroke-width="1"/><text x="192.0" y="290.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >2,000</text><line x1="328.0" y1="270.0" x2="328.0" y2="275.0" stroke="var(--ink)" stroke-width="1"/><text x="328.0" y="290.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >4,000</text><line x1="464.0" y1="270.0" x2="464.0" y2="275.0" stroke="var(--ink)" stroke-width="1"/><text x="464.0" y="290.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >6,000</text><line x1="600.0" y1="270.0" x2="600.0" y2="275.0" stroke="var(--ink)" stroke-width="1"/><text x="600.0" y="290.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >8,000</text><line x1="736.0" y1="270.0" x2="736.0" y2="275.0" stroke="var(--ink)" stroke-width="1"/><text x="736.0" y="290.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >10,000</text><line x1="51.0" y1="220.8" x2="56.0" y2="220.8" stroke="var(--ink)" stroke-width="1"/><text x="48.0" y="224.8" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >100</text><line x1="51.0" y1="171.6" x2="56.0" y2="171.6" stroke="var(--ink)" stroke-width="1"/><text x="48.0" y="175.6" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >200</text><line x1="51.0" y1="122.4" x2="56.0" y2="122.4" stroke="var(--ink)" stroke-width="1"/><text x="48.0" y="126.4" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >300</text><line x1="51.0" y1="73.2" x2="56.0" y2="73.2" stroke="var(--ink)" stroke-width="1"/><text x="48.0" y="77.2" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >400</text><path d="M56.0,231.6 L736.0,25.0" stroke="var(--mag)" stroke-width="2" fill="none" stroke-dasharray="6 4"/><path d="M464.0,107.6 L668.0,45.6" stroke="var(--mag)" stroke-width="3" fill="none"/><circle cx="464.0" cy="107.6" r="6" fill="var(--mag)" stroke="none" stroke-width="1.5"/><circle cx="668.0" cy="45.6" r="6" fill="var(--mag)" stroke="none" stroke-width="1.5"/><text x="474.0" y="131.6" text-anchor="end" direction="rtl" style="fill:var(--mag);font-size:13px;font-weight:700" >נקודה נמוכה: 6,000 יח', 330,000 ₪</text><text x="656.0" y="33.6" text-anchor="start" direction="rtl" style="fill:var(--mag);font-size:13px;font-weight:700" >נקודה גבוהה: 9,000 יח', 456,000 ₪</text><circle cx="56.0" cy="231.6" r="5" fill="var(--c-if)" stroke="none" stroke-width="1.5"/><text x="66.0" y="221.6" text-anchor="end" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:700" >קבועות: 78,000 ₪</text><text x="232.8" y="107.6" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:13px;font-weight:700" >שיפוע = 42 ₪ ליחידה</text><text x="736.0" y="308.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >כמות מיוצרת</text><text x="62.0" y="28.0" text-anchor="end" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >סך עלויות (אלפי ₪)</text></svg><svg class="n" viewBox="0 0 380 306" role="img" aria-label="שיטת הגבוה והנמוך: קו דרך שתי נקודות, החיתוך עם הציר הוא העלות הקבועה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="52.0" y1="260.0" x2="356.0" y2="260.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="52.0" y1="260.0" x2="52.0" y2="24.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="52.0" y1="260.0" x2="52.0" y2="265.0" stroke="var(--ink)" stroke-width="1"/><text x="52.0" y="280.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >0</text><line x1="173.6" y1="260.0" x2="173.6" y2="265.0" stroke="var(--ink)" stroke-width="1"/><text x="173.6" y="280.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >4,000</text><line x1="234.4" y1="260.0" x2="234.4" y2="265.0" stroke="var(--ink)" stroke-width="1"/><text x="234.4" y="280.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >6,000</text><line x1="356.0" y1="260.0" x2="356.0" y2="265.0" stroke="var(--ink)" stroke-width="1"/><text x="356.0" y="280.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >10,000</text><line x1="47.0" y1="212.8" x2="52.0" y2="212.8" stroke="var(--ink)" stroke-width="1"/><text x="44.0" y="216.8" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >100</text><line x1="47.0" y1="165.6" x2="52.0" y2="165.6" stroke="var(--ink)" stroke-width="1"/><text x="44.0" y="169.6" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >200</text><line x1="47.0" y1="118.4" x2="52.0" y2="118.4" stroke="var(--ink)" stroke-width="1"/><text x="44.0" y="122.4" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >300</text><line x1="47.0" y1="71.2" x2="52.0" y2="71.2" stroke="var(--ink)" stroke-width="1"/><text x="44.0" y="75.2" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >400</text><path d="M52.0,223.2 L356.0,24.9" stroke="var(--mag)" stroke-width="2" fill="none" stroke-dasharray="6 4"/><path d="M234.4,104.2 L325.6,44.8" stroke="var(--mag)" stroke-width="3" fill="none"/><circle cx="234.4" cy="104.2" r="6" fill="var(--mag)" stroke="none" stroke-width="1.5"/><circle cx="325.6" cy="44.8" r="6" fill="var(--mag)" stroke="none" stroke-width="1.5"/><text x="238.4" y="130.2" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:12px;font-weight:700" >6,000 יח', 330,000 ₪</text><text x="315.6" y="32.8" text-anchor="start" direction="rtl" style="fill:var(--mag);font-size:12px;font-weight:700" >9,000 יח', 456,000 ₪</text><circle cx="52.0" cy="223.2" r="5" fill="var(--c-if)" stroke="none" stroke-width="1.5"/><text x="62.0" y="213.2" text-anchor="end" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:700" >קבועות: 78,000 ₪</text><text x="112.8" y="142.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:13px;font-weight:700" >שיפוע = 42 ₪ ליחידה</text><text x="356.0" y="298.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >כמות מיוצרת</text><text x="58.0" y="28.0" text-anchor="end" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >סך עלויות (אלפי ₪)</text></svg></div>
+  <p class="cap">דוגמה 2 שבהמשך. הקו המלא מחבר בין שתי הנקודות. השיפוע שלו, 42 ₪ ליחידה, הוא העלות המשתנה ליחידה. אם ממשיכים אותו (הקו המקווקו) עד כמות אפס, הוא פוגש את הציר ב־78,000 ₪. אלה העלויות הקבועות.</p>
+  <div class="warn"><b>שימי לב לחוברת:</b> בתרגיל 5 שלוש עלויות בטבלה של החוברת (חומרי עזר 6,650, הובלות 17,085, דלק 106,400 בתפוקה הגבוהה) לא תואמות את הפתרון (7,200, 17,712, 115,200). בפתרון כל עלות משתנה גדלה בדיוק פי 1.44, כמו הכמות (מ־7,500 ל־10,800 יחידות). המספרים בחוברת לא גדלים באותו יחס. עבדי לפי הפתרון: עלות משתנה ליחידה 50.56, קבועות 45,000, ישירה ליחידה 37.</div>
+ </section>
+
+ <section id="lab">
+  <h2>מעבדה: לגרור את הכמות</h2>
+  <div class="lab">
+   <p>חברת "אור־לד" מדוגמה 1: עלות משתנה של 36 ₪ ליחידה (29 ישירה ועוד 7 עקיפה משתנה), ו־360,000 ₪ עלויות קבועות בשנה. הזיזי את הכמות ועקבי אחרי העקומה הוורודה: עלות הייצור ליחידה.</p>
+   <div class="ctl"><label for="q">כמות מיוצרת</label><input id="q" type="range" min="6000" max="60000" step="1000" value="24000"></div>
+   <div class="fig" style="padding:0"><svg id="chart" style="display:block;width:100%;height:300px" role="img" aria-label="עלות ליחידה כפונקציה של הכמות"></svg></div>
+   <div class="legend"><span><i style="background:var(--mag)"></i>עלות ייצור ליחידה</span><span><i style="background:var(--c-iv)"></i>עלות משתנה ליחידה</span><span><i style="background:var(--c-if)"></i>הפער: עקיפה קבועה ליחידה</span></div>
+   <div class="read">
+    <div><small>כמות</small><b id="oq"></b></div>
+    <div><small>סך עלויות משתנות</small><b id="tv"></b></div>
+    <div><small>סך עלויות קבועות</small><b class="if" id="tf"></b></div>
+    <div><small>עקיפה קבועה ליחידה</small><b class="if" id="uf"></b></div>
+    <div><small>עלות ייצור ליחידה</small><b id="ut"></b></div>
+   </div>
+   <p id="labsay" class="cap" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: "אור־לד", עם הערות</h3>
+  <p>חברת "אור־לד" מייצרת גופי תאורה. העלויות הבאות (ב־₪) נתונות לרמת תפוקה של <b>24,000 יחידות</b> בשנה:</p>
+  <div class="scroll"><table class="data wrap">
+   <tr><th>עלות</th><th>סכום</th><th>הערה</th></tr>
+   <tr><td>חומרי גלם</td><td>360,000</td><td></td></tr>
+   <tr><td>שכר פועלי ייצור</td><td>288,000</td><td></td></tr>
+   <tr><td>קבלני משנה</td><td>48,000</td><td></td></tr>
+   <tr><td>שמן וסיכה למכונות</td><td>54,000</td><td>טיפול תקופתי במכונות, ללא קשר לייצור, עולה 18,000 בשנה. השאר נוסף לפי שעות העבודה של המכונות.</td></tr>
+   <tr><td>חשמל</td><td>66,000</td><td>דמי חיבור קבועים של 6,000 בשנה. השאר לפי הצריכה בייצור.</td></tr>
+   <tr><td>שכר מנהל המפעל</td><td>150,000</td><td>מרכיב משתנה (בונוס לפי כמות) של 30,000.</td></tr>
+   <tr><td>חומרי עזר</td><td>24,000</td><td></td></tr>
+   <tr><td>אחזקת מבנים</td><td>90,000</td><td></td></tr>
+   <tr><td>ביטוח</td><td>21,000</td><td>הפרמיה לא תלויה בהיקף הייצור.</td></tr>
+   <tr><td>שכירות מפעל</td><td>105,000</td><td></td></tr>
+   <tr><td>תיקונים בייצור</td><td>18,000</td><td>תלויים בהיקף הייצור.</td></tr>
+  </table></div>
+  <p><b>נדרש:</b> (א) שש העלויות ליחידה ב־24,000 יחידות. (ב) אותן עלויות אם החברה תייצר 30,000 יחידות.</p>
+  <ol class="steps">
+   <li><b>ישירות:</b> חומרי גלם, שכר פועלי ייצור וקבלני משנה. <span class="m long">360,000 + 288,000 + 48,000 = 696,000</span>.</li>
+   <li><b>מפצלים את שלוש העלויות המעורבות.</b> שמן: 18,000 קבוע, ו־<span class="m">54,000 − 18,000 = 36,000</span> משתנה. חשמל: 6,000 קבוע, ו־60,000 משתנה. שכר המנהל: 30,000 משתנה, ו־<span class="m">150,000 − 30,000 = 120,000</span> קבוע.</li>
+   <li><b>עקיפות משתנות:</b> שמן 36,000, חשמל 60,000, מנהל 30,000, חומרי עזר 24,000 ותיקונים 18,000. בסך הכול <span class="m">168,000</span>.</li>
+   <li><b>עקיפות קבועות:</b> שמן 18,000, חשמל 6,000, מנהל 120,000, אחזקת מבנים 90,000, ביטוח 21,000 ושכירות 105,000. בסך הכול <span class="m">360,000</span>.</li>
+   <li><b>בקרה:</b> <span class="m long">696,000 + 168,000 + 360,000 = 1,224,000</span>. זה בדיוק סכום כל השורות בטבלה. אפשר לחלק.</li>
+   <li><b>(א) ב־24,000 יחידות:</b>
+    <ul class="calc">
+     <li><b>ישירה ליחידה:</b> <span class="m">696,000 / 24,000 = 29</span></li>
+     <li><b>עקיפה משתנה ליחידה:</b> <span class="m">168,000 / 24,000 = 7</span></li>
+     <li><b>עקיפה קבועה ליחידה:</b> <span class="m">360,000 / 24,000 = 15</span></li>
+     <li><b>עלות ייצור ליחידה:</b> <span class="m">1,224,000 / 24,000 = 51</span></li>
+     <li><b>משתנה ליחידה:</b> <span class="m">29 + 7 = 36</span></li>
+     <li><b>עקיפה ליחידה:</b> <span class="m">7 + 15 = 22</span></li>
+    </ul></li>
+   <li><b>(ב) ב־30,000 יחידות.</b> היחס הוא <span class="m">30,000 / 24,000 = 1.25</span>. מעדכנים את המשתנות:
+    <ul class="calc">
+     <li><b>סך ישירות:</b> <span class="m">696,000 × 1.25 = 870,000</span>, ליחידה <span class="m">870,000 / 30,000 = 29</span></li>
+     <li><b>סך עקיפות משתנות:</b> <span class="m">168,000 × 1.25 = 210,000</span>, ליחידה <span class="m">210,000 / 30,000 = 7</span></li>
+     <li><b>סך קבועות:</b> נשאר 360,000, ליחידה <span class="m">360,000 / 30,000 = 12</span></li>
+     <li><b>סך עלויות הייצור:</b> <span class="m long">870,000 + 210,000 + 360,000 = 1,440,000</span>, ליחידה <span class="m">1,440,000 / 30,000 = 48</span></li>
+     <li><b>משתנה ליחידה:</b> 36 (ללא שינוי). <b>עקיפה ליחידה:</b> <span class="m">7 + 12 = 19</span></li>
+    </ul></li>
+  </ol>
+  <p>שימי לב לשתי עובדות. סך עלויות הייצור עלה מ־1,224,000 ל־1,440,000, אבל <b>לא</b> פי 1.25 (שהיה נותן 1,530,000), כי הקבועות לא גדלו. ועלות הייצור ליחידה ירדה מ־51 ל־48. זו בדיוק המסקנה.</p>
+  <details><summary>בדקי את עצמך: ואם "אור־לד" תייצר רק 20,000 יחידות?</summary>
+   <p>ישירה ליחידה 29, עקיפה משתנה ליחידה 7, ללא שינוי. עקיפה קבועה ליחידה <span class="m">360,000 / 20,000 = 18</span>. עלות ייצור ליחידה <span class="m">29 + 7 + 18 = 54</span>. הכמות ירדה, ולכן העלות ליחידה עלתה. סך העלויות: <span class="m long">580,000 + 140,000 + 360,000 = 1,080,000</span>.</p>
+  </details>
+  <details><summary>בדקי את עצמך: אם היו שוכחים לפצל את השמן ומכניסים את כל 54,000 למשתנות, מה הייתה העלות העקיפה המשתנה ליחידה ב־24,000?</summary>
+   <p><span class="m long">(168,000 + 18,000) / 24,000 = 7.75</span> במקום 7. במבחן אמריקאי 7.75 יופיע כמסיח. לכן קודם קוראים את ההערות.</p>
+  </details>
+
+  <h3>דוגמה 2: הגבוה והנמוך</h3>
+  <p>מפעל "גבעול" ייצר בשנה אחת <b>6,000 יחידות</b> בעלות כוללת של <b>330,000 ₪</b>. בשנה אחרת, באותם מחירים, ייצר <b>9,000 יחידות</b> בעלות כוללת של <b>456,000 ₪</b>. מהי העלות המשתנה ליחידה, ומה סך העלויות הקבועות?</p>
+  <ol class="steps">
+   <li><b>הפרשים:</b> עלות <span class="m">456,000 − 330,000 = 126,000</span>, יחידות <span class="m">9,000 − 6,000 = 3,000</span>.</li>
+   <li><b>משתנה ליחידה:</b> <span class="m">126,000 / 3,000 = 42</span> ₪. כל יחידה נוספת הוסיפה 42 ₪.</li>
+   <li><b>קבועות:</b> בתפוקה הנמוכה, המשתנות הן <span class="m">42 × 6,000 = 252,000</span>, ולכן הקבועות <span class="m">330,000 − 252,000 = 78,000</span>.</li>
+   <li><b>בקרה בתפוקה הגבוהה:</b> <span class="m long">42 × 9,000 + 78,000 = 378,000 + 78,000 = 456,000</span>. מסתדר.</li>
+   <li><b>קבועה ליחידה:</b> ב־6,000 יחידות <span class="m">78,000 / 6,000 = 13</span>. ב־9,000 יחידות <span class="m">78,000 / 9,000 ≈ 8.67</span>.</li>
+  </ol>
+  <details><summary>בדקי את עצמך: כמה יעלה לייצר 8,000 יחידות, בסך הכול וליחידה?</summary>
+   <p>סך הכול: <span class="m long">42 × 8,000 + 78,000 = 336,000 + 78,000 = 414,000</span> ₪. ליחידה: <span class="m">414,000 / 8,000 = 51.75</span> ₪.</p>
+  </details>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לזכור בעל פה</h2>
+  <div class="scroll"><table class="data wrap sheet">
+   <tr><th>מה</th><th>מה לזכור</th></tr>
+   <tr><td>משתנות בכמות חדשה</td><td>סך הכול גדל באותו יחס כמו הכמות. ליחידה: ללא שינוי</td></tr>
+   <tr><td>קבועות בכמות חדשה</td><td>סך הכול ללא שינוי. ליחידה: סך הקבועות חלקי הכמות החדשה</td></tr>
+   <tr><td>עלות ייצור ליחידה</td><td>יורדת כשהכמות עולה, ועולה כשהכמות יורדת. הסיבה: החלק הקבוע</td></tr>
+   <tr><td>עלות מעורבת</td><td>מפצלים לפי ההערה: החלק שנתון כקבוע, והשאר משתנה (או הפוך)</td></tr>
+   <tr><td>בקרה</td><td>ישירות + עקיפות משתנות + עקיפות קבועות = סך כל העלויות, לפני שמחלקים</td></tr>
+   <tr><td>הגבוה והנמוך</td><td>משתנה ליחידה = הפרש עלויות / הפרש יחידות. קבועות = סך עלות פחות משתנה × כמות</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>להכפיל גם את הקבועות ביחס הכמויות.</b> זו טעות שקל מאוד לעשות. הקבועות נשארות באותו סכום.</li>
+   <li><b>לחשוב שעלות ייצור ליחידה לא משתנה</b> כי "המחיר לא השתנה". היא משתנה בגלל החלק הקבוע.</li>
+   <li><b>לחלק את סך העלויות הישן בכמות החדשה.</b> בדוגמה 1 זה נותן <span class="m">1,224,000 / 30,000 = 40.8</span>, וזה לא נכון. קודם מעדכנים את המשתנות.</li>
+   <li><b>לא לפצל עלות מעורבת</b>, או לפצל הפוך: לשים את הסכום הנתון בקבוצה הלא נכונה. קראי לאט: נתנו את החלק הקבוע או את החלק המשתנה?</li>
+   <li><b>לדלג על הבקרה.</b> שורה אחת שנשכחה משנה את כל שש התשובות.</li>
+   <li><b>בשיטת הגבוה והנמוך, לחלק סך עלות בכמות</b> (330,000 / 6,000 = 55) במקום הפרש בהפרש. זו עלות ייצור ליחידה, לא עלות משתנה ליחידה.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>שאלות 1 עד 4 הן תרחיש אחד. <b>חברת "נגה"</b> ייצרה השנה <b>15,000 יחידות</b>. סך העלויות הישירות 450,000 ₪, סך העקיפות המשתנות 90,000 ₪ וסך העקיפות הקבועות 300,000 ₪. בשנה הבאה החברה מתכננת לייצר <b>20,000 יחידות</b>, באותם מחירים.</p>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">מה יהיה סך העלויות הישירות ב־20,000 יחידות?</p>
+   <label><input type="radio" name="q1">450,000 ₪</label>
+   <label><input type="radio" name="q1">337,500 ₪</label>
+   <label><input type="radio" name="q1">30 ₪</label>
+   <label><input type="radio" name="q1">600,000 ₪</label>
+   <label><input type="radio" name="q1">1,020,000 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">עלות ישירה היא משתנה, ולכן הסך גדל באותו יחס כמו הכמות: <span class="m long">450,000 × 20,000 / 15,000 = 600,000</span>.<ul><li>450,000: השארת את הסך כמו שהוא, כאילו הישירות קבועות.</li><li>337,500: הפכת את היחס (15,000 חלקי 20,000).</li><li>30: זו העלות הישירה ליחידה. השאלה שאלה על הסך.</li><li>1,020,000: זה סך כל עלויות הייצור, לא רק הישירות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">מה תהיה העלות העקיפה הקבועה ליחידה ב־20,000 יחידות?</p>
+   <label><input type="radio" name="q2">20 ₪</label>
+   <label><input type="radio" name="q2">15 ₪</label>
+   <label><input type="radio" name="q2">26.67 ₪</label>
+   <label><input type="radio" name="q2">300,000 ₪</label>
+   <label><input type="radio" name="q2">6 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">סך הקבועות לא משתנה: <span class="m">300,000 / 20,000 = 15</span>.<ul><li>20: זו הקבועה ליחידה בכמות הישנה, 15,000.</li><li>26.67: הגדלת את הקבועה ליחידה במקום להקטין אותה.</li><li>300,000: זה הסך, לא ליחידה.</li><li>6: זו העקיפה ה<b>משתנה</b> ליחידה (<span class="m">90,000 / 15,000</span>).</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">מה תהיה עלות הייצור ליחידה ב־20,000 יחידות?</p>
+   <label><input type="radio" name="q3">56 ₪</label>
+   <label><input type="radio" name="q3">36 ₪</label>
+   <label><input type="radio" name="q3">45 ₪</label>
+   <label><input type="radio" name="q3">42 ₪</label>
+   <label><input type="radio" name="q3">51 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">ישירה 30 ועקיפה משתנה 6 לא משתנות, וקבועה 15: <span class="m">30 + 6 + 15 = 51</span>.<ul><li>56: זו עלות הייצור ליחידה בכמות הישנה (<span class="m">840,000 / 15,000</span>).</li><li>36: זו רק העלות המשתנה ליחידה.</li><li>45: שכחת את העקיפה המשתנה.</li><li>42: חילקת את סך העלויות הישן, 840,000, בכמות החדשה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">מה יהיה סך עלויות הייצור ב־20,000 יחידות?</p>
+   <label><input type="radio" name="q4">1,020,000 ₪</label>
+   <label><input type="radio" name="q4">840,000 ₪</label>
+   <label><input type="radio" name="q4">1,120,000 ₪</label>
+   <label><input type="radio" name="q4">720,000 ₪</label>
+   <label><input type="radio" name="q4">900,000 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">ישירות 600,000, עקיפות משתנות <span class="m">90,000 × 20/15 = 120,000</span> וקבועות 300,000: <span class="m long">600,000 + 120,000 + 300,000 = 1,020,000</span>. בדיקה: <span class="m">51 × 20,000 = 1,020,000</span>.<ul><li>840,000: זה סך העלויות בכמות הישנה.</li><li>1,120,000: הגדלת גם את הקבועות פי 4/3.</li><li>720,000: אלה רק המשתנות.</li><li>900,000: שכחת את העקיפות המשתנות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">חברה מגדילה את היקף הייצור, והמחירים לא משתנים. איזה משפט נכון?</p>
+   <label><input type="radio" name="q5">סך העלויות הקבועות גדל באותו יחס כמו הכמות.</label>
+   <label><input type="radio" name="q5">העלות הישירה ליחידה קטנה.</label>
+   <label><input type="radio" name="q5">העלות העקיפה הקבועה ליחידה קטנה, וסך העלויות הקבועות לא משתנה.</label>
+   <label><input type="radio" name="q5">סך עלויות הייצור לא משתנה.</label>
+   <label><input type="radio" name="q5">העלות העקיפה המשתנה ליחידה גדלה.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">זו המסקנה: הקבועות נשארות באותו סכום ומתחלקות על יותר יחידות.<ul><li>הקבועות לא מושפעות מהכמות, כל עוד המפעל לא צריך עוד מבנה או מכונות.</li><li>הישירה ליחידה נשארת ללא שינוי. רק הסך שלה גדל.</li><li>סך עלויות הייצור דווקא גדל, כי המשתנות גדלות.</li><li>העקיפה המשתנה ליחידה לא משתנה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">אולם אירועים נערך ל־400 אורחים, והגיעו רק 200. העלויות הקבועות של האולם לא השתנו. מה קרה לעלות של מנה אחת?</p>
+   <label><input type="radio" name="q6">ירדה, כי הוכנו פחות מנות.</label>
+   <label><input type="radio" name="q6">לא השתנתה, כי חומרי הגלם של מנה לא השתנו.</label>
+   <label><input type="radio" name="q6">לא השתנתה, כי העלויות הקבועות לא השתנו.</label>
+   <label><input type="radio" name="q6">עלתה, כי אותן עלויות קבועות מתחלקות על פחות מנות.</label>
+   <label><input type="radio" name="q6">ירדה בדיוק לחצי.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">החלק המשתנה של מנה לא השתנה, אבל החלק הקבוע של כל מנה הוכפל. לכן העלות של מנה עלתה.<ul><li>"פחות מנות" מקטין את סך העלויות המשתנות, לא את העלות של מנה.</li><li>נכון שחומרי הגלם של מנה לא השתנו, אבל זה רק החלק המשתנה.</li><li>דווקא בגלל שהקבועות לא השתנו בסך הכול, הן גדלו למנה.</li><li>אין סיבה לירידה, ובטח שלא לחצי.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">עלות אחזקת המכונות במפעל היא 80,000 ₪ בשנה. מתוכה 32,000 ₪ הם חוזה שירות שנתי, ללא קשר לייצור. השאר תלוי בשעות העבודה של המכונות. המפעל מייצר 16,000 יחידות. מהי העלות העקיפה המשתנה ליחידה שנובעת מהאחזקה?</p>
+   <label><input type="radio" name="q7">3 ₪</label>
+   <label><input type="radio" name="q7">5 ₪</label>
+   <label><input type="radio" name="q7">2 ₪</label>
+   <label><input type="radio" name="q7">48,000 ₪</label>
+   <label><input type="radio" name="q7">0 ₪, כי אחזקה היא עלות קבועה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">החלק המשתנה הוא <span class="m">80,000 − 32,000 = 48,000</span>, וליחידה <span class="m">48,000 / 16,000 = 3</span>.<ul><li>5: לא פיצלת, וחילקת את כל 80,000.</li><li>2: זה החלק ה<b>קבוע</b> ליחידה.</li><li>48,000: זה הסך המשתנה, לא ליחידה.</li><li>0: ההערה אומרת במפורש שרוב האחזקה תלויה בשעות העבודה של המכונות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">ב־10,000 יחידות סך עלויות הייצור היה 520,000 ₪, וב־14,000 יחידות 680,000 ₪, באותם מחירים. בשיטת הגבוה והנמוך, מה סך העלויות הקבועות?</p>
+   <label><input type="radio" name="q8">160,000 ₪</label>
+   <label><input type="radio" name="q8">40 ₪</label>
+   <label><input type="radio" name="q8">400,000 ₪</label>
+   <label><input type="radio" name="q8">520,000 ₪</label>
+   <label><input type="radio" name="q8">120,000 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">משתנה ליחידה: <span class="m long">(680,000 − 520,000) / (14,000 − 10,000) = 40</span>. קבועות: <span class="m long">520,000 − 40 × 10,000 = 120,000</span>. בדיקה: <span class="m long">40 × 14,000 + 120,000 = 680,000</span>.<ul><li>160,000: זה הפרש העלויות, לא הקבועות.</li><li>40: זו העלות המשתנה ליחידה.</li><li>400,000: אלה המשתנות בתפוקה הנמוכה.</li><li>520,000: זה סך העלויות בתפוקה הנמוכה, כולל המשתנות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">לפי החומר בקורס, איזו בקרה חובה לעשות אחרי מיון העלויות ולפני החלוקה בכמות?</p>
+   <label><input type="radio" name="q9">לחלק כל קבוצה בכמות שנמכרה, ולהשוות לכמות שיוצרה.</label>
+   <label><input type="radio" name="q9">לוודא שהעלויות הישירות גדולות מהעקיפות.</label>
+   <label><input type="radio" name="q9">לוודא שסכום שלוש הקבוצות שווה לסך כל העלויות שבנתונים.</label>
+   <label><input type="radio" name="q9">לעגל כל עלות לאלפי שקלים.</label>
+   <label><input type="radio" name="q9">להכפיל את הקבועות ביחס הכמויות.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">חייבים לבצע בקרה: לסכם את הישירות, העקיפות המשתנות והעקיפות הקבועות, ולוודא שיוצא סך כל העלויות, על השקל.<ul><li>מחלקים בכמות המיוצרת, ואין כאן שום השוואה לכמות שנמכרה.</li><li>אין כלל כזה. לפעמים העקיפות גדולות יותר.</li><li>עיגול רק מכניס טעויות.</li><li>את הקבועות לא מכפילים לעולם.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">ב־25,000 יחידות עלות הייצור ליחידה היא 40 ₪, ומתוכה עקיפה קבועה ליחידה של 16 ₪. מה תהיה עלות הייצור ליחידה ב־40,000 יחידות, באותם מחירים?</p>
+   <label><input type="radio" name="q10">40 ₪</label>
+   <label><input type="radio" name="q10">34 ₪</label>
+   <label><input type="radio" name="q10">25 ₪</label>
+   <label><input type="radio" name="q10">24 ₪</label>
+   <label><input type="radio" name="q10">49.6 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">משתנה ליחידה <span class="m">40 − 16 = 24</span>. סך הקבועות <span class="m">16 × 25,000 = 400,000</span>, וב־40,000 יחידות <span class="m">400,000 / 40,000 = 10</span>. עלות ייצור ליחידה: <span class="m">24 + 10 = 34</span>.<ul><li>40: הנחת שהעלות ליחידה לא משתנה.</li><li>25: חילקת את סך העלויות הישן (1,000,000) בכמות החדשה, בלי לעדכן את המשתנות.</li><li>24: זו רק העלות המשתנה ליחידה.</li><li>49.6: הגדלת את הקבועה ליחידה במקום להקטין אותה.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson01.html">→ שיעור 1: מבוא לתמחיר ומיון עלויות</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson03.html">שיעור 3: העמסת עלויות עקיפות ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- lab: per-unit cost as volume changes ----------
+(function(){
+  const q=document.getElementById('q'), s=document.getElementById('chart'); if(!q||!s) return;
+  const V=36, F=360000, QMIN=6000, QMAX=60000, YMAX=100;
+  const nf=new Intl.NumberFormat('he-IL',{maximumFractionDigits:2});
+  const $=id=>document.getElementById(id);
+  const he=(x,y,t,anchor,cls)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" direction="rtl" style="${cls}">${t}</text>`;
+  function draw(){
+    const W=s.clientWidth||600, H=s.clientHeight||300, Q=+q.value;
+    const L=46, R=W-16, T=30, B=H-40, narrow=W<520;
+    const X=v=>L+(R-L)*(v-QMIN)/(QMAX-QMIN), Y=c=>B-(B-T)*c/YMAX;
+    let g=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" stroke="var(--ink)" stroke-width="1.5"/>`;
+    for(const c of [0,20,40,60,80,100]){ g+=`<line x1="${L}" y1="${Y(c)}" x2="${R}" y2="${Y(c)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${Y(c)+4}" text-anchor="end" style="fill:var(--soft);font-size:12px">${c}</text>`; }
+    const ticks=narrow?[6000,30000,60000]:[6000,12000,24000,36000,48000,60000];
+    for(const v of ticks){ g+=`<text x="${X(v)}" y="${B+18}" text-anchor="middle" style="fill:var(--soft);font-size:12px">${nf.format(v)}</text>`; }
+    g+=he(R,B+34,'כמות מיוצרת','start','fill:var(--soft);font-size:12px');
+    g+=he(L+6,T-14,'₪ ליחידה','end','fill:var(--soft);font-size:12px');
+    // fixed-part band between variable line and total curve
+    let top='', pts=[];
+    for(let v=QMIN; v<=QMAX; v+=500){ pts.push([X(v),Y(V+F/v)]); }
+    top=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    g+=`<path d="${top} L${X(QMAX)},${Y(V)} L${X(QMIN)},${Y(V)} Z" fill="var(--t-if)" stroke="none"/>`;
+    g+=`<line x1="${X(QMIN)}" y1="${Y(V)}" x2="${X(QMAX)}" y2="${Y(V)}" stroke="var(--c-iv)" stroke-width="2.5"/>`;
+    g+=`<path d="${top}" fill="none" stroke="var(--mag)" stroke-width="3"/>`;
+    // marker
+    const yt=Y(V+F/Q);
+    g+=`<line x1="${X(Q)}" y1="${B}" x2="${X(Q)}" y2="${yt}" stroke="var(--ink)" stroke-dasharray="4 4" stroke-width="1.2"/><circle cx="${X(Q)}" cy="${yt}" r="6" fill="var(--mag)"/>`;
+    const lab=nf.format(V+F/Q)+' ₪', right=X(Q)>(L+R)/2;
+    g+=`<text x="${X(Q)+(right?-10:10)}" y="${yt-10}" text-anchor="${right?'end':'start'}" style="fill:var(--mag);font-size:14px;font-weight:700">${lab}</text>`;
+    s.setAttribute('viewBox',`0 0 ${W} ${H}`); s.innerHTML=g;
+  }
+  function upd(){
+    const Q=+q.value;
+    $('oq').textContent=nf.format(Q)+' יח\'';
+    $('tv').textContent=nf.format(V*Q)+' ₪';
+    $('tf').textContent=nf.format(F)+' ₪';
+    $('uf').textContent=nf.format(F/Q)+' ₪';
+    $('ut').textContent=nf.format(V+F/Q)+' ₪';
+    $('labsay').textContent=`ב־${nf.format(Q)} יחידות: 36 ₪ משתנה ליחידה (תמיד), ועוד ${nf.format(F/Q)} ₪ קבועה ליחידה. ` +
+      (Q<24000?'מתחת ל־24,000 יחידות העלות ליחידה גבוהה מ־51 ₪.':Q>24000?'מעל 24,000 יחידות העלות ליחידה נמוכה מ־51 ₪.':'זו בדיוק דוגמה 1: 51 ₪ ליחידה.');
+    draw();
+  }
+  q.addEventListener('input',upd);
+  const ro=new ResizeObserver(draw); ro.observe(s);
+  upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

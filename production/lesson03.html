@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 3: חיזוי עם מגמה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 3: חיזוי עם מגמה</h1>
+  <p>השיעור מבוסס על סוף הרצאה 3 ועל הרצאה 4, על המצגת "תחזיות: מודל עם מגמה", ועל תרגולים 3 ו־5. כשהביקוש עולה או יורד לאורך זמן, ממוצעים נעים מפגרים מאחור. כאן נלמד שתי שיטות שתופסות את המגמה: <b>רגרסיה ליניארית</b> ו<b>שיטת הולט</b>, ואיך מתקנים שנה חריגה לפני החישוב.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#lines">קווים ישרים</a><a href="#reg">רגרסיה ליניארית</a><a href="#r">האם הרגרסיה מתאימה</a><a href="#norm">שנה חריגה</a><a href="#holt">שיטת הולט</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>מרפאה רושמת את מספר המבקרים בכל חודש: 2400, 2200, 2350, 2780, 2900, 2970. מנהל המרפאה צריך להחליט כמה רופאים לגייס לחורף. ממוצע נע של שלושה חודשים ייתן לו כ־2880, אבל המספרים <b>עולים</b>, והחודש הבא כנראה יהיה גבוה יותר. זו הדוגמה מהמצגת.</p></div>
+  <p class="lead">כשיש מגמה, צריך שיטה שמבינה <b>לאן הנתונים הולכים</b>, ולא רק איפה הם היו בממוצע.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> בשני המבחנים לדוגמה יש שלוש שאלות מהשיעור הזה: שאלה 1 (האם יש מגמה, וקו מראשית הצירים), שאלה 8 (רגרסיה אחרי תיקון שנה חריגה, והאם השיטה מומלצת) ושאלה 9 (תחזית בשיטת הולט, לצעד אחד או לשני צעדים). זה רבע מהמבחן.</div>
+ </section>
+
+ <section id="lines">
+  <h2>קווים ישרים: שלוש דרכים להעביר קו</h2>
+  <p>קו ישר נכתב <span class="m">F<sub>t</sub> = a + b·t</span>: <span class="m">a</span> הוא נקודת החיתוך עם ציר הביקוש, ו־<span class="m">b</span> הוא <b>השיפוע</b>, כמה הביקוש גדל בכל תקופה. כותבים תמיד <span class="m">b</span> כשיפוע, כי בכל המחשבונים זה ככה. דרך כמה נקודות אפשר להעביר קו? יש אין סוף אפשרויות. המצגת משווה שלוש הצעות.</p>
+  <div class="rules">
+   <div class="box"><h3>קו דרך שתי נקודות</h3><p>בוחרים שתי תקופות ומחברים. במצגת, מנהל המרפאה חיבר את אוגוסט (תקופה 2, 2200) ונובמבר (תקופה 5, 2900):</p><div class="eq">b = (2900 − 2200) / (5 − 2) = 233.3</div><p>פשוט, אבל מתעלם מכל שאר הנקודות.</p></div>
+   <div class="box"><h3>קו מראשית הצירים</h3><p>כשהביקוש מתחיל מאפס, כמו בעסק חדש: <span class="m">a = 0</span>. קו ישר שמתחיל מראשית הצירים ומגיע בתקופה 5 לערך 86 הוא פשוט:</p><div class="eq">b = 86 / 5 = 17.2 &nbsp;⟹&nbsp; F<sub>t</sub> = 17.2·t</div><p>זה הנוסח בשאלה 1 של המבחנים לדוגמה.</p></div>
+   <div class="box"><h3>רגרסיה ליניארית</h3><p>הקו שעובר "הכי קרוב" לכל הנקודות יחד. במצגת היא ניצחה את שתי ההצעות האחרות בכל שלושת מדדי הטעות.</p></div>
+  </div>
+  <h3>הקו הטוב ביותר שעובר בראשית</h3>
+  <p>אם יודעים שהקו עובר בראשית, אבל לא יודעים את השיפוע, אפשר למצוא את השיפוע שנותן את <b>הטעות הריבועית הממוצעת (MSE) הקטנה ביותר</b>. גזרנו את זה בכיתה: כותבים את <span class="m">MSE</span> כפונקציה של <span class="m">b</span>, גוזרים לפי <span class="m">b</span> ומשווים לאפס:</p>
+  <div class="eq">MSE = (1/n)·Σ(b·t − D<sub>t</sub>)² &nbsp;⟹&nbsp; ∂MSE/∂b = (2/n)·Σ(b·t − D<sub>t</sub>)·t = 0 &nbsp;⟹&nbsp; b = ΣD<sub>t</sub>·t / Σt²</div>
+  <p>הדוגמה מהמצגת: <span class="m">t = 1, 2, 3, 4</span> ו־<span class="m">D = 2, 4, 7, 8</span>. אז:</p>
+  <div class="eq">b = (2 + 8 + 21 + 32) / (1 + 4 + 9 + 16) = 63/30 = 2.1</div>
+  <div class="box key"><p style="margin:0"><b>למה גוזרים דווקא את MSE?</b> בגלל הריבוע, "מאוד קל לגזור". את <span class="m">MAD</span> ו־<span class="m">MAPE</span> קשה לגזור, בגלל הערך המוחלט. אותו רעיון בדיוק נותן גם את נוסחת הרגרסיה הרגילה.</p></div>
+ </section>
+
+ <section id="reg">
+  <h2>רגרסיה ליניארית</h2>
+  <p class="lead">קו הרגרסיה מקיים את <b>עיקרון הריבועים הפחותים</b>: מכל הקווים הישרים, הוא זה שבו <b>סכום ריבועי המרחקים</b> בין הנקודות לקו הוא הקטן ביותר.</p>
+  <div class="fig"><svg viewBox="0 0 560 262" role="img" aria-label="קו הרגרסיה עובר בין הנקודות כך שסכום ריבועי המרחקים האנכיים הוא הקטן ביותר"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="55.0" y1="230.0" x2="548.0" y2="230.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="55.0" y1="230.0" x2="55.0" y2="18.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="252.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >תקופה</text><text x="61.0" y="12.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >ביקוש</text><line x1="55.0" y1="230.0" x2="540.0" y2="230.0" stroke="var(--grid)" stroke-width="1"/><text x="48.0" y="234.0" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >40</text><line x1="55.0" y1="150.0" x2="540.0" y2="150.0" stroke="var(--grid)" stroke-width="1"/><text x="48.0" y="154.0" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >60</text><line x1="55.0" y1="70.0" x2="540.0" y2="70.0" stroke="var(--grid)" stroke-width="1"/><text x="48.0" y="74.0" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:400" >80</text><line x1="78.6" y1="194.0" x2="512.6" y2="45.2" stroke="var(--grn)" stroke-width="2.6"/><line x1="122.0" y1="182.0" x2="122.0" y2="179.1" stroke="var(--mag)" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="122.0" cy="182.0" r="5.5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="122.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1</text><line x1="184.0" y1="150.0" x2="184.0" y2="157.9" stroke="var(--mag)" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="184.0" cy="150.0" r="5.5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="184.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >2</text><line x1="246.0" y1="146.0" x2="246.0" y2="136.6" stroke="var(--mag)" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="246.0" cy="146.0" r="5.5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="246.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >3</text><line x1="308.0" y1="110.0" x2="308.0" y2="115.4" stroke="var(--mag)" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="308.0" cy="110.0" r="5.5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="308.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >4</text><line x1="370.0" y1="94.0" x2="370.0" y2="94.1" stroke="var(--mag)" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="370.0" cy="94.0" r="5.5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="370.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >5</text><line x1="432.0" y1="74.0" x2="432.0" y2="72.9" stroke="var(--mag)" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="432.0" cy="74.0" r="5.5" fill="var(--blu)" stroke="none" stroke-width="1.5"/><text x="432.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >6</text><circle cx="494.0" cy="51.6" r="6" fill="var(--paper)" stroke="var(--grn)" stroke-width="2.4"/><text x="494.0" y="248.0" text-anchor="middle" style="fill:var(--grn);font-size:12px;font-weight:700" >7</text><text x="484.0" y="39.6" text-anchor="end" style="fill:var(--grn);font-size:13px;font-weight:700" >84.6</text><text x="330.0" y="36.0" text-anchor="end" style="fill:var(--grn);font-size:14px;font-weight:700" >קו הרגרסיה</text><text x="235.0" y="36.0" text-anchor="end" style="fill:var(--grn);font-size:14px;font-weight:700" >F = 47.4 + 5.31·t</text><text x="330.0" y="58.0" text-anchor="end" style="fill:var(--mag);font-size:13px;font-weight:400" >בוורוד: המרחקים שסכום הריבועים שלהם הכי קטן</text></svg></div>
+  <p class="cap">ציר הזמן רץ משמאל לימין. הקו הירוק הוא קו הרגרסיה של דוגמה 1 בהמשך, והעיגול הריק הוא התחזית לתקופה 7.</p>
+  <p>הנוסחאות, לפי סדר הפעולות של התרגול: קודם השיפוע, אחר כך החיתוך, ואז מציבים.</p>
+  <div class="eq">t̄ = Σt / n , &nbsp; D̄ = ΣD / n<br>b = (Σt·D − n·t̄·D̄) / (Σt² − n·t̄²)<br>a = D̄ − b·t̄ &nbsp;&nbsp;⟹&nbsp;&nbsp; F<sub>t</sub> = a + b·t</div>
+  <div class="box key"><p style="margin:0"><b>במבחן מותר מחשבון.</b> כולם יודעים למצוא רגרסיה ליניארית במחשבון, נכון?. כדאי לתרגל את זה במחשבון שלך <b>לפני המבחן</b>: מכניסים את מספרי התקופות 1, 2, 3… כ־x ואת הביקוש כ־y, ומקבלים a, b ו־r. את הנוסחאות כדאי להכיר בכל זאת, כדי לבדוק את עצמך.</p></div>
+  <div class="box"><p style="margin:0"><b>שימי לב: כאן התרגול והמבחנים לא מסכימים.</b> רגרסיה ידנית "כמעט אף פעם" לא מופיעה במבחנים, ושהיא מיועדת בעיקר לעבודת ההגשה. אבל בשני המבחנים לדוגמה <b>שאלה 8 היא רגרסיה</b>, עם תיקון של שנה חריגה. לכי לפי המבחנים: תרגלי את החישוב, וקודם כול במחשבון. כדאי להשתמש במצב הסטטיסטיקה במחשבון, ולראות סרטוני הדרכה למחשבון שלך אם צריך.</p></div>
+  <div class="box"><p style="margin:0"><b>שימי לב למספור התקופות.</b> במבחנים לדוגמה השנים ממוספרות מ־1: השנה הראשונה בטבלה היא <span class="m">t = 1</span>. התחזית לשנה שאחרי ארבע שנות נתונים היא <span class="m">t = 5</span>. אם תמספרי לפי השנה עצמה, 2021, תקבלי <span class="m">a</span> אחר לגמרי. התחזית תצא אותה תחזית, אבל קל להתבלבל.</p></div>
+  <h3>קריאת פלט רגרסיה מוכן</h3>
+  <p>בתרגול 3 הייתה שאלה ממבחן ישן (2020): נותנים טבלת פלט של רגרסיה מתוכנת גיליונות, ושואלים "איזו משוואה עשויה להיות הסדרה שיצרה את הנתונים, ברמת ביטחון של 95%". זו שאלה קלה, אם יודעים מה לקרוא בטבלה. מבין כל המספרים מעניינים שלושה:</p>
+  <div class="scroll"><table class="data">
+   <tr><th>שורה בפלט</th><th>מקדם</th><th>ערך p</th><th>מה זה</th></tr>
+   <tr><td>חיתוך</td><td>41.80</td><td><span class="m">3.1E−06</span></td><td>החיתוך <span class="m">a</span></td></tr>
+   <tr><td>תקופה, <span class="m">t</span></td><td>6.25</td><td><span class="m">2.4E−08</span></td><td>השיפוע <span class="m">b</span></td></tr>
+  </table></div>
+  <ul class="mist">
+   <li><b>המקדמים</b> הם המשוואה: כאן <span class="m">F = 41.80 + 6.25·t</span>.</li>
+   <li><b>ערך p</b> קטן מ־0.05 פירושו שהמקדם מובהק ברמת ביטחון של 95%. הכתיב <span class="m">2.4E−08</span> פירושו <span class="m">2.4 × 10<sup>−8</sup></span>, מספר זעיר. זה טוב.</li>
+   <li><b>מקדם ההסבר</b> <span class="m">R²</span> אומר איזה חלק מהשונות בנתונים הקו מסביר. ברגרסיה עם משתנה אחד הוא פשוט <span class="m">r²</span>.</li>
+  </ul>
+  <details><summary>בדקי את עצמך: בפלט כתוב: חיתוך <span class="m">120.5</span>, מקדם התקופה <span class="m">−3.2</span>, וערכי p של <span class="m">1.5E−10</span> ו־<span class="m">0.0007</span>. מה המשוואה, והאם השיפוע מובהק?</summary><p><span class="m">F = 120.5 − 3.2·t</span>, מגמת ירידה. ערך ה־p של השיפוע, 0.0007, קטן מ־0.05, ולכן <b>הוא מובהק</b> ברמת ביטחון של 95%.</p></details>
+  <details><summary>בדקי את עצמך: האם הרגרסיה היא תמיד השיטה הטובה ביותר לחיזוי?</summary><p>לא. המצגת שואלת את זה בכוונה. הרגרסיה היא הקו הישר הטוב ביותר, כלומר היא טובה מכל קו ישר אחר. אבל אם הנתונים בלי מגמה, או עם עונתיות, או שהמגמה משתנה, שיטה אחרת יכולה לנצח. לכן תמיד בודקים מדדי טעות.</p></details>
+ </section>
+
+ <section id="r">
+  <h2>האם הרגרסיה מתאימה? מקדם המתאם</h2>
+  <p>בשאלה 8 במבחן כל תשובה מסתיימת ב"השיטה מומלצת בהחלט", "מומלצת באופן בינוני" או "אינה מומלצת". איך מחליטים? לפי <b>מקדם המתאם</b> <span class="m">r</span>. הזכרנו אותו בהרצאה 3: ככל שהנקודות יותר קרובות לקו, מקדם הקורלציה מתקרב ל־1 או למינוס 1.</p>
+  <div class="eq">r = Σ(t − t̄)(D − D̄) / √( Σ(t − t̄)² · Σ(D − D̄)² ) , &nbsp; −1 ≤ r ≤ 1</div>
+  <ul class="mist">
+   <li><b>הסימן של r זהה לסימן של השיפוע</b>: חיובי במגמת עלייה, שלילי במגמת ירידה.</li>
+   <li><b>|r| קרוב ל־1:</b> הנקודות כמעט על הקו. יש מגמה ליניארית ברורה, והרגרסיה מומלצת.</li>
+   <li><b>|r| קרוב ל־0:</b> אין קשר ליניארי. רגרסיה לא מתאימה, וכנראה זה מודל קבוע.</li>
+  </ul>
+  <div class="box key"><p style="margin:0"><b>איפה עובר הגבול?</b> לא נאמרו מספרים. מוסכמה נפוצה בסטטיסטיקה: <span class="m">|r| ≥ 0.8</span> קשר חזק, בין 0.5 ל־0.8 בינוני, ומתחת ל־0.5 חלש. במבחן לדוגמה 1, אחרי התיקון יוצא <span class="m">r ≈ 0.92</span>, והתשובה שמתאימה לחישוב אומרת "מומלצת בהחלט". רוב המחשבונים מחשבים את <span class="m">r</span> יחד עם הרגרסיה.</p></div>
+ </section>
+
+ <section id="norm">
+  <h2>שנה חריגה: מנרמלים לפני שמחשבים</h2>
+  <p>לפעמים יש חריגים: מלחמה, קורונה, אירועים שמשבשים לנו את כל ההתנהגות. נתון כזה <b>מושך את קו הרגרסיה</b> למקום הלא נכון. בשאלה 8 במבחנים לדוגמה תמיד מופיע משפט כמו: "בשנת 2024 הייתה ירידה של 50% <b>יחסית לביקוש טבעי רגיל</b>".</p>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">התיקון</h3><p>אם הביקוש שנמדד ירד ב־p אחוזים <b>ממה שהיה צריך להיות</b>, אז מה שנמדד הוא <span class="m">(1 − p)</span> מהביקוש הטבעי:</p><div class="eq">D<sub>טבעי</sub> = D<sub>נמדד</sub> / (1 − p)</div><p>ירידה של 50%: מחלקים ב־0.5, כלומר מכפילים פי 2. ירידה של 25%: מחלקים ב־0.75.</p></div>
+   <div class="box"><h3 style="margin-top:0">המלכודת</h3><p>ירידה של 25% <b>לא</b> מתקנים בהכפלה ב־1.25. אם הטבעי הוא 100 והנמדד 75, אז <span class="m">75 × 1.25 = 93.75</span>, לא 100. התיקון הנכון: <span class="m">75 / 0.75 = 100</span>. ובירידה של 50% הפער עוד גדול יותר: צריך להכפיל פי 2, והכפלה ב־1.5 נותנת רק 75% מהנכון.</p></div>
+  </div>
+  <p>אחרי התיקון מחשבים רגרסיה על הנתונים המתוקנים, כאילו השנה החריגה הייתה רגילה. במבחן לדוגמה 2 היו <b>שתי</b> שנים חריגות. מתקנים כל אחת בנפרד, לפי אחוז הירידה שלה.</p>
+ </section>
+
+ <section id="holt">
+  <h2>שיטת הולט</h2>
+  <p class="lead">רגרסיה נותנת לכל התקופות משקל שווה. אבל לפעמים המגמה <b>משתנה</b>: "פתאום השיפוע עולה". שיטת הולט היא החלקה מעריכית <b>שמעדכנת גם את השיפוע</b>. לפי החומר בקורס, שילוב בין רגרסיה ליניארית להחלקה מעריכית.</p>
+  <p>הולט עוקבת אחרי שני מספרים בכל תקופה:</p>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">S: הרמה</h3><p>איפה הביקוש נמצא עכשיו, אחרי שמחליקים את הרעש. כמו <span class="m">a</span> ברגרסיה, אבל מתעדכן.</p><div class="eq">S<sub>t</sub> = α·D<sub>t</sub> + (1 − α)·(S<sub>t−1</sub> + G<sub>t−1</sub>)</div><p>שילוב של מה שנמדד עכשיו, עם מה שציפינו: הרמה הקודמת ועוד שיפוע אחד.</p></div>
+   <div class="box"><h3 style="margin-top:0">G: השיפוע</h3><p>בכמה הביקוש גדל בכל תקופה. כמו <span class="m">b</span> ברגרסיה, אבל מתעדכן.</p><div class="eq">G<sub>t</sub> = β·(S<sub>t</sub> − S<sub>t−1</sub>) + (1 − β)·G<sub>t−1</sub></div><p>שילוב של השינוי האחרון ברמה, עם השיפוע הקודם.</p></div>
+  </div>
+  <p>ואז התחזית מתקופה <span class="m">t</span>, <b>τ צעדים קדימה</b>:</p>
+  <div class="eq">F<sub>t, t+τ</sub> = S<sub>t</sub> + τ·G<sub>t</sub></div>
+  <div class="fig"><svg viewBox="0 0 560 262" role="img" aria-label="במודל הולט, התחזית קדימה מתחילה ברמה S ומוסיפה שיפוע G לכל צעד"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="55.0" y1="230.0" x2="548.0" y2="230.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="55.0" y1="230.0" x2="55.0" y2="18.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="252.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >זמן</text><text x="61.0" y="12.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >ביקוש</text><circle cx="90.0" cy="137.8" r="7" fill="var(--mag)" stroke="none" stroke-width="1.5"/><text x="90.0" y="163.8" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >הרמה</text><text x="90.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >t</text><line x1="90.0" y1="137.8" x2="185.0" y2="137.8" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="185.0" y1="137.8" x2="185.0" y2="111.5" stroke="var(--blu)" stroke-width="2.4"/><circle cx="185.0" cy="111.5" r="5.5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><text x="185.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >t+1</text><text x="193.0" y="128.7" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700" >G</text><line x1="185.0" y1="111.5" x2="280.0" y2="111.5" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="280.0" y1="111.5" x2="280.0" y2="85.1" stroke="var(--blu)" stroke-width="2.4"/><circle cx="280.0" cy="85.1" r="5.5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><text x="280.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >t+2</text><text x="288.0" y="102.3" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700" >G</text><line x1="280.0" y1="85.1" x2="375.0" y2="85.1" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="375.0" y1="85.1" x2="375.0" y2="58.7" stroke="var(--blu)" stroke-width="2.4"/><circle cx="375.0" cy="58.7" r="5.5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><text x="375.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >t+3</text><text x="383.0" y="75.9" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700" >G</text><line x1="375.0" y1="58.7" x2="470.0" y2="58.7" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="470.0" y1="58.7" x2="470.0" y2="32.4" stroke="var(--blu)" stroke-width="2.4"/><circle cx="470.0" cy="32.4" r="5.5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><text x="470.0" y="248.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:400" >t+4</text><text x="478.0" y="49.6" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700" >G</text><line x1="90.0" y1="137.8" x2="470.0" y2="32.4" stroke="var(--grn)" stroke-width="2" stroke-dasharray="6 4"/><text x="330.0" y="30.0" text-anchor="end" style="fill:var(--grn);font-size:15px;font-weight:700" >התחזית כמה צעדים קדימה</text><text x="145.0" y="30.0" text-anchor="end" style="fill:var(--grn);font-size:15px;font-weight:700" >F = S + τ·G</text><text x="330.0" y="52.0" text-anchor="end" style="fill:var(--blu);font-size:13px;font-weight:400" >כל צעד קדימה מוסיף עוד שיפוע אחד</text></svg></div>
+  <p class="cap">מתחילים ברמה S, ומוסיפים שיפוע G אחד לכל צעד קדימה.</p>
+  <div class="box key"><p style="margin:0"><b>ערכי ההתחלה.</b> לפי החומר בקורס, במבחן <b>תמיד ייתנו</b> את ערכי ההתחלה <span class="m">S<sub>0</sub></span> ו־<span class="m">G<sub>0</sub></span>, יחד עם <span class="m">α</span> ו־<span class="m">β</span>. אם לא נותנים, מוצאים אותם מרגרסיה: <span class="m">S<sub>0</sub> = a</span> ו־<span class="m">G<sub>0</sub> = b</span>.</p></div>
+  <h3>"צעד אחד" ו"שני צעדים": מאיפה סופרים</h3>
+  <p>במבחן לדוגמה 1: "התחזית לשנת 2024 בצעד אחד, כלומר <span class="m">F<sub>2023, 2024</sub></span>". כלומר מעדכנים את S ו־G עד 2023, כולל, ואז מוסיפים שיפוע אחד. במבחן לדוגמה 2: "התחזית לשנת 2022 בשני צעדים". כלומר מעדכנים עד 2020, ואז <span class="m">S<sub>2020</sub> + 2·G<sub>2020</sub></span>. <b>מספר הצעדים קובע עד איזו שנה מעדכנים.</b></p>
+  <details><summary>בדקי את עצמך: S<sub>0</sub> = 120, G<sub>0</sub> = 8, α = 0.4, β = 0.3, והביקוש בתקופה 1 הוא 130. חשבי S<sub>1</sub>, G<sub>1</sub> ואת התחזית לתקופה 3.</summary><p><span class="m long">S<sub>1</sub> = 0.4·130 + 0.6·(120 + 8) = 52 + 76.8 = 128.8</span>.<br><span class="m long">G<sub>1</sub> = 0.3·(128.8 − 120) + 0.7·8 = 2.64 + 5.6 = 8.24</span>.<br>תקופה 3 היא שני צעדים מתקופה 1: <span class="m">F<sub>1,3</sub> = 128.8 + 2·8.24 = 145.28</span>.</p></details>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: רגרסיה מול הולט</h2>
+  <p>שש תקופות של ביקוש. הזיזי את המגמה ואת הרעש, וראי את קו הרגרסיה (ירוק), את מקדם המתאם ואת ההמלצה. הולט מתחילה מהרגרסיה (<span class="m">S<sub>0</sub> = a</span>, <span class="m">G<sub>0</sub> = b</span>), וחוזה כל תקופה צעד אחד קדימה (ורוד).</p>
+  <p>נסי: (1) מגמה 0 ורעש גבוה. מה קורה ל־r? (2) מגמה של 10 ורעש נמוך. (3) "שבירת מגמה": הפעילי את הקפיצה בתקופות האחרונות, והגדילי את β. מי מגיבה מהר יותר?</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="hlab" viewBox="0 0 560 260" role="img" aria-label="נקודות הביקוש, קו הרגרסיה ותחזיות הולט לאורך שש תקופות ועוד שתיים קדימה"></svg></div>
+    <div class="legend"><span><i style="background:var(--blu)"></i>ביקוש</span><span><i style="background:var(--grn)"></i>רגרסיה</span><span><i style="background:var(--mag)"></i>הולט, צעד אחד</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="hb">מגמה ליחידת זמן</label><input type="range" id="hb" min="-10" max="15" step="1" value="6"><output for="hb"></output>
+     <label for="hn">רעש</label><input type="range" id="hn" min="0" max="20" step="2" value="6"><output for="hn"></output>
+     <label for="hj">קפיצה בתקופות 5 ו־6</label><input type="range" id="hj" min="0" max="30" step="5" value="0"><output for="hj"></output>
+     <label for="ha">אלפא α</label><input type="range" id="ha" min="0.1" max="0.9" step="0.1" value="0.3"><output for="ha"></output>
+     <label for="hbe">בטא β</label><input type="range" id="hbe" min="0.1" max="0.9" step="0.1" value="0.2"><output for="hbe"></output>
+    </div>
+    <div class="read" id="hread"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: רגרסיה ידנית</h3>
+  <p class="q">ביקוש חודשי לאופניים חשמליים בחנות, בחודשים 1 עד 6: 52, 60, 61, 70, 74, 79. מצאי את קו הרגרסיה ואת התחזית לחודש 7.</p>
+  <ol class="steps">
+   <li><b>ממוצעים:</b> <span class="m">Σt = 21</span>, ולכן <span class="m">t̄ = 3.5</span>. <span class="m">ΣD = 396</span>, ולכן <span class="m">D̄ = 66</span>.</li>
+   <li><b>הסכומים לשיפוע:</b><div class="eq">Σt·D = 1·52 + 2·60 + 3·61 + 4·70 + 5·74 + 6·79 = 1479<br>Σt² = 1 + 4 + 9 + 16 + 25 + 36 = 91</div></li>
+   <li><b>השיפוע:</b><div class="eq">b = (1479 − 6·3.5·66) / (91 − 6·3.5²) = (1479 − 1386) / (91 − 73.5) = 93 / 17.5 ≈ <span class="ok">5.314</span></div></li>
+   <li><b>החיתוך:</b><div class="eq">a = 66 − 5.314·3.5 = <span class="ok">47.4</span></div></li>
+   <li><b>התחזית:</b><div class="eq">F<sub>7</sub> = 47.4 + 5.314·7 ≈ <span class="ok">84.6</span></div><p>בדיקה: במחשבון יוצא גם <span class="m">r ≈ 0.99</span>. מגמת עלייה ברורה, והרגרסיה מתאימה מאוד.</p></li>
+  </ol>
+
+  <h3>דוגמה 2: שאלה בסגנון המבחן, רגרסיה עם שנה חריגה</h3>
+  <p class="q">מספר המנויים בתיאטרון, בשנים 2021 עד 2024: 3100, 3400, 3650, 2970. בשנת 2024 הייתה ירידה של 25% יחסית לביקוש טבעי רגיל, בגלל שיפוץ באולם. סמנכ"ל התפעול מציע רגרסיה ליניארית. מה התחזית ל־2025, והאם השיטה מומלצת?</p>
+  <ol class="steps">
+   <li><b>מתקנים את 2024:</b><div class="eq">D<sub>2024</sub> = 2970 / (1 − 0.25) = 2970 / 0.75 = <span class="ok">3960</span></div></li>
+   <li><b>רגרסיה על 3100, 3400, 3650, 3960</b>, עם <span class="m">t = 1, 2, 3, 4</span>: <span class="m">t̄ = 2.5</span>, <span class="m">D̄ = 3527.5</span>. ההפרשים מהממוצע: <span class="m">t</span>: −1.5, −0.5, 0.5, 1.5. <span class="m">D</span>: −427.5, −127.5, 122.5, 432.5.<div class="eq">b = Σ(t − t̄)(D − D̄) / Σ(t − t̄)² = 1415 / 5 = 283 , &nbsp; a = 3527.5 − 283·2.5 = 2820</div></li>
+   <li><b>התחזית ל־2025</b>, <span class="m">t = 5</span>:<div class="eq">F<sub>5</sub> = 2820 + 283·5 = <span class="ok">4235</span></div></li>
+   <li><b>האם מומלצת?</b> <span class="m">r ≈ 0.999</span>. הנקודות המתוקנות כמעט על קו ישר: <b>מומלצת בהחלט</b>.</li>
+   <li><b>מה היה קורה בלי התיקון?</b> רגרסיה על הנתונים הגולמיים נותנת שיפוע של −14 ו־<span class="m">r ≈ −0.06</span>: "אין מגמה", ותחזית של 3245. שנה חריגה אחת הפכה את כל המסקנה.</li>
+  </ol>
+
+  <h3>דוגמה 3: שאלה בסגנון המבחן, הולט לצעד אחד</h3>
+  <p class="q">לאותם נתונים, סמנכ"לית השיווק מציעה את שיטת הולט עם <span class="m">α = 0.3</span>, <span class="m">β = 0.2</span>, <span class="m">S<sub>0</sub> = 2900</span>, <span class="m">G<sub>0</sub> = 250</span>. מה התחזית ל־2024 בצעד אחד, כלומר <span class="m">F<sub>2023, 2024</sub></span>?</p>
+  <ol class="steps">
+   <li><b>2021</b>, <span class="m">D = 3100</span>:<div class="eq">S<sub>1</sub> = 0.3·3100 + 0.7·(2900 + 250) = 930 + 2205 = 3135<br>G<sub>1</sub> = 0.2·(3135 − 2900) + 0.8·250 = 47 + 200 = 247</div></li>
+   <li><b>2022</b>, <span class="m">D = 3400</span>:<div class="eq">S<sub>2</sub> = 0.3·3400 + 0.7·(3135 + 247) = 1020 + 2367.4 = 3387.4<br>G<sub>2</sub> = 0.2·(3387.4 − 3135) + 0.8·247 = 50.48 + 197.6 = 248.08</div></li>
+   <li><b>2023</b>, <span class="m">D = 3650</span>:<div class="eq">S<sub>3</sub> = 0.3·3650 + 0.7·(3387.4 + 248.08) = 1095 + 2544.84 = 3639.84<br>G<sub>3</sub> = 0.2·(3639.84 − 3387.4) + 0.8·248.08 = 50.49 + 198.46 = 248.95</div></li>
+   <li><b>צעד אחד קדימה:</b><div class="eq">F<sub>2023, 2024</sub> = 3639.84 + 1·248.95 ≈ <span class="ok">3889</span></div><p>את 2024 לא צריך בכלל: התחזית נבנית מהנתונים עד 2023. ולכן גם השנה החריגה לא משפיעה כאן.</p></li>
+  </ol>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>רגרסיה</td><td><span class="m long">b = (ΣtD − n·t̄·D̄)/(Σt² − n·t̄²) , a = D̄ − b·t̄</span>. התקופה הראשונה היא t = 1. ואיך מוציאים את זה מהמחשבון שלך.</td></tr>
+   <tr><td>פלט רגרסיה</td><td>המקדמים הם <span class="m">a</span> ו־<span class="m">b</span>. ערך p קטן מ־0.05: מובהק ב־95%. <span class="m">R² = r²</span>.</td></tr>
+   <tr><td>מקדם המתאם</td><td><span class="m">r</span>: אותו סימן כמו השיפוע. קרוב ל־±1: מומלצת. קרוב ל־0: לא מומלצת.</td></tr>
+   <tr><td>קו מהראשית</td><td>דרך נקודה: <span class="m">b = D/t</span>. הטוב ביותר: <span class="m">b = ΣtD / Σt²</span>.</td></tr>
+   <tr><td>שנה חריגה</td><td>ירידה של p: <span class="m">D<sub>טבעי</sub> = D / (1 − p)</span>. לא כפול <span class="m">(1 + p)</span>!</td></tr>
+   <tr><td>הולט</td><td><span class="m">S<sub>t</sub> = αD<sub>t</sub> + (1−α)(S<sub>t−1</sub> + G<sub>t−1</sub>)</span><br><span class="m">G<sub>t</sub> = β(S<sub>t</sub> − S<sub>t−1</sub>) + (1−β)G<sub>t−1</sub></span><br><span class="m">F<sub>t,t+τ</sub> = S<sub>t</sub> + τG<sub>t</sub></span>. τ צעדים: מעדכנים עד השנה שלפני.</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לתקן ירידה בהכפלה.</b> ירידה של 25% מתקנים בחלוקה ב־0.75, לא בהכפלה ב־1.25.</li>
+   <li><b>לשכוח לתקן בכלל.</b> שנה חריגה אחת יכולה להפוך מגמה ברורה ל"אין מגמה".</li>
+   <li><b>לטעות במספר התקופה של התחזית.</b> אחרי ארבע שנות נתונים, השנה הבאה היא <span class="m">t = 5</span>.</li>
+   <li><b>לשכוח את G בתוך הסוגריים של S.</b> בהולט מוסיפים לרמה הקודמת שיפוע אחד: <span class="m">(S<sub>t−1</sub> + G<sub>t−1</sub>)</span>.</li>
+   <li><b>להשתמש בהפרש הביקושים במקום הפרש הרמות.</b> ב־G נכנס <span class="m">S<sub>t</sub> − S<sub>t−1</sub></span>, לא <span class="m">D<sub>t</sub> − D<sub>t−1</sub></span>.</li>
+   <li><b>לספור צעדים לא נכון.</b> "שני צעדים ל־2022" פירושו לעדכן עד 2020, ולהוסיף <span class="m">2G</span>.</li>
+   <li><b>להחליט על התאמה לפי השיפוע.</b> שיפוע גדול לא אומר שהקו מתאים. מה שקובע הוא <span class="m">r</span>, כמה הנקודות קרובות לקו.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">הביקוש בתקופות 1 עד 4: 10, 14, 15, 19. קו הרגרסיה הוא <span class="m">F<sub>t</sub> = 7.5 + 2.8·t</span>. מה התחזית לתקופה 5?</p>
+   <label><input type="radio" name="q1">14</label>
+   <label><input type="radio" name="q1">18.7</label>
+   <label><input type="radio" name="q1">21.5</label>
+   <label><input type="radio" name="q1">19</label>
+   <label><input type="radio" name="q1">17.3</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">7.5 + 2.8·5 = 21.5</span>.<ul><li>14: רק <span class="m">b·t</span>, בלי החיתוך.</li><li>18.7: הצבת t = 4, התקופה האחרונה ולא הבאה.</li><li>19: הגישה הנאיבית.</li><li>17.3: הממוצע (14.5) ועוד שיפוע אחד. זה לא קו הרגרסיה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">בשנה מסוימת נמדד ביקוש של 1600 יחידות. ידוע שבאותה שנה הייתה ירידה של 20% יחסית לביקוש טבעי רגיל. מה הביקוש הטבעי שצריך להכניס לרגרסיה?</p>
+   <label><input type="radio" name="q2">2000</label>
+   <label><input type="radio" name="q2">1920</label>
+   <label><input type="radio" name="q2">1280</label>
+   <label><input type="radio" name="q2">1333</label>
+   <label><input type="radio" name="q2">1600</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הנמדד הוא 80% מהטבעי: <span class="m">1600 / 0.8 = 2000</span>.<ul><li>1920: הכפלה ב־1.2. זו המלכודת: 20% מ־1920 זה לא מה שירד.</li><li>1280: הורדת עוד 20%, בכיוון ההפוך.</li><li>1333: חלוקה ב־1.2.</li><li>1600: בלי תיקון בכלל.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">בשיטת הולט: <span class="m">S<sub>0</sub> = 120</span>, <span class="m">G<sub>0</sub> = 8</span>, <span class="m">α = 0.4</span>. הביקוש בתקופה 1 הוא 130. מה <span class="m">S<sub>1</sub></span>?</p>
+   <label><input type="radio" name="q3">124</label>
+   <label><input type="radio" name="q3">136.8</label>
+   <label><input type="radio" name="q3">129.2</label>
+   <label><input type="radio" name="q3">128</label>
+   <label><input type="radio" name="q3">128.8</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">0.4·130 + 0.6·(120 + 8) = 52 + 76.8 = 128.8</span>.<ul><li>124: שכחת להוסיף את <span class="m">G<sub>0</sub></span> בתוך הסוגריים.</li><li>136.8: הוספת את G פעמיים, גם בסוף.</li><li>129.2: החלפת בין α ל־1 − α.</li><li>128: <span class="m">S<sub>0</sub> + G<sub>0</sub></span>, בלי הביקוש. זו התחזית ולא הרמה המעודכנת.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">ממשיכים את שאלה 3: <span class="m">S<sub>1</sub> = 128.8</span> ו־<span class="m">β = 0.3</span>. מה <span class="m">G<sub>1</sub></span>?</p>
+   <label><input type="radio" name="q4">2.64</label>
+   <label><input type="radio" name="q4">8.24</label>
+   <label><input type="radio" name="q4">8.56</label>
+   <label><input type="radio" name="q4">8.8</label>
+   <label><input type="radio" name="q4">8</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">0.3·(128.8 − 120) + 0.7·8 = 2.64 + 5.6 = 8.24</span>.<ul><li>2.64: רק החלק הראשון.</li><li>8.56: החלפת בין β ל־1 − β.</li><li>8.8: השינוי ברמה בלבד, בלי החלקה.</li><li>8: השיפוע הקודם, בלי עדכון.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">בסוף תקופה t בשיטת הולט: <span class="m">S<sub>t</sub> = 500</span>, <span class="m">G<sub>t</sub> = 12</span>. מה התחזית לשלושה צעדים קדימה?</p>
+   <label><input type="radio" name="q5">512</label>
+   <label><input type="radio" name="q5">524</label>
+   <label><input type="radio" name="q5">1536</label>
+   <label><input type="radio" name="q5">536</label>
+   <label><input type="radio" name="q5">548</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">F<sub>t,t+3</sub> = 500 + 3·12 = 536</span>.<ul><li>512: צעד אחד.</li><li>524: שני צעדים.</li><li>1536: הכפלת גם את S בשלוש.</li><li>548: ארבעה צעדים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">ברגרסיה על נתוני ביקוש התקבל מקדם מתאם <span class="m">r = −0.93</span>. מה המשמעות?</p>
+   <label><input type="radio" name="q6">אין מגמה, כי המקדם שלילי</label>
+   <label><input type="radio" name="q6">מגמת עלייה חזקה</label>
+   <label><input type="radio" name="q6">מגמת ירידה ברורה, והרגרסיה מתאימה</label>
+   <label><input type="radio" name="q6">מגמת ירידה חלשה, והרגרסיה לא מתאימה</label>
+   <label><input type="radio" name="q6">טעות בחישוב: מקדם מתאם תמיד חיובי</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הסימן כמו השיפוע: שלילי, כלומר ירידה. הגודל, 0.93, קרוב ל־1: הנקודות קרובות מאוד לקו.<ul><li>אין מגמה: זה כש־r קרוב ל־0.</li><li>עלייה: הסימן היה חיובי.</li><li>חלשה: 0.93 הוא קשר חזק.</li><li>תמיד חיובי: r נע בין −1 ל־1.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">ידוע שקו התחזית עובר בראשית הצירים. הביקוש בתקופות 1, 2, 3 היה 5, 9, 16. מה השיפוע שנותן MSE מינימלי?</p>
+   <label><input type="radio" name="q7">5.07</label>
+   <label><input type="radio" name="q7">5.33</label>
+   <label><input type="radio" name="q7">5</label>
+   <label><input type="radio" name="q7">5.5</label>
+   <label><input type="radio" name="q7">71</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">b = ΣtD / Σt² = (5 + 18 + 48) / (1 + 4 + 9) = 71 / 14 ≈ 5.07</span>.<ul><li>5.33: הקו דרך הנקודה האחרונה בלבד, <span class="m">16/3</span>.</li><li>5: <span class="m">ΣD / Σt = 30/6</span>. נוסחה לא נכונה.</li><li>5.5: שיפוע הרגרסיה הרגילה, שלא חייבת לעבור בראשית.</li><li>71: המונה, בלי חלוקה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">מנהל השיווק טוען שיש מגמה ברורה, ומציע קו ישר שמתחיל בראשית הצירים ומגיע בתקופה 5 לערך 90. מה התחזית שלו לתקופה 8?</p>
+   <label><input type="radio" name="q8">126</label>
+   <label><input type="radio" name="q8">162</label>
+   <label><input type="radio" name="q8">18</label>
+   <label><input type="radio" name="q8">720</label>
+   <label><input type="radio" name="q8">144</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">השיפוע <span class="m">90/5 = 18</span>, ולכן <span class="m">F<sub>8</sub> = 18·8 = 144</span>.<ul><li>126: הצבת 7 במקום 8.</li><li>162: הצבת 9.</li><li>18: זה השיפוע, לא התחזית.</li><li>720: <span class="m">90·8</span>, שכחת לחלק ב־5.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">מה מקיים קו הרגרסיה הליניארית?</p>
+   <label><input type="radio" name="q9">הוא עובר דרך הנקודה הראשונה והאחרונה</label>
+   <label><input type="radio" name="q9">סכום ריבועי המרחקים בין הנקודות לקו הוא הקטן ביותר מבין כל הקווים הישרים</label>
+   <label><input type="radio" name="q9">הוא תמיד השיטה הטובה ביותר לחיזוי</label>
+   <label><input type="radio" name="q9">הוא נותן משקל גבוה יותר לתקופות האחרונות</label>
+   <label><input type="radio" name="q9">הוא תמיד עובר בראשית הצירים</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">זה עיקרון הריבועים הפחותים, מהמצגת.<ul><li>שתי נקודות: זו ההצעה של מנהל המרפאה, שהפסידה לרגרסיה.</li><li>תמיד הטובה ביותר: רק מבין הקווים הישרים. המצגת שואלת את זה בכוונה.</li><li>משקל לתקופות אחרונות: זה מה שהולט מוסיפה.</li><li>ראשית הצירים: רק כשמחייבים <span class="m">a = 0</span>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">ביקוש שנתי, בשנים 1 עד 4: 800, 870, 930, 800. בשנה 4 הייתה ירידה של 20% יחסית לביקוש טבעי רגיל. מה התחזית לשנה 5 לפי רגרסיה, והאם השיטה מומלצת?</p>
+   <label><input type="radio" name="q10">865, השיטה אינה מומלצת</label>
+   <label><input type="radio" name="q10">1025, השיטה מומלצת בהחלט</label>
+   <label><input type="radio" name="q10">1065, השיטה אינה מומלצת</label>
+   <label><input type="radio" name="q10">1065, השיטה מומלצת בהחלט</label>
+   <label><input type="radio" name="q10">1000, השיטה מומלצת בהחלט</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">מתקנים: <span class="m">800/0.8 = 1000</span>. רגרסיה על 800, 870, 930, 1000: <span class="m">b = 330/5 = 66</span>, <span class="m">a = 900 − 66·2.5 = 735</span>, ו־<span class="m">F<sub>5</sub> = 735 + 330 = 1065</span>. <span class="m">r ≈ 0.999</span>, ולכן מומלצת בהחלט.<ul><li>865, לא מומלצת: רגרסיה בלי תיקון (r ≈ 0.12).</li><li>1025: תיקון בהכפלה ב־1.2, ל־960.</li><li>1065, לא מומלצת: החישוב נכון, אבל r קרוב ל־1.</li><li>1000: זה רק הביקוש המתוקן של שנה 4.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson02.html">→ שיעור 2: חיזוי במודל קבוע</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson04.html">שיעור 4: עונתיות ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- regression vs Holt lab ----------
+(function(){
+  const svg=document.getElementById('hlab'); if(!svg) return;
+  const ids=['hb','hn','hj','ha','hbe'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const pat=[0.6,-1,0.9,-0.4,-0.9,0.7];
+  const f=v=>Math.round(v*100)/100;
+  function draw(){
+    ids.forEach(i=>document.querySelector(`output[for=${i}]`).textContent=el[i].value);
+    const slope=+el.hb.value, nz=+el.hn.value, jump=+el.hj.value, al=+el.ha.value, be=+el.hbe.value;
+    const D=pat.map((p,i)=>100+slope*(i+1)+nz*p+(i>=4?jump:0)), n=D.length, T=D.map((_,i)=>i+1);
+    const tb=3.5, db=D.reduce((s,v)=>s+v,0)/n;
+    let sxy=0,sxx=0,syy=0; T.forEach((t,i)=>{sxy+=(t-tb)*(D[i]-db); sxx+=(t-tb)**2; syy+=(D[i]-db)**2;});
+    const b=sxy/sxx, a=db-b*tb, r=syy>0?sxy/Math.sqrt(sxx*syy):0;
+    // Holt from S0=a, G0=b; one-step forecasts F_t = S_{t-1}+G_{t-1}
+    let S=a,G=b; const H=[];
+    D.forEach(d=>{H.push(S+G); const Sn=al*d+(1-al)*(S+G); G=be*(Sn-S)+(1-be)*G; S=Sn;});
+    const h7=S+G, h8=S+2*G, r7=a+7*b, r8=a+8*b;
+    const vals=[...D,...H,h7,h8,r7,r8,a+b];
+    const lo=Math.floor((Math.min(...vals)-10)/20)*20, hi=Math.ceil((Math.max(...vals)+10)/20)*20;
+    const X=t=>60+t*58, Y=v=>222-(v-lo)/(hi-lo)*196;
+    let s='';
+    for(let v=lo;v<=hi;v+=20) s+=`<line x1="55" y1="${Y(v)}" x2="545" y2="${Y(v)}" stroke="var(--grid)"/><text x="48" y="${Y(v)+4}" text-anchor="end" style="fill:var(--soft);font-size:12px">${v}</text>`;
+    for(let t=1;t<=8;t++) s+=`<text x="${X(t)}" y="244" text-anchor="middle" style="fill:${t>6?'var(--grn)':'var(--soft)'};font-size:12px;font-weight:${t>6?700:400}">${t}</text>`;
+    s+=`<line x1="${X(6.5)}" y1="20" x2="${X(6.5)}" y2="226" stroke="var(--line)" stroke-dasharray="4 4"/><text x="${X(6.5)+6}" y="18" style="fill:var(--soft);font-size:12px">תחזית</text>`;
+    s+=`<line x1="${X(0.6)}" y1="${Y(a+0.6*b)}" x2="${X(8.3)}" y2="${Y(a+8.3*b)}" stroke="var(--grn)" stroke-width="2.4"/>`;
+    const hp=[...H.map((v,i)=>[i+1,v]),[7,h7],[8,h8]];
+    s+=`<polyline points="${hp.map(([t,v])=>X(t)+','+Y(v)).join(' ')}" fill="none" stroke="var(--mag)" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    hp.forEach(([t,v])=>s+=`<circle cx="${X(t)}" cy="${Y(v)}" r="3.5" fill="var(--mag)"/>`);
+    D.forEach((d,i)=>s+=`<circle cx="${X(i+1)}" cy="${Y(d)}" r="5.5" fill="var(--blu)"/>`);
+    svg.innerHTML=s;
+    const ar=Math.abs(r); const verdict= ar>=0.8?'מומלצת בהחלט': ar>=0.5?'מומלצת באופן בינוני':'אינה מומלצת';
+    const R=(t,v)=>`<div><small>${t}</small><b class="m">${v}</b></div>`;
+    document.getElementById('hread').innerHTML=
+      R('רגרסיה',`F = ${f(a)} + ${f(b)}·t`)+R('מקדם המתאם r',f(r))+
+      `<div><small>רגרסיה</small><b style="font-size:16px">${verdict}</b></div>`+
+      R('רגרסיה לתקופות 7, 8',`${f(r7)} , ${f(r8)}`)+R('הולט: S₆ , G₆',`${f(S)} , ${f(G)}`)+R('הולט לתקופות 7, 8',`${f(h7)} , ${f(h8)}`);
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

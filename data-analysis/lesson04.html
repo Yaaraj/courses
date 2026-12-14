@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 4: עיבוד נתונים: תאריכים וקיבוץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a> · <a class="crumb" href="sheet.html">דף הנוסחאות</a>
+  <h1>שיעור 4: עיבוד נתונים: תאריכים וקיבוץ</h1>
+  <p>השיעור מבוסס על המחברת <span dir="ltr">unit04_manipulations</span> של הקורס, על תרגולים 4 ו־5 ועל החזרה שלו על יחידה 4. נלמד לחבר שני קבצים, להפוך טקסט לתאריך ולהוציא ממנו חודש ויום, ובעיקר לענות על שאלות של "לכל..." בעזרת <code>groupby</code>. זה הכלי שהכי הרבה סעיפים במבחן צריכים.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#concat">חיבור שני קבצים</a><a href="#dates">תאריכים</a><a href="#newcols">עמודה חדשה מכמה עמודות</a><a href="#groupby">מה groupby עושה</a><a href="#fourq">ארבע שאלות</a><a href="#count">size ו־count</a><a href="#result">מה יוצא מ־groupby</a><a href="#bar">גרף שמקבץ לבד</a><a href="#two">קיבוץ לפי שתי עמודות</a><a href="#agg">כמה חישובים בבת אחת</a><a href="#filter">סינון קבוצות</a><a href="#who">מי ומאיפה</a><a href="#confounder">משתנה מבלבל</a><a href="#lab">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">לחומר העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a><a href="#practice">מחברת תרגול</a>
+ </nav>
+
+ <!-- ===================== why ===================== -->
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>הפעם את אנליסטית בחנות צמחים אונליין. מנהלת החנות שולחת שני קבצים: ההזמנות של חציון ראשון של 2025 וההזמנות של חציון שני. לכל הזמנה יש תאריך הזמנה ותאריך מסירה, עיר, ערוץ (אתר או אפליקציה), קטגוריה, מספר פריטים, מחיר הצמחים, דמי משלוח וציון. היא שואלת: "באיזה חודש מכרנו הכי הרבה? כמה זמן לוקח משלוח של צמחי גינה? ולמה הזמנות באפליקציה זולות יותר?"</p></div>
+  <p class="lead">כל השאלות האלה מתחילות ב"לכל": לכל חודש, לכל קטגוריה, לכל ערוץ. בשיעור 2 ענינו על שאלה כזו בעזרת מסכה, קבוצה אחת בכל פעם. <code>groupby</code> עושה את זה לכל הקבוצות בבת אחת, בשורה אחת.</p>
+  <div class="rules">
+   <div class="box"><h3>להכין</h3><p>לחבר קבצים, להפוך טקסט לתאריך, להוסיף עמודות כמו חודש, יום בשבוע ומספר ימים עד המסירה.</p></div>
+   <div class="box"><h3>לקבץ</h3><p>לחלק את השורות לקבוצות ולחשב על כל קבוצה: סכום, ממוצע, ספירה, מקסימום.</p></div>
+   <div class="box"><h3>לבדוק</h3><p>מי לא נספר, מה הסתתר מאחורי ממוצע, והאם ההשוואה הוגנת.</p></div>
+  </div>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> "באיזה חודש...", "מה הממוצע בכל...", "הציגי טבלה עם שורה לכל..." ו"מי ה... בכל...". במבחן המחושב מקבלים קובץ אחד או יותר, ולעתים קרובות התאריך בו כתוב כטקסט. שני הפרקים הראשונים של השיעור הם ההכנה שבלעדיה אי אפשר להתחיל.</div>
+ </section>
+
+ <!-- ===================== concat ===================== -->
+ <section id="concat">
+  <h2>חיבור שני קבצים: <code>concat</code></h2>
+  <p class="lead">בהרצאה נתוני הציפורים היו גדולים מדי לקובץ אחד, ולכן הגיעו בשני חלקים. אצלנו המצב דומה: חציון ראשון וחציון שני, עם <b>אותן עמודות</b>. <code>pd.concat</code> מחבר טבלאות כאלה אחת מתחת לשנייה.</p>
+<div class="cell"><pre class="code" dir="ltr"><span class="tk">import</span> pandas <span class="tk">as</span> pd
+<span class="tk">import</span> seaborn <span class="tk">as</span> sns
+<span class="tk">import</span> matplotlib.pyplot <span class="tk">as</span> plt
+part1 = pd.read_csv(<span class="ts">&quot;plants_2025a.csv&quot;</span>)
+part2 = pd.read_csv(<span class="ts">&quot;plants_2025b.csv&quot;</span>)
+<span class="tb">print</span>(<span class="tb">len</span>(part1), <span class="tb">len</span>(part2))
+both = pd.concat([part1, part2])
+both.iloc[[<span class="tn">0</span>, <span class="tn">1</span>, -<span class="tn">2</span>, -<span class="tn">1</span>]]</pre><div class="outs"><pre class="out">253 167</pre><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>order_id</th>
+      <th>order_date</th>
+      <th>delivery_date</th>
+      <th>city</th>
+      <th>channel</th>
+      <th>category</th>
+      <th>items</th>
+      <th>goods</th>
+      <th>shipping</th>
+      <th>rating</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>7001</td>
+      <td>01/01/2025</td>
+      <td>04/01/2025</td>
+      <td>Tel Aviv</td>
+      <td>app</td>
+      <td>succulents</td>
+      <td>3</td>
+      <td>102</td>
+      <td>25</td>
+      <td>5.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>7002</td>
+      <td>02/01/2025</td>
+      <td>07/01/2025</td>
+      <td>Haifa</td>
+      <td>site</td>
+      <td>outdoor</td>
+      <td>5</td>
+      <td>643</td>
+      <td>0</td>
+      <td>5.0</td>
+    </tr>
+    <tr>
+      <th>165</th>
+      <td>7419</td>
+      <td>31/12/2025</td>
+      <td>04/01/2026</td>
+      <td>Tel Aviv</td>
+      <td>site</td>
+      <td>outdoor</td>
+      <td>2</td>
+      <td>269</td>
+      <td>0</td>
+      <td>4.0</td>
+    </tr>
+    <tr>
+      <th>166</th>
+      <td>7420</td>
+      <td>31/12/2025</td>
+      <td>02/01/2026</td>
+      <td>Tel Aviv</td>
+      <td>Unknown</td>
+      <td>tools</td>
+      <td>2</td>
+      <td>150</td>
+      <td>35</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>שימי לב לאינדקס: בשתי השורות האחרונות הוא 165 ו־166, לא 418 ו־419. לכל קובץ יש אינדקס משלו שמתחיל מ־0, ואחרי החיבור כל מספר עד 166 מופיע <b>פעמיים</b>. <code>loc[5]</code> יחזיר שתי שורות. הפתרון: <code>ignore_index=True</code> ממספר את השורות מחדש. בהרצאה עשו את אותו דבר עם <code>reset_index()</code> אחרי החיבור.</p>
+<div class="cell"><pre class="code" dir="ltr">df = pd.concat([part1, part2], ignore_index=<span class="tk">True</span>)
+<span class="tb">print</span>(<span class="tb">len</span>(df) == <span class="tb">len</span>(part1) + <span class="tb">len</span>(part2))
+df.tail(<span class="tn">2</span>)</pre><div class="outs"><pre class="out">True</pre><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>order_id</th>
+      <th>order_date</th>
+      <th>delivery_date</th>
+      <th>city</th>
+      <th>channel</th>
+      <th>category</th>
+      <th>items</th>
+      <th>goods</th>
+      <th>shipping</th>
+      <th>rating</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>418</th>
+      <td>7419</td>
+      <td>31/12/2025</td>
+      <td>04/01/2026</td>
+      <td>Tel Aviv</td>
+      <td>site</td>
+      <td>outdoor</td>
+      <td>2</td>
+      <td>269</td>
+      <td>0</td>
+      <td>4.0</td>
+    </tr>
+    <tr>
+      <th>419</th>
+      <td>7420</td>
+      <td>31/12/2025</td>
+      <td>02/01/2026</td>
+      <td>Tel Aviv</td>
+      <td>Unknown</td>
+      <td>tools</td>
+      <td>2</td>
+      <td>150</td>
+      <td>35</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>השורה הראשונה היא <b>בדיקת שפיות</b>, כמו שמבקשים בהרצאה: בטבלה המחוברת צריך להיות בדיוק מספר השורות של שני הקבצים יחד. 253 ועוד 167 הם 420. כדאי לכתוב בדיקה כזו בכל פעם שמשנים טבלה.</p>
+  <details><summary>בדקי את עצמך: מה יקרה אם נכתוב <code>pd.concat(part1, part2)</code>?</summary><p>שגיאה. <code>concat</code> מקבלת <b>רשימה</b> של טבלאות, בסוגריים מרובעים: <code>pd.concat([part1, part2])</code>.</p></details>
+ </section>
+
+ <!-- ===================== dates ===================== -->
+ <section id="dates">
+  <h2>תאריכים</h2>
+  <p class="lead">התאריך נראה כמו תאריך, אבל בשביל <code>pandas</code> הוא טקסט. <code>dtypes</code> מראה את הסוג של כל עמודה:</p>
+<div class="cell"><pre class="code" dir="ltr">df[[<span class="ts">&quot;order_date&quot;</span>, <span class="ts">&quot;delivery_date&quot;</span>]].dtypes</pre><div class="outs"><pre class="out">order_date       object
+delivery_date    object
+dtype: object</pre></div></div>
+  <p><code>object</code> הוא טקסט. מטקסט אי אפשר להוציא חודש, ואי אפשר לחסר שני תאריכים. <code>pd.to_datetime</code> הופכת טקסט לתאריך. אבל צריך להגיד לה באיזה סדר הוא כתוב.</p>
+  <div class="fig"><svg viewBox="0 0 720 330" role="img" aria-label="תאריך כטקסט, שתי קריאות שלו, והחלקים שאפשר להוציא ממנו"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="470.0" y="20.0" width="220.0" height="44.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="580.0" y="48.0" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">"07/03/2025"</text><text x="580.0" y="84.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >טקסט מהקובץ: יום/חודש/שנה</text><line x1="540.0" y1="92.0" x2="470.0" y2="108.0" stroke="var(--soft)" stroke-width="1.4" marker-end="url(#ah)"/><line x1="470.0" y1="42.0" x2="300.0" y2="42.0" stroke="var(--soft)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="250.0" y="112.0" width="260.0" height="62.0" rx="8" fill="var(--bg)" fill-opacity="1" stroke="var(--grn)" stroke-width="2"/><text x="380.0" y="136.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">format="%d/%m/%Y"</text><text x="380.0" y="162.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >7 במרץ 2025. נכון</text><rect x="30.0" y="18.0" width="260.0" height="62.0" rx="8" fill="var(--bg)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="160.0" y="42.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">pd.to_datetime(s)</text><text x="160.0" y="68.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:700" >3 ביולי 2025. בלי שום הודעה</text><text x="690.0" y="214.0" text-anchor="start" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >מה אפשר להוציא מתאריך אמיתי</text><rect x="580.0" y="230.0" width="110.0" height="70.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.6"/><text x="635.0" y="258.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">s.dt.year</text><text x="635.0" y="286.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">2025</text><rect x="462.0" y="230.0" width="110.0" height="70.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.6"/><text x="517.0" y="258.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">s.dt.month</text><text x="517.0" y="286.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">3</text><rect x="344.0" y="230.0" width="110.0" height="70.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.6"/><text x="399.0" y="258.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">s.dt.day</text><text x="399.0" y="286.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">7</text><rect x="196.0" y="230.0" width="140.0" height="70.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.6"/><text x="266.0" y="258.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">s.dt.day_name()</text><text x="266.0" y="286.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">'Friday'</text><rect x="18.0" y="230.0" width="170.0" height="70.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.6"/><text x="103.0" y="258.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">s.dt.strftime("%Y-%m")</text><text x="103.0" y="286.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">'2025-03'</text><text x="690.0" y="322.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >s היא עמודה שכבר הומרה לתאריך</text></svg></div>
+  <p class="cap">אותו טקסט, שתי קריאות. בישראל כותבים יום/חודש/שנה, ובארצות הברית חודש/יום/שנה.</p>
+  <h3>המלכודת של יום וחודש</h3>
+  <p>בלי הוראות, <code>pandas</code> מנחש את הסדר לפי התאריך הראשון. התאריך הראשון שלנו הוא <code>01/01/2025</code>, ואין דרך לדעת ממנו מה בא קודם. הוא מנחש חודש/יום, ונופל כשהוא מגיע ל־13 בינואר, כי אין חודש 13:</p>
+<div class="cell"><pre class="code" dir="ltr">pd.to_datetime(df[<span class="ts">&quot;order_date&quot;</span>])</pre><div class="outs"><pre class="out err">ValueError: time data &quot;13/01/2025&quot; doesn&#x27;t match format &quot;%m/%d/%Y&quot;, at position 7. You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format=&#x27;ISO8601&#x27;` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format=&#x27;mixed&#x27;`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.</pre></div></div>
+  <p>שגיאה היא דווקא המקרה הטוב. רואים בתרגול את המקרה הגרוע: כשכל הימים בקובץ הם עד 12, אין שגיאה, והחודשים פשוט יוצאים שגויים.</p>
+<div class="cell"><pre class="code" dir="ltr">few = pd.Series([<span class="ts">&quot;05/03/2025&quot;</span>, <span class="ts">&quot;09/03/2025&quot;</span>, <span class="ts">&quot;02/04/2025&quot;</span>])
+pd.to_datetime(few).dt.month</pre><div class="outs"><pre class="out">0    5
+1    9
+2    2
+dtype: int32</pre></div></div>
+  <p>שלוש הזמנות ממרץ ומאפריל הפכו להזמנות ממאי, מספטמבר ומפברואר, בלי שום הודעה. לכן <b>תמיד</b> כותבים את הסדר במפורש. יש שתי דרכים, ושתיהן נותנות בדיוק אותו דבר:</p>
+<div class="cell"><pre class="code" dir="ltr">df[<span class="ts">&quot;date&quot;</span>] = pd.to_datetime(df[<span class="ts">&quot;order_date&quot;</span>], format=<span class="ts">&quot;%d/%m/%Y&quot;</span>)
+df[<span class="ts">&quot;delivered&quot;</span>] = pd.to_datetime(df[<span class="ts">&quot;delivery_date&quot;</span>], dayfirst=<span class="tk">True</span>)
+<span class="tb">print</span>(df[<span class="ts">&quot;date&quot;</span>].<span class="tb">min</span>(), df[<span class="ts">&quot;date&quot;</span>].<span class="tb">max</span>())
+df[[<span class="ts">&quot;order_date&quot;</span>, <span class="ts">&quot;date&quot;</span>]].dtypes</pre><div class="outs"><pre class="out">2025-01-01 00:00:00 2025-12-31 00:00:00</pre><pre class="out">order_date            object
+date          datetime64[ns]
+dtype: object</pre></div></div>
+  <p>ב־<code>format</code>, <code>%d</code> הוא יום, <code>%m</code> חודש ו־<code>%Y</code> שנה בארבע ספרות. <code>dayfirst=True</code> אומר רק "היום בא קודם". ההרצאה משתמשת ב־<code>format</code>. השורה עם <code>min</code> ו־<code>max</code> היא עוד בדיקת שפיות: התאריכים צריכים להיות בין 1 בינואר ל־31 בדצמבר 2025.</p>
+  <h3>להוציא חלקים מתאריך</h3>
+  <p>מעמודה של תאריכים מוציאים חלקים בעזרת <code>.dt</code>. בהרצאה השתמשנו ב־<code>pd.DatetimeIndex(df["date"]).month</code>, וכותבים <code>df["date"].dt.month</code>. התוצאה זהה.</p>
+<div class="cell"><pre class="code" dir="ltr">df[<span class="ts">&quot;month&quot;</span>] = df[<span class="ts">&quot;date&quot;</span>].dt.month
+df[<span class="ts">&quot;weekday&quot;</span>] = df[<span class="ts">&quot;date&quot;</span>].dt.day_name()
+df[<span class="ts">&quot;year_month&quot;</span>] = df[<span class="ts">&quot;date&quot;</span>].dt.strftime(<span class="ts">&quot;%Y-%m&quot;</span>)
+df[<span class="ts">&quot;month_lecture&quot;</span>] = pd.DatetimeIndex(df[<span class="ts">&quot;date&quot;</span>]).month
+<span class="tb">print</span>((df[<span class="ts">&quot;month&quot;</span>] == df[<span class="ts">&quot;month_lecture&quot;</span>]).all())
+df[[<span class="ts">&quot;date&quot;</span>, <span class="ts">&quot;month&quot;</span>, <span class="ts">&quot;weekday&quot;</span>, <span class="ts">&quot;year_month&quot;</span>]].head(<span class="tn">3</span>)</pre><div class="outs"><pre class="out">True</pre><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>month</th>
+      <th>weekday</th>
+      <th>year_month</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2025-01-01</td>
+      <td>1</td>
+      <td>Wednesday</td>
+      <td>2025-01</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2025-01-02</td>
+      <td>1</td>
+      <td>Thursday</td>
+      <td>2025-01</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2025-01-02</td>
+      <td>1</td>
+      <td>Thursday</td>
+      <td>2025-01</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p><code>day_name()</code> נותנת את שם היום באנגלית, עם סוגריים כי זו פעולה. <code>strftime</code> כותבת את התאריך כטקסט בצורה שבוחרים: <code>"%Y-%m"</code> נותן שנה ומקף וחודש, ו־<code>"%A"</code> נותן את שם היום, כמו <code>day_name()</code>. <code>.all()</code> בודקת שכל ערכי המסכה הם אמת: שתי הדרכים לחודש נתנו אותו דבר ב־420 השורות.</p>
+  <h3>חיסור של תאריכים</h3>
+  <p>כמה ימים עברו מההזמנה עד המסירה? מחסרים. התוצאה היא <b>משך זמן</b>, ו־<code>.dt.days</code> הופך אותו למספר ימים. רואים בתרגול את <code>.dt.total_seconds()</code>, שנותן שניות, ואז מחלקים ב־60 כדי לקבל דקות.</p>
+<div class="cell"><pre class="code" dir="ltr">df[<span class="ts">&quot;days&quot;</span>] = (df[<span class="ts">&quot;delivered&quot;</span>] - df[<span class="ts">&quot;date&quot;</span>]).dt.days
+df[<span class="ts">&quot;days&quot;</span>].describe()</pre><div class="outs"><pre class="out">count    420.000000
+mean       3.395238
+std        1.543630
+min        1.000000
+25%        2.000000
+50%        3.000000
+75%        4.000000
+max        8.000000
+Name: days, dtype: float64</pre></div></div>
+  <p>משלוח לוקח בין יום ל־8 ימים, ובחציון 3. אין ערך שלילי, כלומר אין הזמנה שנמסרה לפני שהוזמנה. גם זו בדיקת שפיות.</p>
+  <details><summary>בדקי את עצמך: בקובץ כתוב <code>"2025-03-07"</code>. צריך <code>format</code>?</summary><p>לא חובה. בצורה שנה-חודש-יום אין ספק מה בא קודם, ו־<code>pd.to_datetime</code> קוראת אותה נכון לבד. כך היה בתרגול עם המוניות. הבעיה רק עם יום/חודש מול חודש/יום.</p></details>
+ </section>
+
+ <!-- ===================== newcols ===================== -->
+ <section id="newcols">
+  <h2>עמודה חדשה מכמה עמודות</h2>
+  <p class="lead">המחיר של הזמנה הוא מחיר הצמחים ועוד דמי המשלוח. אפשר לחבר שתי עמודות עם <code>+</code>, כמו בשיעור 1. בהרצאה השתמשו ב־<code>sum(axis=1)</code>, שמחברת כמה עמודות שורה אחר שורה.</p>
+<div class="cell"><pre class="code" dir="ltr">df[<span class="ts">&quot;total&quot;</span>] = df[[<span class="ts">&quot;goods&quot;</span>, <span class="ts">&quot;shipping&quot;</span>]].<span class="tb">sum</span>(axis=<span class="tn">1</span>)
+df[[<span class="ts">&quot;goods&quot;</span>, <span class="ts">&quot;shipping&quot;</span>, <span class="ts">&quot;total&quot;</span>]].head(<span class="tn">3</span>)</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>goods</th>
+      <th>shipping</th>
+      <th>total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>102</td>
+      <td>25</td>
+      <td>127</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>643</td>
+      <td>0</td>
+      <td>643</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>85</td>
+      <td>35</td>
+      <td>120</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <ul>
+   <li><code>axis=0</code>, ברירת המחדל: מחברים <b>למטה</b>. סכום אחד לכל עמודה.</li>
+   <li><code>axis=1</code>: מחברים <b>לרוחב</b>. סכום אחד לכל שורה.</li>
+  </ul>
+<div class="cell"><pre class="code" dir="ltr">df[[<span class="ts">&quot;goods&quot;</span>, <span class="ts">&quot;shipping&quot;</span>]].<span class="tb">sum</span>()</pre><div class="outs"><pre class="out">goods       87008
+shipping     8635
+dtype: int64</pre></div></div>
+  <p>בלי <code>axis=1</code> מקבלים שני מספרים: סך מחירי הצמחים בשנה וסך דמי המשלוח. ההבדל בין <code>sum(axis=1)</code> ל־<code>+</code>: <code>sum</code> מדלגת על ערכים חסרים, ו־<code>+</code> מחזיר ערך חסר אם אחד מהם חסר.</p>
+ </section>
+
+ <!-- ===================== groupby ===================== -->
+ <section id="groupby">
+  <h2>מה <code>groupby</code> עושה</h2>
+  <p class="lead">ההרצאה מצטטת את המדריך של <code>pandas</code>: קיבוץ הוא שלושה שלבים. <b>פיצול</b> השורות לקבוצות, <b>חישוב</b> על כל קבוצה בנפרד, ו<b>חיבור</b> התוצאות לטבלה אחת.</p>
+  <div class="fig"><svg viewBox="0 0 720 320" role="img" aria-label="פיצול, חישוב וחיבור: מה groupby עושה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><text x="690.0" y="28.0" text-anchor="start" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >1. פיצול: קבוצה לכל עיר</text><text x="380.0" y="28.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >2. חישוב על כל קבוצה</text><text x="130.0" y="28.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >3. חיבור לטבלה אחת</text><rect x="520.0" y="50.0" width="170.0" height="26.0" rx="3" fill="var(--mag)" fill-opacity="0.18" stroke="var(--mag)" stroke-width="1.2"/><text x="540.0" y="68.0" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:400" font-family="JetBrains Mono,Consolas,monospace">Ariel</text><text x="670.0" y="68.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">80</text><rect x="520.0" y="78.0" width="170.0" height="26.0" rx="3" fill="var(--mag)" fill-opacity="0.18" stroke="var(--mag)" stroke-width="1.2"/><text x="540.0" y="96.0" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:400" font-family="JetBrains Mono,Consolas,monospace">Ariel</text><text x="670.0" y="96.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">40</text><rect x="520.0" y="106.0" width="170.0" height="26.0" rx="3" fill="var(--mag)" fill-opacity="0.18" stroke="var(--mag)" stroke-width="1.2"/><text x="540.0" y="124.0" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:400" font-family="JetBrains Mono,Consolas,monospace">Ariel</text><text x="670.0" y="124.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">30</text><rect x="520.0" y="148.0" width="170.0" height="26.0" rx="3" fill="var(--blu)" fill-opacity="0.18" stroke="var(--blu)" stroke-width="1.2"/><text x="540.0" y="166.0" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:400" font-family="JetBrains Mono,Consolas,monospace">Eilat</text><text x="670.0" y="166.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">200</text><rect x="520.0" y="190.0" width="170.0" height="26.0" rx="3" fill="var(--grn)" fill-opacity="0.18" stroke="var(--grn)" stroke-width="1.2"/><text x="540.0" y="208.0" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:400" font-family="JetBrains Mono,Consolas,monospace">Haifa</text><text x="670.0" y="208.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">120</text><rect x="520.0" y="218.0" width="170.0" height="26.0" rx="3" fill="var(--grn)" fill-opacity="0.18" stroke="var(--grn)" stroke-width="1.2"/><text x="540.0" y="236.0" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:400" font-family="JetBrains Mono,Consolas,monospace">Haifa</text><text x="670.0" y="236.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">60</text><line x1="516.0" y1="91.0" x2="466.0" y2="91.0" stroke="var(--soft)" stroke-width="1.3" marker-end="url(#ah)"/><rect x="296.0" y="75.0" width="166.0" height="32.0" rx="6" fill="var(--bg)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.6"/><text x="379.0" y="96.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">80 + 40 + 30 = 150</text><line x1="516.0" y1="161.0" x2="466.0" y2="161.0" stroke="var(--soft)" stroke-width="1.3" marker-end="url(#ah)"/><rect x="296.0" y="145.0" width="166.0" height="32.0" rx="6" fill="var(--bg)" fill-opacity="1" stroke="var(--blu)" stroke-width="1.6"/><text x="379.0" y="166.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">200</text><line x1="516.0" y1="217.0" x2="466.0" y2="217.0" stroke="var(--soft)" stroke-width="1.3" marker-end="url(#ah)"/><rect x="296.0" y="201.0" width="166.0" height="32.0" rx="6" fill="var(--bg)" fill-opacity="1" stroke="var(--grn)" stroke-width="1.6"/><text x="379.0" y="222.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">120 + 60 = 180</text><rect x="40.0" y="90.0" width="180.0" height="26.0" rx="3" fill="var(--paper)" fill-opacity="1" stroke="var(--soft)" stroke-width="1.6"/><text x="60.0" y="108.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">city</text><text x="200.0" y="108.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">total</text><rect x="40.0" y="118.0" width="180.0" height="28.0" rx="3" fill="var(--mag)" fill-opacity="0.18" stroke="var(--mag)" stroke-width="1.2"/><text x="60.0" y="137.0" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">Ariel</text><text x="200.0" y="137.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">150</text><line x1="292.0" y1="91.0" x2="226.0" y2="132.0" stroke="var(--soft)" stroke-width="1.3" marker-end="url(#ah)"/><rect x="40.0" y="148.0" width="180.0" height="28.0" rx="3" fill="var(--blu)" fill-opacity="0.18" stroke="var(--blu)" stroke-width="1.2"/><text x="60.0" y="167.0" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">Eilat</text><text x="200.0" y="167.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">200</text><line x1="292.0" y1="161.0" x2="226.0" y2="162.0" stroke="var(--soft)" stroke-width="1.3" marker-end="url(#ah)"/><rect x="40.0" y="178.0" width="180.0" height="28.0" rx="3" fill="var(--grn)" fill-opacity="0.18" stroke="var(--grn)" stroke-width="1.2"/><text x="60.0" y="197.0" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">Haifa</text><text x="200.0" y="197.0" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">180</text><line x1="292.0" y1="217.0" x2="226.0" y2="192.0" stroke="var(--soft)" stroke-width="1.3" marker-end="url(#ah)"/><text x="130.0" y="232.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >שם הקבוצה עובר לאינדקס</text><text x="130.0" y="252.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >והקבוצות ממוינות לפי השם</text><text x="360.0" y="304.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700" font-family="JetBrains Mono,Consolas,monospace">df.groupby("city")["total"].sum()</text></svg></div>
+  <p class="cap">שש הזמנות, שלוש ערים. שש שורות הפכו לשלוש: שורה לכל קבוצה.</p>
+  <p>אותו דבר בקוד, על הטבלה הקטנה שבאיור:</p>
+<div class="cell"><pre class="code" dir="ltr"><span class="tk">import</span> pandas <span class="tk">as</span> pd
+toy = pd.DataFrame({<span class="ts">&quot;city&quot;</span>: [<span class="ts">&quot;Haifa&quot;</span>, <span class="ts">&quot;Ariel&quot;</span>, <span class="ts">&quot;Haifa&quot;</span>, <span class="ts">&quot;Ariel&quot;</span>, <span class="ts">&quot;Eilat&quot;</span>, <span class="ts">&quot;Ariel&quot;</span>],
+                    <span class="ts">&quot;total&quot;</span>: [<span class="tn">120</span>, <span class="tn">80</span>, <span class="tn">60</span>, <span class="tn">40</span>, <span class="tn">200</span>, <span class="tn">30</span>]})
+toy.groupby(<span class="ts">&quot;city&quot;</span>)[<span class="ts">&quot;total&quot;</span>].<span class="tb">sum</span>()</pre><div class="outs"><pre class="out">city
+Ariel    150
+Eilat    200
+Haifa    180
+Name: total, dtype: int64</pre></div></div>
+  <p>השורה הזו מחליפה שלוש שורות של מסכות: <code>toy.loc[toy["city"] == "Ariel", "total"].sum()</code>, ועוד אחת לאילת ועוד אחת לחיפה. ואם יש חמישים ערים, היא עדיין שורה אחת.</p>
+  <p>מה קורה אם כותבים רק את <code>groupby</code>, בלי חישוב?</p>
+<div class="cell"><pre class="code" dir="ltr">df.groupby(<span class="ts">&quot;month&quot;</span>)</pre><div class="outs"><pre class="out">&lt;pandas.core.groupby.generic.DataFrameGroupBy object at 0x000001832F946510&gt;</pre></div></div>
+  <p>אין שגיאה, אבל גם אין תוצאה. ההרצאה מסבירה: השורות חולקו לקבוצות, אבל עוד לא אמרנו מה לחשב על כל קבוצה.</p>
+ </section>
+
+ <!-- ===================== fourq ===================== -->
+ <section id="fourq">
+  <h2>משאלה לקוד: ארבע שאלות</h2>
+  <p class="lead">בשיעור 2 למדנו את שלוש השאלות: אילו שורות, אילו עמודות, איזה חישוב. ל־<code>groupby</code> הוא מוסיף שאלה רביעית: <b>לפי מה מקבצים?</b></p>
+  <div class="fig"><svg viewBox="0 0 720 330" role="img" aria-label="ארבע השאלות לפני כל groupby"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><rect x="30.0" y="16.0" width="660.0" height="48.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--line)" stroke-width="1.6"/><text x="360" y="46" text-anchor="middle" style="font-size:15px" font-family="JetBrains Mono,Consolas,monospace"><tspan style="fill:var(--mag);font-weight:700">df[df["channel"] != "Unknown"]</tspan><tspan style="fill:var(--blu);font-weight:700">.groupby("city")</tspan><tspan style="fill:var(--grn);font-weight:700">["total"]</tspan><tspan style="fill:var(--ink);font-weight:700">.mean()</tspan></text><rect x="30.0" y="82.0" width="660.0" height="52.0" rx="8" fill="var(--bg)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="674.0" y="104.0" text-anchor="start" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:700" >1. אילו שורות?</text><text x="674.0" y="124.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >סינון לפני הקיבוץ, או כל הטבלה</text><text x="48.0" y="114.0" text-anchor="start" style="fill:var(--mag);font-size:14px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">df[...]</text><rect x="30.0" y="142.0" width="660.0" height="52.0" rx="8" fill="var(--bg)" fill-opacity="1" stroke="var(--blu)" stroke-width="2"/><text x="674.0" y="164.0" text-anchor="start" direction="rtl" style="fill:var(--blu);font-size:15px;font-weight:700" >2. לפי מה מקבצים?</text><text x="674.0" y="184.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >העמודה שמחלקת את השורות לקבוצות</text><text x="48.0" y="174.0" text-anchor="start" style="fill:var(--blu);font-size:14px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">.groupby("city")</text><rect x="30.0" y="202.0" width="660.0" height="52.0" rx="8" fill="var(--bg)" fill-opacity="1" stroke="var(--grn)" stroke-width="2"/><text x="674.0" y="224.0" text-anchor="start" direction="rtl" style="fill:var(--grn);font-size:15px;font-weight:700" >3. אילו עמודות?</text><text x="674.0" y="244.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >העמודה שעליה מחשבים. בספירה לא צריך</text><text x="48.0" y="234.0" text-anchor="start" style="fill:var(--grn);font-size:14px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">["total"]</text><rect x="30.0" y="262.0" width="660.0" height="52.0" rx="8" fill="var(--bg)" fill-opacity="1" stroke="var(--soft)" stroke-width="2"/><text x="674.0" y="284.0" text-anchor="start" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >4. איזה חישוב?</text><text x="674.0" y="304.0" text-anchor="start" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >סכום, ממוצע, ספירה, מקסימום...</text><text x="48.0" y="294.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:600" font-family="JetBrains Mono,Consolas,monospace">.mean() / .sum() / .size()</text></svg></div>
+  <p class="cap">"מה הסכום הממוצע של הזמנה בכל עיר, בלי הזמנות שהערוץ שלהן לא ידוע?"</p>
+<div class="cell"><pre class="code" dir="ltr">df[df[<span class="ts">&quot;channel&quot;</span>] != <span class="ts">&quot;Unknown&quot;</span>].groupby(<span class="ts">&quot;city&quot;</span>)[<span class="ts">&quot;total&quot;</span>].mean()</pre><div class="outs"><pre class="out">city
+Ariel         222.600000
+Beer Sheva    227.648148
+Haifa         233.098039
+Jerusalem     221.059406
+Tel Aviv      228.053846
+Name: total, dtype: float64</pre></div></div>
+  <p>הסדר בשורה תמיד אותו סדר: <code>df[שורות].groupby(לפי מה)[עמודות].חישוב()</code>. כשרוצים את כל השורות, מדלגים על החלק הראשון. שתי דוגמאות נוספות:</p>
+<div class="cell"><pre class="code" dir="ltr">df.groupby(<span class="ts">&quot;month&quot;</span>)[<span class="ts">&quot;total&quot;</span>].<span class="tb">sum</span>()</pre><div class="outs"><pre class="out">month
+1      6182
+2      8020
+3     12367
+4     12455
+5     12512
+6      6639
+7      4152
+8      5864
+9      7643
+10     6156
+11     4977
+12     8676
+Name: total, dtype: int64</pre></div></div>
+  <p>"כמה הכנסות היו בכל חודש": שורות: כולן. לפי מה: <code>month</code>. עמודה: <code>total</code>. חישוב: סכום. מרץ, אפריל ומאי הם עונת השתילה, ובדצמבר יש עלייה לקראת החגים.</p>
+<div class="cell"><pre class="code" dir="ltr">df.groupby(<span class="ts">&quot;category&quot;</span>)[<span class="ts">&quot;days&quot;</span>].mean()</pre><div class="outs"><pre class="out">category
+indoor        2.983471
+outdoor       4.485437
+succulents    3.068702
+tools         3.092308
+Name: days, dtype: float64</pre></div></div>
+  <p>"כמה ימים לוקח משלוח בכל קטגוריה": צמחי גינה לוקחים כיום וחצי יותר מהשאר.</p>
+  <details><summary>בדקי את עצמך: "מה מספר הפריטים הגדול ביותר בהזמנה אחת, בכל ערוץ, בהזמנות מתל אביב בלבד?" ענו על ארבע השאלות וכתבי את השורה.</summary><p>שורות: רק תל אביב. לפי מה: <code>channel</code>. עמודה: <code>items</code>. חישוב: מקסימום. <code>df[df["city"] == "Tel Aviv"].groupby("channel")["items"].max()</code>.</p></details>
+ </section>
+
+ <!-- ===================== count ===================== -->
+ <section id="count">
+  <h2>ספירה: <code>size</code> מול <code>count</code></h2>
+  <p class="lead">"כמה הזמנות בכל ערוץ?" יש שתי פקודות שנראות דומות.</p>
+<div class="cell"><pre class="code" dir="ltr"><span class="tb">print</span>(df.groupby(<span class="ts">&quot;channel&quot;</span>).size())
+<span class="tb">print</span>(df.groupby(<span class="ts">&quot;channel&quot;</span>)[<span class="ts">&quot;rating&quot;</span>].count())</pre><div class="outs"><pre class="out">channel
+Unknown     34
+app        159
+site       227
+dtype: int64
+channel
+Unknown     25
+app        121
+site       192
+Name: rating, dtype: int64</pre></div></div>
+  <ul>
+   <li><code>size()</code> סופרת <b>שורות</b> בכל קבוצה. לא צריך לבחור עמודה.</li>
+   <li><code>count()</code> סופרת <b>ערכים שאינם חסרים</b> בעמודה שבחרת. בעמודת הציון חסרים ערכים, ולכן הספירה קטנה יותר: 192 ציונים מתוך 227 הזמנות באתר.</li>
+  </ul>
+  <p>בהרצאה ספרו עם <code>count</code> על עמודה בלי ערכים חסרים, ולכן זה יצא כמו מספר השורות. ב"כמה הזמנות" עדיף <code>size</code>, ובשאלה "כמה לקוחות נתנו ציון" צריך <code>count</code>.</p>
+  <div class="box key"><p style="margin:0"><b>חסר שמתחפש למילה.</b> בעמודת הערוץ יש 34 הזמנות שכתוב בהן <code>Unknown</code>. זה מידע חסר, אבל הוא כתוב כטקסט ולא כתא ריק, ולכן <code>count</code> ו־<code>size</code> סופרים אותו כקבוצה רגילה. ראינו את אותו דבר בנתוני הציפורים, שבהם ב־72% מהשורות כתוב <code>Unknown</code>. לפני שמקבצים, בודקים את הערכים עם <code>value_counts</code>, ומחליטים אם להוציא אותם.</p></div>
+  <p>ועוד דבר ש־<code>groupby</code> עושה בשקט: שורות שבהן <b>עמודת הקיבוץ</b> חסרה לא נכנסות לאף קבוצה. אם מקבצים לפי עמודה עם הרבה חוסרים, הטבלה מדברת רק על חלק מהנתונים. כדאי לכתוב את זה במשפט.</p>
+ </section>
+
+ <!-- ===================== result ===================== -->
+ <section id="result">
+  <h2>מה יוצא מ־<code>groupby</code></h2>
+  <p class="lead">התוצאה היא סדרה או טבלה, ועמודת הקיבוץ <b>עברה לאינדקס</b>. זה משנה איך ממשיכים לעבוד איתה.</p>
+<div class="cell"><pre class="code" dir="ltr">by_cat = df.groupby(<span class="ts">&quot;category&quot;</span>)[[<span class="ts">&quot;total&quot;</span>]].mean()
+by_cat</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>total</th>
+    </tr>
+    <tr>
+      <th>category</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>indoor</th>
+      <td>253.479339</td>
+    </tr>
+    <tr>
+      <th>outdoor</th>
+      <td>354.475728</td>
+    </tr>
+    <tr>
+      <th>succulents</th>
+      <td>128.740458</td>
+    </tr>
+    <tr>
+      <th>tools</th>
+      <td>178.400000</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>עם סוגריים כפולים, <code>[["total"]]</code>, מקבלים טבלה. עם סוגריים אחד, סדרה. בדיוק כמו בבחירת עמודות בשיעור 2. בטבלה הזו <code>category</code> היא לא עמודה, אלא האינדקס: <code>by_cat["category"]</code> ייתן שגיאה. <code>reset_index()</code> מחזירה אותה לעמודה רגילה:</p>
+<div class="cell"><pre class="code" dir="ltr">by_cat = by_cat.reset_index()
+by_cat</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>category</th>
+      <th>total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>indoor</td>
+      <td>253.479339</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>outdoor</td>
+      <td>354.475728</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>succulents</td>
+      <td>128.740458</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>tools</td>
+      <td>178.400000</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <h3>מיון התוצאה</h3>
+  <p>הקבוצות יוצאות ממוינות לפי השם, לא לפי התוצאה. כדי למצוא את הגדול ביותר ממיינים:</p>
+<div class="cell"><pre class="code" dir="ltr">by_month = df.groupby(<span class="ts">&quot;month&quot;</span>)[<span class="ts">&quot;total&quot;</span>].<span class="tb">sum</span>()
+by_month.sort_values(ascending=<span class="tk">False</span>).head(<span class="tn">3</span>)</pre><div class="outs"><pre class="out">month
+5    12512
+4    12455
+3    12367
+Name: total, dtype: int64</pre></div></div>
+<div class="cell"><pre class="code" dir="ltr"><span class="tb">print</span>(by_month.sort_values(ascending=<span class="tk">False</span>).index[<span class="tn">0</span>])
+<span class="tb">print</span>(by_month.idxmax())</pre><div class="outs"><pre class="out">5
+5</pre></div></div>
+  <p>מאי הוא החודש עם ההכנסות הגבוהות ביותר. <code>index[0]</code> אחרי מיון, או <code>idxmax()</code> ישר על התוצאה, נותנים רק את <b>שם</b> הקבוצה, בלי הסכום. <code>idxmin()</code> נותנת את הקטנה ביותר. כשהשאלה היא "באיזה חודש", זו התשובה שרוצים.</p>
+  <details><summary>בדקי את עצמך: <code>df.groupby("city")["total"].mean()</code>. מה תחזיר <code>.index[0]</code> בלי מיון?</summary><p>את העיר הראשונה לפי סדר האלף־בית, <code>'Ariel'</code>. לא את העיר עם הממוצע הגבוה ביותר. בשביל זה צריך <code>sort_values(ascending=False)</code> לפני, או <code>idxmax()</code>.</p></details>
+ </section>
+
+ <!-- ===================== bar ===================== -->
+ <section id="bar">
+  <h2>גרף שמקבץ לבד: <code>barplot</code></h2>
+  <p class="lead">ההרצאה מדגישה: לגרף <b>לא צריך</b> לקבץ בעצמך. <code>barplot</code> מקבץ לפי <code>x</code>, ומחשב את מה ש־<code>estimator</code> אומר.</p>
+<div class="cell"><pre class="code" dir="ltr">plt.figure(figsize=(<span class="tn">7</span>, <span class="tn">3</span>))
+sns.barplot(data=df, x=<span class="ts">&quot;month&quot;</span>, y=<span class="ts">&quot;total&quot;</span>, estimator=<span class="ts">&quot;sum&quot;</span>, errorbar=<span class="tk">None</span>)
+plt.title(<span class="ts">&quot;Revenue by month&quot;</span>)
+plt.show()</pre><div class="outs"><div class="out plot"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 457.490625 226.194375" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T21:16:05.924523</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 226.194375 
+L 457.490625 226.194375 
+L 457.490625 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 59.690625 188.638125 
+L 450.290625 188.638125 
+L 450.290625 22.318125 
+L 59.690625 22.318125 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 62.945625 188.638125 
+L 88.985625 188.638125 
+L 88.985625 110.374954 
+L 62.945625 110.374954 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 95.495625 188.638125 
+L 121.535625 188.638125 
+L 121.535625 87.106156 
+L 95.495625 87.106156 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 128.045625 188.638125 
+L 154.085625 188.638125 
+L 154.085625 32.073803 
+L 128.045625 32.073803 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 160.595625 188.638125 
+L 186.635625 188.638125 
+L 186.635625 30.959736 
+L 160.595625 30.959736 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 193.145625 188.638125 
+L 219.185625 188.638125 
+L 219.185625 30.238125 
+L 193.145625 30.238125 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 225.695625 188.638125 
+L 251.735625 188.638125 
+L 251.735625 104.589404 
+L 225.695625 104.589404 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 258.245625 188.638125 
+L 284.285625 188.638125 
+L 284.285625 136.074442 
+L 258.245625 136.074442 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 290.795625 188.638125 
+L 316.835625 188.638125 
+L 316.835625 114.400785 
+L 290.795625 114.400785 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 323.345625 188.638125 
+L 349.385625 188.638125 
+L 349.385625 91.878918 
+L 323.345625 91.878918 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 355.895625 188.638125 
+L 381.935625 188.638125 
+L 381.935625 110.70411 
+L 355.895625 110.70411 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 388.445625 188.638125 
+L 414.485625 188.638125 
+L 414.485625 125.630069 
+L 388.445625 125.630069 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 420.995625 188.638125 
+L 447.035625 188.638125 
+L 447.035625 78.801296 
+L 420.995625 78.801296 
+z
+" clip-path="url(#p8cb678d4bb)" style="fill: #3274a1"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m4a199e56d6" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m4a199e56d6" x="75.965625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="75.965625" y="203.236563" transform="rotate(-0 75.965625 203.236563)">1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="108.515625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="108.515625" y="203.236563" transform="rotate(-0 108.515625 203.236563)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="141.065625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="141.065625" y="203.236563" transform="rotate(-0 141.065625 203.236563)">3</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="173.615625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="173.615625" y="203.236563" transform="rotate(-0 173.615625 203.236563)">4</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="206.165625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="206.165625" y="203.236563" transform="rotate(-0 206.165625 203.236563)">5</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="238.715625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="238.715625" y="203.236563" transform="rotate(-0 238.715625 203.236563)">6</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="271.265625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="271.265625" y="203.236563" transform="rotate(-0 271.265625 203.236563)">7</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="303.815625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="303.815625" y="203.236563" transform="rotate(-0 303.815625 203.236563)">8</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="336.365625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="336.365625" y="203.236563" transform="rotate(-0 336.365625 203.236563)">9</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="368.915625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="368.915625" y="203.236563" transform="rotate(-0 368.915625 203.236563)">10</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="401.465625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="401.465625" y="203.236563" transform="rotate(-0 401.465625 203.236563)">11</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m4a199e56d6" x="434.015625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="434.015625" y="203.236563" transform="rotate(-0 434.015625 203.236563)">12</text>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="254.990625" y="216.914688" transform="rotate(-0 254.990625 216.914688)">month</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <defs>
+       <path id="mdce277e964" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mdce277e964" x="59.690625" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="192.437344" transform="rotate(-0 52.690625 192.437344)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mdce277e964" x="59.690625" y="163.318432" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="167.117651" transform="rotate(-0 52.690625 167.117651)">2000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mdce277e964" x="59.690625" y="137.998739" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="141.797958" transform="rotate(-0 52.690625 141.797958)">4000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mdce277e964" x="59.690625" y="112.679046" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="116.478264" transform="rotate(-0 52.690625 116.478264)">6000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#mdce277e964" x="59.690625" y="87.359353" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="91.158571" transform="rotate(-0 52.690625 91.158571)">8000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mdce277e964" x="59.690625" y="62.03966" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="65.838878" transform="rotate(-0 52.690625 65.838878)">10000</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#mdce277e964" x="59.690625" y="36.719966" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="40.519185" transform="rotate(-0 52.690625 40.519185)">12000</text>
+     </g>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="14.798438" y="105.478125" transform="rotate(-90 14.798438 105.478125)">total</text>
+    </g>
+   </g>
+   <g id="patch_15">
+    <path d="M 59.690625 188.638125 
+L 59.690625 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 450.290625 188.638125 
+L 450.290625 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 59.690625 188.638125 
+L 450.290625 188.638125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 59.690625 22.318125 
+L 450.290625 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="254.990625" y="16.318125" transform="rotate(-0 254.990625 16.318125)">Revenue by month</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8cb678d4bb">
+   <rect x="59.690625" y="22.318125" width="390.6" height="166.32"/>
+  </clipPath>
+ </defs>
+</svg>
+</div></div></div>
+  <p>אלה בדיוק המספרים של <code>df.groupby("month")["total"].sum()</code>. ברירת המחדל של <code>estimator</code> היא ממוצע. <code>errorbar=None</code> מוריד את הקווים השחורים שמעל העמודות, שמראים עד כמה הממוצע בטוח. בקורס הזה בדרך כלל מורידים אותם. בהרצאה מראים גם <code>lineplot</code> עם <code>estimator</code>, שמתאים כשציר האופקי הוא זמן, כמו חודשים.</p>
+  <p>מתי בכל זאת צריך לקבץ לפני הגרף? כשרוצים להציג רק חלק מהקבוצות, למשל "שלוש הקטגוריות עם הכי הרבה הזמנות". אז מקבצים, ממיינים, לוקחים <code>head(3)</code>, ומציירים את טבלת הסיכום, אחרי <code>reset_index()</code>.</p>
+ </section>
+
+ <!-- ===================== two ===================== -->
+ <section id="two">
+  <h2>קיבוץ לפי שתי עמודות</h2>
+  <p class="lead">רשימה בתוך <code>groupby</code> יוצרת קבוצה לכל <b>צירוף</b>: חודש וקטגוריה.</p>
+<div class="cell"><pre class="code" dir="ltr">df.groupby([<span class="ts">&quot;month&quot;</span>, <span class="ts">&quot;category&quot;</span>]).size().head(<span class="tn">8</span>)</pre><div class="outs"><pre class="out">month  category  
+1      indoor        10
+       outdoor        6
+       succulents     7
+       tools          5
+2      indoor        13
+       outdoor        5
+       succulents    16
+       tools          5
+dtype: int64</pre></div></div>
+  <p>העמודה הראשונה ברשימה היא החיצונית: קודם כל החודשים, ובתוך כל חודש הקטגוריות. עם <code>["category", "month"]</code> הסדר היה הפוך. שתי עמודות הקיבוץ יושבות עכשיו באינדקס, ו־<code>reset_index()</code> מחזירה את שתיהן לעמודות. כדי לתת שם לעמודת הספירה כותבים <code>reset_index(name="orders")</code>:</p>
+<div class="cell"><pre class="code" dir="ltr">monthly = df.groupby([<span class="ts">&quot;month&quot;</span>, <span class="ts">&quot;category&quot;</span>]).size().reset_index(name=<span class="ts">&quot;orders&quot;</span>)
+monthly.head(<span class="tn">4</span>)</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>month</th>
+      <th>category</th>
+      <th>orders</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>indoor</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>outdoor</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>succulents</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>tools</td>
+      <td>5</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>בטבלה כזו אפשר להשתמש לגרף עם <code>hue</code>: <code>sns.lineplot(data=monthly, x="month", y="orders", hue="category")</code> מצייר קו לכל קטגוריה. בטבלה רואים שצמחי גינה מזנקים באביב.</p>
+ </section>
+
+ <!-- ===================== agg ===================== -->
+ <section id="agg">
+  <h2>כמה חישובים בבת אחת: <code>agg</code></h2>
+  <p class="lead"><code>agg</code> מקבלת כמה חישובים, ומחזירה עמודה לכל אחד. יש שתי צורות לכתוב אותה.</p>
+  <h3>הצורה מההרצאה: מילון</h3>
+<div class="cell"><pre class="code" dir="ltr">summary = df.groupby(<span class="ts">&quot;category&quot;</span>).agg({<span class="ts">&quot;total&quot;</span>: [<span class="ts">&quot;mean&quot;</span>, <span class="ts">&quot;max&quot;</span>], <span class="ts">&quot;items&quot;</span>: [<span class="ts">&quot;sum&quot;</span>]})
+summary</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr>
+      <th></th>
+      <th colspan="2" halign="left">total</th>
+      <th>items</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>mean</th>
+      <th>max</th>
+      <th>sum</th>
+    </tr>
+    <tr>
+      <th>category</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>indoor</th>
+      <td>253.479339</td>
+      <td>665</td>
+      <td>333</td>
+    </tr>
+    <tr>
+      <th>outdoor</th>
+      <td>354.475728</td>
+      <td>897</td>
+      <td>254</td>
+    </tr>
+    <tr>
+      <th>succulents</th>
+      <td>128.740458</td>
+      <td>271</td>
+      <td>333</td>
+    </tr>
+    <tr>
+      <th>tools</th>
+      <td>178.400000</td>
+      <td>299</td>
+      <td>164</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>לכל עמודה רשימה של חישובים. התוצאה היא טבלה עם <b>שתי שורות כותרת</b>: שם העמודה ושם החישוב. קשה לעבוד עם זה. בהרצאה מורידים את הרמה העליונה עם <code>droplevel(0, axis=1)</code>, ונותנים לעמודות שמות חדשים:</p>
+<div class="cell"><pre class="code" dir="ltr">summary = summary.droplevel(<span class="tn">0</span>, axis=<span class="tn">1</span>)
+summary.columns = [<span class="ts">&quot;mean_total&quot;</span>, <span class="ts">&quot;max_total&quot;</span>, <span class="ts">&quot;items_sold&quot;</span>]
+summary</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>mean_total</th>
+      <th>max_total</th>
+      <th>items_sold</th>
+    </tr>
+    <tr>
+      <th>category</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>indoor</th>
+      <td>253.479339</td>
+      <td>665</td>
+      <td>333</td>
+    </tr>
+    <tr>
+      <th>outdoor</th>
+      <td>354.475728</td>
+      <td>897</td>
+      <td>254</td>
+    </tr>
+    <tr>
+      <th>succulents</th>
+      <td>128.740458</td>
+      <td>271</td>
+      <td>333</td>
+    </tr>
+    <tr>
+      <th>tools</th>
+      <td>178.400000</td>
+      <td>299</td>
+      <td>164</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <h3>הצורה: שם לכל חישוב</h3>
+<div class="cell"><pre class="code" dir="ltr">df.groupby(<span class="ts">&quot;category&quot;</span>).agg(orders=(<span class="ts">&quot;total&quot;</span>, <span class="ts">&quot;size&quot;</span>),
+                           mean_total=(<span class="ts">&quot;total&quot;</span>, <span class="ts">&quot;mean&quot;</span>),
+                           mean_days=(<span class="ts">&quot;days&quot;</span>, <span class="ts">&quot;mean&quot;</span>)).<span class="tb">round</span>(<span class="tn">1</span>)</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>orders</th>
+      <th>mean_total</th>
+      <th>mean_days</th>
+    </tr>
+    <tr>
+      <th>category</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>indoor</th>
+      <td>121</td>
+      <td>253.5</td>
+      <td>3.0</td>
+    </tr>
+    <tr>
+      <th>outdoor</th>
+      <td>103</td>
+      <td>354.5</td>
+      <td>4.5</td>
+    </tr>
+    <tr>
+      <th>succulents</th>
+      <td>131</td>
+      <td>128.7</td>
+      <td>3.1</td>
+    </tr>
+    <tr>
+      <th>tools</th>
+      <td>65</td>
+      <td>178.4</td>
+      <td>3.1</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>כל חישוב כתוב כך: <code>שם_חדש=("עמודה", "חישוב")</code>. העמודות יוצאות עם השמות הנכונים כבר מההתחלה, ברמה אחת. <code>round(1)</code> מעגל לספרה אחת אחרי הנקודה. שתי הצורות מותרות. במבחן בחרי את זו שקל לך לזכור.</p>
+ </section>
+
+ <!-- ===================== filter ===================== -->
+ <section id="filter">
+  <h2>סינון קבוצות</h2>
+  <p class="lead">"השאירי רק ערים עם יותר מ־100 הזמנות." זה תנאי על <b>קבוצה</b>, לא על שורה. יש שתי דרכים.</p>
+  <p><b>דרך 1: לסנן את טבלת הסיכום.</b> מקבצים, ואז מסננים את התוצאה עם מסכה, בדיוק כמו בשיעור 2:</p>
+<div class="cell"><pre class="code" dir="ltr">per_city = df.groupby(<span class="ts">&quot;city&quot;</span>).size()
+per_city[per_city &gt; <span class="tn">100</span>]</pre><div class="outs"><pre class="out">city
+Jerusalem    112
+Tel Aviv     140
+dtype: int64</pre></div></div>
+  <p><b>דרך 2: <code>filter</code>, כמו בהרצאה.</b> <code>filter</code> מקבלת פונקציה קצרה, <code>lambda</code>. <code>x</code> הוא קבוצה אחת, כל השורות של עיר אחת, והפונקציה מחזירה אמת אם להשאיר אותה:</p>
+<div class="cell"><pre class="code" dir="ltr">big = df.groupby(<span class="ts">&quot;city&quot;</span>).filter(<span class="tk">lambda</span> x: <span class="tb">len</span>(x) &gt; <span class="tn">100</span>)
+<span class="tb">print</span>(<span class="tb">len</span>(big))
+big[<span class="ts">&quot;city&quot;</span>].unique()</pre><div class="outs"><pre class="out">252</pre><pre class="out">array([&#x27;Tel Aviv&#x27;, &#x27;Jerusalem&#x27;], dtype=object)</pre></div></div>
+  <p>ההבדל: דרך 1 מחזירה <b>טבלת סיכום</b>, שורה לכל עיר. דרך 2 מחזירה את <b>השורות המקוריות</b>, 252 הזמנות מתל אביב ומירושלים. לכן בהרצאה מקבצים שוב אחרי <code>filter</code>. <code>lambda x: len(x) &gt; 100</code> היא פשוט דרך קצרה לכתוב פונקציה בשורה אחת. אפשר גם לכתוב תנאי על עמודה, כמו בהרצאה: <code>lambda x: x["total"].sum() &gt; 20000</code>.</p>
+ </section>
+
+ <!-- ===================== who ===================== -->
+ <section id="who">
+  <h2>מי ומאיפה: עמודות מחוץ לקיבוץ</h2>
+  <p class="lead">"מה ההזמנה היקרה ביותר מכל עיר, ומה מספר ההזמנה שלה?" <code>max</code> נותן את המחיר, אבל מספר ההזמנה הולך לאיבוד:</p>
+<div class="cell"><pre class="code" dir="ltr">df.groupby(<span class="ts">&quot;city&quot;</span>)[<span class="ts">&quot;total&quot;</span>].<span class="tb">max</span>()</pre><div class="outs"><pre class="out">city
+Ariel         667
+Beer Sheva    806
+Haifa         643
+Jerusalem     897
+Tel Aviv      687
+Name: total, dtype: int64</pre></div></div>
+  <p>מסבירים למה: קיבוץ מכווץ הרבה שורות לשורה אחת לכל קבוצה. לעמודה שלא מקבצים לפיה ולא מחשבים עליה אין ערך אחד שאפשר לשים בשורה הזו. הפתרון שלו: <code>idxmax()</code> מחזירה את <b>תווית השורה</b> של המקסימום בכל קבוצה, ועם <code>loc</code> חוזרים לשורות המלאות.</p>
+<div class="cell"><pre class="code" dir="ltr">rows = df.groupby(<span class="ts">&quot;city&quot;</span>)[<span class="ts">&quot;total&quot;</span>].idxmax()
+df.loc[rows, [<span class="ts">&quot;city&quot;</span>, <span class="ts">&quot;order_id&quot;</span>, <span class="ts">&quot;category&quot;</span>, <span class="ts">&quot;total&quot;</span>]]</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>city</th>
+      <th>order_id</th>
+      <th>category</th>
+      <th>total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>339</th>
+      <td>Ariel</td>
+      <td>7340</td>
+      <td>outdoor</td>
+      <td>667</td>
+    </tr>
+    <tr>
+      <th>143</th>
+      <td>Beer Sheva</td>
+      <td>7144</td>
+      <td>outdoor</td>
+      <td>806</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Haifa</td>
+      <td>7002</td>
+      <td>outdoor</td>
+      <td>643</td>
+    </tr>
+    <tr>
+      <th>304</th>
+      <td>Jerusalem</td>
+      <td>7305</td>
+      <td>outdoor</td>
+      <td>897</td>
+    </tr>
+    <tr>
+      <th>230</th>
+      <td>Tel Aviv</td>
+      <td>7231</td>
+      <td>outdoor</td>
+      <td>687</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>בכל העיירות ההזמנה היקרה ביותר היא של צמחי גינה. דרך שנייה: למיין מהיקר לזול, ולקחת את השורה הראשונה מכל קבוצה עם <code>head(1)</code>:</p>
+<div class="cell"><pre class="code" dir="ltr">df.sort_values(<span class="ts">&quot;total&quot;</span>, ascending=<span class="tk">False</span>).groupby(<span class="ts">&quot;city&quot;</span>).head(<span class="tn">1</span>)[[<span class="ts">&quot;city&quot;</span>, <span class="ts">&quot;order_id&quot;</span>, <span class="ts">&quot;total&quot;</span>]]</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>city</th>
+      <th>order_id</th>
+      <th>total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>304</th>
+      <td>Jerusalem</td>
+      <td>7305</td>
+      <td>897</td>
+    </tr>
+    <tr>
+      <th>143</th>
+      <td>Beer Sheva</td>
+      <td>7144</td>
+      <td>806</td>
+    </tr>
+    <tr>
+      <th>230</th>
+      <td>Tel Aviv</td>
+      <td>7231</td>
+      <td>687</td>
+    </tr>
+    <tr>
+      <th>339</th>
+      <td>Ariel</td>
+      <td>7340</td>
+      <td>667</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Haifa</td>
+      <td>7002</td>
+      <td>643</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>אותן חמש הזמנות, בסדר אחר. במבחן שואלים הרבה "מי" ו"מאיפה", לא רק "כמה". כשהתשובה היא עמודה שלא בקיבוץ, זה הכלי.</p>
+ </section>
+
+ <!-- ===================== confounder ===================== -->
+ <section id="confounder">
+  <h2>משתנה מבלבל</h2>
+  <p class="lead">מנהלת החנות שאלה למה הזמנות באפליקציה זולות יותר. נבדוק:</p>
+<div class="cell"><pre class="code" dir="ltr">df.groupby(<span class="ts">&quot;channel&quot;</span>)[<span class="ts">&quot;total&quot;</span>].mean().<span class="tb">round</span>(<span class="tn">1</span>)</pre><div class="outs"><pre class="out">channel
+Unknown    245.8
+app        197.3
+site       246.3
+Name: total, dtype: float64</pre></div></div>
+  <p>באפליקציה הזמנה עולה בממוצע 197 ש"ח, ובאתר 246. האם האפליקציה "מוזילה"? לפני שעונים, בודקים <b>מה קונים</b> בכל ערוץ:</p>
+<div class="cell"><pre class="code" dir="ltr">app_site = df[df[<span class="ts">&quot;channel&quot;</span>] != <span class="ts">&quot;Unknown&quot;</span>]
+app_site.groupby([<span class="ts">&quot;channel&quot;</span>, <span class="ts">&quot;category&quot;</span>]).size()</pre><div class="outs"><pre class="out">channel  category  
+app      indoor        41
+         outdoor       24
+         succulents    83
+         tools         11
+site     indoor        67
+         outdoor       68
+         succulents    42
+         tools         50
+dtype: int64</pre></div></div>
+  <p>באפליקציה יותר ממחצית ההזמנות (83 מתוך 159) הן סוקולנטים, הקטגוריה הזולה ביותר. באתר יש הרבה יותר צמחי גינה, הקטגוריה היקרה ביותר. עכשיו נשווה בתוך כל קטגוריה:</p>
+<div class="cell"><pre class="code" dir="ltr">app_site.groupby([<span class="ts">&quot;category&quot;</span>, <span class="ts">&quot;channel&quot;</span>])[<span class="ts">&quot;total&quot;</span>].mean().<span class="tb">round</span>(<span class="tn">1</span>)</pre><div class="outs"><pre class="out">category    channel
+indoor      app        269.7
+            site       246.7
+outdoor     app        322.1
+            site       364.4
+succulents  app        128.1
+            site       135.5
+tools       app        177.0
+            site       178.4
+Name: total, dtype: float64</pre></div></div>
+  <p>בתוך כל קטגוריה ההבדל בין הערוצים קטן או הפוך. בצמחי בית האפליקציה אפילו יקרה יותר. הקטגוריה היא <b>משתנה מבלבל</b>: היא משפיעה גם על הערוץ שבו קונים וגם על המחיר. רואים את אותו דבר ביהלומים: החיתוך הטוב ביותר נראה הכי זול, כי היהלומים שלו קטנים. ובמוניות: הטיפ בדולרים הכי גבוה בחמש בבוקר, כי הנסיעות אז ארוכות. השאלה שכדאי לשאול לפני כל מסקנה: האם הקבוצות שונות במשהו נוסף?</p>
+ </section>
+
+ <!-- ===================== lab ===================== -->
+ <section id="lab">
+  <h2>מעבדה: לבנות <code>groupby</code></h2>
+  <p>זו טבלה קטנה של עשר הזמנות. בחרי לפי מה לקבץ, על איזו עמודה לחשב ואיזה חישוב. השורות נצבעות לפי הקבוצה, והתוצאה מתעדכנת. נסי <code>count</code> ו־<code>size</code> על עמודת הציון, שחסרים בה שני ערכים, ונסי לקבץ לפי ערוץ, שיש בו <code>Unknown</code>.</p>
+  <div class="lab" id="grpLab">
+   <div class="pg">
+    <div id="grpTable"></div>
+    <div>
+     <div class="ctl" role="radiogroup" aria-label="לפי מה מקבצים"><span>לפי מה:</span> <label><input type="radio" name="grpBy" value="city" checked> city</label> <label><input type="radio" name="grpBy" value="category"> category</label> <label><input type="radio" name="grpBy" value="channel"> channel</label></div>
+     <div class="ctl" role="radiogroup" aria-label="על איזו עמודה"><span>עמודה:</span> <label><input type="radio" name="grpCol" value="total" checked> total</label> <label><input type="radio" name="grpCol" value="items"> items</label> <label><input type="radio" name="grpCol" value="rating"> rating</label></div>
+     <div class="ctl" role="radiogroup" aria-label="איזה חישוב"><span>חישוב:</span> <label><input type="radio" name="grpFn" value="sum" checked> sum</label> <label><input type="radio" name="grpFn" value="mean"> mean</label> <label><input type="radio" name="grpFn" value="max"> max</label> <label><input type="radio" name="grpFn" value="count"> count</label> <label><input type="radio" name="grpFn" value="size"> size</label></div>
+     <div class="cell"><pre class="code" dir="ltr" id="grpCode"></pre></div>
+     <pre class="out" dir="ltr" id="grpOut"></pre>
+    </div>
+   </div>
+  </div>
+  <p class="cap">שימי לב: עם <code>size</code> העמודה שנבחרה לא משנה כלום, ולכן היא לא מופיעה בקוד. והקבוצות תמיד יוצאות ממוינות לפי השם.</p>
+ </section>
+
+ <!-- ===================== examples ===================== -->
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+  <p>כל הדוגמאות הן "תרגילים אחים" לרעיונות של יחידה 4, על נתוני החנות. תרגילי הרשות 1 עד 5 לא עוסקים בתאריכים ובקיבוץ, והמטלה של השנה שעברה על יחידה 4 עבדה על נתוני הציפורים, ולכן אף דוגמה כאן לא חוזרת עליהן. נסי לפתור כל סעיף לבד לפני שאת קוראת את הפתרון.</p>
+
+  <h3>דוגמה 1: ימים בשבוע</h3>
+  <p class="q">(א) באיזה יום בשבוע היו הכי הרבה הזמנות, ובאיזה הכי מעט? (ב) הציגי גרף של מספר ההזמנות בכל יום, בסדר של השבוע מראשון עד שבת. (ג) מה הסכום הממוצע של הזמנה ביום שישי?</p>
+<div class="cell"><pre class="code" dir="ltr"><span class="tk">import</span> pandas <span class="tk">as</span> pd
+<span class="tk">import</span> seaborn <span class="tk">as</span> sns
+<span class="tk">import</span> matplotlib.pyplot <span class="tk">as</span> plt
+df = pd.concat([pd.read_csv(<span class="ts">&quot;plants_2025a.csv&quot;</span>), pd.read_csv(<span class="ts">&quot;plants_2025b.csv&quot;</span>)], ignore_index=<span class="tk">True</span>)
+df[<span class="ts">&quot;date&quot;</span>] = pd.to_datetime(df[<span class="ts">&quot;order_date&quot;</span>], format=<span class="ts">&quot;%d/%m/%Y&quot;</span>)
+df[<span class="ts">&quot;weekday&quot;</span>] = df[<span class="ts">&quot;date&quot;</span>].dt.day_name()
+df[<span class="ts">&quot;total&quot;</span>] = df[[<span class="ts">&quot;goods&quot;</span>, <span class="ts">&quot;shipping&quot;</span>]].<span class="tb">sum</span>(axis=<span class="tn">1</span>)
+per_day = df.groupby(<span class="ts">&quot;weekday&quot;</span>).size()
+<span class="tb">print</span>(per_day.idxmax(), per_day.<span class="tb">max</span>())
+<span class="tb">print</span>(per_day.idxmin(), per_day.<span class="tb">min</span>())</pre><div class="outs"><pre class="out">Thursday 78
+Saturday 24</pre></div></div>
+  <p><b>(א)</b> חמישי הוא העמוס ביותר, עם 78 הזמנות, ושבת השקטה ביותר, עם 24. ארבע השאלות: שורות: כולן. לפי מה: <code>weekday</code>. עמודה: לא צריך. חישוב: <code>size</code>.</p>
+<div class="cell"><pre class="code" dir="ltr">week = [<span class="ts">&quot;Sunday&quot;</span>, <span class="ts">&quot;Monday&quot;</span>, <span class="ts">&quot;Tuesday&quot;</span>, <span class="ts">&quot;Wednesday&quot;</span>, <span class="ts">&quot;Thursday&quot;</span>, <span class="ts">&quot;Friday&quot;</span>, <span class="ts">&quot;Saturday&quot;</span>]
+plt.figure(figsize=(<span class="tn">7</span>, <span class="tn">3</span>))
+sns.countplot(data=df, x=<span class="ts">&quot;weekday&quot;</span>, order=week)
+plt.title(<span class="ts">&quot;Orders by day of week&quot;</span>)
+plt.xticks(rotation=<span class="tn">30</span>)
+plt.show()</pre><div class="outs"><div class="out plot"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 438.403125 253.84619" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T21:16:06.553700</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 253.84619 
+L 438.403125 253.84619 
+L 438.403125 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.603125 188.638125 
+L 431.203125 188.638125 
+L 431.203125 22.318125 
+L 40.603125 22.318125 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 46.183125 188.638125 
+L 90.823125 188.638125 
+L 90.823125 85.068894 
+L 46.183125 85.068894 
+z
+" clip-path="url(#p6219b54851)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 101.983125 188.638125 
+L 146.623125 188.638125 
+L 146.623125 40.391971 
+L 101.983125 40.391971 
+z
+" clip-path="url(#p6219b54851)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 157.783125 188.638125 
+L 202.423125 188.638125 
+L 202.423125 78.976587 
+L 157.783125 78.976587 
+z
+" clip-path="url(#p6219b54851)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 213.583125 188.638125 
+L 258.223125 188.638125 
+L 258.223125 40.391971 
+L 213.583125 40.391971 
+z
+" clip-path="url(#p6219b54851)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 269.383125 188.638125 
+L 314.023125 188.638125 
+L 314.023125 30.238125 
+L 269.383125 30.238125 
+z
+" clip-path="url(#p6219b54851)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 325.183125 188.638125 
+L 369.823125 188.638125 
+L 369.823125 52.576587 
+L 325.183125 52.576587 
+z
+" clip-path="url(#p6219b54851)" style="fill: #3274a1"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 380.983125 188.638125 
+L 425.623125 188.638125 
+L 425.623125 139.899663 
+L 380.983125 139.899663 
+z
+" clip-path="url(#p6219b54851)" style="fill: #3274a1"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m33064e6e54" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m33064e6e54" x="68.503125" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(53.680018 220.92794) rotate(-30)">Sunday</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m33064e6e54" x="124.303125" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(108.587606 221.958409) rotate(-30)">Monday</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m33064e6e54" x="180.103125" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(163.863255 222.563877) rotate(-30)">Tuesday</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m33064e6e54" x="235.903125" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(212.21273 231.167002) rotate(-30)">Wednesday</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m33064e6e54" x="291.703125" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(272.948398 225.467784) rotate(-30)">Thursday</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m33064e6e54" x="347.503125" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(335.757792 217.374034) rotate(-30)">Friday</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m33064e6e54" x="403.303125" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(385.168824 224.751377) rotate(-30)">Saturday</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="235.903125" y="244.566502" transform="rotate(-0 235.903125 244.566502)">weekday</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_8">
+      <defs>
+       <path id="m4d62d96797" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m4d62d96797" x="40.603125" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="192.437344" transform="rotate(-0 33.603125 192.437344)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m4d62d96797" x="40.603125" y="148.02274" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="151.821959" transform="rotate(-0 33.603125 151.821959)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m4d62d96797" x="40.603125" y="107.407356" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="111.206575" transform="rotate(-0 33.603125 111.206575)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m4d62d96797" x="40.603125" y="66.791971" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="70.59119" transform="rotate(-0 33.603125 70.59119)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m4d62d96797" x="40.603125" y="26.176587" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="29.975805" transform="rotate(-0 33.603125 29.975805)">80</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="14.798438" y="105.478125" transform="rotate(-90 14.798438 105.478125)">count</text>
+    </g>
+   </g>
+   <g id="patch_10">
+    <path d="M 40.603125 188.638125 
+L 40.603125 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 431.203125 188.638125 
+L 431.203125 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 40.603125 188.638125 
+L 431.203125 188.638125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 40.603125 22.318125 
+L 431.203125 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="235.903125" y="16.318125" transform="rotate(-0 235.903125 16.318125)">Orders by day of week</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6219b54851">
+   <rect x="40.603125" y="22.318125" width="390.6" height="166.32"/>
+  </clipPath>
+ </defs>
+</svg>
+</div></div></div>
+  <p><b>(ב)</b> ספירה של שורות לכל ערך היא בדיוק <code>countplot</code> משיעור 3, ו־<code>order</code> קובע את הסדר. <code>plt.xticks(rotation=30)</code> מסובב את השמות כדי שלא יעלו זה על זה, כמו בהרצאה.</p>
+<div class="cell"><pre class="code" dir="ltr">df.groupby(<span class="ts">&quot;weekday&quot;</span>)[<span class="ts">&quot;total&quot;</span>].mean()[<span class="ts">&quot;Friday&quot;</span>]</pre><div class="outs"><pre class="out">np.float64(224.22388059701493)</pre></div></div>
+  <p><b>(ג)</b> אחרי הקיבוץ שמות הימים הם האינדקס, ולכן אפשר לבחור את שישי לפי השם. דרך שקולה: <code>df.loc[df["weekday"] == "Friday", "total"].mean()</code>.</p>
+
+  <h3>דוגמה 2: זמן המשלוח לפי עיר</h3>
+  <p class="q">(א) הוסיפי עמודה <code>days</code> עם מספר הימים מההזמנה עד המסירה. (ב) בנו טבלה עם שורה לכל עיר, ובה מספר ההזמנות, הממוצע של <code>days</code> והמקסימום שלו, עם שמות ברורים לעמודות. מייני מהממוצע הגבוה לנמוך. (ג) איזה אחוז מההזמנות בבאר שבע הגיעו תוך יומיים או פחות?</p>
+<div class="cell"><pre class="code" dir="ltr">df[<span class="ts">&quot;delivered&quot;</span>] = pd.to_datetime(df[<span class="ts">&quot;delivery_date&quot;</span>], format=<span class="ts">&quot;%d/%m/%Y&quot;</span>)
+df[<span class="ts">&quot;days&quot;</span>] = (df[<span class="ts">&quot;delivered&quot;</span>] - df[<span class="ts">&quot;date&quot;</span>]).dt.days
+table = df.groupby(<span class="ts">&quot;city&quot;</span>).agg(orders=(<span class="ts">&quot;days&quot;</span>, <span class="ts">&quot;size&quot;</span>),
+                               mean_days=(<span class="ts">&quot;days&quot;</span>, <span class="ts">&quot;mean&quot;</span>),
+                               max_days=(<span class="ts">&quot;days&quot;</span>, <span class="ts">&quot;max&quot;</span>))
+table.sort_values(<span class="ts">&quot;mean_days&quot;</span>, ascending=<span class="tk">False</span>).<span class="tb">round</span>(<span class="tn">2</span>)</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>orders</th>
+      <th>mean_days</th>
+      <th>max_days</th>
+    </tr>
+    <tr>
+      <th>city</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Beer Sheva</th>
+      <td>59</td>
+      <td>3.53</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>Haifa</th>
+      <td>55</td>
+      <td>3.51</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>Tel Aviv</th>
+      <td>140</td>
+      <td>3.39</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>Ariel</th>
+      <td>54</td>
+      <td>3.33</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>Jerusalem</th>
+      <td>112</td>
+      <td>3.30</td>
+      <td>7</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p><b>(ב)</b> ההבדלים בין הערים קטנים, פחות מחצי יום. משפט כזה שווה לכתוב: "זמן המשלוח דומה בכל הערים". לא כל טבלה צריכה להראות הבדל.</p>
+<div class="cell"><pre class="code" dir="ltr">bs = df[df[<span class="ts">&quot;city&quot;</span>] == <span class="ts">&quot;Beer Sheva&quot;</span>]
+(bs[<span class="ts">&quot;days&quot;</span>] &lt;= <span class="tn">2</span>).mean() * <span class="tn">100</span></pre><div class="outs"><pre class="out">np.float64(25.423728813559322)</pre></div></div>
+  <p><b>(ג)</b> שורות: רק באר שבע. אחר כך ממוצע של מסכה כפול 100, כמו בשיעור 2. המכנה הוא ההזמנות של באר שבע בלבד, לא כל הטבלה.</p>
+
+  <h3>דוגמה 3: החודש החזק של כל קטגוריה</h3>
+  <p class="q">(א) בכל קטגוריה, באיזה חודש היו הכי הרבה הזמנות? (ב) בנו טבלה עם שורה לכל שנה־חודש (<code>"2025-01"</code> וכן הלאה) ובה סך ההכנסות, והציגי אותה בגרף קו.</p>
+<div class="cell"><pre class="code" dir="ltr">df[<span class="ts">&quot;month&quot;</span>] = df[<span class="ts">&quot;date&quot;</span>].dt.month
+counts = df.groupby([<span class="ts">&quot;category&quot;</span>, <span class="ts">&quot;month&quot;</span>]).size().reset_index(name=<span class="ts">&quot;orders&quot;</span>)
+rows = counts.groupby(<span class="ts">&quot;category&quot;</span>)[<span class="ts">&quot;orders&quot;</span>].idxmax()
+counts.loc[rows]</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>category</th>
+      <th>month</th>
+      <th>orders</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>4</th>
+      <td>indoor</td>
+      <td>5</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>outdoor</td>
+      <td>4</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>succulents</td>
+      <td>5</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>47</th>
+      <td>tools</td>
+      <td>12</td>
+      <td>13</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p><b>(א)</b> שני שלבים: קודם ספירה לכל צירוף של קטגוריה וחודש, ואז, בטבלה החדשה, <code>idxmax</code> לכל קטגוריה מחזיר את השורה עם הספירה הגדולה ביותר. צמחי גינה מגיעים לשיא באפריל, צמחי בית וסוקולנטים במאי, וכלי גינון בדצמבר, לקראת החגים. זה בדיוק הכלי מהפרק "מי ומאיפה", רק על טבלת סיכום.</p>
+<div class="cell"><pre class="code" dir="ltr">df[<span class="ts">&quot;year_month&quot;</span>] = df[<span class="ts">&quot;date&quot;</span>].dt.strftime(<span class="ts">&quot;%Y-%m&quot;</span>)
+revenue = df.groupby(<span class="ts">&quot;year_month&quot;</span>)[<span class="ts">&quot;total&quot;</span>].<span class="tb">sum</span>().reset_index()
+plt.figure(figsize=(<span class="tn">8</span>, <span class="tn">3</span>))
+sns.lineplot(data=revenue, x=<span class="ts">&quot;year_month&quot;</span>, y=<span class="ts">&quot;total&quot;</span>, marker=<span class="ts">&quot;o&quot;</span>)
+plt.title(<span class="ts">&quot;Revenue by month, 2025&quot;</span>)
+plt.xticks(rotation=<span class="tn">45</span>)
+plt.show()</pre><div class="outs"><div class="out plot"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 513.290625 253.182753" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T21:16:06.938706</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 253.182753 
+L 513.290625 253.182753 
+L 513.290625 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 59.690625 188.638125 
+L 506.090625 188.638125 
+L 506.090625 22.318125 
+L 59.690625 22.318125 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="FillBetweenPolyCollection_1"/>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="ma209463ea8" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma209463ea8" x="79.981534" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(67.160252 230.555942) rotate(-45)">2025-01</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#ma209463ea8" x="116.874096" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(104.052814 230.555942) rotate(-45)">2025-02</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#ma209463ea8" x="153.766658" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(140.945376 230.555942) rotate(-45)">2025-03</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#ma209463ea8" x="190.65922" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(177.837938 230.555942) rotate(-45)">2025-04</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#ma209463ea8" x="227.551782" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(214.7305 230.555942) rotate(-45)">2025-05</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#ma209463ea8" x="264.444344" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(251.623062 230.555942) rotate(-45)">2025-06</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#ma209463ea8" x="301.336906" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(288.515624 230.555942) rotate(-45)">2025-07</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#ma209463ea8" x="338.229468" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(325.408186 230.555942) rotate(-45)">2025-08</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#ma209463ea8" x="375.12203" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(362.300748 230.555942) rotate(-45)">2025-09</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#ma209463ea8" x="412.014592" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(399.19331 230.555942) rotate(-45)">2025-10</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#ma209463ea8" x="448.907154" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(436.085872 230.555942) rotate(-45)">2025-11</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#ma209463ea8" x="485.799716" y="188.638125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(472.978434 230.555942) rotate(-45)">2025-12</text>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="282.890625" y="243.62494" transform="rotate(-0 282.890625 243.62494)">year_month</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <defs>
+       <path id="mebfbc73335" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mebfbc73335" x="59.690625" y="183.827216" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="187.626435" transform="rotate(-0 52.690625 187.626435)">4000</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mebfbc73335" x="59.690625" y="147.654967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="151.454186" transform="rotate(-0 52.690625 151.454186)">6000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mebfbc73335" x="59.690625" y="111.482718" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="115.281937" transform="rotate(-0 52.690625 115.281937)">8000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mebfbc73335" x="59.690625" y="75.310469" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="79.109688" transform="rotate(-0 52.690625 79.109688)">10000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#mebfbc73335" x="59.690625" y="39.138221" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="52.690625" y="42.937439" transform="rotate(-0 52.690625 42.937439)">12000</text>
+     </g>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="14.798438" y="105.478125" transform="rotate(-90 14.798438 105.478125)">total</text>
+    </g>
+   </g>
+   <image xlink:href="data:image/png;base64,
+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" id="image553eb539e0" transform="scale(1 -1) translate(0 -159)" x="76.5" y="-26" width="413.5" height="159"/>
+   <g id="patch_3">
+    <path d="M 59.690625 188.638125 
+L 59.690625 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 506.090625 188.638125 
+L 506.090625 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 59.690625 188.638125 
+L 506.090625 188.638125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 59.690625 22.318125 
+L 506.090625 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="282.890625" y="16.318125" transform="rotate(-0 282.890625 16.318125)">Revenue by month, 2025</text>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div></div>
+  <p><b>(ב)</b> ציר אופקי של זמן הוא המקום של <code>lineplot</code>. היתרון של <code>"%Y-%m"</code> על מספר החודש: אם הנתונים היו מכסים שנתיים, ינואר 2025 וינואר 2026 לא היו מתערבבים לקבוצה אחת. <code>marker="o"</code> מסמן נקודה בכל חודש.</p>
+
+  <h3>דוגמה 4: ציונים לפי זמן משלוח</h3>
+  <p class="q">(א) כמה הזמנות קיבלו ציון, ומה הציון הממוצע לכל מספר ימי משלוח? (ב) השאירי רק מספרי ימים שיש להם לפחות 20 ציונים, ותארי את המגמה במשפט.</p>
+<div class="cell"><pre class="code" dir="ltr">by_days = df.groupby(<span class="ts">&quot;days&quot;</span>).agg(rated=(<span class="ts">&quot;rating&quot;</span>, <span class="ts">&quot;count&quot;</span>), mean_rating=(<span class="ts">&quot;rating&quot;</span>, <span class="ts">&quot;mean&quot;</span>)).<span class="tb">round</span>(<span class="tn">2</span>)
+by_days</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rated</th>
+      <th>mean_rating</th>
+    </tr>
+    <tr>
+      <th>days</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>35</td>
+      <td>4.71</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>70</td>
+      <td>4.47</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>86</td>
+      <td>4.45</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>71</td>
+      <td>4.25</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>42</td>
+      <td>4.31</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>22</td>
+      <td>4.09</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>8</td>
+      <td>3.88</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>4</td>
+      <td>4.00</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<div class="cell"><pre class="code" dir="ltr">by_days[by_days[<span class="ts">&quot;rated&quot;</span>] &gt;= <span class="tn">20</span>]</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rated</th>
+      <th>mean_rating</th>
+    </tr>
+    <tr>
+      <th>days</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>35</td>
+      <td>4.71</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>70</td>
+      <td>4.47</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>86</td>
+      <td>4.45</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>71</td>
+      <td>4.25</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>42</td>
+      <td>4.31</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>22</td>
+      <td>4.09</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p><b>(ב)</b> <code>count</code> ולא <code>size</code>, כי שואלים כמה <b>ציונים</b> יש. הסינון הוא על טבלת הסיכום, הדרך הראשונה מהפרק על סינון קבוצות. המגמה: ככל שהמשלוח ארוך יותר, הציון הממוצע יורד, מ־4.71 כשהמשלוח לוקח יום אחד ל־4.09 כשהוא לוקח שישה ימים. הירידה לא חלקה לגמרי: בחמישה ימים הציון מעט גבוה מבארבעה, ולכן כותבים "בגדול". השורות עם מעט ציונים הוסרו, כי ממוצע של שלושה ציונים לא אומר הרבה.</p>
+ </section>
+
+ <!-- ===================== sheet ===================== -->
+ <section id="sheet">
+  <h2>מה להכניס לחומר העזר</h2>
+  <p class="sheet-link"><span>כל הפקודות של הקורס, לפי נושא ועם חיפוש, נמצאות ב<a href="sheet.html">דף הנוסחאות</a>. כאן: רק הפקודות של השיעור הזה.</span></p>
+  <p>הטבלה הזו מתאימה לעמוד אחד. כדאי להדפיס אותה יחד עם הטבלאות של השיעורים הקודמים.</p>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>pd.concat([a, b], ignore_index=True)</code></td><td>חיבור טבלאות עם אותן עמודות, ומספור מחדש. בדיקה: <code>len(df) == len(a) + len(b)</code>.</td></tr>
+   <tr><td><code>df["c"].dtypes</code></td><td>הסוג של עמודה. <code>object</code> הוא טקסט.</td></tr>
+   <tr><td><code>pd.to_datetime(df["c"], format="%d/%m/%Y")</code></td><td>טקסט יום/חודש/שנה לתאריך. או <code>dayfirst=True</code>. לעולם לא בלי!</td></tr>
+   <tr><td><code>s.dt.year</code>, <code>s.dt.month</code>, <code>s.dt.day</code>, <code>s.dt.hour</code></td><td>חלקים של תאריך. בהרצאה: <code>pd.DatetimeIndex(s).month</code>.</td></tr>
+   <tr><td><code>s.dt.day_name()</code>, <code>s.dt.strftime("%Y-%m")</code></td><td>שם היום / תאריך כטקסט בצורה שבוחרים (<code>%A</code> שם היום).</td></tr>
+   <tr><td><code>(b - a).dt.days</code>, <code>.dt.total_seconds() / 60</code></td><td>הפרש בין תאריכים בימים / בדקות.</td></tr>
+   <tr><td><code>df[["a", "b"]].sum(axis=1)</code></td><td>סכום לרוחב, לכל שורה. <code>axis=0</code>: למטה, לכל עמודה.</td></tr>
+   <tr><td><code>df[rows].groupby("by")["col"].calc()</code></td><td>ארבע השאלות: שורות, לפי מה, עמודה, חישוב.</td></tr>
+   <tr><td><code>.size()</code> / <code>["c"].count()</code></td><td>שורות בכל קבוצה / ערכים לא חסרים בעמודה.</td></tr>
+   <tr><td><code>.sum()</code>, <code>.mean()</code>, <code>.median()</code>, <code>.max()</code>, <code>.min()</code>, <code>.nunique()</code></td><td>חישובים נפוצים על כל קבוצה.</td></tr>
+   <tr><td><code>[["col"]]</code> ואז <code>.reset_index()</code></td><td>תוצאה כטבלה, ועמודת הקיבוץ חוזרת מהאינדקס.</td></tr>
+   <tr><td><code>.size().reset_index(name="n")</code></td><td>ספירה לטבלה, עם שם לעמודת הספירה.</td></tr>
+   <tr><td><code>res.sort_values(ascending=False).head(3)</code></td><td>שלוש הקבוצות הגדולות.</td></tr>
+   <tr><td><code>res.idxmax()</code>, <code>res.idxmin()</code></td><td>רק השם של הקבוצה הגדולה / הקטנה.</td></tr>
+   <tr><td><code>df.loc[df.groupby("g")["c"].idxmax()]</code></td><td>השורה המלאה של המקסימום בכל קבוצה ("מי").</td></tr>
+   <tr><td><code>df.sort_values("c", ascending=False).groupby("g").head(1)</code></td><td>אותו דבר, בדרך של מיון.</td></tr>
+   <tr><td><code>groupby(["a", "b"])</code></td><td>קבוצה לכל צירוף. הראשונה ברשימה היא החיצונית.</td></tr>
+   <tr><td><code>.agg({"c": ["mean", "max"]})</code><br><code>.droplevel(0, axis=1)</code></td><td>כמה חישובים (מילון), והורדת שורת הכותרת העליונה.</td></tr>
+   <tr><td><code>.agg(new=("c", "mean"), n=("c", "size"))</code></td><td>כמה חישובים, עם שם לכל אחד.</td></tr>
+   <tr><td><code>df.groupby("g").filter(lambda x: len(x) &gt; 100)</code></td><td>משאיר שורות מקוריות של קבוצות שעומדות בתנאי.</td></tr>
+   <tr><td><code>sns.barplot(data=df, x="g", y="c", estimator="sum", errorbar=None)</code></td><td>גרף שמקבץ לבד. ברירת המחדל: ממוצע.</td></tr>
+   <tr><td><code>df.to_pickle("f")</code>, <code>pd.read_pickle("f")</code></td><td>שמירה וקריאה של טבלה עם כל השינויים, כולל סוגי תאריכים.</td></tr>
+  </table></div>
+ </section>
+
+ <!-- ===================== mistakes ===================== -->
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b><code>pd.to_datetime</code> בלי <code>format</code> על תאריך ישראלי.</b> במקרה הטוב שגיאה, ובמקרה הרע חודשים שגויים בלי הודעה.</li>
+   <li><b>לשכוח <code>ignore_index=True</code> ב־<code>concat</code>.</b> תוויות כפולות, ו־<code>loc</code> מחזיר כמה שורות.</li>
+   <li><b>להשתמש ב־<code>.index[0]</code> בלי מיון.</b> מקבלים את הקבוצה הראשונה לפי האלף־בית, לא את הגדולה.</li>
+   <li><b>לבחור את עמודת הקיבוץ אחרי <code>groupby</code>.</b> היא באינדקס. קודם <code>reset_index()</code>.</li>
+   <li><b>לבלבל בין <code>size</code> ל־<code>count</code>.</b> <code>count</code> מדלגת על חסרים.</li>
+   <li><b>לא לבדוק <code>value_counts</code> לפני קיבוץ.</b> <code>Unknown</code> או <code>-</code> הם חוסרים שנספרים כקבוצה.</li>
+   <li><b>לצפות ש־<code>max</code> יחזיר את השורה.</b> הוא מחזיר ערך. לשורה: <code>idxmax</code> ו־<code>loc</code>.</li>
+   <li><b>לשכוח את סוגריים המרובעים הכפולים כשצריך טבלה.</b> <code>["c"]</code> נותן סדרה.</li>
+   <li><b>לקבץ לפי חודש כשיש כמה שנים.</b> ינואר של שנים שונות מתערבב. השתמשי ב־<code>"%Y-%m"</code>.</li>
+   <li><b>להסיק מסקנה מהשוואה של ממוצעים בלי לבדוק משתנה מבלבל.</b> שאלי: הקבוצות שונות במשהו נוסף?</li>
+   <li><b>ממוצע של קבוצה קטנה מאוד.</b> כתבי כמה שורות יש בכל קבוצה, עם <code>size</code> לצד הממוצע.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== exam ===================== -->
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות. בכולן <code>df</code> היא טבלת ההזמנות המחוברת של השיעור, עם העמודות שהוספנו, אלא אם כתוב אחרת. כל הפלטים נבדקו בפייתון.</p>
+
+  <div class="mcq" data-ans="1"><div class="qn">שאלה 1</div>
+   <div class="qt">בעמודה <code>d</code> כתוב <code>"04/05/2025"</code>, ומשמעותו 4 במאי. מה יחזיר <code>pd.to_datetime(d).dt.month</code>, בלי פרמטרים נוספים?</div>
+   <label><input type="radio" name="q1">5</label>
+   <label><input type="radio" name="q1">4</label>
+   <label><input type="radio" name="q1">שגיאה, כי לא כתבנו <code>format</code></label>
+   <label><input type="radio" name="q1">2025</label>
+   <label><input type="radio" name="q1">הטקסט <code>"05"</code></label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: 4.</b> בלי הוראות, <code>pandas</code> קורא חודש/יום, ולכן הוא חושב שזה 5 באפריל. אין שגיאה, כי גם 04 וגם 05 יכולים להיות חודש. זו המלכודת.</p><ul>
+    <li>5 הוא החודש הנכון, אבל רק עם <code>format="%d/%m/%Y"</code> או <code>dayfirst=True</code>.</li>
+    <li>שגיאה מופיעה רק כשאחד הערכים הוא יום גדול מ־12 במקום של החודש, כמו 13/01.</li>
+    <li><code>month</code> מחזיר חודש, לא שנה.</li>
+    <li>אחרי ההמרה זה מספר, לא טקסט.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4"><div class="qn">שאלה 2</div>
+   <div class="qt">בקובץ <code>a</code> יש 253 שורות ובקובץ <code>b</code> יש 167, עם אותן עמודות. אחרי <code>c = pd.concat([a, b])</code>, מה נכון?</div>
+   <label><input type="radio" name="q2">ב־<code>c</code> יש 253 שורות, כי <code>concat</code> שומר רק את התוויות הייחודיות</label>
+   <label><input type="radio" name="q2">ב־<code>c</code> יש 420 שורות, עם תוויות מ־0 עד 419</label>
+   <label><input type="radio" name="q2">ב־<code>c</code> יש 420 עמודות</label>
+   <label><input type="radio" name="q2">שגיאה, כי צריך לכתוב <code>ignore_index=True</code></label>
+   <label><input type="radio" name="q2">ב־<code>c</code> יש 420 שורות, ו־<code>c.loc[0]</code> מחזיר שתי שורות</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: 420 שורות, ו־<code>c.loc[0]</code> מחזיר שתיים.</b> כל טבלה שומרת את התוויות שלה, ולכן 0 מופיע פעמיים.</p><ul>
+    <li><code>concat</code> לא מוחק שורות. כל השורות של שתי הטבלאות נשארות.</li>
+    <li>תוויות מ־0 עד 419 מקבלים רק עם <code>ignore_index=True</code> או <code>reset_index</code>.</li>
+    <li>הטבלאות מחוברות אחת מתחת לשנייה, לא זו לצד זו.</li>
+    <li><code>ignore_index</code> לא חובה. בלעדיו אין שגיאה, רק תוויות כפולות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0"><div class="qn">שאלה 3</div>
+   <div class="qt">מה מחזירה השורה <code>df.groupby("category")["days"].mean()</code>?</div>
+   <label><input type="radio" name="q3">סדרה עם 4 ערכים, ממוינת לפי שם הקטגוריה</label>
+   <label><input type="radio" name="q3">סדרה עם 4 ערכים, ממוינת מהממוצע הגבוה לנמוך</label>
+   <label><input type="radio" name="q3">טבלה עם העמודות <code>category</code> ו־<code>days</code></label>
+   <label><input type="radio" name="q3">מספר אחד: ממוצע הימים בכל הטבלה</label>
+   <label><input type="radio" name="q3">סדרה עם 420 ערכים: לכל הזמנה, הממוצע של הקטגוריה שלה</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: סדרה עם 4 ערכים, לפי שם הקטגוריה.</b> ערך לכל קבוצה, הקבוצות באינדקס, בסדר אלפביתי.</p><ul>
+    <li><code>groupby</code> לא ממיין לפי התוצאה. בשביל זה צריך <code>sort_values</code>.</li>
+    <li>סוגריים אחד נותנים סדרה. וגם עם סוגריים כפולים, <code>category</code> הייתה באינדקס ולא עמודה.</li>
+    <li>ממוצע של כל הטבלה הוא <code>df["days"].mean()</code>, בלי קיבוץ.</li>
+    <li>קיבוץ מכווץ את השורות: שורה לכל קבוצה, לא לכל הזמנה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2"><div class="qn">שאלה 4</div>
+   <div class="qt">בערוץ <code>site</code> יש 227 הזמנות, ול־192 מהן יש ציון. מה יחזירו שתי השורות, בערוץ <code>site</code>?</div>
+   <div class="cell"><pre class="code" dir="ltr">df.groupby("channel").size()
+df.groupby("channel")["rating"].count()</pre></div>
+   <label><input type="radio" name="q4">192 ו־227</label>
+   <label><input type="radio" name="q4">227 ו־227</label>
+   <label><input type="radio" name="q4">227 ו־192</label>
+   <label><input type="radio" name="q4">192 ו־192</label>
+   <label><input type="radio" name="q4">227, והשורה השנייה נותנת שגיאה בגלל הערכים החסרים</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: 227 ו־192.</b> <code>size</code> סופרת שורות, ו־<code>count</code> סופרת ערכים שאינם חסרים בעמודה שנבחרה.</p><ul>
+    <li>הסדר הפוך: <code>size</code> היא הגדולה.</li>
+    <li><code>count</code> מדלגת על הציונים החסרים.</li>
+    <li><code>size</code> לא תלויה בעמודה, ולא מדלגת על אף שורה.</li>
+    <li>ערכים חסרים לא גורמים לשגיאה. <code>count</code> פשוט לא סופרת אותם.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3"><div class="qn">שאלה 5</div>
+   <div class="qt">מה יקרה בשורה השנייה?</div>
+   <div class="cell"><pre class="code" dir="ltr">res = df.groupby("city")[["total"]].sum()
+res["city"]</pre></div>
+   <label><input type="radio" name="q5">תוצג רשימת חמש הערים</label>
+   <label><input type="radio" name="q5">תוצג העמודה <code>total</code></label>
+   <label><input type="radio" name="q5">תוצג העיר עם הסכום הגבוה ביותר</label>
+   <label><input type="radio" name="q5">שגיאה, כי <code>city</code> נמצאת באינדקס ולא בעמודות</label>
+   <label><input type="radio" name="q5">תוצג עמודת <code>city</code> של הטבלה המקורית, עם 420 ערכים</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: שגיאה.</b> אחרי <code>groupby</code> עמודת הקיבוץ עוברת לאינדקס. כדי לבחור אותה כעמודה, צריך קודם <code>res = res.reset_index()</code>.</p><ul>
+    <li>את הערים אפשר לקבל עם <code>res.index</code>, לא עם <code>res["city"]</code>.</li>
+    <li>זו <code>res["total"]</code>.</li>
+    <li>בשביל זה צריך <code>idxmax</code>.</li>
+    <li><code>res</code> היא טבלה חדשה, אין לה קשר לעמודות של <code>df</code>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0"><div class="qn">שאלה 6</div>
+   <div class="qt">רוצים את מספר ההזמנה של ההזמנה עם הכי הרבה פריטים בכל קטגוריה. איזו שורה מתאימה?</div>
+   <label><input type="radio" name="q6"><code>df.loc[df.groupby("category")["items"].idxmax(), ["category", "order_id"]]</code></label>
+   <label><input type="radio" name="q6"><code>df.groupby("category")["items"].max()</code></label>
+   <label><input type="radio" name="q6"><code>df.groupby("category")["order_id"].max()</code></label>
+   <label><input type="radio" name="q6"><code>df.groupby(["category", "order_id"])["items"].max()</code></label>
+   <label><input type="radio" name="q6"><code>df.groupby("category")["items"].idxmax()</code></label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: <code>idxmax</code> ואז <code>loc</code>.</b> <code>idxmax</code> מחזירה את תווית השורה של המקסימום בכל קטגוריה, ו־<code>loc</code> מביאה מהשורות האלה את מספר ההזמנה.</p><ul>
+    <li>זה מספר הפריטים הגדול ביותר, בלי לדעת של איזו הזמנה.</li>
+    <li>זה מספר ההזמנה הגדול ביותר, כלומר ההזמנה האחרונה בכל קטגוריה, בלי קשר לפריטים.</li>
+    <li>קבוצה לכל הזמנה: כל קבוצה היא שורה אחת, והמקסימום הוא פשוט הערך שלה.</li>
+    <li>אלה תוויות השורות, לא מספרי ההזמנות. חסר עוד צעד.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4"><div class="qn">שאלה 7</div>
+   <div class="qt">מה ההבדל בין שתי השורות?</div>
+   <div class="cell"><pre class="code" dir="ltr">a = df.groupby("city").filter(lambda x: len(x) &gt; 100)
+s = df.groupby("city").size()
+b = s[s &gt; 100]</pre></div>
+   <label><input type="radio" name="q7">אין הבדל, שתיהן טבלאות זהות</label>
+   <label><input type="radio" name="q7"><code>a</code> היא סדרה עם שני ערכים, ו־<code>b</code> היא טבלה</label>
+   <label><input type="radio" name="q7"><code>a</code> נותנת שגיאה, כי ל־<code>filter</code> אסור לקבל פונקציה</label>
+   <label><input type="radio" name="q7"><code>b</code> משאירה את הערים עם פחות מ־100 הזמנות</label>
+   <label><input type="radio" name="q7"><code>a</code> היא השורות המקוריות של הערים הגדולות, ו־<code>b</code> היא שורה אחת לכל עיר גדולה</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: <code>a</code> היא שורות מקוריות, <code>b</code> היא סיכום.</b> <code>filter</code> משאירה או זורקת קבוצות שלמות ומחזירה את השורות שלהן. <code>b</code> היא מסכה על טבלת הסיכום.</p><ul>
+    <li>ב־<code>a</code> יש 252 שורות עם כל העמודות, וב־<code>b</code> שני ערכים.</li>
+    <li>הפוך: <code>a</code> היא הטבלה הגדולה, ו־<code>b</code> סדרה.</li>
+    <li><code>filter</code> בנויה בדיוק לקבל פונקציה, כאן <code>lambda</code>.</li>
+    <li>המסכה <code>s &gt; 100</code> משאירה את הגדולות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2"><div class="qn">שאלה 8</div>
+   <div class="qt">מה עושה <code>df[["goods", "shipping"]].sum(axis=1)</code>?</div>
+   <label><input type="radio" name="q8">מחזירה שני מספרים: הסכום של כל עמודה</label>
+   <label><input type="radio" name="q8">מחזירה מספר אחד: סכום כל הטבלה</label>
+   <label><input type="radio" name="q8">מחזירה סדרה עם 420 ערכים: לכל הזמנה, מחיר הצמחים ועוד דמי המשלוח</label>
+   <label><input type="radio" name="q8">מוסיפה לטבלה עמודה חדשה בשם <code>sum</code></label>
+   <label><input type="radio" name="q8">מחברת את שתי העמודות לעמודה אחת של טקסט</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: סכום לכל שורה.</b> <code>axis=1</code> מחבר לרוחב, בתוך כל שורה.</p><ul>
+    <li>זה <code>axis=0</code>, ברירת המחדל.</li>
+    <li>בשביל מספר אחד צריך לחבר פעמיים.</li>
+    <li>שום עמודה לא נוספת עד שכותבים <code>df["total"] = ...</code>.</li>
+    <li>העמודות מספריות, והחיבור הוא חיבור של מספרים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1"><div class="qn">שאלה 9</div>
+   <div class="qt">מה עושה <code>sns.barplot(data=df, x="category", y="total")</code>, בלי <code>estimator</code>?</div>
+   <label><input type="radio" name="q9">שגיאה, כי צריך קודם לקבץ עם <code>groupby</code></label>
+   <label><input type="radio" name="q9">עמודה לכל קטגוריה, בגובה הסכום הממוצע של הזמנה בה</label>
+   <label><input type="radio" name="q9">עמודה לכל קטגוריה, בגובה סך ההכנסות בה</label>
+   <label><input type="radio" name="q9">עמודה לכל קטגוריה, בגובה מספר ההזמנות בה</label>
+   <label><input type="radio" name="q9">עמודה לכל הזמנה</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: ממוצע לכל קטגוריה.</b> <code>barplot</code> מקבץ לבד לפי <code>x</code>, וברירת המחדל של <code>estimator</code> היא ממוצע. בלי <code>errorbar=None</code> יופיעו גם קווי שגיאה.</p><ul>
+    <li>ההרצאה מדגישה שלא צריך לקבץ קודם.</li>
+    <li>סכום מקבלים עם <code>estimator="sum"</code>.</li>
+    <li>ספירה היא <code>countplot</code>.</li>
+    <li>הגרף מקבץ: עמודה לכל ערך של <code>x</code>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3"><div class="qn">שאלה 10</div>
+   <div class="qt">ההזמנה הממוצעת באפליקציה זולה ב־49 ש"ח מאשר באתר. באפליקציה 52% מההזמנות הן סוקולנטים, הקטגוריה הזולה ביותר. בתוך כל קטגוריה ההבדל בין הערוצים קטן. מה המסקנה הנכונה?</div>
+   <label><input type="radio" name="q10">האפליקציה מוכרת את אותם מוצרים בזול</label>
+   <label><input type="radio" name="q10">לקוחות האפליקציה קונים פחות פריטים מכל סוג</label>
+   <label><input type="radio" name="q10">כדאי לסגור את האפליקציה, כי היא מכניסה פחות</label>
+   <label><input type="radio" name="q10">ההבדל נובע בעיקר מהקטגוריות שקונים בכל ערוץ, לא מהערוץ עצמו</label>
+   <label><input type="radio" name="q10">אי אפשר להשוות, כי בערוצים יש מספר שונה של הזמנות</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: ההבדל נובע מהקטגוריות.</b> הקטגוריה היא משתנה מבלבל: היא משפיעה גם על הערוץ וגם על המחיר. כשמשווים בתוך כל קטגוריה, ההבדל כמעט נעלם.</p><ul>
+    <li>בתוך כל קטגוריה המחירים דומים, ולכן אין "הנחה" באפליקציה.</li>
+    <li>הנתונים לא מראים את זה. ההבדל הוא בסוג המוצר.</li>
+    <li>מסקנה עסקית שלא נובעת מהנתונים, ומתעלמת מהמשתנה המבלבל.</li>
+    <li>ממוצע מתאים בדיוק להשוואה בין קבוצות בגדלים שונים.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <!-- ===================== practice ===================== -->
+ <section id="practice">
+  <h2>מחברת תרגול בסגנון המבחן</h2>
+  <p>חמש שאלות עם סעיפים על שני קבצי החנות, עם תא בדיקה מתחת לכל סעיף מספרי. השאלות שונות מהדוגמאות בשיעור. לפני כל סעיף ענו על ארבע השאלות. שימי את המחברת ואת שני קבצי הנתונים באותה תיקייה.</p>
+  <p><a class="dl" href="data/plants_2025a.csv" download>⬇ קובץ חציון ראשון</a><a class="dl" href="data/plants_2025b.csv" download>⬇ קובץ חציון שני</a><a class="dl" href="practice04.zip" data-files="practice04.ipynb data/plants_2025a.csv data/plants_2025b.csv" download>⬇ מחברת התרגול (zip)</a><a class="dl" href="practice04_solution.zip" data-files="practice04_solution.ipynb data/plants_2025a.csv data/plants_2025b.csv" download>⬇ מחברת הפתרון (zip)</a></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson03.html">השיעור הקודם: הצגה גרפית תיאורית</a> · <a href="index.html">דף הקורס</a> · <a href="sheet.html">דף הנוסחאות</a> · <a href="lesson05.html">השיעור הבא: מתאמים וקידוד משתנים</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- groupby lab ----------
+(function(){
+  const host=document.getElementById('grpLab'); if(!host) return;
+  const cols=['city','category','channel','items','total','rating'];
+  const rows=[['Haifa','indoor','site',2,190,5],['Ariel','succulents','app',1,60,null],['Haifa','outdoor','site',3,420,4],
+    ['Eilat','tools','Unknown',1,85,4],['Ariel','indoor','app',2,160,5],['Haifa','succulents','app',2,95,null],
+    ['Eilat','outdoor','site',2,310,3],['Ariel','outdoor','site',1,175,4],['Eilat','succulents','app',3,120,5],['Haifa','tools','site',1,70,4]];
+  const COLORS=['var(--mag)','var(--blu)','var(--grn)','#c77d16'];
+  const val=n=>host.querySelector(`input[name=${n}]:checked`).value;
+  const tbl=document.getElementById('grpTable'), code=document.getElementById('grpCode'), out=document.getElementById('grpOut');
+  const isFloat=c=>c==='rating';
+  function fmtAll(vals,fn,col){
+    if(fn==='size'||fn==='count') return vals.map(v=>String(v));
+    if(fn==='mean'){ const allInt=vals.every(v=>Number.isInteger(v)); return vals.map(v=>allInt?v.toFixed(1):v.toFixed(6)); }
+    return vals.map(v=>isFloat(col)?v.toFixed(1):String(v));
+  }
+  function upd(){
+    const by=val('grpBy'), col=val('grpCol'), fn=val('grpFn');
+    const bi=cols.indexOf(by), ci=cols.indexOf(col);
+    const keys=[...new Set(rows.map(r=>r[bi]))].sort();
+    const color=k=>COLORS[keys.indexOf(k)%COLORS.length];
+    let h='<div class="out tbl"><table class="df"><thead><tr><th></th>'+cols.map(c=>`<th style="${c===by?'color:var(--blu)':''}${c===col&&fn!=='size'?';text-decoration:underline':''}">${c}</th>`).join('')+'</tr></thead><tbody>';
+    rows.forEach((r,i)=>{ const c=color(r[bi]);
+      h+=`<tr style="background:color-mix(in srgb,${c} 16%,transparent)"><th>${i}</th>`+r.map((v,j)=>`<td style="${j===bi?'font-weight:700;color:'+c:''}">${v===null?'NaN':(isFloat(cols[j])?v.toFixed(1):v)}</td>`).join('')+'</tr>'; });
+    tbl.innerHTML=h+'</tbody></table></div>';
+    const res=keys.map(k=>{
+      const g=rows.filter(r=>r[bi]===k), v=g.map(r=>r[ci]).filter(x=>x!==null);
+      if(fn==='size') return g.length;
+      if(fn==='count') return v.length;
+      if(fn==='sum') return v.reduce((a,b)=>a+b,0);
+      if(fn==='max') return Math.max(...v);
+      return v.reduce((a,b)=>a+b,0)/v.length;
+    });
+    const shown=fmtAll(res,fn,col);
+    const kw=Math.max(by.length,...keys.map(k=>k.length));
+    const vw=Math.max(...shown.map(s=>s.length));
+    let o=by+'\n'+keys.map((k,i)=>k.padEnd(kw)+'  '+shown[i].padStart(vw)).join('\n');
+    const dtype=(fn==='size'||fn==='count')?'int64':(fn==='mean'||isFloat(col))?'float64':'int64';
+    o+='\n'+(fn==='size'?'dtype: '+dtype:`Name: ${col}, dtype: ${dtype}`);
+    out.textContent=o;
+    code.innerHTML=fn==='size'?`df.groupby(<span class="ts">"${by}"</span>).size()`:`df.groupby(<span class="ts">"${by}"</span>)[<span class="ts">"${col}"</span>].${fn}()`;
+  }
+  host.querySelectorAll('input').forEach(x=>x.addEventListener('input',upd));
+  upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+// ---------- downloads: inside the claude.ai viewer use the downloads capability ----------
+// .ipynb cannot be saved there, so a notebook link carries data-files and the zip is built here, in the page
+(function(){
+  const links=[...document.querySelectorAll('a.dl[download]')]; if(!links.length||!window.claude||!window.claude.use) return;
+  function crc32(b){let t=crc32.t;if(!t){t=crc32.t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}}
+    let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function makeZip(files){
+    const enc=new TextEncoder(), loc=[], cen=[]; let off=0; const date=((2026-1980)<<9)|(12<<5)|6;
+    for(const f of files){
+      const nm=enc.encode(f.name), crc=crc32(f.data), n=f.data.length;
+      const h=new DataView(new ArrayBuffer(30));
+      [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,date,2],[14,crc,4],[18,n,4],[22,n,4],[26,nm.length,2],[28,0,2]]
+        .forEach(([o,v,w])=>w===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+      loc.push(new Uint8Array(h.buffer),nm,f.data);
+      const c=new DataView(new ArrayBuffer(46));
+      [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,date,2],[16,crc,4],[20,n,4],[24,n,4],[28,nm.length,2],
+       [30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,w])=>w===4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+      cen.push(new Uint8Array(c.buffer),nm); off+=30+nm.length+n;
+    }
+    const cs=cen.reduce((a,x)=>a+x.length,0), e=new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
+    return new Blob([...loc,...cen,new Uint8Array(e.buffer)],{type:"application/zip"});
+  }
+  window._makeZip=makeZip;
+  claude.use("downloads").then(dl=>{
+    if(!dl) return;
+    links.forEach(a=>a.addEventListener('click',async e=>{
+      e.preventDefault();
+      try{
+        let blob;
+        if(a.dataset.files){
+          const files=[];
+          for(const p of a.dataset.files.split(' ')){const r=await fetch(p); if(!r.ok) throw {code:'fetch'}; files.push({name:p.split('/').pop(), data:new Uint8Array(await r.arrayBuffer())});}
+          blob=makeZip(files);
+        } else { const r=await fetch(a.getAttribute('href')); blob=await r.blob(); }
+        await dl.save({filename:a.getAttribute('href').split('/').pop(), data:blob});
+      }catch(err){ if(err&&err.code==='declined') return; let m=a.nextElementSibling; if(!m||!m.classList.contains('dlerr')){m=document.createElement('span');m.className='dlerr';a.after(m);} m.textContent='ההורדה לא הצליחה'+(err&&err.code?' ('+err.code+')':'')+'. נסי שוב.'; }
+    }));
+  }).catch(()=>{});
+})();
+
+</script>
+</body>
+</html>

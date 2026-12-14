@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 7: מהלכי כוחות ומומנטים בקורה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a patient tutor's worked notebook
+   IDEA the lecturer's pen-on-graph-paper notes: black ink, pink forces, green answers
+   PICTURE a live beam you cut with a slider, with its V and M diagrams lined up under it
+   COLOUR white paper, ink, pink forces, green reactions, cobalt diagrams
+   TYPE Rubik 700 headings + Assistant text (both Hebrew)
+   LAYOUT title band, then the live beam full width; sections as notebook pages */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131a);--ink:light-dark(#16181d,#e9ecf2);--soft:light-dark(#5b6170,#a4abba);--line:light-dark(#dfe3ec,#2a303d);--grid:light-dark(#eef1f8,#171c26);--paper:light-dark(#fbfcff,#141823);--mag:light-dark(#d1245f,#ff6a9c);--grn:light-dark(#16894a,#4fcb85);--blu:light-dark(#2347c4,#8aa4ff);--beam:light-dark(#c9cfdb,#3a4254);--tint:light-dark(#fdf0f4,#2a1720);--gtint:light-dark(#eef8f2,#13261b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,Arial,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}
+h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--ink);color:var(--bg);padding:34px 0 26px}
+.top p{color:color-mix(in srgb,var(--bg) 82%,transparent);font-size:18px;margin-top:12px}
+.top b{color:var(--bg)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.nav a{color:var(--blu);text-decoration:none;padding:6px 0}
+.nav a:hover{text-decoration:underline}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.fig{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--line);border-radius:10px;padding:8px 6px;margin:14px 0}
+.fig svg{display:block;width:100%;direction:ltr;font-family:Assistant,Arial,sans-serif}
+svg text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;fill:var(--ink);font-size:14px}
+.cap{color:var(--soft);font-size:15px;margin:-4px 0 12px}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:6px}
+.ctl label{font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--mag);direction:ltr}
+.read{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.read div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.read small{display:block;color:var(--soft);font-size:14px}
+.read b{font-size:22px;font-family:Rubik,Assistant,sans-serif;white-space:nowrap}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:600}
+.eq{direction:ltr;text-align:left;background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--blu);border-radius:6px;padding:10px 14px;margin:8px 0 14px;font-size:17px;line-height:1.9;overflow-x:auto}
+.eq .ok{color:var(--grn);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.box{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.key{background:var(--tint);border-color:color-mix(in srgb,var(--mag) 35%,transparent)}
+.good{background:var(--gtint);border-color:color-mix(in srgb,var(--grn) 35%,transparent)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 52px 18px 0}
+ol.steps>li::before{content:counter(s);position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 18px/36px Rubik,sans-serif;text-align:center}
+ol.steps b{font-size:18px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.rules .box h3{margin-top:0;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft)}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);border-radius:4px;padding:0 8px;font-size:14px;font-weight:700;margin-inline-start:6px;vertical-align:middle}
+.hw{display:grid;gap:16px}
+.hw .box h3{margin-top:0}
+.hw dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 14px}
+.hw dt{font-weight:700;color:var(--soft)}
+.hw dd{margin:0}
+footer{padding:26px 0 40px;color:var(--soft);font-size:15px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.hw dl{grid-template-columns:minmax(0,1fr)}.hw dt{margin-top:6px}ol.steps>li{padding-right:46px}th,td{padding:6px 4px}table{font-size:14px}}
+</style>
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.cards .box h3{margin-top:0;display:flex;gap:10px;align-items:baseline}
+.cards .box h3 .m{font-size:26px;color:var(--mag)}
+.cards svg{display:block;width:100%;max-width:280px;height:auto;direction:ltr;margin:6px auto 10px}
+.mini{display:block;width:100%;height:auto;direction:ltr}
+details{border:1px solid color-mix(in srgb,var(--grn) 40%,transparent);background:var(--gtint);border-radius:10px;padding:10px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--grn);min-height:28px}
+details[open] summary{margin-bottom:8px}
+.q{font-weight:700}
+.story{border-inline-start:4px solid var(--mag);padding:4px 16px;margin:12px 0;background:var(--tint);border-radius:0 8px 8px 0}
+ul.mist{padding-inline-start:20px;margin:0}
+ul.mist li{margin-bottom:10px}
+.chip{display:inline-block;border-radius:4px;padding:0 7px;font-size:14px;font-weight:700;background:var(--soft);color:var(--bg);vertical-align:middle;margin-inline-start:6px}
+.lead{font-size:19px}
+.big text{font-size:21px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>.mcq{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;background:var(--bg)}.mcq .qn{font-family:Rubik,Assistant,sans-serif;font-weight:700;color:var(--soft);font-size:15px}.mcq .qt{font-weight:600;margin:4px 0 10px}.mcq label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;cursor:pointer;min-height:44px}.mcq label:hover{border-color:var(--blu)}.mcq input{accent-color:var(--blu);width:18px;height:18px;flex:none}.mcq label.right{border-color:var(--grn);background:var(--gtint)}.mcq label.wrong{border-color:var(--mag);background:var(--tint)}.mcq .fb{font-weight:700;margin:8px 0 0;min-height:1.4em}.mcq .fb.ok{color:var(--grn)}.mcq .fb.no{color:var(--mag)}.mcq .why{display:none;margin-top:8px;border-inline-start:4px solid var(--grn);padding:4px 14px;background:var(--gtint);border-radius:0 8px 8px 0}.mcq.done .why{display:block}.score{font-weight:700;font-size:18px}</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a href="index.html" style="display:inline-block;margin-bottom:10px;font-weight:600;text-decoration:none;color:color-mix(in srgb,var(--bg) 80%,transparent)">→ חזרה לדף הקורס</a> · <a href="../index.html" style="display:inline-block;margin-bottom:10px;font-weight:600;text-decoration:none;color:color-mix(in srgb,var(--bg) 80%,transparent)">לכל הקורסים</a>
+  <h1>מהלכי כוחות ומומנטים בקורה</h1>
+  <p>שיעור 7 במבוא להנדסת מכונות. השיעור מתחיל מאפס: מה קורה <b>בתוך</b> קורה כשמעמיסים עליה, מה הם <b>כוח הגזירה</b> ו<b>מומנט הכפיפה</b>, איך מחשבים אותם ולמה הגרפים שלהם נראים כמו שהם נראים. בסוף תוכלי לפתור לבד את שלוש השאלות בתרגיל הבית, לפי השיטה וכללי הסימנים.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#goals">למה זה חשוב</a><a href="#refresh">רענון</a><a href="#inside">מה קורה בתוך הקורה</a><a href="#signs">כלל הסימנים</a><a href="#point">חישוב בנקודה</a><a href="#graphs">למה הגרפים נראים כך</a><a href="#couple">מומנט מרוכז</a><a href="#recipe">המתכון</a><a href="#ex1">דוגמה 1</a><a href="#ex2">דוגמה 2</a><a href="#ex3">דוגמה 3</a><a href="#mistakes">טעויות נפוצות</a><a href="#yours">עכשיו תורך</a><a href="#more">עוד מההרצאה</a>
+ <a href="#sheet">דף הנוסחאות</a><a href="#exam">שאלות מבחן</a></nav>
+
+ <!-- ===================== 0 ===================== -->
+ <section id="goals">
+  <h2>למה בכלל לומדים את זה</h2>
+  <p class="lead">עד עכשיו פתרנו שאלה אחת על כל גוף: <b>האם הוא בשיווי משקל, ומה כוחות התגובה בסמכים</b>. אבל מהנדסת צריכה לדעת עוד משהו: <b>איפה הקורה עלולה להישבר</b>.</p>
+  <p>כוחות התגובה לא עונים על זה. קורה יכולה להיות בשיווי משקל מושלם ובכל זאת להיסדק באמצע. כדי לדעת איפה, צריך להסתכל <b>פנימה</b>: כמה "עבודה" עושה כל חתיכה בקורה כדי להחזיק את השכנות שלה. את זה מתארים שני גרפים, וזה כל הנושא של השיעור:</p>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">מהלך כוח הגזירה</h3><p style="margin:0">גרף שמראה, לכל נקודה <span class="m">x</span> לאורך הקורה, כמה שווה כוח הגזירה <span class="m">V</span> שם.</p></div>
+   <div class="box"><h3 style="margin-top:0">מהלך המומנט</h3><p style="margin:0">גרף שמראה, לכל נקודה <span class="m">x</span>, כמה שווה מומנט הכפיפה <span class="m">M</span> שם.</p></div>
+  </div>
+  <p style="margin-top:14px">מסכמים את המטרה כך: אחרי ששרטטנו, מחפשים את הנקודה שבה <b>המומנט הכי גדול בערך מוחלט</b>. זו "הנקודה החשודה", והיא תהיה המקום שנבדוק בהמשך הקורס, כשנלמד על מאמצים בכפיפה (נושאים 8 ו־9 בסילבוס). כלומר, השיעור הזה הוא הבסיס לחצי השני של הקורס.</p>
+  <h3>מה תדעי בסוף השיעור</h3>
+  <ol>
+   <li>להסביר במילים מה הם <span class="m">N</span>, <span class="m">V</span> ו־<span class="m">M</span> ומאיפה הם באים.</li>
+   <li>לחשב את <span class="m">V</span> ואת <span class="m">M</span> בכל נקודה בקורה בעזרת חתך.</li>
+   <li>לכתוב נוסחה של <span class="m">V(x)</span> ו־<span class="m">M(x)</span> לכל קטע, ולשרטט את שני הגרפים.</li>
+   <li>לטפל במומנט מרוכז, ולהעביר כוח שפועל על זרוע אל הקורה עצמה.</li>
+   <li>לבדוק את עצמך: לדעת לפי צורת הגרף אם יש טעות.</li>
+  </ol>
+ </section>
+
+ <!-- ===================== 1 ===================== -->
+ <section id="refresh">
+  <h2>רענון קצר: שלושה דברים שצריך מהשיעורים הקודמים</h2>
+  <div class="two">
+   <div>
+    <h3 style="margin-top:0">1. מומנט של כוח</h3>
+    <p>מומנט הוא "כמה הכוח מסובב" סביב נקודה. הוא שווה ל<b>כוח כפול הזרוע</b>, כשהזרוע היא המרחק <b>הניצב</b> מהנקודה אל קו הפעולה של הכוח:</p>
+    <div class="eq">M = F · d</div>
+    <p>לכל מומנט יש גם כיוון: <b>נגד כיוון השעון</b> או <b>עם כיוון השעון</b>. כדי לדעת, דמייני שהנקודה היא ציר, והכוח דוחף את המוט: לאן הוא יסתובב? (רואים את זה עם כלל יד ימין: אגודל בנקודה, האצבעות מתקפלות לכיוון הכוח.)</p>
+    <p>כוח שעובר <b>דרך</b> הנקודה לא מסובב אותה בכלל: הזרוע שלו אפס.</p>
+   </div>
+   <figure class="fig" style="margin:0">
+    <svg viewBox="0 0 420 220" role="img" aria-label="מוט עם ציר בנקודה O וכוח F כלפי מטה במרחק d: מומנט עם כיוון השעון">
+     <defs><marker id="r1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker><marker id="r2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--soft)"/></marker></defs>
+     <rect x="60" y="100" width="300" height="12" rx="2" fill="var(--beam)" stroke="currentColor"/>
+     <circle cx="70" cy="106" r="7" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+     <line x1="330" y1="30" x2="330" y2="96" stroke="var(--mag)" stroke-width="2.8" marker-end="url(#r1)"/>
+     <line x1="330" y1="116" x2="330" y2="190" stroke="var(--mag)" stroke-dasharray="4 5" opacity=".6"/>
+     <line x1="74" y1="150" x2="326" y2="150" stroke="var(--soft)" marker-start="url(#r2)" marker-end="url(#r2)"/>
+     <path d="M110 60 A60 60 0 0 1 160 90" fill="none" stroke="var(--mag)" stroke-width="2.2" marker-end="url(#r1)"/>
+     <text x="70" y="136" text-anchor="middle">O</text>
+     <text x="346" y="44" style="fill:var(--mag);font-weight:700">F</text>
+     <text x="200" y="172" text-anchor="middle" style="fill:var(--soft)">d (זרוע)</text>
+     <text x="130" y="48" text-anchor="middle" style="fill:var(--mag)">עם כיוון השעון</text>
+     <text x="210" y="210" text-anchor="middle">M = F·d</text>
+    </svg>
+   </figure>
+  </div>
+  <h3>2. שיווי משקל: שלוש משוואות</h3>
+  <p>גוף שעומד במקום מקיים <b>שלוש</b> משוואות במישור. סכום הכוחות האופקיים אפס, סכום הכוחות האנכיים אפס, וסכום המומנטים סביב <b>כל</b> נקודה שנבחר אפס:</p>
+  <div class="eq">ΣF<sub>x</sub> = 0        ΣF<sub>y</sub> = 0        ΣM = 0</div>
+  <p>טריק שתשתמשי בו כל הזמן: כותבים את משוואת המומנטים סביב נקודה שעוברים בה כוחות לא ידועים. הם נעלמים מהמשוואה (זרוע אפס), ונשאר פחות נעלמים.</p>
+  <p><b>והחשוב ביותר לשיעור הזה:</b> אם הגוף כולו בשיווי משקל, אז <b>כל חתיכה שלו</b> בשיווי משקל. זה הרעיון שעליו בנוי כל הנושא.</p>
+  <h3>3. סמכים: מה כל אחד נותן</h3>
+  <table>
+   <tr><th>סמך</th><th>איך הוא מצויר</th><th>כוחות תגובה</th></tr>
+   <tr><td>פרק</td><td>משולש על הקרקע</td><td>2: אופקי ואנכי</td></tr>
+   <tr><td>גלגלת</td><td>משולש על עיגולים</td><td>1: ניצב למשטח</td></tr>
+   <tr><td>ריתום (קורה שלוחה)</td><td>קורה שיוצאת מקיר</td><td>3: אופקי, אנכי ומומנט</td></tr>
+   <tr><td>כבל</td><td>קו דק</td><td>1: לאורך הכבל, תמיד מושך</td></tr>
+  </table>
+ </section>
+
+ <!-- ===================== 2 ===================== -->
+ <section id="inside">
+  <h2>מה קורה בתוך הקורה</h2>
+  <h3 style="margin-top:0">הדימוי: שרשרת אנשים על צוק</h3>
+  <div class="story">
+   <p>נתחיל בסיפור. אדם תלוי על צוק ומחזיק בידיים. אם הוא רק תלוי, הגוף שלו מסתובב ונופל, ולכן הוא דוחף ברגל את הקיר. עכשיו הוא עושה שלושה דברים בבת אחת: <b>מושך את עצמו למעלה</b>, <b>מושך או דוחף הצידה</b>, ו<b>מתנגד לסיבוב</b>.</p>
+   <p>עכשיו חבר נתלה עליו, ועוד אחד על החבר, וכן הלאה: שרשרת. כל אחד בשרשרת מחזיק את <b>כל מי שאחריו</b>. מי שהכי קרוב לצוק מחזיק את המשקל של כולם, ומתנגד לסיבוב הכי גדול, כי לאנשים הרחוקים יש זרוע ארוכה. מי שבסוף מחזיק כמעט כלום.</p>
+   <p style="margin:0">אנחנו מסתכלים על הקורה כמו על חבורה של אנשים. קורה היא שרשרת של פרוסות דקות. כל פרוסה מחזיקה את השכנה שלה בשלושה דברים, בדיוק כמו האנשים: <b>כוח לאורך</b> (<span class="m">N</span>), <b>כוח למעלה או למטה</b> (<span class="m">V</span>) ו<b>מומנט</b> (<span class="m">M</span>). וכמו בשרשרת, הגודל שלהם <b>משתנה לאורך הקורה</b>: הם תלויים ב־<span class="m">x</span>, המקום של הפרוסה.</p>
+  </div>
+
+  <h3>הכלי: חתך דמיוני</h3>
+  <p>איך מגלים כמה כל פרוסה מחזיקה? <b>חותכים</b> את הקורה בדמיון בנקודה <span class="m">x</span>, ומסתכלים רק על החלק השמאלי.</p>
+  <p>החלק השמאלי היה בשיווי משקל לפני החיתוך, והוא חייב להישאר בשיווי משקל. אבל אחרי שחתכנו, החלק הימני כבר לא מחזיק אותו. לכן <b>בפאה החתוכה</b> צריך לצייר את מה שהחלק הימני עשה לו: כוח לאורך, כוח ניצב ומומנט. אלה בדיוק <span class="m">N</span>, <span class="m">V</span>, <span class="m">M</span>. מכיוון שהם הכוחות היחידים שלא ידועים בחלק השמאלי, שלוש משוואות שיווי המשקל נותנות אותם.</p>
+  <figure class="fig">
+   <svg viewBox="0 0 640 300" role="img" aria-label="קורה שלמה עם קו חתך, ומתחתיה שני החלקים: בשמאלי N ימינה V למעלה M נגד כיוון השעון, בימני הכול הפוך">
+    <defs><marker id="c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker><marker id="c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--grn)"/></marker></defs>
+    <text x="320" y="20" text-anchor="middle" style="fill:var(--soft)">לפני: קורה שלמה, וקו החתך הדמיוני</text>
+    <rect x="60" y="62" width="520" height="12" rx="2" fill="var(--beam)" stroke="currentColor"/>
+    <path d="M60 74L50 92L70 92Z" fill="var(--paper)" stroke="currentColor"/><path d="M580 74L571 87L589 87Z" fill="var(--paper)" stroke="currentColor"/><circle cx="575" cy="91" r="3" fill="none" stroke="currentColor"/><circle cx="585" cy="91" r="3" fill="none" stroke="currentColor"/>
+    <line x1="233" y1="28" x2="233" y2="58" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#c1)"/>
+    <line x1="330" y1="40" x2="330" y2="104" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="338" y="104" style="fill:var(--soft)">חתך</text>
+    <text x="320" y="140" text-anchor="middle" style="fill:var(--soft)">אחרי: שני חלקים, וכל אחד מרגיש את מה שהשני עשה לו</text>
+    <rect x="60" y="200" width="230" height="12" rx="2" fill="var(--beam)" stroke="currentColor"/>
+    <rect x="410" y="200" width="170" height="12" rx="2" fill="var(--beam)" stroke="currentColor"/>
+    <line x1="60" y1="270" x2="60" y2="216" stroke="var(--grn)" stroke-width="2.6" marker-end="url(#c2)"/>
+    <line x1="580" y1="270" x2="580" y2="216" stroke="var(--grn)" stroke-width="2.6" marker-end="url(#c2)"/>
+    <line x1="233" y1="166" x2="233" y2="196" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#c1)"/>
+    <g stroke="var(--mag)" stroke-width="2.4" fill="none">
+     <line x1="292" y1="206" x2="346" y2="206" marker-end="url(#c1)"/>
+     <line x1="290" y1="262" x2="290" y2="166" marker-end="url(#c1)"/>
+     <path d="M300 230 A24 24 0 0 0 300 182" marker-end="url(#c1)"/>
+     <line x1="408" y1="206" x2="354" y2="206" marker-end="url(#c1)"/>
+     <line x1="410" y1="152" x2="410" y2="248" marker-end="url(#c1)"/>
+     <path d="M400 230 A24 24 0 0 1 400 182" marker-end="url(#c1)"/>
+    </g>
+    <g style="font-weight:700"><text x="296" y="160" style="fill:var(--mag)">V</text><text x="318" y="178" style="fill:var(--mag)">M</text><text x="342" y="226" style="fill:var(--mag)">N</text>
+    <text x="418" y="262" style="fill:var(--mag)">V</text><text x="384" y="178" text-anchor="end" style="fill:var(--mag)">M</text><text x="360" y="198" text-anchor="end" style="fill:var(--mag)">N</text></g>
+    <text x="150" y="250" text-anchor="middle">החלק השמאלי</text><text x="495" y="250" text-anchor="middle">החלק הימני</text>
+    <text x="60" y="290" text-anchor="middle" style="fill:var(--grn)">תגובה</text><text x="580" y="290" text-anchor="middle" style="fill:var(--grn)">תגובה</text>
+   </svg>
+  </figure>
+  <p class="cap">על החלק הימני פועלים אותם שלושה כוחות פנימיים, בכיוון ההפוך: זה החוק השלישי של ניוטון (פעולה ותגובה). בהרצאה: "החלק הזה מרגיש בדיוק הפוך".</p>
+
+  <h3>שלושת הכוחות הפנימיים, אחד אחד</h3>
+  <div class="cards">
+   <div class="box">
+    <h3><span class="m">N</span> כוח צירי</h3>
+    <svg viewBox="0 0 220 70" aria-hidden="true"><defs><marker id="k1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker></defs><rect x="60" y="28" width="100" height="14" fill="var(--beam)" stroke="currentColor"/><line x1="58" y1="35" x2="14" y2="35" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#k1)"/><line x1="162" y1="35" x2="206" y2="35" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#k1)"/></svg>
+    <p><b>מה הוא עושה:</b> מותח את הקורה או לוחץ אותה לאורכה, כמו חבל שמושכים משני הצדדים.</p>
+    <p style="margin:0"><b>מתי הוא קיים:</b> רק כשיש כוחות <b>לאורך</b> הקורה. בקורה אופקית עם עומסים אנכיים בלבד <span class="m">N = 0</span>. בתרגיל הבית מבקשים רק את <span class="m">V</span> ואת <span class="m">M</span>.</p>
+   </div>
+   <div class="box">
+    <h3><span class="m">V</span> כוח גזירה</h3>
+    <svg viewBox="0 0 220 70" aria-hidden="true"><defs><marker id="k2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker></defs><rect x="20" y="22" width="88" height="14" fill="var(--beam)" stroke="currentColor"/><rect x="112" y="36" width="88" height="14" fill="var(--beam)" stroke="currentColor"/><line x1="100" y1="64" x2="100" y2="6" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#k2)"/><line x1="120" y1="6" x2="120" y2="64" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#k2)"/></svg>
+    <p><b>מה הוא עושה:</b> מנסה להחליק פרוסה אחת למעלה ואת השכנה שלה למטה, כמו שתי להבים של מספריים. מכאן השם "גזירה".</p>
+    <p style="margin:0"><b>מאיפה הוא בא:</b> מהכוחות הניצבים לקורה (עומסים ותגובות). זה ה"כוח למעלה" שהאיש בשרשרת מפעיל כדי להחזיק את מי שאחריו.</p>
+   </div>
+   <div class="box">
+    <h3><span class="m">M</span> מומנט כפיפה</h3>
+    <svg viewBox="0 0 220 70" aria-hidden="true"><defs><marker id="k3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker></defs><path d="M30 22 Q110 58 190 22" fill="none" stroke="var(--beam)" stroke-width="14"/><path d="M30 22 Q110 58 190 22" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><path d="M14 46 A22 22 0 0 1 22 8" fill="none" stroke="var(--mag)" stroke-width="2.4" marker-end="url(#k3)"/><path d="M206 46 A22 22 0 0 0 198 8" fill="none" stroke="var(--mag)" stroke-width="2.4" marker-end="url(#k3)"/></svg>
+    <p><b>מה הוא עושה:</b> מכופף את הקורה. מומנט חיובי מכופף אותה ל<b>חיוך</b>: האמצע יורד, הצד העליון נלחץ והתחתון נמתח.</p>
+    <p style="margin:0"><b>למה הוא הכי חשוב:</b> בקורות ארוכות, הכפיפה היא מה שבדרך כלל שובר. לכן את <span class="m">M</span> הכי גדול מחפשים.</p>
+   </div>
+  </div>
+  <details>
+   <summary>בדיקה עצמית: למה האיש הקרוב לצוק מתאמץ יותר מהאחרון?</summary>
+   <p style="margin:0">כי הוא מחזיק את <b>כל</b> מי שאחריו: את המשקל של כולם (זה <span class="m">V</span> גדול), ואת המומנט של כולם, כשלרחוקים יש זרוע ארוכה (זה <span class="m">M</span> גדול). האחרון מחזיק רק את עצמו. אותו דבר בקורה שלוחה: ליד הקיר <span class="m">V</span> ו־<span class="m">M</span> הכי גדולים, ובקצה החופשי הם אפס.</p>
+  </details>
+ </section>
+
+ <!-- ===================== 3 ===================== -->
+ <section id="signs">
+  <h2>כלל הסימנים</h2>
+  <div class="two">
+   <div>
+    <p>כדי שכולם יקבלו את אותם מספרים, מסכימים מראש לאיזה כיוון כל כוח פנימי נחשב <b>חיובי</b>. הכיוונים שהוא סימן הם הכיוונים החיוביים: <span class="m">N</span> ימינה, <span class="m">V</span> למעלה, והמומנט נגד כיוון השעון. הכלל:</p>
+    <div class="box key">
+     <p>מסתכלים תמיד על <b>החלק השמאלי</b> (מתחילת הקורה עד החתך). על הפאה החתוכה שלו:</p>
+     <ul style="margin:0 0 6px;padding-inline-start:20px">
+      <li><span class="m">N</span> חיובי <b>ימינה</b>, כלומר מתיחה.</li>
+      <li><span class="m">V</span> חיובי <b>למעלה</b>.</li>
+      <li><span class="m">M</span> חיובי <b>נגד כיוון השעון</b>, כלומר חיוך.</li>
+     </ul>
+     <p style="margin:0">על החלק הימני כל החצים הפוכים.</p>
+    </div>
+    <p style="margin-top:14px"><b>איך משתמשים בזה:</b> תמיד מציירים את <span class="m">V</span> ואת <span class="m">M</span> בחתך <b>בכיוון החיובי</b>, גם אם לא יודעים מה הכיוון האמיתי, ופותרים. אם יצא מספר שלילי, הכיוון האמיתי הפוך לציור. לא מתקנים את הציור: הסימן הוא חלק מהתשובה.</p>
+   </div>
+   <figure class="fig" style="margin:0">
+    <svg viewBox="0 0 560 190" role="img" aria-label="בחלק השמאלי: N ימינה, V למעלה, M נגד כיוון השעון. בחלק הימני הכול הפוך">
+     <defs><marker id="sk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker></defs>
+     <rect x="20" y="80" width="200" height="36" rx="2" fill="var(--beam)" stroke="currentColor"/>
+     <rect x="370" y="80" width="170" height="36" rx="2" fill="var(--beam)" stroke="currentColor" opacity=".7"/>
+     <g stroke="var(--mag)" stroke-width="2.6" fill="none">
+      <line x1="222" y1="98" x2="290" y2="98" marker-end="url(#sk)"/>
+      <line x1="220" y1="160" x2="220" y2="40" marker-end="url(#sk)"/>
+      <path d="M247 132 A44 44 0 0 0 247 64" marker-end="url(#sk)"/>
+      <line x1="368" y1="98" x2="306" y2="98" marker-end="url(#sk)"/>
+      <line x1="370" y1="40" x2="370" y2="160" marker-end="url(#sk)"/>
+      <path d="M343 132 A44 44 0 0 1 343 64" marker-end="url(#sk)"/>
+     </g>
+     <text x="296" y="92" style="fill:var(--mag);font-weight:700">N</text>
+     <text x="228" y="44" style="fill:var(--mag);font-weight:700">V</text>
+     <text x="262" y="62" style="fill:var(--mag);font-weight:700">M</text>
+     <text x="292" y="122" style="fill:var(--mag);font-weight:700">N</text>
+     <text x="350" y="172" style="fill:var(--mag);font-weight:700">V</text>
+     <text x="316" y="140" style="fill:var(--mag);font-weight:700">M</text>
+     <text x="120" y="140" text-anchor="middle">חלק שמאלי</text>
+     <text x="455" y="140" text-anchor="middle">חלק ימני</text>
+    </svg>
+   </figure>
+  </div>
+  <h3>למה מומנט חיובי הוא "חיוך"</h3>
+  <p>בקצה הימני של החלק השמאלי, מומנט נגד כיוון השעון מרים את הקצה. בקצה השמאלי של החלק הימני, מומנט עם כיוון השעון מרים גם אותו. שני הקצוות שליד החתך עולים, כלומר האמצע יורד, וזה חיוך. קורה פשוטה שעומדת על שני סמכים ונושאת משקל באמצע מתכופפת בדיוק כך, ולכן אצלה <span class="m">M</span> יוצא חיובי.</p>
+  <div class="box" style="margin-top:14px">
+   <h3 style="margin-top:0">שימי לב: בספר הסימן של <span class="m">V</span> הפוך <span class="chip">חשוב</span></h3>
+   <p>בקובץ הסיכום שבמודל ("070 מהלכי כוחות ומומנטים בקורות", שלקוח מהספר של בר וג'ונסטון) <span class="m">V</span> חיובי <b>כלפי מטה</b> על החלק השמאלי. המומנט מוגדר שם אותו דבר. התוצאה: <b>גרף המומנט יוצא זהה, וגרף כוח הגזירה הפוך בסימן</b>. אותה דוגמה מופיעה בקורס בשני המקומות: בסיכום בכתב יד יוצא <span class="m">V = 20, −26, 14</span>, ובקובץ מהספר <span class="m">V = −20, 26, −14</span>. המומנטים יוצאים זהים.</p>
+   <p style="margin:0">בשיעור הזה הכול לפי ההרצאה והשקפים. בפתרון שלך, כדאי לצייר בצד ציור קטן של כלל הסימנים שבחרת. כך כל מי שבודק יבין מיד את הסימנים, וגם אם הבודק עובד לפי הספר, התשובה שלך תהיה ברורה.</p>
+  </div>
+ </section>
+
+ <!-- ===================== 4 ===================== -->
+ <section id="point">
+  <h2>איך מחשבים את <span class="m">V</span> ואת <span class="m">M</span> בנקודה אחת</h2>
+  <p>נלמד על קורה אחת פשוטה, ונשתמש בה עד סוף הסעיף: קורה באורך 6 מטר, פרק ב־<span class="m">A</span>, גלגלת ב־<span class="m">C</span>, וכוח של 12 קילו־ניוטון כלפי מטה ב־<span class="m">B</span>, 2 מטר מ־<span class="m">A</span>.</p>
+  <h3>שלב 0: קודם כל, כוחות התגובה</h3>
+  <p>בחלק השמאלי תמיד יש תגובה של סמך, ולכן בלי לדעת אותה אי אפשר להתחיל. שיווי משקל של <b>כל</b> הקורה, עם מומנטים סביב <span class="m">A</span> (נגד כיוון השעון חיובי):</p>
+  <div class="eq">ΣM<sub>A</sub> = 0 :  −12·2 + C<sub>y</sub>·6 = 0  ⇒  C<sub>y</sub> = 4 kN<br>ΣF<sub>y</sub> = 0 :  A<sub>y</sub> − 12 + C<sub>y</sub> = 0  ⇒  A<sub>y</sub> = 8 kN</div>
+  <p>הגיוני: הכוח קרוב יותר ל־<span class="m">A</span>, ולכן <span class="m">A</span> נושא את רוב המשקל.</p>
+
+  <h3>נקודה ראשונה: חתך ב־<span class="m">x = 1</span></h3>
+  <p>חותכים במרחק 1 מטר מ־<span class="m">A</span>, וזורקים את כל מה שמימין. בחלק השמאלי נשארים רק <span class="m">A<sub>y</sub> = 8</span>, ובחתך מציירים <span class="m">V</span> ו־<span class="m">M</span> בכיוון החיובי:</p>
+  <figure class="fig">
+   <svg class="mini" viewBox="0 0 540 210" role="img" aria-label="החלק השמאלי עד x שווה 1: תגובה 8 למעלה בקצה, ובחתך V למעלה ו־M נגד כיוון השעון">
+    <defs><marker id="p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker><marker id="p2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--grn)"/></marker><marker id="p3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--soft)"/></marker></defs>
+    <rect x="80" y="94" width="240" height="14" rx="2" fill="var(--beam)" stroke="currentColor"/>
+    <line x1="80" y1="176" x2="80" y2="112" stroke="var(--grn)" stroke-width="2.6" marker-end="url(#p2)"/>
+    <text x="80" y="196" text-anchor="middle" style="fill:var(--grn);font-weight:700">Ay = 8</text>
+    <line x1="326" y1="160" x2="326" y2="46" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#p1)"/>
+    <path d="M352 132 A34 34 0 0 0 352 70" fill="none" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#p1)"/>
+    <text x="334" y="50" style="fill:var(--mag);font-weight:700">V</text><text x="372" y="70" style="fill:var(--mag);font-weight:700">M</text>
+    <line x1="84" y1="66" x2="316" y2="66" stroke="var(--soft)" marker-start="url(#p3)" marker-end="url(#p3)"/>
+    <text x="200" y="58" text-anchor="middle" style="fill:var(--soft)">x = 1 m</text>
+    <text x="74" y="90" text-anchor="end">A</text>
+   </svg>
+  </figure>
+  <p><b>כוחות אנכיים:</b> שני כוחות, שניהם מצוירים למעלה.</p>
+  <div class="eq">ΣF<sub>y</sub> = 0 :  8 + V = 0  ⇒  V = −8 kN</div>
+  <p>מה זה אומר? הסימן שלילי, כלומר החלק הימני דוחף את החלק השמאלי <b>למטה</b> ב־8. וזה הגיוני: הסמך דוחף את החלק השמאלי למעלה ב־8, ומשהו חייב לאזן אותו.</p>
+  <p><b>מומנטים:</b> כותבים סכום מומנטים סביב <span class="m">A</span>. ל־<span class="m">A<sub>y</sub></span> אין זרוע סביב <span class="m">A</span>. ל־<span class="m">V</span> יש זרוע <span class="m">x</span>, והוא מצויר למעלה בצד ימין, ולכן הוא מסובב נגד כיוון השעון. <span class="m">M</span> הוא מומנט טהור, בלי זרוע:</p>
+  <div class="eq">ΣM<sub>A</sub> = 0 :  M + V·x = 0  ⇒  M = −V·x = −(−8)·1 = 8 kN·m</div>
+  <p>אפשר גם לכתוב מומנטים סביב <b>נקודת החתך</b>. אז <span class="m">V</span> נעלם (הוא עובר דרכה), ו־<span class="m">A<sub>y</sub></span> נמצא מטר אחד משמאל, למעלה, כלומר מסובב <b>עם</b> כיוון השעון:</p>
+  <div class="eq">ΣM<sub>חתך</sub> = 0 :  M − 8·1 = 0  ⇒  M = 8 kN·m   <span class="ok">✓ אותה תשובה</span></div>
+
+  <h3>נקודה שנייה: חתך ב־<span class="m">x = 4</span></h3>
+  <p>עכשיו גם הכוח 12 נמצא משמאל לחתך, ולכן הוא חלק מהחלק השמאלי:</p>
+  <figure class="fig">
+   <svg class="mini" viewBox="0 0 560 220" role="img" aria-label="החלק השמאלי עד x שווה 4: תגובה 8 למעלה, כוח 12 למטה ב־2 מטר, ובחתך V ו־M">
+    <defs><marker id="q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker><marker id="q2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--grn)"/></marker><marker id="q3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--soft)"/></marker></defs>
+    <rect x="50" y="94" width="400" height="14" rx="2" fill="var(--beam)" stroke="currentColor"/>
+    <line x1="50" y1="176" x2="50" y2="112" stroke="var(--grn)" stroke-width="2.6" marker-end="url(#q2)"/>
+    <text x="50" y="196" text-anchor="middle" style="fill:var(--grn);font-weight:700">Ay = 8</text>
+    <line x1="250" y1="30" x2="250" y2="90" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#q1)"/>
+    <text x="250" y="22" text-anchor="middle" style="fill:var(--mag);font-weight:700">12 kN</text>
+    <line x1="456" y1="160" x2="456" y2="46" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#q1)"/>
+    <path d="M482 132 A34 34 0 0 0 482 70" fill="none" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#q1)"/>
+    <text x="464" y="50" style="fill:var(--mag);font-weight:700">V</text><text x="502" y="70" style="fill:var(--mag);font-weight:700">M</text>
+    <line x1="54" y1="150" x2="246" y2="150" stroke="var(--soft)" marker-start="url(#q3)" marker-end="url(#q3)"/><line x1="254" y1="150" x2="446" y2="150" stroke="var(--soft)" marker-start="url(#q3)" marker-end="url(#q3)"/>
+    <text x="150" y="142" text-anchor="middle" style="fill:var(--soft)">2 m</text><text x="350" y="142" text-anchor="middle" style="fill:var(--soft)">2 m</text>
+    <text x="44" y="90" text-anchor="end">A</text><text x="262" y="90">B</text>
+   </svg>
+  </figure>
+  <div class="eq">ΣF<sub>y</sub> = 0 :  8 − 12 + V = 0  ⇒  V = 4 kN<br>ΣM<sub>A</sub> = 0 :  −12·2 + M + V·4 = 0  ⇒  M = 24 − 16 = 8 kN·m</div>
+  <p>סביב החתך: <span class="m">A<sub>y</sub></span> במרחק 4 מסובב עם כיוון השעון (<span class="m">8·4 = 32</span>), והכוח 12 במרחק 2 כלפי מטה מסובב נגד כיוון השעון (<span class="m">12·2 = 24</span>). אז <span class="m">M = 32 − 24 = 8</span> <span style="color:var(--grn)">✓</span>.</p>
+
+  <div class="box key" style="margin-top:16px">
+   <h3 style="margin-top:0">שני קיצורי דרך (נובעים ישר משתי המשוואות)</h3>
+   <p><b>כוח גזירה:</b> <span class="m">V</span> = (סכום הכוחות <b>כלפי מטה</b> משמאל לחתך) פחות (סכום הכוחות <b>כלפי מעלה</b> משמאל לחתך).</p>
+   <p style="margin:0"><b>מומנט:</b> <span class="m">M</span> = סכום המומנטים, סביב נקודת החתך, של כל הכוחות שמשמאל לחתך, כש<b>עם כיוון השעון נחשב חיובי</b>. מומנט מרוכז שנמצא משמאל לחתך נכנס כמו שהוא: עם כיוון השעון בפלוס, נגד כיוון השעון במינוס.</p>
+  </div>
+  <p style="margin-top:12px">בדקי: ב־<span class="m">x = 4</span>: למטה 12, למעלה 8, אז <span class="m">V = 12 − 8 = 4</span> <span style="color:var(--grn)">✓</span>. האינטואיציה למומנט: כוח <b>מעלה</b> משמאל לחתך (כמו סמך) מכופף את הקורה לחיוך, ולכן תורם פלוס. עומס <b>מטה</b> תורם מינוס. הקיצורים חוסכים זמן, אבל בתרגיל הבית כדאי לכתוב את משוואות שיווי המשקל המלאות, ולהשתמש בקיצורים כבדיקה.</p>
+
+  <h3>עכשיו נסי בעצמך: הזיזי את החתך</h3>
+  <p>זו אותה קורה. החלק הוורוד הוא החלק השמאלי. בכל מקום שתבחרי מוצגים <span class="m">V</span> ו־<span class="m">M</span>, והנקודה מסומנת על שני הגרפים. שימי לב מה קורה כשהחתך עובר את <span class="m">B</span>.</p>
+  <div class="fig"><div class="beam" data-k="ex1" data-cut="1"><svg role="img" aria-label="קורה על שני סמכים עם כוח של 12 ומתחתיה מהלך כוח הגזירה ומהלך המומנט"></svg></div></div>
+  <div class="ctl"><label for="cutx">מיקום החתך</label><input id="cutx" type="range" min="0" max="6" step="0.05" value="1"></div>
+  <div class="read">
+   <div><small>מיקום</small><b class="m" id="rx"></b></div>
+   <div><small>כוח גזירה</small><b class="m" id="rv"></b></div>
+   <div><small>מומנט כפיפה</small><b class="m" id="rm"></b></div>
+   <div><small>הנוסחה בקטע הזה</small><b class="m" id="rf" style="font-size:18px"></b></div>
+  </div>
+  <details>
+   <summary>בדיקה עצמית: חשבי ביד את <span class="m">V</span> ואת <span class="m">M</span> ב־<span class="m">x = 5</span>, ורק אחר כך פתחי</summary>
+   <div class="eq">ΣF<sub>y</sub> :  8 − 12 + V = 0  ⇒  V = 4<br>ΣM<sub>A</sub> :  −12·2 + M + 4·5 = 0  ⇒  M = 4 kN·m</div>
+   <p style="margin:0">בקיצור: <span class="m">M = 8·5 − 12·3 = 40 − 36 = 4</span>. אפשר לבדוק עם המחוון.</p>
+  </details>
+ </section>
+
+ <!-- ===================== 5 ===================== -->
+ <section id="graphs">
+  <h2>למה הגרפים נראים כמו שהם נראים</h2>
+  <p>במקום לשנן כללים, נבין אותם מתוך שתי המשוואות שכבר כתבנו. כל כלל כאן הוא גם <b>בדיקה</b>: אם הגרף שלך לא מקיים אותו, יש טעות.</p>
+
+  <h3>1. בין עומסים: <span class="m">V</span> קבוע, <span class="m">M</span> קו ישר</h3>
+  <p>כשמזיזים את החתך בין שני עומסים, שום כוח חדש לא נכנס לחלק השמאלי. לכן <span class="m">ΣF<sub>y</sub></span> לא משתנה, ו־<span class="m">V</span> קבוע: <b>קו אופקי</b>. מהמשוואה <span class="m">M = C − V·x</span> (כאשר <span class="m">C</span> הוא מספר קבוע בקטע) רואים ש־<span class="m">M</span> הוא <b>קו ישר</b> שהשיפוע שלו <span class="m">−V</span>:</p>
+  <div class="eq">dM/dx = −V</div>
+  <p>בשפה פשוטה: כש־<span class="m">V</span> שלילי, <span class="m">M</span> עולה. כש־<span class="m">V</span> חיובי, <span class="m">M</span> יורד. ככל ש־<span class="m">V</span> גדול יותר, הקו תלול יותר. (בספר, שבו הסימן של <span class="m">V</span> הפוך, הנוסחה היא בלי מינוס.)</p>
+
+  <h3>2. כוח מרוכז: קפיצה ב־<span class="m">V</span>, פינה ב־<span class="m">M</span></h3>
+  <p>ממש לפני הכוח הוא עוד לא בחלק השמאלי, וממש אחריו הוא כבר בפנים. בבת אחת נכנס כוח שלם, ולכן <span class="m">V</span> <b>קופץ בגודל הכוח</b>. לפי הקיצור: כוח <b>כלפי מטה</b> מקפיץ את <span class="m">V</span> <b>למעלה</b>, וכוח כלפי מעלה (תגובה) מוריד אותו. פתאום הקורה מרגישה משהו חדש, אז זה חייב לקפוץ.</p>
+  <p><span class="m">M</span> לא קופץ: כשהכוח בדיוק בחתך, הזרוע שלו סביב החתך אפס. אבל השיפוע של <span class="m">M</span> משתנה (כי <span class="m">V</span> השתנה), ולכן בגרף המומנט יש <b>פינה</b>.</p>
+
+  <h3>3. מומנט מרוכז: קפיצה ב־<span class="m">M</span></h3>
+  <p>מומנט מרוכז שנכנס לחלק השמאלי משנה את <span class="m">M</span> <b>בגודל המומנט</b>. לפי הקיצור: מומנט <b>עם</b> כיוון השעון מקפיץ את <span class="m">M</span> <b>למעלה</b>, ומומנט <b>נגד</b> כיוון השעון מוריד אותו. <span class="m">V</span> לא משתנה בכלל, כי מומנט הוא לא כוח. לכן גם השיפוע של <span class="m">M</span> זהה לפני הקפיצה ואחריה.</p>
+
+  <h3>4. הקצוות: הגרף חייב להיסגר לאפס</h3>
+  <p>כשהחתך מגיע לסוף הקורה, "החלק השמאלי" הוא כל הקורה, כולל התגובה בקצה. כל הקורה בשיווי משקל, ולכן <span class="m">V</span> ו־<span class="m">M</span> חוזרים <b>לאפס</b> בסוף. בקצה חופשי, על פרק או על גלגלת, <span class="m">M = 0</span>, אלא אם פועל שם מומנט מרוכז. בריתום (קורה שיוצאת מקיר) <span class="m">M</span> בדרך כלל <b>לא</b> אפס, כי הקיר מפעיל מומנט.</p>
+  <p>זו הבדיקה הכי חזקה שיש: <b>אם הגרף לא נסגר לאפס, יש טעות</b>, כמעט תמיד בכוחות התגובה.</p>
+
+  <h3>5. איפה המומנט הכי גדול</h3>
+  <p><span class="m">M</span> מגיע לשיא כשהשיפוע שלו מחליף סימן, כלומר כש־<span class="m">V</span> <b>עובר דרך אפס או מחליף סימן</b>. עם מומנטים מרוכזים, השיא יכול להיות גם בנקודת קפיצה. לכן בודקים את כל נקודות הקצה של הקטעים ולוקחים את הגדול <b>בערך מוחלט</b>. זו הנקודה החשודה.</p>
+
+  <div class="box good" style="margin-top:14px">
+   <h3 style="margin-top:0">בונוס: כלל השטח (בדיקה מהירה)</h3>
+   <p style="margin:0">מכיוון ש־<span class="m">dM/dx = −V</span>, השינוי ב־<span class="m">M</span> בין שתי נקודות שווה למינוס השטח מתחת לגרף של <span class="m">V</span> ביניהן (אם אין ביניהן מומנט מרוכז). בדוגמה: מ־<span class="m">0</span> עד <span class="m">2</span> השטח של <span class="m">V</span> הוא <span class="m">−8·2 = −16</span>, ולכן <span class="m">M</span> עולה ב־16: מ־0 ל־16 <span style="color:var(--grn)">✓</span>. מ־2 עד 6 השטח <span class="m">4·4 = 16</span>, ולכן <span class="m">M</span> יורד ב־16: חזרה לאפס <span style="color:var(--grn)">✓</span>.</p>
+  </div>
+ </section>
+
+ <!-- ===================== 6 ===================== -->
+ <section id="couple">
+  <h2>מומנט מרוכז, ואיך מעבירים כוח מזרוע אל הקורה</h2>
+  <h3 style="margin-top:0">מה זה מומנט מרוכז</h3>
+  <p>מומנט מרוכז הוא "סיבוב טהור" שמופעל בנקודה אחת, בלי כוח שדוחף לכיוון כלשהו. דמייני מפתח ברגים שמסובבים בנקודה על הקורה, או שני כוחות שווים ומנוגדים קרובים מאוד זה לזה (צמד כוחות). בציור הוא קשת עם חץ, וליד הקשת הגודל שלו.</p>
+  <table>
+   <tr><th>איפה</th><th>איך המומנט המרוכז נכנס</th></tr>
+   <tr><td>במשוואת הכוחות</td><td>לא נכנס בכלל: הוא לא כוח.</td></tr>
+   <tr><td>במשוואת המומנטים</td><td>נכנס כמו שהוא, <b>בלי זרוע</b>, וזה לא משנה סביב איזו נקודה כותבים.</td></tr>
+   <tr><td>בגרף <span class="m">V</span></td><td>לא משפיע.</td></tr>
+   <tr><td>בגרף <span class="m">M</span></td><td>קפיצה בגודל המומנט: עם כיוון השעון למעלה, נגד כיוון השעון למטה.</td></tr>
+  </table>
+
+  <h3>הזזת כוח מזרוע אל הקורה</h3>
+  <p>לפעמים כוח לא פועל על הקורה עצמה אלא על זרוע קטנה שמחוברת אליה, כמו בשאלה 2. כדי לשרטט מהלכים צריך כוחות <b>על הקורה</b>. הכלל: <b>מזיזים את הכוח אל הנקודה שעל הקורה, ומוסיפים מומנט מרוכז ששווה לכוח כפול המרחק שהזזנו</b>. ככה זה עובד:</p>
+  <figure class="fig">
+   <svg class="big" viewBox="0 0 930 250" role="img" aria-label="שלושה ציורים שקולים: כוח F בראש זרוע בגובה h; אותו דבר בתוספת זוג כוחות מנוגדים בבסיס הזרוע; וכוח F בבסיס ועוד מומנט F כפול h עם כיוון השעון">
+    <defs><marker id="e1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker><marker id="e2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--soft)"/></marker></defs>
+    <g>
+     <rect x="30" y="180" width="240" height="12" fill="var(--beam)" stroke="currentColor"/>
+     <rect x="145" y="84" width="10" height="96" fill="var(--beam)" stroke="currentColor"/>
+     <line x1="155" y1="84" x2="235" y2="84" stroke="var(--mag)" stroke-width="2.8" marker-end="url(#e1)"/>
+     <text x="244" y="90" style="fill:var(--mag);font-weight:700">F</text>
+     <line x1="128" y1="86" x2="128" y2="178" stroke="var(--soft)" marker-start="url(#e2)" marker-end="url(#e2)"/>
+     <text x="118" y="138" text-anchor="end" style="fill:var(--soft)">h</text>
+     <text x="150" y="232" text-anchor="middle" font-size="22">1. כוח על הזרוע</text>
+    </g>
+    <text x="300" y="140" text-anchor="middle" font-size="30">=</text>
+    <g transform="translate(320,0)">
+     <rect x="30" y="180" width="240" height="12" fill="var(--beam)" stroke="currentColor"/>
+     <rect x="145" y="84" width="10" height="96" fill="var(--beam)" stroke="currentColor"/>
+     <line x1="155" y1="84" x2="235" y2="84" stroke="var(--mag)" stroke-width="2.8" marker-end="url(#e1)"/>
+     <text x="244" y="90" style="fill:var(--mag);font-weight:700">F</text>
+     <line x1="150" y1="168" x2="230" y2="168" stroke="var(--mag)" stroke-width="2.4" marker-end="url(#e1)" opacity=".8"/>
+     <line x1="150" y1="168" x2="70" y2="168" stroke="var(--mag)" stroke-width="2.4" marker-end="url(#e1)" opacity=".8"/>
+     <text x="236" y="164" style="fill:var(--mag)">F</text><text x="64" y="164" text-anchor="end" style="fill:var(--mag)">F</text>
+     <ellipse cx="150" cy="126" rx="88" ry="62" fill="none" stroke="var(--soft)" stroke-dasharray="5 5"/>
+     <text x="150" y="232" text-anchor="middle" font-size="22">2. מוסיפים זוג מנוגד</text>
+    </g>
+    <text x="620" y="140" text-anchor="middle" font-size="30">=</text>
+    <g transform="translate(640,0)">
+     <rect x="30" y="180" width="240" height="12" fill="var(--beam)" stroke="currentColor"/>
+     <line x1="150" y1="168" x2="230" y2="168" stroke="var(--mag)" stroke-width="2.8" marker-end="url(#e1)"/>
+     <text x="236" y="164" style="fill:var(--mag);font-weight:700">F</text>
+     <path d="M118 150 A34 34 0 1 1 182 150" fill="none" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#e1)"/>
+     <text x="150" y="98" text-anchor="middle" style="fill:var(--mag);font-weight:700">F·h</text>
+     <text x="150" y="232" text-anchor="middle" font-size="22">3. כוח ועוד מומנט</text>
+    </g>
+   </svg>
+  </figure>
+  <p>בציור 2 הוספנו בבסיס הזרוע שני כוחות שמבטלים זה את זה, אז שום דבר לא השתנה. אבל עכשיו אפשר לקבץ אחרת: הכוח <span class="m">F</span> המקורי למעלה (ימינה) והכוח ההפוך למטה (שמאלה) הם זוג שווה ומנוגד במרחק <span class="m">h</span>. זה <b>צמד</b>, והוא שווה למומנט מרוכז <span class="m">F·h</span>. נשאר כוח <span class="m">F</span> אחד, על הקורה. בציור: הראש של הזרוע נמשך ימינה והבסיס שמאלה, ולכן הסיבוב הוא <b>עם כיוון השעון</b>.</p>
+  <div class="box key">
+   <h3 style="margin-top:0">איך יודעים את כיוון המומנט, בלי ציור 2</h3>
+   <p style="margin:0">דמייני שהנקודה על הקורה היא ציר, והכוח פועל בראש הזרוע: לאן הוא מסובב את הזרוע? זה כיוון המומנט. וזכרי: רכיב <b>אנכי</b> של כוח שפועל על זרוע אנכית עובר דרך בסיס הזרוע, ולכן הוא עובר לקורה <b>בלי</b> מומנט. רק הרכיב <b>האופקי</b> יוצר מומנט. זה בדיוק מה שעושים בסיכום בדוגמה עם הכוחות של 75 והזרועות של 0.05.</p>
+  </div>
+  <details>
+   <summary>בדיקה עצמית: זרוע בגובה 2 מטר, ובראשה כוח אופקי של 30 קילו־ניוטון ימינה. מה מעבירים לקורה?</summary>
+   <p style="margin:0">כוח של 30 ימינה בבסיס הזרוע (על הקורה), ועוד מומנט מרוכז של <span class="m">30·2 = 60</span> קילו־ניוטון־מטר <b>עם כיוון השעון</b>. בגרף <span class="m">M</span> הוא יקפיץ את המומנט ב־60 <b>למעלה</b>.</p>
+  </details>
+ </section>
+
+ <!-- ===================== 7 ===================== -->
+ <section id="recipe">
+  <h2>המתכון: חמישה שלבים לכל שאלה</h2>
+  <p>עכשיו כשאת מבינה <b>למה</b> כל שלב קיים, הנה הסדר שבו עובדים, כמו בשקפים ובסיכום:</p>
+  <ol class="steps">
+   <li><b>כוחות תגובה.</b> שרטטי את כל הקורה כגוף חופשי, החליפי כל סמך בכוחות שלו (ואם יש זרועות, העבירי את הכוחות אל הקורה). פתרי <span class="m">ΣFx = 0</span>, <span class="m">ΣFy = 0</span>, <span class="m">ΣM = 0</span>. משוואת המומנטים סביב אחד הסמכים, כדי שהתגובה שלו תיעלם. בסוף בדקי עם משוואה נוספת, למשל מומנטים סביב הסמך השני.</li>
+   <li><b>חלוקה לקטעים.</b> כל נקודה שיש בה כוח, מומנט מרוכז או סמך פותחת קטע חדש. קורה עם שלוש נקודות כאלה באמצע מתחלקת לארבעה קטעים.</li>
+   <li><b>חתך בכל קטע.</b> חתכי במרחק <span class="m">x</span> מתחילת הקורה, שרטטי רק את החלק השמאלי, וסמני בחתך <span class="m">V</span> ו־<span class="m">M</span> בכיוון החיובי.</li>
+   <li><b>שיווי משקל לחלק החתוך.</b> <span class="m">ΣFy</span> נותן את <span class="m">V</span>, וסכום מומנטים (סביב <span class="m">A</span>, או סביב החתך) נותן את <span class="m">M</span>. בכל קטע יוצאות נוסחאות <span class="m">V(x)</span> ו־<span class="m">M(x)</span>, עם הטווח של <span class="m">x</span>.</li>
+   <li><b>שרטוט ובדיקה.</b> שרטטי זה מתחת לזה את הקורה, את גרף <span class="m">V</span> ואת גרף <span class="m">M</span>, עם קווים מקווקווים בגבולות הקטעים, כמו בתבנית של התרגול. רשמי ערכים בקצה כל קטע ובדקי לפי חמשת הכללים: קווים ישרים, קפיצות במקום הנכון ובגודל הנכון, סגירה לאפס, שיפוע <span class="m">−V</span>, ושיא איפה ש־<span class="m">V</span> מחליף סימן.</li>
+  </ol>
+ </section>
+
+ <!-- ===================== examples ===================== -->
+ <section id="ex1">
+  <h2>דוגמה 1: קורה על שני סמכים וכוח אחד <span class="tag">כמו שאלה 1</span></h2>
+  <p>זו הקורה שעבדנו עליה למעלה: אורך 6 מטר, פרק ב־<span class="m">A</span>, גלגלת ב־<span class="m">C</span>, 12 קילו־ניוטון ב־<span class="m">B</span> (<span class="m">x = 2</span>). כאן היא פתורה עד הסוף, לפי המתכון.</p>
+  <div class="fig"><div class="beam" data-k="ex1"><svg role="img" aria-label="פתרון דוגמה 1: כוח גזירה מינוס 8 ואז 4, מומנט עולה עד 16 ויורד לאפס"></svg></div></div>
+  <h3>שלב 1: תגובות</h3>
+  <div class="eq">ΣM<sub>A</sub> = 0 :  −12·2 + C<sub>y</sub>·6 = 0  ⇒  C<sub>y</sub> = 4 kN<br>ΣF<sub>y</sub> = 0 :  A<sub>y</sub> + C<sub>y</sub> − 12 = 0  ⇒  A<sub>y</sub> = 8 kN<br>ΣF<sub>x</sub> = 0 :  A<sub>x</sub> = 0<br>בדיקה, ΣM<sub>C</sub> :  −8·6 + 12·4 = 0  <span class="ok">✓</span></div>
+  <h3>שלב 2: קטעים</h3>
+  <p>יש כוח אחד באמצע, לכן שני קטעים: <span class="m">0 ≤ x &lt; 2</span> ו־<span class="m">2 &lt; x ≤ 6</span>.</p>
+  <h3>שלבים 3 ו־4: חתך בכל קטע</h3>
+  <p><b>קטע ראשון.</b> על החלק השמאלי פועל רק <span class="m">A<sub>y</sub> = 8</span>, ובחתך <span class="m">V</span> ו־<span class="m">M</span>.</p>
+  <div class="eq">ΣF<sub>y</sub> :  8 + V = 0  ⇒  V = −8<br>ΣM<sub>A</sub> :  M + V·x = 0  ⇒  M = 8x      (M(0) = 0 ,  M(2) = 16)</div>
+  <p><b>קטע שני.</b> עכשיו גם הכוח 12 בחלק השמאלי, עם זרוע 2 סביב <span class="m">A</span>.</p>
+  <div class="eq">ΣF<sub>y</sub> :  8 − 12 + V = 0  ⇒  V = 4<br>ΣM<sub>A</sub> :  −12·2 + M + V·x = 0  ⇒  M = 24 − 4x      (M(2) = 16 <span class="ok">✓</span> ,  M(6) = 0 <span class="ok">✓</span>)</div>
+  <h3>שלב 5: בדיקות</h3>
+  <p>ב־<span class="m">B</span> כוח של 12 כלפי מטה, ו־<span class="m">V</span> קפץ מ־<span class="m">−8</span> ל־<span class="m">4</span>: קפיצה של 12 למעלה <span style="color:var(--grn)">✓</span>. <span class="m">M</span> לא קפץ, רק יצרה פינה <span style="color:var(--grn)">✓</span>. שם <span class="m">V</span> מחליף סימן, ושם <span class="m">M</span> הכי גדול: 16 <span style="color:var(--grn)">✓</span>. בשני הקצוות <span class="m">M = 0</span> <span style="color:var(--grn)">✓</span>.</p>
+  <div class="box good">
+   <h3 style="margin-top:0">ובשאלה 1: אותו דבר, עם אותיות</h3>
+   <p>בשאלה 1 אין מספרים: הכוח הוא <span class="m">P</span>, המרחקים <span class="m">a</span> ו־<span class="m">b</span>, והאורך <span class="m">L</span>. עושים בדיוק את אותם השלבים וכותבים אות במקום מספר: <span class="m">P</span> במקום 12, <span class="m">a</span> במקום 2, <span class="m">L</span> במקום 6. בקטע השני יעזור לזכור ש־<span class="m">L − a = b</span>.</p>
+   <p style="margin:0"><b>בדיקה עצמית:</b> הציבי בתשובות שלך <span class="m">P = 12, a = 2, b = 4, L = 6</span>. אם יצא <span class="m">A<sub>y</sub> = 8</span>, <span class="m">C<sub>y</sub> = 4</span> ומומנט מקסימלי 16, פתרת נכון.</p>
+  </div>
+ </section>
+
+ <section id="ex2">
+  <h2>דוגמה 2: כוחות ומומנטים מרוכזים <span class="tag">כמו שאלה 3</span></h2>
+  <p>קורה <span class="m">AD</span> באורך 5 מטר. פרק ב־<span class="m">A</span>, גלגלת ב־<span class="m">D</span>. כוח של 6 קילו־ניוטון ב־<span class="m">B</span> (<span class="m">x = 1</span>) וכוח של 12 ב־<span class="m">C</span> (<span class="m">x = 3</span>). ב־<span class="m">A</span> מומנט של 10 קילו־ניוטון־מטר נגד כיוון השעון, וב־<span class="m">D</span> מומנט של 8 עם כיוון השעון.</p>
+  <div class="fig"><div class="beam" data-k="ex2"><svg role="img" aria-label="פתרון דוגמה 2: מהלך מומנט שמתחיל במינוס 10, עולה עד 8, יורד למינוס 8 וקופץ לאפס"></svg></div></div>
+  <h3>תגובות (נגד כיוון השעון חיובי)</h3>
+  <div class="eq">ΣM<sub>A</sub> :  10 − 6·1 − 12·3 − 8 + D<sub>y</sub>·5 = 0  ⇒  D<sub>y</sub> = 8 kN<br>ΣF<sub>y</sub> :  A<sub>y</sub> − 6 − 12 + 8 = 0  ⇒  A<sub>y</sub> = 10 kN</div>
+  <p><b>שימי לב:</b> המומנטים המרוכזים (10 ו־8) נכנסים למשוואת המומנטים כמו שהם, בלי זרוע, ולא נכנסים בכלל למשוואת הכוחות.</p>
+  <h3>שלושה קטעים</h3>
+  <p>המומנט של <span class="m">A</span> נמצא בתחילת הקורה, ולכן הוא חלק מהחלק השמאלי <b>בכל</b> הקטעים. זו טעות נפוצה לשכוח אותו בקטע השני והשלישי.</p>
+  <div class="eq">0 &lt; x &lt; 1 :   10 + V = 0 ⇒ V = −10        10 + M + V·x = 0 ⇒ M = 10x − 10<br>1 &lt; x &lt; 3 :   10 − 6 + V = 0 ⇒ V = −4        10 − 6·1 + M + V·x = 0 ⇒ M = 4x − 4<br>3 &lt; x &lt; 5 :   10 − 6 − 12 + V = 0 ⇒ V = 8        10 − 6 − 36 + M + V·x = 0 ⇒ M = 32 − 8x</div>
+  <p>שימי לב: ה־10 שבתחילת כל משוואת מומנטים הוא <b>המומנט המרוכז</b> של <span class="m">A</span>, נגד כיוון השעון ולכן בפלוס. התגובה <span class="m">A<sub>y</sub></span> לא מופיעה בה, כי אין לה זרוע סביב <span class="m">A</span>.</p>
+  <h3>בדיקות</h3>
+  <p>ממש אחרי <span class="m">A</span>, <span class="m">M = −10</span>: המומנט נגד כיוון השעון הוריד את <span class="m">M</span> ב־10 <span style="color:var(--grn)">✓</span>. ממש לפני <span class="m">D</span>, <span class="m">M = −8</span>, והמומנט של 8 עם כיוון השעון מקפיץ אותו חזרה לאפס <span style="color:var(--grn)">✓</span>. <span class="m">V</span> קופץ רק בנקודות של כוחות, לא בנקודות של מומנטים <span style="color:var(--grn)">✓</span>. המומנט הגדול בערך מוחלט: 10, בדיוק אחרי <span class="m">A</span>. שימי לב שהוא <b>לא</b> בנקודה שבה <span class="m">V</span> מחליף סימן (שם <span class="m">M = 8</span>): מומנטים מרוכזים יכולים ליצור שיא בנקודת קפיצה.</p>
+ </section>
+
+ <section id="ex3">
+  <h2>דוגמה 3: קורה עם זרועות וכבל <span class="tag">כמו שאלה 2</span></h2>
+  <p>קורה <span class="m">AB</span> באורך 24 אינץ'. ב־<span class="m">E</span> מחוברת זרוע קטנה בגובה 3 אינץ' עד <span class="m">D</span>, ומ־<span class="m">D</span> יוצא כבל אל <span class="m">C</span> שעל הקיר. ב־<span class="m">G</span> מחוברת זרוע בגובה 6 אינץ' עד הפרק <span class="m">H</span> שעל הקיר. <span class="m">C</span> נמצא 9 אינץ' מעל <span class="m">H</span>. העומסים: 45 ליברות ב־<span class="m">A</span>, 90 ב־<span class="m">F</span> ו־45 ב־<span class="m">B</span>.</p>
+  <figure class="fig" style="margin-inline:0">
+   <svg viewBox="0 0 620 360" role="img" aria-label="קורה עם זרוע ב־E שממנה כבל לקיר, וזרוע ב־G שמחוברת בפרק לקיר">
+    <defs>
+     <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker>
+     <marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--soft)"/></marker>
+     <pattern id="wh" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--soft)" stroke-width="1.4"/></pattern>
+    </defs>
+    <rect x="460" y="18" width="14" height="174" fill="url(#wh)" stroke="var(--soft)"/>
+    <line x1="120" y1="208" x2="440" y2="40" stroke="currentColor" stroke-width="1.8"/>
+    <rect x="440" y="160" width="20" height="12" fill="var(--beam)" stroke="currentColor"/>
+    <rect x="440" y="34" width="20" height="12" fill="var(--beam)" stroke="currentColor"/>
+    <rect x="115" y="208" width="10" height="42" fill="var(--beam)" stroke="currentColor"/>
+    <rect x="435" y="166" width="10" height="84" fill="var(--beam)" stroke="currentColor"/>
+    <rect x="40" y="250" width="480" height="12" fill="var(--beam)" stroke="currentColor"/>
+    <circle cx="120" cy="208" r="5" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+    <circle cx="440" cy="166" r="6" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+    <circle cx="440" cy="40" r="5" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+    <g stroke="var(--mag)" stroke-width="2.6"><line x1="40" y1="264" x2="40" y2="300" marker-end="url(#am)"/><line x1="280" y1="264" x2="280" y2="300" marker-end="url(#am)"/><line x1="520" y1="264" x2="520" y2="300" marker-end="url(#am)"/></g>
+    <g style="font-weight:700"><text x="40" y="320" text-anchor="middle" style="fill:var(--mag)">45 lb</text><text x="280" y="320" text-anchor="middle" style="fill:var(--mag)">90 lb</text><text x="520" y="320" text-anchor="middle" style="fill:var(--mag)">45 lb</text></g>
+    <g style="font-weight:700"><text x="50" y="284">A</text><text x="128" y="284">E</text><text x="290" y="284">F</text><text x="448" y="284">G</text><text x="530" y="284">B</text><text x="100" y="204">D</text><text x="420" y="162">H</text><text x="420" y="36">C</text></g>
+    <g stroke="var(--soft)" stroke-width="1"><line x1="40" y1="340" x2="520" y2="340"/><line x1="40" y1="334" x2="40" y2="346"/><line x1="120" y1="334" x2="120" y2="346"/><line x1="280" y1="334" x2="280" y2="346"/><line x1="440" y1="334" x2="440" y2="346"/><line x1="520" y1="334" x2="520" y2="346"/></g>
+    <g style="fill:var(--soft)"><text x="80" y="334" text-anchor="middle" style="fill:var(--soft)">4 in</text><text x="200" y="334" text-anchor="middle" style="fill:var(--soft)">8 in</text><text x="360" y="334" text-anchor="middle" style="fill:var(--soft)">8 in</text><text x="480" y="334" text-anchor="middle" style="fill:var(--soft)">4 in</text></g>
+    <g stroke="var(--soft)"><line x1="500" y1="168" x2="500" y2="248" marker-start="url(#ai)" marker-end="url(#ai)"/><line x1="500" y1="42" x2="500" y2="164" marker-start="url(#ai)" marker-end="url(#ai)"/><line x1="98" y1="210" x2="98" y2="248" marker-start="url(#ai)" marker-end="url(#ai)"/></g>
+    <text x="508" y="214" style="fill:var(--soft)">6 in</text><text x="508" y="108" style="fill:var(--soft)">9 in</text><text x="90" y="236" text-anchor="end" style="fill:var(--soft)">3 in</text>
+   </svg>
+  </figure>
+  <h3>שלב 1: כיוון הכבל</h3>
+  <p>כבל תמיד מושך, לאורך הכבל. הוא מושך את <span class="m">D</span> לכיוון <span class="m">C</span>. מ־<span class="m">D</span> ל־<span class="m">C</span> הולכים 16 אינץ' ימינה (מ־<span class="m">E</span> עד <span class="m">G</span>) ו־12 אינץ' למעלה (מגובה 3 לגובה 15). היחס בין הרכיבים הוא היחס בין המרחקים. כאן זה משולש 3־4־5, ולכן:</p>
+  <div class="eq">T<sub>x</sub> = 0.8·T        T<sub>y</sub> = 0.6·T</div>
+  <h3>שלב 2: שיווי משקל של כל המבנה</h3>
+  <p>מומנטים סביב <span class="m">H</span>, כך ששני הכוחות של הפרק נעלמים. הזרועות: 45 ב־<span class="m">A</span> נמצא 20 אינץ' משמאל ל־<span class="m">H</span>, ה־90 נמצא 8 משמאל, ה־45 ב־<span class="m">B</span> נמצא 4 מימין. <span class="m">T<sub>y</sub></span> פועל 16 משמאל ל־<span class="m">H</span>, ו־<span class="m">T<sub>x</sub></span> פועל 3 אינץ' מתחת ל־<span class="m">H</span> (גובה 3 לעומת 6).</p>
+  <div class="eq">ΣM<sub>H</sub> :  45·20 + 90·8 − 45·4 + 3·T<sub>x</sub> − 16·T<sub>y</sub> = 0<br>1440 + 2.4T − 9.6T = 0  ⇒  T = 200 lb ,  T<sub>x</sub> = 160 ,  T<sub>y</sub> = 120<br>ΣF<sub>x</sub> :  H<sub>x</sub> + 160 = 0  ⇒  H<sub>x</sub> = −160   (שמאלה)<br>ΣF<sub>y</sub> :  H<sub>y</sub> + 120 − 180 = 0  ⇒  H<sub>y</sub> = 60</div>
+  <h3>שלב 3: מעבירים את הכוחות מהזרועות אל הקורה</h3>
+  <p>בדיוק כמו בסעיף על הזזת כוח: הרכיב <b>האנכי</b> נמצא על אותו קו עם הנקודה בקורה, ולכן עובר בלי מומנט. הרכיב <b>האופקי</b> יוצר מומנט בגודל הכוח כפול גובה הזרוע.</p>
+  <table>
+   <tr><th>נקודה</th><th>כוח אנכי על הקורה</th><th>מומנט מרוכז על הקורה</th></tr>
+   <tr><td class="m">E</td><td><span class="m">T<sub>y</sub> = 120</span> למעלה</td><td><span class="m">160·3 = 480</span> עם כיוון השעון (כוח ימינה בראש הזרוע)</td></tr>
+   <tr><td class="m">G</td><td><span class="m">H<sub>y</sub> = 60</span> למעלה</td><td><span class="m">160·6 = 960</span> נגד כיוון השעון (כוח שמאלה בראש הזרוע)</td></tr>
+  </table>
+  <p style="margin-top:12px">הכוחות האופקיים (160 ימינה ב־<span class="m">E</span> ו־160 שמאלה ב־<span class="m">G</span>) יוצרים לחיצה <span class="m">N = −160</span> בין <span class="m">E</span> ל־<span class="m">G</span>. בשאלה מבקשים רק <span class="m">V</span> ו־<span class="m">M</span>, אז אפשר להסתפק בזה.</p>
+  <h3>שלב 4: עכשיו זו קורה רגילה, כמו בדוגמה 2</h3>
+  <p>לקורה הזאת אין סמכים משלה: היא מוחזקת רק דרך הזרועות. אחרי ההעברה יש עליה חמישה כוחות אנכיים ושני מומנטים מרוכזים, והם מאזנים זה את זה.</p>
+  <div class="fig"><div class="beam" data-k="ex3"><svg role="img" aria-label="הקורה השקולה של דוגמה 3 עם מהלכי כוח הגזירה והמומנט"></svg></div></div>
+  <div class="eq">0 &lt; x &lt; 4 :    V = 45      M = −45x<br>4 &lt; x &lt; 12 :   V = −75     M = 75x<br>12 &lt; x &lt; 20 :  V = 15      M = 1080 − 15x<br>20 &lt; x &lt; 24 :  V = −45     M = 45x − 1080</div>
+  <p>בדיקות: ב־<span class="m">E</span> המומנט עם כיוון השעון מקפיץ את <span class="m">M</span> למעלה ב־480 (מ־<span class="m">−180</span> ל־<span class="m">300</span>) <span style="color:var(--grn)">✓</span>. ב־<span class="m">G</span> המומנט נגד כיוון השעון מוריד אותו ב־960 (מ־<span class="m">780</span> ל־<span class="m">−180</span>) <span style="color:var(--grn)">✓</span>. בשני הקצוות החופשיים <span class="m">M = 0</span> <span style="color:var(--grn)">✓</span>.</p>
+ </section>
+
+ <!-- ===================== mistakes ===================== -->
+ <section id="mistakes">
+  <h2>טעויות נפוצות, ואיך לתפוס אותן</h2>
+  <ul class="mist">
+   <li><b>לקחת כוח שנמצא מימין לחתך.</b> בחלק השמאלי נכנס רק מה שמשמאל לחתך. כוח שנמצא בדיוק על גבול הקטע שייך לקטע הבא.</li>
+   <li><b>לשכוח מומנט מרוכז שנמצא בתחילת הקורה</b> בקטעים המאוחרים יותר. ברגע שהוא משמאל לחתך, הוא שם עד הסוף.</li>
+   <li><b>לתת זרוע למומנט מרוכז.</b> מומנט מרוכז נכנס למשוואה כמו שהוא. רק <b>כוחות</b> מכפילים בזרוע.</li>
+   <li><b>זרוע לא נכונה.</b> סביב <span class="m">A</span>, הזרוע של כוח במקום <span class="m">a</span> היא <span class="m">a</span>. סביב החתך, היא <span class="m">x − a</span>. לא לערבב באותה משוואה.</li>
+   <li><b>"לתקן" את כיוון <span class="m">V</span> בציור אחרי שיצא שלילי.</b> לא מתקנים: מציירים בכיוון החיובי, והסימן הוא התשובה.</li>
+   <li><b>קפיצה ב־<span class="m">M</span> בנקודה של כוח.</b> כוח מרוכז עושה <b>פינה</b> ב־<span class="m">M</span>, לא קפיצה. קפיצה ב־<span class="m">M</span> יש רק במומנט מרוכז.</li>
+   <li><b>גרף שלא נסגר לאפס.</b> כמעט תמיד הטעות בתגובות. חזרי לשלב 1 ובדקי עם משוואת מומנטים סביב הסמך השני.</li>
+   <li><b>ערבוב בין כלל הסימנים לזה של הספר.</b> בחרי אחד, צרי ציור קטן שלו בצד הדף, והישארי איתו עד הסוף.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== yours ===================== -->
+ <section id="yours">
+  <h2>עכשיו תורך: תרגיל הבית</h2>
+  <p>לכל שאלה: על איזו דוגמה להסתמך, מה שונה בה, ואיך לבדוק את עצמך בסוף. ההגשה במודל עד יום רביעי, 16 בדצמבר.</p>
+  <div class="hw">
+   <div class="box">
+    <h3>שאלה 1: קורה עם כוח P <span class="tag">דוגמה 1</span></h3>
+    <dl>
+     <dt>מה דומה</dt><dd>אותה קורה: פרק ב־<span class="m">A</span>, גלגלת ב־<span class="m">C</span>, כוח אחד ב־<span class="m">B</span>. אותם שני קטעים.</dd>
+     <dt>מה חדש</dt><dd>אותיות במקום מספרים. התוצאות יהיו ביטויים עם <span class="m">P</span>, <span class="m">a</span>, <span class="m">b</span> ו־<span class="m">L</span>.</dd>
+     <dt>בדיקה עצמית</dt><dd>הציבי <span class="m">P = 12, a = 2, b = 4, L = 6</span> וקבלי את המספרים של דוגמה 1.</dd>
+    </dl>
+   </div>
+   <div class="box">
+    <h3>שאלה 2: הקורה AB עם הזרועות <span class="tag">דוגמה 3</span></h3>
+    <dl>
+     <dt>מה דומה</dt><dd>אותו מבנה: זרוע ב־<span class="m">E</span> עם כבל מ־<span class="m">D</span> ל־<span class="m">C</span>, וזרוע ב־<span class="m">G</span> עם פרק ב־<span class="m">H</span>. אותם ארבעה שלבים.</dd>
+     <dt>מה חדש</dt><dd>המידות: 6, 10, 10, 6 אינץ' לאורך הקורה. הזרוע ב־<span class="m">E</span> בגובה 4, <span class="m">H</span> בגובה 8, ו־<span class="m">C</span> נמצא 10 מעל <span class="m">H</span>. הכבל עולה 14 על כל 20 ימינה. זה לא משולש עגול, אבל אין צורך באורך הכבל: מספיק לדעת ש־<span class="m">T<sub>y</sub> / T<sub>x</sub> = 14 / 20</span>.</dd>
+     <dt>בדיקה עצמית</dt><dd>סכום הכוחות האנכיים על הקורה יוצא אפס. <span class="m">M</span> ב־<span class="m">A</span> וב־<span class="m">B</span> שווה לאפס. ב־<span class="m">E</span> וב־<span class="m">G</span> יש קפיצות ב־<span class="m">M</span>, בגודל הרכיב האופקי כפול גובה הזרוע.</dd>
+    </dl>
+   </div>
+   <div class="box">
+    <h3>שאלה 3: קורה עם 12 ו־3 קילו־ניוטון־מטר <span class="tag">דוגמה 2</span></h3>
+    <dl>
+     <dt>מה דומה</dt><dd>פרק ב־<span class="m">A</span>, גלגלת ב־<span class="m">D</span>, שני כוחות באמצע, ומומנט מרוכז בכל קצה. שלושה קטעים.</dd>
+     <dt>מה חדש</dt><dd>המספרים והמרחקים: 1, 1.5 ו־2 מטר. זו גם השאלה הראשונה בתרגול 7, אז אפשר לשרטט על התבנית שלו עם הקווים ב־<span class="m">x = 1, 2.5, 4.5</span>.</dd>
+     <dt>בדיקה עצמית</dt><dd>שימי לב לכיוון של כל מומנט מרוכז בציור. ממש אחרי <span class="m">A</span>, הערך של <span class="m">M</span> שווה לגודל המומנט של <span class="m">A</span>, עם הסימן לפי הכלל. ממש לפני <span class="m">D</span>, הקפיצה של המומנט ב־<span class="m">D</span> חייבת להחזיר את <span class="m">M</span> לאפס.</dd>
+    </dl>
+   </div>
+  </div>
+ </section>
+
+ <!-- ===================== more ===================== -->
+ <section id="more">
+  <h2>עוד מההרצאה <span class="chip">לא נדרש בתרגיל הזה</span></h2>
+  <p>בהרצאה ובסיכום יש עוד מקרים. הם לא בתרגיל הבית, אבל הם חלק מהחומר, ולכן כדאי להכיר את הרעיון. השיטה זהה בכולם: חתך, חלק אחד, שיווי משקל.</p>
+  <div class="rules">
+   <div class="box">
+    <h3>מוט כפוף</h3>
+    <p style="margin:0">כשהקורה מתכופפת בזווית (כמו המוט <span class="m">ABC</span> בשקפים), מודדים <span class="m">x</span> נפרד לאורך כל חלק, ומפרקים כל כוח לרכיב <b>לאורך</b> החלק (זה תורם ל־<span class="m">N</span>) ולרכיב <b>ניצב</b> לו (זה תורם ל־<span class="m">V</span>). לכן בשקפים יוצאים ביטויים עם <span class="m">P cos α</span> ו־<span class="m">P sin α</span>, וב־<span class="m">B</span>, בפינה, יש קפיצות בגרפים: "שינוי גיאומטרי", .</p>
+   </div>
+   <div class="box">
+    <h3>מסגרת</h3>
+    <p style="margin:0">מבנה של כמה מוטות שמחוברים בפרקים. מפרקים אותו בנקודות החיבור. בכל חיבור, הכוח שחלק אחד מרגיש הפוך בדיוק לכוח שהחלק השני מרגיש. אחר כך כל מוט הוא קורה רגילה.</p>
+   </div>
+   <div class="box">
+    <h3>עומס מפורס</h3>
+    <p>עומס שמתפזר לאורך הקורה, למשל <span class="m">w</span> קילו־ניוטון לכל מטר. לחישוב התגובות מחליפים אותו בכוח אחד <span class="m">w·L</span> באמצע שלו. בחתך, נכנס רק החלק שמשמאל: <span class="m">w·x</span> במרכז <span class="m">x/2</span>. לכן <span class="m">V</span> כבר לא קבוע אלא קו משופע, ו־<span class="m">M</span> הוא פרבולה.</p>
+    <p style="margin:0">לדוגמה, קורה על שני סמכים עם עומס אחיד: <span class="m">V = w·x − wL/2</span> ו־<span class="m">M = (wL/2)·x − w·x²/2</span>. המקסימום באמצע: <span class="m">wL²/8</span>.</p>
+   </div>
+   <div class="box">
+    <h3>קורה עם פרק פנימי</h3>
+    <p style="margin:0">כשבאמצע הקורה יש פרק (ציר), הוא לא יכול להעביר מומנט. לכן שם <span class="m">M = 0</span>, וזו משוואה נוספת שעוזרת למצוא תגובות כשיש יותר מדי סמכים.</p>
+   </div>
+  </div>
+ </section>
+
+  <!-- ===================== sheet ===================== -->
+ <section id="sheet">
+  <h2>מה כתוב בדף הנוסחאות, ומה זה אומר</h2>
+  <p>בדף הנוסחאות יש פרק קצר שנקרא "אנליזה של קורות". הוא בדיוק המתכון של השיעור הזה, בשש שורות:</p>
+  <table>
+   <tr><th>בדף</th><th>מה זה אומר</th><th>איפה בשיעור</th></tr>
+   <tr><td>תגובות בסמכים</td><td>שיווי משקל של כל הקורה, לפני כל חתך</td><td><a href="#recipe">המתכון</a>, שלב 1</td></tr>
+   <tr><td>מציאת המאורעות (עמיסות או שינויים גאומטריים)</td><td>כל נקודה שבה משהו משתנה: כוח מרוכז, מומנט מרוכז, סמך, קצה, פינה במוט כפוף, תחילה או סוף של עומס מפורס</td><td><a href="#recipe">המתכון</a>, שלב 2</td></tr>
+   <tr><td>חתך בין כל 2 מאורעות</td><td>חתך אחד בכל קטע, במקום כללי <span class="m">x</span> בתוכו</td><td><a href="#point">חישוב בנקודה</a></td></tr>
+   <tr><td>הגדרת מערכת קואורדינטות בכל מקטע ישר</td><td>בקורה ישרה, <span class="m">x</span> אחד מההתחלה. במוט כפוף, <span class="m">x</span> חדש לאורך כל חלק ישר</td><td><a href="#more">עוד מההרצאה</a></td></tr>
+   <tr><td>פתרון, והצבה בדיאגרמות</td><td>ביטוי ל־<span class="m">V</span> ול־<span class="m">M</span> בכל קטע, וציור זה מתחת לזה</td><td><a href="#ex1">דוגמה 1</a></td></tr>
+   <tr><td>בדיקה באמצעות הקשר <span class="m">−V(x) = ∂M(x)/∂x</span></td><td>השיפוע של גרף <span class="m">M</span> הוא מינוס <span class="m">V</span>. אם <span class="m">V</span> חיובי, <span class="m">M</span> יורד</td><td><a href="#graphs">למה הגרפים נראים כך</a></td></tr>
+  </table>
+  <p style="margin-top:12px">מה <b>לא</b> כתוב בדף: כלל הסימנים (בחלק השמאלי <span class="m">V</span> חיובי למעלה ו־<span class="m">M</span> חיובי נגד כיוון השעון), ומה קורה בגרפים בנקודה של כוח או של מומנט מרוכז. את אלה צריך לדעת בעל פה. שימי לב שהסימן מינוס בקשר שבדף מתאים בדיוק לכלל. בספר, שבו <span class="m">V</span> הפוך, הקשר נכתב בלי מינוס.</p>
+ </section>
+
+ <!-- ===================== exam ===================== -->
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>המבחן הסופי אמריקאי: 12 שאלות, לכל אחת חמש תשובות. במבחנים הקודמים הופיעו שאלות על קורות כמו בשאלות 1, 2 ו־7 כאן: תגובות, ביטוי למומנט בקטע, ומידות בסנטימטרים. כל השאלות לפי כלל הסימנים. בחרי תשובה וקבלי משוב והסבר מיד.</p>
+  <div id="quiz">
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 1</div>
+    <p class="qt">קורה באורך <span class="m">5 m</span> על ציר ב־<span class="m">A</span> וגלגלים ב־<span class="m">B</span>. כוח של <span class="m">10 kN</span> כלפי מטה פועל במרחק <span class="m">2 m</span> מ־<span class="m">A</span>. מה המומנט הגדול ביותר בקורה?</p>
+    <label><input type="radio" name="q1"><span class="m">20 kN·m</span></label>
+    <label><input type="radio" name="q1"><span class="m">8 kN·m</span></label>
+    <label><input type="radio" name="q1"><span class="m">12 kN·m</span></label>
+    <label><input type="radio" name="q1"><span class="m">25 kN·m</span></label>
+    <label><input type="radio" name="q1"><span class="m">10 kN·m</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">תגובות: <span class="m">A<sub>y</sub> = 10 · 3 / 5 = 6</span>, <span class="m">B<sub>y</sub> = 4</span>. המומנט הגדול ביותר נמצא מתחת לכוח, שם <span class="m">V</span> מחליף סימן: <span class="m">M = 6 · 2 = 12 kN·m</span>. (<span class="m">20</span> זה הכוח כפול המרחק מ־<span class="m">A</span>, בלי התגובה.)</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 2</div>
+    <p class="qt">באותה קורה, מה כוח הגזירה <span class="m">V</span> בקטע <span class="m">0 &lt; x &lt; 2</span>, לפי כלל הסימנים?</p>
+    <label><input type="radio" name="q2"><span class="m">−6 kN</span></label>
+    <label><input type="radio" name="q2"><span class="m">6 kN</span></label>
+    <label><input type="radio" name="q2"><span class="m">−4 kN</span></label>
+    <label><input type="radio" name="q2"><span class="m">4 kN</span></label>
+    <label><input type="radio" name="q2"><span class="m">10 kN</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">בחלק השמאלי פועלת רק <span class="m">A<sub>y</sub> = 6</span> כלפי מעלה, ו־<span class="m">V</span> מצויר למעלה על הפאה החתוכה: <span class="m">6 + V = 0</span>, ולכן <span class="m">V = −6</span>. לפי הספר הסימן היה הפוך, <span class="m">+6</span>: לכן חשוב לדעת באיזה כלל עובדים.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 3 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">מה קורה לגרפים בנקודה שבה פועל כוח מרוכז על הקורה?</p>
+    <label><input type="radio" name="q3">גם <span class="m">V</span> וגם <span class="m">M</span> קופצים בגודל הכוח</label>
+    <label><input type="radio" name="q3"><span class="m">M</span> קופץ בגודל הכוח, ו־<span class="m">V</span> לא משתנה</label>
+    <label><input type="radio" name="q3">שני הגרפים לא משתנים, כי הכוח פועל בנקודה אחת</label>
+    <label><input type="radio" name="q3"><span class="m">V</span> קופץ בגודל הכוח, ובגרף <span class="m">M</span> יש פינה בלי קפיצה</label>
+    <label><input type="radio" name="q3"><span class="m">V</span> מתאפס, ו־<span class="m">M</span> מגיע לאפס</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">כוח חדש בחלק השמאלי משנה את <span class="m">ΣF<sub>y</sub></span>, ולכן <span class="m">V</span> קופץ. הזרוע שלו סביב החתך אפס בדיוק בנקודה, ולכן <span class="m">M</span> לא קופץ, אבל השיפוע שלו משתנה: פינה.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 4 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">ומה קורה בנקודה שבה פועל מומנט מרוכז?</p>
+    <label><input type="radio" name="q4"><span class="m">V</span> קופץ בגודל המומנט</label>
+    <label><input type="radio" name="q4"><span class="m">M</span> קופץ בגודל המומנט, ו־<span class="m">V</span> לא משתנה</label>
+    <label><input type="radio" name="q4">יש פינה בגרף <span class="m">M</span>, בלי קפיצה</label>
+    <label><input type="radio" name="q4">שני הגרפים קופצים</label>
+    <label><input type="radio" name="q4">כלום, מומנט מרוכז לא משפיע על הגרפים</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">מומנט הוא לא כוח, ולכן <span class="m">ΣF<sub>y</sub></span> לא משתנה ו־<span class="m">V</span> נשאר כמו שהיה. במשוואת המומנטים הוא נכנס כמו שהוא, בלי זרוע, ולכן <span class="m">M</span> קופץ בגודלו.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 5</div>
+    <p class="qt">בקטע מסוים של קורה <span class="m">V = 4 kN</span>, קבוע. איך נראה שם גרף המומנט, לפי הקשר שבדף הנוסחאות?</p>
+    <label><input type="radio" name="q5">קו אופקי בגובה <span class="m">4</span></label>
+    <label><input type="radio" name="q5">פרבולה</label>
+    <label><input type="radio" name="q5">קו ישר שעולה בשיפוע <span class="m">4 kN·m</span> לכל מטר</label>
+    <label><input type="radio" name="q5">קו ישר דרך הראשית, תמיד</label>
+    <label><input type="radio" name="q5">קו ישר שיורד בשיפוע <span class="m">4 kN·m</span> לכל מטר</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">∂M/∂x = −V = −4</span>: קו ישר שיורד. הגובה שממנו הוא מתחיל תלוי במה שקרה בקטעים הקודמים, ולא חייב להיות אפס.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 6</div>
+    <p class="qt">איפה צריך לחפש את המומנט הגדול ביותר בערך מוחלט?</p>
+    <label><input type="radio" name="q6">תמיד באמצע הקורה</label>
+    <label><input type="radio" name="q6">תמיד בסמך</label>
+    <label><input type="radio" name="q6">בנקודות שבהן <span class="m">V</span> מחליף סימן, ובנקודות של קפיצה ב־<span class="m">M</span></label>
+    <label><input type="radio" name="q6">בנקודה שבה <span class="m">V</span> הכי גדול</label>
+    <label><input type="radio" name="q6">בקצה החופשי של הקורה</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">השיפוע של <span class="m">M</span> הוא <span class="m">−V</span>, ולכן <span class="m">M</span> מגיע לשיא כש־<span class="m">V</span> עובר דרך אפס. עם מומנטים מרוכזים השיא יכול להיות בנקודת קפיצה. בודקים את כל קצות הקטעים ולוקחים את הגדול בערך מוחלט.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 7</div>
+    <p class="qt">קורה באורך <span class="m">80 cm</span>, ציר ב־<span class="m">A</span> וגלגלים בקצה השני. כוח של <span class="m">10 kN</span> כלפי מטה, <span class="m">20 cm</span> מ־<span class="m">A</span>. מה המומנט מתחת לכוח?</p>
+    <label><input type="radio" name="q7"><span class="m">1.5 kN·m</span></label>
+    <label><input type="radio" name="q7"><span class="m">150 kN·m</span></label>
+    <label><input type="radio" name="q7"><span class="m">2 kN·m</span></label>
+    <label><input type="radio" name="q7"><span class="m">15 kN·m</span></label>
+    <label><input type="radio" name="q7"><span class="m">0.15 kN·m</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">A<sub>y</sub> = 10 · 60 / 80 = 7.5 kN</span>, ו־<span class="m">M = 7.5 · 0.2 m = 1.5 kN·m</span>. התשובה <span class="m">150</span> מתקבלת כששוכחים להמיר סנטימטרים למטרים, וזו בדיוק המלכודת של שאלות כאלה במבחן.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 8</div>
+    <p class="qt">קורה מרותכת לקיר בקצה השמאלי, באורך <span class="m">3 m</span>. בקצה החופשי תלוי <span class="m">5 kN</span>. מה <span class="m">M</span> ממש ליד הקיר, לפי כלל הסימנים?</p>
+    <label><input type="radio" name="q8"><span class="m">0</span></label>
+    <label><input type="radio" name="q8"><span class="m">15 kN·m</span></label>
+    <label><input type="radio" name="q8"><span class="m">−5 kN·m</span></label>
+    <label><input type="radio" name="q8"><span class="m">−15 kN·m</span></label>
+    <label><input type="radio" name="q8"><span class="m">5 kN·m</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">הכי קל להסתכל על החלק הימני, שעליו רק המשקל: בזרוע של <span class="m">3 m</span> הוא מכופף את הקורה כלפי מטה, כמו עצב ולא כמו חיוך. לכן <span class="m">M = −5 · 3 = −15 kN·m</span>. מהחלק השמאלי יוצא אותו דבר: <span class="m">M = 5x − 15</span>, וב־<span class="m">x = 0</span> זה <span class="m">−15</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 9</div>
+    <p class="qt">באמצע קורה פועל מומנט מרוכז של <span class="m">6 kN·m</span> <b>עם</b> כיוון השעון. מה קורה שם לגרף <span class="m">M</span> כשעוברים משמאל לימין?</p>
+    <label><input type="radio" name="q9">יורד ב־<span class="m">6</span></label>
+    <label><input type="radio" name="q9">עולה ב־<span class="m">6</span></label>
+    <label><input type="radio" name="q9">יש בו פינה</label>
+    <label><input type="radio" name="q9">מתאפס</label>
+    <label><input type="radio" name="q9">לא משתנה</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">לפי הקיצור של השיעור: מומנט <b>עם</b> כיוון השעון מקפיץ את <span class="m">M</span> <b>למעלה</b>, ומומנט נגד כיוון השעון מוריד אותו. הסיבה: בחלק השמאלי הוא נכנס עם סימן מינוס, ו־<span class="m">M</span> צריך לאזן אותו.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 10</div>
+    <p class="qt">לפי דף הנוסחאות, איפה עושים חתכים כשמנתחים קורה?</p>
+    <label><input type="radio" name="q10">רק באמצע הקורה</label>
+    <label><input type="radio" name="q10">רק בסמכים</label>
+    <label><input type="radio" name="q10">בכל מטר לאורך הקורה</label>
+    <label><input type="radio" name="q10">רק בנקודות שבהן פועלים כוחות</label>
+    <label><input type="radio" name="q10">חתך אחד בין כל שני מאורעות: עומסים או שינויים גאומטריים</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">בין שני מאורעות שום דבר לא משתנה, ולכן חתך אחד במקום כללי <span class="m">x</span> בתוך הקטע נותן ביטוי שנכון לכל הקטע. בנקודות עצמן החתך לא מוגדר היטב: שם יש קפיצות.</div>
+   </div>
+
+  </div>
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+<footer>מבוסס על הרצאה 7 (שקפים), על הסיכום בכתב יד, על קובץ הסיכום מהספר ועל תרגול 7. הדוגמאות כאן הן תרגילים אחים שנבנו לשיעור, לא הפתרונות של תרגיל הבית.<p style="margin-top:10px"><a href="lesson06.html">→ שיעור 6: מסבכים, שיטת החתכים, ותופעת התהודה</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson08.html">שיעור 8 ←</a></p></footer>
+</div>
+
+<script>
+{
+const DEF={
+ ex1:{L:6,u:'kN',mu:'kN·m',lu:'m',S:[{x:0,t:'pin'},{x:6,t:'roller'}],F:[{x:0,F:8,r:1,n:'Ay'},{x:2,F:-12},{x:6,F:4,r:1,n:'Cy'}],C:[],P:{0:'A',2:'B',6:'C'},seg:[[0,2,'V = −8   M = 8x'],[2,6,'V = 4   M = 24 − 4x']]},
+ ex2:{L:5,u:'kN',mu:'kN·m',lu:'m',S:[{x:0,t:'pin'},{x:5,t:'roller'}],F:[{x:0,F:10,r:1,n:'Ay'},{x:1,F:-6},{x:3,F:-12},{x:5,F:8,r:1,n:'Dy'}],C:[{x:0,C:10},{x:5,C:-8}],P:{0:'A',1:'B',3:'C',5:'D'}},
+ ex3:{L:24,u:'lb',mu:'lb·in',lu:'in',S:[],F:[{x:0,F:-45},{x:4,F:120,r:1,n:'Ty'},{x:12,F:-90},{x:20,F:60,r:1,n:'Hy'},{x:24,F:-45}],C:[{x:4,C:-480},{x:20,C:960}],P:{0:'A',4:'E',12:'F',20:'G',24:'B'}}
+};
+const fmt=v=>{const r=Math.round(v*100)/100;return String(r===0?0:r).replace('-','−')};
+const VM=(d,x,inc)=>{let V=0,M=0;for(const f of d.F)if(f.x<x||(inc&&f.x===x)){V-=f.F;M+=f.F*(x-f.x)}for(const c of d.C)if(c.x<x||(inc&&c.x===x))M-=c.C;return[V,M]};
+let uid=0;
+const tx=(x,y,t,o)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${(o&&o.a)||'middle'}"${o&&o.c?` style="fill:var(--${o.c});font-weight:700"`:''}${o&&o.s?` font-size="${o.s}"`:''}>${t}</text>`;
+const ar=(x1,y1,x2,y2,c,id)=>`<line x1="${x1.toFixed(1)}" y1="${y1}" x2="${x2.toFixed(1)}" y2="${y2}" stroke="var(--${c})" stroke-width="2.6" marker-end="url(#${id}${c})"/>`;
+function draw(box,d,cut){
+ const svg=box.querySelector('svg');const W=Math.max(box.clientWidth,300);const id='b'+(++uid);const narrow=W<520;
+ const pl=58,pr=48,X=x=>pl+x/d.L*(W-pl-pr);const y0=74,bh=12;
+ const ks=[...new Set([0,d.L,...d.F.map(f=>f.x),...d.C.map(c=>c.x)])].sort((a,b)=>a-b);
+ let s=`<defs>${['ink','mag','grn','blu'].map(c=>`<marker id="${id}${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--${c})"/></marker>`).join('')}<pattern id="${id}h" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--blu)" stroke-width="1.3" opacity=".45"/></pattern></defs>`;
+ const hasS=d.S.length>0,yd=y0+bh+104,H1=yd+28,PH=150,T1=H1+8,T2=T1+PH+8,H=T2+PH+16;
+ if(cut!=null)s+=`<rect x="${X(0)}" y="${y0-5}" width="${(X(cut)-X(0)).toFixed(1)}" height="${bh+10}" fill="var(--mag)" opacity=".18"/>`;
+ s+=`<rect x="${X(0)}" y="${y0}" width="${(X(d.L)-X(0)).toFixed(1)}" height="${bh}" rx="2" fill="var(--beam)" stroke="var(--ink)"/>`;
+ for(const p of d.S){const x=X(p.x),b=y0+bh;if(p.t==='pin')s+=`<path d="M${x} ${b}L${x-12} ${b+20}L${x+12} ${b+20}Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><line x1="${x-18}" y1="${b+21}" x2="${x+18}" y2="${b+21}" stroke="var(--ink)" stroke-width="2"/>`;else s+=`<path d="M${x} ${b}L${x-10} ${b+14}L${x+10} ${b+14}Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${x-5}" cy="${b+18}" r="3.4" fill="none" stroke="var(--ink)"/><circle cx="${x+5}" cy="${b+18}" r="3.4" fill="none" stroke="var(--ink)"/><line x1="${x-18}" y1="${b+22}" x2="${x+18}" y2="${b+22}" stroke="var(--ink)" stroke-width="2"/>`}
+ for(const f of d.F){const x=X(f.x);if(f.r){s+=ar(x,y0+bh+70,x,hasS?y0+bh+29:y0+bh+3,'grn',id)+tx(x,y0+bh+88,`${f.n} = ${fmt(f.F)}`,{c:'grn'})}else{s+=ar(x,y0-40,x,y0-2,'mag',id)+tx(x,34,`${fmt(Math.abs(f.F))} ${d.u}`,{c:'mag'})}}
+ for(const c of d.C){const x=X(c.x),y=y0+bh/2,r=17;s+=(c.C>0?`<path d="M${x+r} ${y}A${r} ${r} 0 0 0 ${x-r} ${y}"`:`<path d="M${x-r} ${y}A${r} ${r} 0 0 1 ${x+r} ${y}"`)+` fill="none" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#${id}mag)"/>`+tx(x,15,`${fmt(Math.abs(c.C))} ${d.mu}`,{c:'mag'})}
+ s+=`<line x1="${X(0)}" y1="${yd}" x2="${X(d.L)}" y2="${yd}" stroke="var(--soft)"/>`;
+ ks.forEach((k,i)=>{s+=`<line x1="${X(k)}" y1="${yd-6}" x2="${X(k)}" y2="${yd+6}" stroke="var(--soft)"/>`+tx(X(k),yd+22,d.P[k]||'',{s:15});if(i)s+=`<text x="${((X(k)+X(ks[i-1]))/2).toFixed(1)}" y="${yd-7}" text-anchor="middle" style="fill:var(--soft)" font-size="13">${fmt(k-ks[i-1])} ${d.lu}</text>`});
+ const panel=(T,label,unit,vals,pts,labels,cy)=>{let lo=Math.min(0,...vals),hi=Math.max(0,...vals);if(hi===lo)hi=lo+1;const Y=v=>T+24+(hi-v)/(hi-lo)*(PH-50);let g='';
+  for(const k of ks.slice(1,-1))g+=`<line x1="${X(k)}" y1="${T}" x2="${X(k)}" y2="${T+PH}" stroke="var(--soft)" stroke-dasharray="3 4" opacity=".6"/>`;
+  g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(d.L)+22}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#${id}ink)"/>`+tx(X(d.L)+30,Y(0)+5,'x',{s:14});
+  const P=pts.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
+  g+=`<polygon points="${P}" fill="url(#${id}h)"/><polyline points="${P}" fill="none" stroke="var(--blu)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  g+=`<text x="16" y="${T+PH/2}" style="fill:var(--blu);font-weight:700" font-size="20">${label}</text><text x="12" y="${T+PH/2+20}" style="fill:var(--soft)" font-size="12">${unit}</text>`;
+  for(const l of labels)g+=tx(X(l[0])+(l[2]==='end'?-5:l[2]==='start'?5:0),l[1]>=0?Y(l[1])-8:Y(l[1])+19,fmt(l[1]),{a:l[2]||'middle',c:'blu'});
+  if(cy!=null)g+=`<circle cx="${X(cut)}" cy="${Y(cy)}" r="6" fill="var(--mag)" stroke="var(--paper)" stroke-width="2"/>`;return g};
+ const vp=[[0,0]],vl=[],vv=[],mp=[[0,0]],ml=[],mv=[];
+ for(let i=0;i<ks.length-1;i++){const a=ks[i],b=ks[i+1],v=VM(d,(a+b)/2,true)[0],m1=VM(d,a,true)[1],m2=VM(d,b,false)[1];vp.push([a,v],[b,v]);vv.push(v);mp.push([a,m1],[b,m2]);mv.push(m1,m2);if(Math.abs(v)>1e-9)vl.push([(a+b)/2,v])}
+ vp.push([d.L,0]);mp.push([d.L,0]);
+ ks.forEach(k=>{const m1=VM(d,k,false)[1],m2=VM(d,k,true)[1];const L=k>0&&Math.abs(m1)>1e-9,R=k<d.L&&Math.abs(m2)>1e-9;if(Math.abs(m1-m2)<1e-9){if(L||R)ml.push([k,m2])}else{if(L)ml.push([k,m1,'end']);if(R)ml.push([k,m2,'start'])}});
+ if(narrow&&ml.length>6)for(let i=ml.length-1;i>=0;i--)if(ml[i][2]==='end')ml.splice(i,1);
+ s+=panel(T1,'V',`[${d.u}]`,vv,vp,vl,cut!=null?VM(d,cut,cut<d.L)[0]:null);
+ s+=panel(T2,'M',`[${d.mu}]`,mv,mp,ml,cut!=null?VM(d,cut,cut>0)[1]:null);
+ if(cut!=null)s+=`<line x1="${X(cut)}" y1="${y0-22}" x2="${X(cut)}" y2="${H-8}" stroke="var(--mag)" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=s;
+}
+const boxes=[...document.querySelectorAll('.beam')];
+const slider=document.getElementById('cutx');
+const readout=()=>{const d=DEF.ex1,x=+slider.value,[v]=VM(d,x,x<d.L),[,m]=VM(d,x,x>0);document.getElementById('rx').textContent=`x = ${x.toFixed(2)} m`;document.getElementById('rv').textContent=`V = ${fmt(v)} kN`;document.getElementById('rm').textContent=`M = ${fmt(m)} kN·m`;const sg=d.seg.find(g=>x>=g[0]&&x<=g[1])||d.seg[0];document.getElementById('rf').textContent=sg[2]};
+const redraw=b=>draw(b,DEF[b.dataset.k],b.dataset.cut?+slider.value:null);
+const ro=new ResizeObserver(es=>{for(const e of es)redraw(e.target)});
+boxes.forEach(b=>{redraw(b);ro.observe(b)});
+slider.addEventListener('input',()=>{boxes.filter(b=>b.dataset.cut).forEach(redraw);readout()});
+readout();
+}
+</script>
+<script>
+
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות.`;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

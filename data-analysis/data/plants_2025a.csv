@@ -1,0 +1,254 @@
+order_id,order_date,delivery_date,city,channel,category,items,goods,shipping,rating
+7001,01/01/2025,04/01/2025,Tel Aviv,app,succulents,3,102,25,5.0
+7002,02/01/2025,07/01/2025,Haifa,site,outdoor,5,643,0,5.0
+7003,02/01/2025,05/01/2025,Jerusalem,site,indoor,1,85,35,5.0
+7004,05/01/2025,09/01/2025,Beer Sheva,site,indoor,2,160,35,
+7005,06/01/2025,10/01/2025,Beer Sheva,site,tools,2,142,35,5.0
+7006,08/01/2025,09/01/2025,Ariel,app,tools,4,233,35,5.0
+7007,08/01/2025,10/01/2025,Tel Aviv,site,indoor,1,74,35,3.0
+7008,10/01/2025,15/01/2025,Beer Sheva,Unknown,outdoor,2,323,0,5.0
+7009,10/01/2025,15/01/2025,Jerusalem,site,tools,4,200,35,4.0
+7010,11/01/2025,18/01/2025,Ariel,site,outdoor,2,231,25,3.0
+7011,13/01/2025,16/01/2025,Tel Aviv,app,indoor,2,185,35,
+7012,13/01/2025,15/01/2025,Jerusalem,site,succulents,3,118,25,
+7013,14/01/2025,17/01/2025,Beer Sheva,app,succulents,2,82,35,
+7014,14/01/2025,16/01/2025,Ariel,site,indoor,2,138,25,4.0
+7015,15/01/2025,19/01/2025,Jerusalem,app,succulents,3,94,25,4.0
+7016,16/01/2025,21/01/2025,Jerusalem,Unknown,tools,4,251,0,4.0
+7017,16/01/2025,23/01/2025,Jerusalem,site,succulents,2,76,35,
+7018,19/01/2025,21/01/2025,Jerusalem,site,tools,3,156,25,3.0
+7019,20/01/2025,25/01/2025,Tel Aviv,site,outdoor,3,391,0,5.0
+7020,22/01/2025,25/01/2025,Tel Aviv,app,succulents,2,85,25,4.0
+7021,23/01/2025,26/01/2025,Haifa,app,indoor,3,269,0,5.0
+7022,23/01/2025,27/01/2025,Jerusalem,site,outdoor,2,269,0,
+7023,24/01/2025,26/01/2025,Jerusalem,Unknown,indoor,1,84,25,4.0
+7024,25/01/2025,27/01/2025,Beer Sheva,app,indoor,3,288,0,3.0
+7025,27/01/2025,01/02/2025,Tel Aviv,app,indoor,5,421,0,4.0
+7026,30/01/2025,02/02/2025,Tel Aviv,site,succulents,3,117,25,
+7027,30/01/2025,03/02/2025,Tel Aviv,app,outdoor,1,140,35,3.0
+7028,31/01/2025,04/02/2025,Tel Aviv,app,indoor,3,225,25,4.0
+7029,01/02/2025,03/02/2025,Ariel,app,succulents,5,230,35,5.0
+7030,02/02/2025,05/02/2025,Beer Sheva,app,indoor,1,106,25,5.0
+7031,03/02/2025,04/02/2025,Jerusalem,site,tools,2,131,35,4.0
+7032,04/02/2025,07/02/2025,Beer Sheva,app,succulents,1,47,35,5.0
+7033,05/02/2025,12/02/2025,Jerusalem,site,outdoor,3,387,0,4.0
+7034,05/02/2025,08/02/2025,Tel Aviv,site,succulents,5,168,25,5.0
+7035,05/02/2025,10/02/2025,Jerusalem,Unknown,succulents,1,30,25,
+7036,06/02/2025,10/02/2025,Beer Sheva,app,indoor,5,438,0,5.0
+7037,06/02/2025,08/02/2025,Tel Aviv,app,succulents,4,133,35,5.0
+7038,06/02/2025,11/02/2025,Tel Aviv,site,outdoor,3,392,0,
+7039,06/02/2025,11/02/2025,Ariel,site,indoor,1,75,35,4.0
+7040,06/02/2025,08/02/2025,Tel Aviv,site,succulents,4,143,25,
+7041,07/02/2025,12/02/2025,Jerusalem,app,succulents,3,119,35,4.0
+7042,08/02/2025,10/02/2025,Tel Aviv,app,succulents,3,120,25,5.0
+7043,09/02/2025,13/02/2025,Ariel,Unknown,indoor,1,76,25,
+7044,09/02/2025,10/02/2025,Haifa,Unknown,indoor,2,208,35,5.0
+7045,09/02/2025,12/02/2025,Jerusalem,site,indoor,1,75,25,5.0
+7046,09/02/2025,13/02/2025,Beer Sheva,site,outdoor,3,378,0,
+7047,10/02/2025,13/02/2025,Haifa,app,succulents,5,221,35,4.0
+7048,10/02/2025,15/02/2025,Beer Sheva,app,outdoor,3,336,0,5.0
+7049,12/02/2025,15/02/2025,Jerusalem,app,succulents,1,41,25,5.0
+7050,13/02/2025,15/02/2025,Beer Sheva,site,indoor,2,206,35,4.0
+7051,14/02/2025,17/02/2025,Beer Sheva,Unknown,outdoor,3,500,0,
+7052,15/02/2025,16/02/2025,Haifa,site,indoor,3,206,25,5.0
+7053,16/02/2025,18/02/2025,Ariel,Unknown,tools,2,126,35,4.0
+7054,16/02/2025,19/02/2025,Beer Sheva,site,tools,2,122,35,3.0
+7055,17/02/2025,19/02/2025,Tel Aviv,site,tools,1,60,25,4.0
+7056,17/02/2025,21/02/2025,Haifa,app,succulents,5,193,25,4.0
+7057,18/02/2025,21/02/2025,Tel Aviv,app,succulents,2,90,25,4.0
+7058,18/02/2025,23/02/2025,Tel Aviv,site,indoor,3,211,25,
+7059,18/02/2025,19/02/2025,Tel Aviv,Unknown,succulents,1,43,35,4.0
+7060,18/02/2025,20/02/2025,Beer Sheva,app,succulents,2,74,25,5.0
+7061,19/02/2025,21/02/2025,Haifa,site,indoor,2,157,25,5.0
+7062,21/02/2025,24/02/2025,Tel Aviv,app,tools,3,174,35,4.0
+7063,25/02/2025,28/02/2025,Jerusalem,site,indoor,3,231,35,5.0
+7064,25/02/2025,26/02/2025,Tel Aviv,site,indoor,4,320,0,4.0
+7065,26/02/2025,01/03/2025,Jerusalem,site,succulents,4,155,25,5.0
+7066,27/02/2025,03/03/2025,Tel Aviv,app,succulents,4,179,35,5.0
+7067,27/02/2025,01/03/2025,Jerusalem,Unknown,indoor,2,159,35,5.0
+7068,02/03/2025,03/03/2025,Tel Aviv,app,succulents,1,31,25,5.0
+7069,03/03/2025,09/03/2025,Haifa,app,outdoor,2,247,35,
+7070,03/03/2025,08/03/2025,Ariel,site,succulents,1,33,25,5.0
+7071,03/03/2025,07/03/2025,Tel Aviv,app,outdoor,3,396,0,
+7072,04/03/2025,07/03/2025,Tel Aviv,app,outdoor,1,174,25,5.0
+7073,04/03/2025,06/03/2025,Beer Sheva,site,tools,1,65,35,4.0
+7074,04/03/2025,08/03/2025,Jerusalem,site,succulents,2,62,35,5.0
+7075,05/03/2025,10/03/2025,Haifa,site,outdoor,1,174,25,4.0
+7076,05/03/2025,07/03/2025,Haifa,site,outdoor,2,229,25,5.0
+7077,06/03/2025,09/03/2025,Jerusalem,site,indoor,3,215,25,4.0
+7078,06/03/2025,07/03/2025,Jerusalem,site,tools,5,277,0,4.0
+7079,06/03/2025,07/03/2025,Ariel,app,indoor,2,145,35,5.0
+7080,07/03/2025,10/03/2025,Ariel,site,indoor,3,295,0,5.0
+7081,08/03/2025,11/03/2025,Beer Sheva,app,succulents,2,85,35,
+7082,09/03/2025,12/03/2025,Tel Aviv,app,succulents,2,79,35,4.0
+7083,10/03/2025,12/03/2025,Haifa,site,indoor,3,257,0,5.0
+7084,10/03/2025,17/03/2025,Beer Sheva,Unknown,outdoor,2,252,0,
+7085,10/03/2025,15/03/2025,Ariel,app,indoor,3,263,0,
+7086,10/03/2025,14/03/2025,Tel Aviv,site,indoor,3,317,0,4.0
+7087,10/03/2025,14/03/2025,Ariel,site,outdoor,1,130,35,4.0
+7088,11/03/2025,13/03/2025,Ariel,app,succulents,3,126,35,
+7089,12/03/2025,16/03/2025,Jerusalem,site,tools,3,188,35,
+7090,12/03/2025,16/03/2025,Tel Aviv,site,tools,1,52,25,4.0
+7091,12/03/2025,14/03/2025,Jerusalem,site,indoor,3,271,0,5.0
+7092,12/03/2025,15/03/2025,Jerusalem,site,indoor,3,287,0,5.0
+7093,14/03/2025,17/03/2025,Tel Aviv,app,tools,2,109,35,4.0
+7094,14/03/2025,17/03/2025,Beer Sheva,app,succulents,6,236,35,3.0
+7095,14/03/2025,19/03/2025,Jerusalem,site,indoor,2,193,25,5.0
+7096,15/03/2025,16/03/2025,Jerusalem,app,indoor,5,402,0,
+7097,15/03/2025,20/03/2025,Beer Sheva,Unknown,indoor,4,391,0,4.0
+7098,16/03/2025,18/03/2025,Tel Aviv,site,succulents,4,180,25,4.0
+7099,17/03/2025,21/03/2025,Jerusalem,app,succulents,3,92,25,5.0
+7100,18/03/2025,21/03/2025,Jerusalem,site,outdoor,3,341,0,5.0
+7101,19/03/2025,23/03/2025,Jerusalem,site,outdoor,3,398,0,5.0
+7102,20/03/2025,24/03/2025,Jerusalem,app,succulents,2,86,35,5.0
+7103,20/03/2025,26/03/2025,Tel Aviv,app,indoor,3,228,35,4.0
+7104,21/03/2025,23/03/2025,Jerusalem,site,tools,3,210,35,
+7105,21/03/2025,27/03/2025,Jerusalem,site,tools,4,267,0,4.0
+7106,23/03/2025,27/03/2025,Tel Aviv,Unknown,indoor,2,158,35,5.0
+7107,23/03/2025,28/03/2025,Jerusalem,app,succulents,4,144,25,
+7108,24/03/2025,28/03/2025,Haifa,app,outdoor,2,345,0,3.0
+7109,24/03/2025,30/03/2025,Beer Sheva,app,outdoor,1,172,35,3.0
+7110,24/03/2025,26/03/2025,Jerusalem,site,indoor,5,489,0,4.0
+7111,26/03/2025,31/03/2025,Tel Aviv,app,tools,1,50,25,4.0
+7112,26/03/2025,30/03/2025,Ariel,site,outdoor,1,140,35,4.0
+7113,26/03/2025,30/03/2025,Haifa,site,outdoor,3,398,0,
+7114,27/03/2025,01/04/2025,Haifa,site,outdoor,3,448,0,5.0
+7115,28/03/2025,01/04/2025,Tel Aviv,site,tools,2,114,25,3.0
+7116,28/03/2025,01/04/2025,Ariel,site,outdoor,2,301,0,
+7117,30/03/2025,06/04/2025,Haifa,site,outdoor,3,520,0,4.0
+7118,31/03/2025,01/04/2025,Ariel,app,indoor,4,296,0,5.0
+7119,31/03/2025,01/04/2025,Beer Sheva,site,tools,1,54,35,5.0
+7120,01/04/2025,06/04/2025,Beer Sheva,site,indoor,3,265,0,5.0
+7121,01/04/2025,04/04/2025,Ariel,site,outdoor,2,333,0,
+7122,02/04/2025,05/04/2025,Tel Aviv,site,tools,1,57,35,5.0
+7123,02/04/2025,05/04/2025,Beer Sheva,app,tools,3,207,25,4.0
+7124,03/04/2025,10/04/2025,Tel Aviv,app,succulents,2,83,25,5.0
+7125,03/04/2025,04/04/2025,Haifa,app,indoor,2,187,25,
+7126,03/04/2025,08/04/2025,Tel Aviv,site,succulents,3,113,25,5.0
+7127,04/04/2025,08/04/2025,Jerusalem,site,outdoor,3,477,0,
+7128,04/04/2025,08/04/2025,Ariel,site,succulents,2,82,25,4.0
+7129,06/04/2025,12/04/2025,Jerusalem,Unknown,outdoor,1,166,25,4.0
+7130,06/04/2025,09/04/2025,Tel Aviv,app,indoor,4,318,0,4.0
+7131,07/04/2025,12/04/2025,Tel Aviv,site,outdoor,3,392,0,
+7132,07/04/2025,09/04/2025,Jerusalem,site,succulents,2,64,25,4.0
+7133,07/04/2025,10/04/2025,Tel Aviv,app,succulents,1,38,25,5.0
+7134,07/04/2025,14/04/2025,Tel Aviv,Unknown,outdoor,3,510,0,
+7135,08/04/2025,13/04/2025,Tel Aviv,site,outdoor,3,340,0,4.0
+7136,09/04/2025,10/04/2025,Tel Aviv,site,tools,1,67,35,5.0
+7137,09/04/2025,12/04/2025,Tel Aviv,site,succulents,2,89,25,5.0
+7138,09/04/2025,15/04/2025,Tel Aviv,site,outdoor,1,143,35,4.0
+7139,09/04/2025,13/04/2025,Tel Aviv,site,outdoor,1,144,35,4.0
+7140,10/04/2025,14/04/2025,Haifa,app,indoor,3,261,0,4.0
+7141,10/04/2025,13/04/2025,Jerusalem,Unknown,outdoor,4,652,0,5.0
+7142,11/04/2025,15/04/2025,Jerusalem,app,succulents,1,31,35,4.0
+7143,11/04/2025,17/04/2025,Jerusalem,site,tools,3,180,35,4.0
+7144,12/04/2025,20/04/2025,Beer Sheva,site,outdoor,5,806,0,5.0
+7145,12/04/2025,15/04/2025,Tel Aviv,site,outdoor,4,593,0,4.0
+7146,13/04/2025,16/04/2025,Tel Aviv,app,indoor,7,544,0,5.0
+7147,13/04/2025,16/04/2025,Ariel,site,outdoor,2,260,0,5.0
+7148,13/04/2025,18/04/2025,Jerusalem,app,succulents,3,120,25,5.0
+7149,14/04/2025,16/04/2025,Tel Aviv,app,indoor,2,151,25,3.0
+7150,15/04/2025,18/04/2025,Beer Sheva,Unknown,indoor,1,87,25,5.0
+7151,17/04/2025,21/04/2025,Jerusalem,site,outdoor,3,369,0,4.0
+7152,17/04/2025,21/04/2025,Jerusalem,site,outdoor,2,259,0,4.0
+7153,17/04/2025,18/04/2025,Tel Aviv,site,tools,2,107,25,5.0
+7154,18/04/2025,23/04/2025,Ariel,app,indoor,1,105,25,5.0
+7155,18/04/2025,22/04/2025,Ariel,app,succulents,3,108,25,4.0
+7156,19/04/2025,22/04/2025,Jerusalem,app,succulents,3,92,35,4.0
+7157,21/04/2025,22/04/2025,Tel Aviv,app,indoor,1,93,35,3.0
+7158,21/04/2025,22/04/2025,Haifa,Unknown,succulents,1,32,25,
+7159,21/04/2025,26/04/2025,Tel Aviv,site,outdoor,2,283,0,5.0
+7160,21/04/2025,23/04/2025,Jerusalem,site,indoor,3,208,35,4.0
+7161,23/04/2025,27/04/2025,Tel Aviv,site,indoor,4,292,0,
+7162,24/04/2025,30/04/2025,Beer Sheva,site,tools,1,75,35,4.0
+7163,24/04/2025,27/04/2025,Ariel,site,outdoor,5,655,0,4.0
+7164,25/04/2025,29/04/2025,Tel Aviv,Unknown,outdoor,2,262,0,4.0
+7165,27/04/2025,03/05/2025,Tel Aviv,Unknown,succulents,2,93,25,4.0
+7166,28/04/2025,01/05/2025,Beer Sheva,site,succulents,3,112,35,4.0
+7167,28/04/2025,03/05/2025,Tel Aviv,site,outdoor,2,275,0,3.0
+7168,29/04/2025,02/05/2025,Ariel,site,outdoor,1,123,35,5.0
+7169,30/04/2025,04/05/2025,Tel Aviv,site,outdoor,2,307,0,5.0
+7170,01/05/2025,07/05/2025,Beer Sheva,site,indoor,1,87,25,
+7171,01/05/2025,03/05/2025,Ariel,site,tools,3,161,25,5.0
+7172,01/05/2025,03/05/2025,Ariel,app,succulents,1,41,25,4.0
+7173,02/05/2025,05/05/2025,Jerusalem,site,indoor,2,145,35,4.0
+7174,03/05/2025,06/05/2025,Tel Aviv,site,succulents,2,66,35,4.0
+7175,03/05/2025,07/05/2025,Tel Aviv,site,outdoor,1,141,25,4.0
+7176,04/05/2025,08/05/2025,Tel Aviv,site,indoor,4,364,0,5.0
+7177,05/05/2025,08/05/2025,Beer Sheva,app,succulents,4,181,25,5.0
+7178,05/05/2025,09/05/2025,Tel Aviv,site,outdoor,3,389,0,4.0
+7179,05/05/2025,09/05/2025,Ariel,site,indoor,4,348,0,5.0
+7180,05/05/2025,07/05/2025,Haifa,app,succulents,4,181,35,4.0
+7181,05/05/2025,07/05/2025,Jerusalem,site,succulents,3,102,25,4.0
+7182,06/05/2025,10/05/2025,Ariel,app,succulents,1,37,35,3.0
+7183,07/05/2025,09/05/2025,Tel Aviv,site,indoor,4,309,0,5.0
+7184,07/05/2025,10/05/2025,Tel Aviv,app,succulents,2,79,35,5.0
+7185,07/05/2025,10/05/2025,Tel Aviv,app,succulents,2,73,25,5.0
+7186,08/05/2025,09/05/2025,Tel Aviv,site,indoor,2,207,25,4.0
+7187,09/05/2025,10/05/2025,Jerusalem,Unknown,indoor,2,199,35,
+7188,09/05/2025,12/05/2025,Beer Sheva,app,indoor,3,259,0,5.0
+7189,12/05/2025,15/05/2025,Tel Aviv,site,succulents,3,132,35,5.0
+7190,13/05/2025,18/05/2025,Haifa,app,outdoor,2,279,0,
+7191,13/05/2025,18/05/2025,Tel Aviv,Unknown,indoor,2,209,35,4.0
+7192,14/05/2025,17/05/2025,Ariel,app,indoor,3,293,0,4.0
+7193,15/05/2025,18/05/2025,Jerusalem,Unknown,outdoor,2,258,0,4.0
+7194,16/05/2025,20/05/2025,Jerusalem,site,succulents,3,133,25,5.0
+7195,16/05/2025,18/05/2025,Tel Aviv,site,indoor,1,104,35,5.0
+7196,17/05/2025,19/05/2025,Jerusalem,app,succulents,3,124,25,
+7197,18/05/2025,20/05/2025,Jerusalem,Unknown,outdoor,2,239,35,5.0
+7198,18/05/2025,22/05/2025,Tel Aviv,site,indoor,3,301,0,5.0
+7199,18/05/2025,21/05/2025,Ariel,site,indoor,3,300,0,3.0
+7200,18/05/2025,21/05/2025,Haifa,site,tools,2,114,35,4.0
+7201,19/05/2025,21/05/2025,Tel Aviv,app,indoor,2,188,35,5.0
+7202,19/05/2025,21/05/2025,Tel Aviv,site,indoor,4,331,0,5.0
+7203,19/05/2025,22/05/2025,Jerusalem,site,succulents,2,93,35,4.0
+7204,20/05/2025,21/05/2025,Jerusalem,app,indoor,2,206,35,
+7205,21/05/2025,28/05/2025,Tel Aviv,site,indoor,3,263,0,4.0
+7206,21/05/2025,26/05/2025,Ariel,site,outdoor,1,116,35,4.0
+7207,21/05/2025,23/05/2025,Jerusalem,app,indoor,3,309,0,
+7208,21/05/2025,23/05/2025,Beer Sheva,app,succulents,1,42,35,5.0
+7209,22/05/2025,26/05/2025,Tel Aviv,Unknown,outdoor,3,482,0,4.0
+7210,22/05/2025,26/05/2025,Tel Aviv,app,succulents,4,131,35,5.0
+7211,22/05/2025,27/05/2025,Haifa,Unknown,indoor,4,399,0,5.0
+7212,22/05/2025,25/05/2025,Tel Aviv,app,outdoor,1,120,25,4.0
+7213,23/05/2025,24/05/2025,Tel Aviv,app,indoor,3,293,0,5.0
+7214,24/05/2025,30/05/2025,Haifa,site,indoor,5,386,0,4.0
+7215,26/05/2025,28/05/2025,Jerusalem,site,outdoor,3,338,0,3.0
+7216,26/05/2025,28/05/2025,Beer Sheva,site,indoor,2,205,35,4.0
+7217,26/05/2025,30/05/2025,Tel Aviv,site,tools,2,119,35,5.0
+7218,26/05/2025,29/05/2025,Tel Aviv,site,outdoor,2,283,0,5.0
+7219,27/05/2025,01/06/2025,Haifa,site,outdoor,1,151,25,3.0
+7220,28/05/2025,31/05/2025,Ariel,app,succulents,3,110,25,
+7221,29/05/2025,01/06/2025,Haifa,site,succulents,1,35,25,
+7222,29/05/2025,01/06/2025,Tel Aviv,app,outdoor,4,515,0,5.0
+7223,29/05/2025,01/06/2025,Tel Aviv,app,succulents,1,47,35,
+7224,29/05/2025,04/06/2025,Haifa,app,outdoor,1,154,25,3.0
+7225,30/05/2025,02/06/2025,Jerusalem,app,succulents,1,35,25,5.0
+7226,31/05/2025,04/06/2025,Haifa,site,succulents,4,171,35,4.0
+7227,01/06/2025,06/06/2025,Jerusalem,site,outdoor,3,497,0,4.0
+7228,02/06/2025,06/06/2025,Jerusalem,site,outdoor,3,511,0,5.0
+7229,06/06/2025,07/06/2025,Haifa,site,indoor,2,173,25,4.0
+7230,08/06/2025,15/06/2025,Jerusalem,site,indoor,2,166,35,4.0
+7231,10/06/2025,18/06/2025,Tel Aviv,site,outdoor,4,687,0,4.0
+7232,11/06/2025,12/06/2025,Jerusalem,site,tools,1,63,35,5.0
+7233,11/06/2025,16/06/2025,Jerusalem,Unknown,succulents,2,66,25,4.0
+7234,13/06/2025,15/06/2025,Haifa,app,indoor,3,240,35,4.0
+7235,15/06/2025,17/06/2025,Ariel,app,succulents,4,178,35,5.0
+7236,18/06/2025,21/06/2025,Haifa,site,tools,4,224,35,
+7237,18/06/2025,23/06/2025,Beer Sheva,site,outdoor,5,685,0,5.0
+7238,19/06/2025,21/06/2025,Jerusalem,app,succulents,1,34,35,4.0
+7239,20/06/2025,28/06/2025,Tel Aviv,app,indoor,3,241,25,3.0
+7240,20/06/2025,25/06/2025,Ariel,site,outdoor,3,397,0,
+7241,20/06/2025,23/06/2025,Tel Aviv,site,tools,3,216,35,3.0
+7242,23/06/2025,25/06/2025,Jerusalem,site,tools,3,145,25,5.0
+7243,24/06/2025,25/06/2025,Jerusalem,app,succulents,2,80,35,5.0
+7244,24/06/2025,25/06/2025,Jerusalem,app,succulents,2,82,25,4.0
+7245,25/06/2025,28/06/2025,Haifa,app,succulents,2,71,35,5.0
+7246,26/06/2025,01/07/2025,Tel Aviv,site,outdoor,2,229,35,4.0
+7247,26/06/2025,30/06/2025,Jerusalem,site,succulents,3,104,35,5.0
+7248,26/06/2025,28/06/2025,Tel Aviv,site,succulents,2,69,25,5.0
+7249,27/06/2025,01/07/2025,Tel Aviv,app,succulents,3,122,25,4.0
+7250,27/06/2025,03/07/2025,Tel Aviv,site,tools,3,218,35,4.0
+7251,27/06/2025,29/06/2025,Ariel,app,succulents,4,175,35,4.0
+7252,28/06/2025,04/07/2025,Beer Sheva,site,succulents,2,84,35,4.0
+7253,30/06/2025,02/07/2025,Jerusalem,site,indoor,2,192,25,5.0

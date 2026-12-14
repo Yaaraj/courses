@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ניהול הייצור 1: קורס קריאה מלא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="../index.html">→ לכל הקורסים</a>
+  <h1>ניהול הייצור 1: קורס קריאה מלא</h1>
+  <p>שיעור קריאה לכל נושא בקורס: הסבר מאפס, איורים, דוגמאות פתורות צעד אחרי צעד, מעבדה אינטראקטיבית ושאלות אמריקאיות בסגנון המבחן. בנוי לפי ההרצאות, התרגולים, המצגות והמבחנים לדוגמה מהמודל.</p>
+  <div class="count">
+   <div><small>המבחן הסופי</small><b>יום ראשון, 31 בינואר 2027</b></div>
+   <div><small>ימים שנשארו</small><b id="days">57</b></div>
+   <div><small>שיעורים מוכנים</small><b id="ready">12 מתוך 12</b></div>
+  </div>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#lessons">השיעורים</a><a href="#exam">מה צריך לדעת על המבחן</a><a href="#how">איך ללמוד מכל שיעור</a>
+ </nav>
+
+ <section id="lessons">
+  <h2>השיעורים</h2>
+  <p>הסדר הוא הסדר של ההרצאות, וכל נושא נשען על הקודם. שיעורים 1 עד 6 מבוססים על ההרצאות המוקלטות. שיעורים 7 עד 12 נבנים לפי המצגות, קובצי התרגול והמבחנים לדוגמה, לפני ההרצאות שלהם, ויעודכנו אחריהן. שיעור שעוד לא נכתב מסומן "בהכנה".</p>
+  <ol class="lessons">
+   <li class="is-ready"><span class="n">1</span><span><a href="lesson01.html">מהו ניהול הייצור, ומדדים סטטיסטיים</a><span class="sub">תהליך ההמרה, אסטרטגיה, "בדיוק בזמן", שיטות ייצור ומטריצת מוצר–תהליך, ממוצע, חציון, שכיח ושונות</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">2</span><span><a href="lesson02.html">חיזוי במודל קבוע</a><span class="sub">ממוצע נע, ממוצע נע משוקלל, החלקה מעריכית, מדדי טעות</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">3</span><span><a href="lesson03.html">חיזוי עם מגמה</a><span class="sub">רגרסיה ליניארית, קו דרך הראשית, תיקון שנה חריגה, שיטת הולט</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">4</span><span><a href="lesson04.html">עונתיות</a><span class="sub">מבחן העונתיות, מקדמים עונתיים, פירוק ותחזית עונתית</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">5</span><span><a href="lesson05.html">ניהול מלאי: כמות ההזמנה הכלכלית</a><span class="sub">עלות הזמנה ועלות החזקה, נקודת הזמנה, מלאי ביטחון, ניתוח רגישות, ניתוח פארטו, חיי מדף</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">6</span><span><a href="lesson06.html">הנחות לכמויות</a><span class="sub">בחירת כמות ההזמנה כשהמחיר יורד עם הכמות, מלאי מרבי</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">7</span><span><a href="lesson07.html">מלאי עם מגבלת קיבולת</a><span class="sub">כמה פריטים במחסן אחד מוגבל</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">8</span><span><a href="lesson08.html">ביקוש משתנה</a><span class="sub">שיטות לקביעת מנות כשהביקוש משתנה מתקופה לתקופה</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">9</span><span><a href="lesson09.html">ייצור עצמי: כמות הייצור הכלכלית</a><span class="sub">ייצור הדרגתי, מלאי מרבי</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">10</span><span><a href="lesson10.html">בעיית מוכר העיתונים</a><span class="sub">הזמנה חד־פעמית בתנאי אי־ודאות</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">11</span><span><a href="lesson11.html">נקודת איזון</a><span class="sub">עלויות קבועות ומשתנות, רווח והפסד</span></span><span class="st ready">מוכן</span></li>
+   <li class="is-ready"><span class="n">12</span><span><a href="lesson12.html">אחזקה מונעת</a><span class="sub">מדיניות טיפול שמביאה למינימום זמן השבתה או למקסימום רווח</span></span><span class="st ready">מוכן</span></li>
+  </ol>
+  <div class="box key" style="margin-top:16px"><p style="margin:0"><b><a href="sheet.html">דף הנוסחאות למבחן</a></b>. כל הנוסחאות של הקורס בארבעה עמודים (שני דפים משני הצדדים), לפי מה שמותר להכניס.</p></div>
+  <div class="box key" style="margin-top:16px"><p style="margin:0"><b>אחרי השיעורים: <a href="review.html">פרק החזרה למבחן</a></b>. מפה של סוגי השאלות בשני המבחנים לדוגמה, איך לעבוד במבחן, מה חייב להיות בדפי העזר, ומבחן תרגול של 16 שאלות עם בדיקה אוטומטית ופתרון מלא לכל שאלה.</p></div>
+ </section>
+
+ <section id="exam">
+  <h2>מה צריך לדעת על המבחן</h2>
+  <div class="rules">
+   <div class="box"><h3>המבנה</h3><p>שאלות אמריקאיות, חמש תשובות לכל שאלה. בשני המבחנים לדוגמה יש 12 שאלות באותה תבנית בדיוק. המבחן יהיה בערך שעה וחצי, עם כעשר שאלות.</p></div>
+   <div class="box"><h3>חומר עזר</h3><p>אין דף נוסחאות רשמי. מותר להכניס <b>שני דפים כתובים משני הצדדים</b> (ארבעה עמודים) שאת מכינה בעצמך, ומחשבון. בכל שיעור כאן יש פרק "מה לכתוב בדפי העזר".</p></div>
+   <div class="box"><h3>הרכב הציון</h3><p>80% מבחן, 20% עבודת ההגשה בזוגות: פרויקט חיזוי עונתי על נתונים שלך. מועד ההגשה: 27 עד 28 בדצמבר 2026.</p></div>
+   <div class="box"><h3>בונוסים</h3><p>נוכחות יכולה להוסיף נקודות לציון. הפרטים המדויקים לא פורסמו בכתב, כדאי לוודא.</p></div>
+  </div>
+  <div class="exam-note"><b>מה ידוע על המבחן.</b> תמיד יש שאלה על <b>מבחן העונתיות</b>, עם הכלל: אם מקדם עונתי ממוצע כלשהו גדול מ־1.2 או קטן מ־0.8, יש עונתיות. בשאלות על שיטת הולט ערכי ההתחלה תמיד נתונים. ברגרסיה מותר להשתמש במחשבון.</div>
+  <p>סדר השאלות בשני המבחנים לדוגמה כמעט זהה: חיזוי במודל קבוע או במגמה, מבחן עונתיות, תחזית עונתית, נקודת הזמנה עם מלאי ביטחון, רגישות של כמות ההזמנה הכלכלית, הנחות לכמויות, ניתוח פארטו, רגרסיה, הולט, חיי מדף, ייצור עצמי וביקוש משתנה. כלומר, <b>שיעורים 2 עד 6 מכסים בערך שני שלישים מהמבחן</b>.</p>
+ </section>
+
+ <section id="how">
+  <h2>איך ללמוד מכל שיעור</h2>
+  <ol class="steps">
+   <li><b>קוראים לפי הסדר.</b> כל שיעור מתחיל ב"למה זה חשוב", כי קל יותר לזכור משהו כשיודעים בשביל מה הוא.</li>
+   <li><b>עוצרים בכל "בדקי את עצמך".</b> קודם עונים בראש או על דף, ורק אחר כך פותחים.</li>
+   <li><b>משחקים במעבדה.</b> מזיזים כל מחוון ושואלים: מה השתנה, ולמה?</li>
+   <li><b>את הדוגמאות הפתורות מנסים קודם לבד.</b> גם ניסיון חלקי עוזר להבין את הפתרון.</li>
+   <li><b>מעתיקים לדפי העזר.</b> פרק "מה לכתוב בדפי העזר" אומר מה שווה מקום בארבעת העמודים.</li>
+   <li><b>מסיימים בשאלות המבחן.</b> אם טעית, ההסבר אומר בדיוק איזו טעות מובילה לתשובה הזאת.</li>
+  </ol>
+ </section>
+
+
+</div>
+<script>
+(function(){
+  const exam=new Date(2027,0,31), now=new Date(); now.setHours(0,0,0,0);
+  const d=Math.round((exam-now)/864e5); const el=document.getElementById('days');
+  if(el) el.textContent = d>0 ? d : (d===0 ? 'היום!' : 'עבר');
+  const all=document.querySelectorAll('.lessons li').length, ok=document.querySelectorAll('.lessons li.is-ready').length;
+  document.getElementById('ready').textContent=`${ok} מתוך ${all}`;
+})();
+</script>
+</body>
+</html>

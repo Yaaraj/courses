@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 9: ייצור עצמי: כמות הייצור הכלכלית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 9: ייצור עצמי: כמות הייצור הכלכלית</h1>
+  <p>השיעור מבוסס על המצגת "המודל הבסיסי של מלאי מייצור עצמי", על התרגול הישן "מודל EBQ" שבאתר הקורס, ועל שאלה 11 בשני המבחנים לדוגמה. <b>ההרצאה על הנושא עוד לא הוקלטה</b>, ולכן אין כאן עדיין ציטוטים מהכיתה. השיעור יעודכן אחרי ההרצאה. נלמד מה משתנה כשהמלאי לא מגיע בבת אחת מספק, אלא נבנה בהדרגה מקו הייצור שלנו.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#picture">התמונה</a><a href="#links">הקשרים</a><a href="#cost">העלות והכמות</a><a href="#deck">הדוגמה מהמצגת</a><a href="#edges">מקרי קצה</a><a href="#notes">הערות על החומרים</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>מפעל מייצר כמה סוגי מראות לרכב על אותן מכונות. כל מעבר מסוג לסוג דורש כיוונון של המכונות, וזה עולה 5,000 דולר. אז כשכבר מכוונים למראה צד שמאל, כדאי לייצר הרבה. אבל בזמן שהמכונה מייצרת, הלקוחות כבר קונים. המלאי לא קופץ בבת אחת לגובה ההזמנה, כמו בשיעור 5. הוא <b>מטפס לאט</b>.</p></div>
+  <p class="lead">זה ההבדל היחיד בין המודל של שיעור 5 לבין המודל הזה: <b>קצב ייצור סופי</b>. במקום שכל המנה תגיע ברגע אחד, היא נכנסת למלאי בקצב <span class="m">P</span>, ובאותו זמן יוצאת ממנו בקצב הביקוש <span class="m">D</span>. בשם הלועזי: <span class="m long">E.B.Q (Economic Batch Quantity)</span>, כמות הייצור הכלכלית.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> שאלה 11 בשני המבחנים לדוגמה: "מהי הכמות המיטבית בכל מחזור ייצור, וכן מהי רמת המלאי המקסימלית". שתי נוסחאות, וזו נקודה כמעט בטוחה. בדקתי: בשני המבחנים התשובה הנכונה יוצאת בדיוק לפי הנוסחאות כאן.</div>
+ </section>
+
+ <section id="picture">
+  <h2>התמונה: מלאי שמטפס ויורד</h2>
+  <p>הנחות המודל, לפי המצגת: הביקוש קבוע; <b>קצב הייצור קבוע וגדול מקצב הביקוש</b>; עלות האחסנה קבועה; עלות הכיוונון לא תלויה בכמות; ועלות הייצור של יחידה קבועה.</p>
+  <div class="scroll"><table class="data">
+   <tr><th>סימון</th><th>משמעות</th></tr>
+   <tr><td><span class="m">A</span></td><td>עלות כיוונון (במקום עלות ההזמנה <span class="m">K</span> משיעור 5)</td></tr>
+   <tr><td><span class="m">D</span></td><td>קצב הביקוש (במקום <span class="m">λ</span>)</td></tr>
+   <tr><td><span class="m">P</span></td><td>קצב הייצור</td></tr>
+   <tr><td><span class="m">Q</span></td><td>הכמות שמייצרים במחזור</td></tr>
+   <tr><td><span class="m">H</span></td><td>רמת המלאי המקסימלית</td></tr>
+   <tr><td><span class="m">c</span>, <span class="m">h</span></td><td>עלות ייצור ליחידה, ועלות אחסנה ליחידה ליחידת זמן</td></tr>
+   <tr><td><span class="m">T</span>, <span class="m">T₁</span>, <span class="m">T₂</span></td><td>משך המחזור; החלק שבו מייצרים וצורכים; החלק שבו רק צורכים</td></tr>
+  </table></div>
+  <div class="fig"><svg viewBox="0 0 560 292" role="img" aria-label="המלאי בייצור עצמי: עולה בשיפוע P פחות D בזמן הייצור, ויורד בשיפוע D כשרק צורכים. השיא H נמוך מ־Q"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="60.0" y1="230.0" x2="548.0" y2="230.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="60.0" y1="230.0" x2="60.0" y2="18.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="252.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >זמן</text><text x="66.0" y="12.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >מלאי</text><line x1="60.0" y1="83.9" x2="540.0" y2="83.9" stroke="var(--grid)" stroke-width="1" stroke-dasharray="4 3"/><line x1="60.0" y1="156.9" x2="540.0" y2="156.9" stroke="var(--grid)" stroke-width="1" stroke-dasharray="4 3"/><line x1="60.0" y1="47.4" x2="102.9" y2="83.9" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="54.0" y="51.4" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:700" >Q</text><text x="54.0" y="87.9" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700" >H</text><text x="54.0" y="160.9" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:700" >H/2</text><line x1="60.0" y1="230.0" x2="102.9" y2="83.9" stroke="var(--blu)" stroke-width="2.6"/><line x1="102.9" y1="83.9" x2="274.6" y2="230.0" stroke="var(--mag)" stroke-width="2.6"/><line x1="274.6" y1="230.0" x2="317.5" y2="83.9" stroke="var(--blu)" stroke-width="2.6"/><line x1="317.5" y1="83.9" x2="489.1" y2="230.0" stroke="var(--mag)" stroke-width="2.6"/><text x="95.5" y="164.3" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700" >P − D</text><text x="207.3" y="164.3" text-anchor="start" style="fill:var(--mag);font-size:13px;font-weight:700" >D</text><line x1="60.0" y1="246.0" x2="102.9" y2="246.0" stroke="var(--blu)" stroke-width="1.6"/><text x="81.5" y="262.0" text-anchor="middle" style="fill:var(--blu);font-size:13px;font-weight:700" >T₁</text><line x1="104.9" y1="246.0" x2="274.6" y2="246.0" stroke="var(--mag)" stroke-width="1.6"/><text x="188.7" y="262.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700" >T₂</text><line x1="274.6" y1="268.0" x2="489.1" y2="268.0" stroke="var(--ink)" stroke-width="1.2"/><text x="381.8" y="284.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700" >T</text></svg></div>
+  <p class="cap">הזמן רץ משמאל לימין. בכחול: זמן הייצור, <span class="m">T₁</span>, שבו המלאי עולה בקצב <span class="m">P − D</span>. בוורוד: רק צריכה, <span class="m">T₂</span>, והמלאי יורד בקצב <span class="m">D</span>. הקו המקווקו מראה לאן היה מגיע המלאי, <span class="m">Q</span>, אילו כל המנה הייתה מגיעה בבת אחת.</p>
+  <p>למה המלאי עולה רק בקצב <span class="m">P − D</span>? כי בכל יום שבו מייצרים <span class="m">P</span> יחידות, <span class="m">D</span> מהן יוצאות מיד ללקוחות. רק ההפרש נשאר במחסן. ולכן השיא <span class="m">H</span> <b>נמוך</b> מהכמות המיוצרת <span class="m">Q</span>.</p>
+  <details><summary>בדקי את עצמך: מכונה מייצרת 100 יחידות ביום, והביקוש 30 ביום. כמה גדל המלאי בכל יום ייצור? ובכל יום בלי ייצור?</summary><p>ביום ייצור: <span class="m">100 − 30 = 70</span> יחידות נוספות. ביום בלי ייצור המלאי <b>יורד</b> ב־30.</p></details>
+ </section>
+
+ <section id="links">
+  <h2>הקשרים בין המשתנים</h2>
+  <p>הכול נובע משני השיפועים בגרף. המצגת עושה את זה כך:</p>
+  <ol class="steps">
+   <li><b>זמן הייצור:</b> מייצרים <span class="m">Q</span> יחידות בקצב <span class="m">P</span>, ולכן <span class="m">T₁ = Q/P</span>.</li>
+   <li><b>השיא:</b> בזמן הזה המלאי עולה בקצב <span class="m">P − D</span>: <span class="m">H = (P − D)·T₁ = (P − D)·Q/P</span>, כלומר:
+    <div class="eq">H = (1 − D/P) · Q</div></li>
+   <li><b>זמן הצריכה בלבד:</b> מ־<span class="m">H</span> עד אפס בקצב <span class="m">D</span>: <span class="m">T₂ = H/D</span>.</li>
+   <li><b>המחזור כולו:</b> כל מה שמייצרים נצרך בסוף, ולכן <span class="m">T = Q/D = T₁ + T₂</span>.</li>
+   <li><b>מלאי ממוצע:</b> משולש, ולכן <span class="m">I<sub>avg</sub> = H/2</span>.</li>
+  </ol>
+  <details><summary>בדקי את עצמך: <span class="m">D/P = 0.25</span>, ומייצרים 800 יחידות במחזור. מהו השיא, ומהו המלאי הממוצע?</summary><p><span class="m">H = (1 − 0.25) × 800 = 600</span>, ו־<span class="m">I<sub>avg</sub> = 300</span>. רבע מהייצור יצא ללקוחות עוד בזמן שהמכונה עבדה.</p></details>
+ </section>
+
+ <section id="cost">
+  <h2>העלות, והכמות הכלכלית</h2>
+  <p>העלות השנתית, לפי המצגת, מורכבת מאותם שלושה חלקים כמו בשיעור 5:</p>
+  <div class="eq">G(Q) = D·A/Q + D·c + h·(1 − D/P)·Q/2</div>
+  <p>כיוונון, ייצור ואחסנה. ההבדל היחיד הוא באחסנה: המלאי הממוצע הוא <span class="m">H/2</span> ולא <span class="m">Q/2</span>. כאן הטריק של המצגת: מסמנים</p>
+  <div class="eq">h' = h · (1 − D/P)</div>
+  <p>ואז <span class="m">G(Q) = D·A/Q + D·c + h'·Q/2</span>. זו <b>בדיוק</b> הנוסחה של שיעור 5, רק עם <span class="m">h'</span> במקום <span class="m">h</span>. לכן גם התוצאות זהות, עם אותה החלפה:</p>
+  <div class="eq">Q* = √(2·D·A / h') &nbsp;&nbsp;&nbsp; H* = (1 − D/P)·Q* &nbsp;&nbsp;&nbsp; G* = D·c + √(2·D·A·h')</div>
+  <div class="box key"><p style="margin:0"><b>שלושה דברים לזכור:</b> (1) <span class="m">h' &lt; h</span>, ולכן מייצרים מנה <b>גדולה</b> יותר מאשר מזמינים מספק. (2) השיא <span class="m">H</span> קטן מ־<span class="m">Q</span>. (3) הנוסחה המקוצרת של <span class="m">G*</span> נכונה רק אם מייצרים בדיוק <span class="m">Q*</span>, בלי עיגול. אם השאלה נותנת כמות אחרת, מציבים בנוסחה המלאה.</p></div>
+ </section>
+
+ <section id="deck">
+  <h2>הדוגמה מהמצגת: מראות לרכב</h2>
+  <p class="q">עלות כיוונון 5,000 דולר, מחיר מראה 50 דולר, הפסד ריבית על האחסנה 15% לשנה, ביקוש 2,000 מראות בשנה, ויכולת ייצור 10,000 מראות בשנה. כמה לייצר במחזור, מה משך המחזור, מה רמות המלאי, ומה העלות השנתית?</p>
+  <ol class="steps">
+   <li><span class="m">h = 0.15 × 50 = 7.5</span>, ו־<span class="m long">h' = 7.5 × (1 − 2,000/10,000) = 7.5 × 0.8 = 6</span>.</li>
+   <li><span class="m long">Q* = √(2 × 2,000 × 5,000 / 6) ≈ 1,826</span> מראות.</li>
+   <li><span class="m">T* = 1,826 / 2,000 ≈ 0.913</span> שנים, כ־11 חודשים. <span class="m">T₁* = 1,826 / 10,000 ≈ 0.1826</span> שנים, כ־2.2 חודשים. <span class="m">T₂* ≈ 0.7304</span> שנים, כ־8.8 חודשים.</li>
+   <li><span class="m">H* = 0.8 × 1,826 ≈ 1,461</span>, ו־<span class="m">I<sub>avg</sub> ≈ 730.5</span>.</li>
+   <li><span class="m long">G = 2,000 × 5,000 / 1,826 + 2,000 × 50 + 6 × 1,826 / 2 ≈ 110,954</span> דולר לשנה.</li>
+  </ol>
+  <p>המצגת משווה את זה להזמנה חיצונית באותם תנאים, כלומר אותה עלות קבועה כעלות הזמנה:</p>
+  <div class="scroll"><table class="data">
+   <tr><th></th><th>הזמנה חיצונית</th><th>ייצור עצמי</th></tr>
+   <tr><td>כמות במחזור</td><td>1,633</td><td>1,826</td></tr>
+   <tr><td>עלות שנתית</td><td>112,248</td><td><b class="ok">110,954</b></td></tr>
+   <tr><td>מחזור בשנים</td><td>0.8165</td><td>0.913</td></tr>
+   <tr><td>מלאי מרבי</td><td>1,633</td><td><b class="ok">1,461</b></td></tr>
+   <tr><td>מלאי ממוצע</td><td>816.5</td><td><b class="ok">730.5</b></td></tr>
+  </table></div>
+  <div class="fig"><svg viewBox="0 0 560 262" role="img" aria-label="הדוגמה מהמצגת: הזמנה חיצונית בכחול מול ייצור עצמי בוורוד. בייצור עצמי השיא נמוך יותר והמחזור ארוך יותר"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="60.0" y1="220.0" x2="548.0" y2="220.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="60.0" y1="220.0" x2="60.0" y2="18.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="242.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >שנים</text><text x="66.0" y="12.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >מלאי</text><line x1="60.0" y1="64.9" x2="251.9" y2="220.0" stroke="var(--blu)" stroke-width="2.2"/><line x1="251.9" y1="64.9" x2="443.8" y2="220.0" stroke="var(--blu)" stroke-width="2.2"/><line x1="251.9" y1="220.0" x2="251.9" y2="64.9" stroke="var(--blu)" stroke-width="2.2"/><line x1="443.8" y1="64.9" x2="530.0" y2="134.6" stroke="var(--blu)" stroke-width="2.2"/><line x1="443.8" y1="220.0" x2="443.8" y2="64.9" stroke="var(--blu)" stroke-width="2.2"/><line x1="60.0" y1="220.0" x2="102.9" y2="81.2" stroke="var(--mag)" stroke-width="2.2"/><line x1="102.9" y1="81.2" x2="274.6" y2="220.0" stroke="var(--mag)" stroke-width="2.2"/><line x1="274.6" y1="220.0" x2="317.5" y2="81.2" stroke="var(--mag)" stroke-width="2.2"/><line x1="317.5" y1="81.2" x2="489.1" y2="220.0" stroke="var(--mag)" stroke-width="2.2"/><line x1="489.1" y1="220.0" x2="532.0" y2="81.2" stroke="var(--mag)" stroke-width="2.2"/><line x1="532.0" y1="81.2" x2="530.0" y2="79.6" stroke="var(--mag)" stroke-width="2.2"/><text x="54.0" y="68.9" text-anchor="end" style="fill:var(--blu);font-size:12px;font-weight:700" >1,633</text><text x="54.0" y="93.2" text-anchor="end" style="fill:var(--mag);font-size:12px;font-weight:700" >1,461</text><text x="251.9" y="238.0" text-anchor="middle" style="fill:var(--blu);font-size:12px;font-weight:700" >0.8165</text><text x="280.6" y="254.0" text-anchor="middle" style="fill:var(--mag);font-size:12px;font-weight:700" >0.913</text></svg></div>
+  <p class="cap">הזמן רץ משמאל לימין. כחול: הזמנה חיצונית, המלאי קופץ ל־1,633 בבת אחת. ורוד: ייצור עצמי, המלאי מטפס עד 1,461 בלבד. המחזור בייצור עצמי ארוך יותר.</p>
+  <p>המסקנות של המצגת: בייצור עצמי מייצרים <b>כמות גדולה יותר</b> למחזור, <b>המלאי המקסימלי נמוך יותר</b> כי חלק מהפריטים נצרכים ישירות מהמכונה לפני שהם הופכים למלאי, <b>והעלות השנתית זולה יותר</b>, כי המלאי הממוצע נמוך יותר.</p>
+ </section>
+
+ <section id="edges">
+  <h2>מקרי קצה: שאלות מהמצגת</h2>
+  <p>המצגת שואלת שלוש שאלות בלי לענות עליהן. הנה התשובות, מהנוסחאות עצמן:</p>
+  <ul class="mist">
+   <li><b>מה קורה כש־<span class="m">P</span> שואף לאינסוף?</b> <span class="m">D/P</span> שואף לאפס, ולכן <span class="m">h' = h</span>, <span class="m">H = Q</span> ו־<span class="m">T₁ = 0</span>. כל המנה מגיעה ברגע אחד: חזרנו בדיוק למודל של שיעור 5.</li>
+   <li><b>מה קורה כש־<span class="m">P = D</span>?</b> <span class="m">h' = 0</span> ו־<span class="m">H = 0</span>. המכונה מייצרת בדיוק מה שהלקוחות לוקחים, כל הזמן, ואין מלאי. זו "בדיוק בזמן", כמו שכתוב במצגת. אין צורך בכיוונונים חוזרים, כי מייצרים ברציפות.</li>
+   <li><b>מה קורה כש־<span class="m">P &lt; D</span>?</b> המכונה לא עומדת בביקוש. <span class="m">1 − D/P</span> שלילי, והמודל לא מתאים. ההנחה הבסיסית היא שקצב הייצור גדול מקצב הביקוש.</li>
+  </ul>
+  <p>והשאלה האחרונה במצגת: "איזה קצב ייצור, <b>לכאורה</b>, הכי משתלם?" לפי הנוסחה, ככל ש־<span class="m">P</span> קרוב יותר ל־<span class="m">D</span>, <span class="m">h'</span> קטן והעלות יורדת. אבל זה "לכאורה": קו ייצור שעובד רק בקצב הביקוש הוא קו ייעודי למוצר אחד, וזה עולה כסף שהמודל לא סופר.</p>
+  <details><summary>בדקי את עצמך: מה יקרה ל־<span class="m">Q*</span> אם מכונה מהירה פי שניים תחליף את הישנה?</summary><p><span class="m">D/P</span> יקטן פי שניים, <span class="m">h'</span> יגדל, ולכן <span class="m">Q*</span> <b>יקטן</b> ויתקרב לכמות של הזמנה חיצונית. מכונה מהירה יותר מתנהגת יותר כמו ספק שמביא הכול בבת אחת.</p></details>
+ </section>
+
+ <section id="notes">
+  <h2>הערות על החומרים</h2>
+  <div class="box key"><p style="margin:0"><b>בתרגול הישן "מודל EBQ" יש שתי טעויות חישוב.</b> זה התרגיל על מכשיר החימום, עם תכנון לרבעון. (1) רמת המלאי המקסימלית: <span class="m long">(1 − 11,000/25,000) × 4,218 = 0.56 × 4,218 ≈ 2,362</span>, ולא 2,632. הספרות התחלפו, וגם המלאי הממוצע צריך להיות כ־1,181 ולא 1,316. (2) העלות הכוללת לרבעון: <span class="m long">13,039 + 2,695,000 + 13,034 = 2,721,073</span>, ולא 2,976,072.</p></div>
+  <div class="box"><p style="margin:0"><b>יחידות זמן.</b> באותו תרגול הביקוש והייצור נתונים <b>לרבעון</b>, ולכן גם הריבית הומרה לרבעון: <span class="m">18% / 4 = 4.5%</span>. הכלל: הביקוש, הייצור ועלות ההחזקה חייבים להיות באותה יחידת זמן. משך המחזור יוצא באותה יחידה, ואז אפשר להמיר לימים.</p></div>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: המלאי בייצור עצמי</h2>
+  <p>הקו הכחול הוא זמן הייצור, והוורוד זמן הצריכה בלבד. הקו המקווקו האפור הוא הזמנה חיצונית באותם נתונים, להשוואה.</p>
+  <p>נסי: (1) הגדילי את קצב הייצור עד הסוף. מה קורה להבדל בין שני המודלים? (2) קרבי את קצב הייצור לביקוש. מה קורה לשיא ולמחזור? (3) הגדילי את עלות הכיוונון. מה קורה לכמות?</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="blab" viewBox="0 0 560 240" role="img" aria-label="רמת המלאי לאורך הזמן בייצור עצמי מול הזמנה חיצונית"></svg></div>
+    <div class="legend"><span><i style="background:var(--blu)"></i>מייצרים וצורכים</span><span><i style="background:var(--mag)"></i>רק צורכים</span><span><i style="background:var(--line)"></i>הזמנה חיצונית</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="bd">ביקוש לשנה</label><input type="range" id="bd" min="500" max="5000" step="100" value="2000"><output for="bd"></output>
+     <label for="bp">קצב ייצור לשנה</label><input type="range" id="bp" min="2200" max="40000" step="200" value="10000"><output for="bp"></output>
+     <label for="ba">עלות כיוונון</label><input type="range" id="ba" min="500" max="10000" step="250" value="5000"><output for="ba"></output>
+     <label for="bh">החזקה ליחידה לשנה</label><input type="range" id="bh" min="1" max="20" step="0.5" value="7.5"><output for="bh"></output>
+    </div>
+    <p id="bread" class="cap" aria-live="polite"></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: שאלה בסגנון המבחן</h3>
+  <p class="q">מפעל לרהיטים משרדיים מייצר כמה דגמים של כיסאות על אותו קו, ונדרש כיוונון בין דגם לדגם. עלות הכיוונון 4,500 ₪, עלות ייצור כיסא 900 ₪, עלות ההון 18% לשנה. הביקוש 5,000 כיסאות בשנה, ויכולת הייצור 12,000 בשנה. מהי כמות הייצור המיטבית, ומהי רמת המלאי המקסימלית?</p>
+  <ol class="steps">
+   <li><b>עלות החזקה:</b> <span class="m">h = 0.18 × 900 = 162</span>.</li>
+   <li><b>מתוקנת:</b> <span class="m">D/P = 5,000/12,000 ≈ 0.4167</span>, ו־<span class="m long">h' = 162 × (1 − 0.4167) = 162 × 0.5833 = 94.5</span>.</li>
+   <li><b>כמות:</b> <span class="m long">Q* = √(2 × 5,000 × 4,500 / 94.5) = √476,190.5 ≈ 690</span> כיסאות.</li>
+   <li><b>שיא:</b> <span class="m">H* = 0.5833 × 690.07 ≈ 403</span> כיסאות.</li>
+   <li><b>התשובה:</b> <span class="ok">כ־690 כיסאות במחזור, ומלאי מרבי של כ־403</span>.</li>
+  </ol>
+  <div class="box"><p style="margin:0"><b>בדיקה עם המבחנים לדוגמה.</b> מבחן 1: כיוונון 3,400, מחיר 1,400, ריבית 20%, ביקוש 3,000, יכולת 7,000. <span class="m">h' = 280 × 4/7 = 160</span>, <span class="m">Q* ≈ 357</span>, <span class="m">H* ≈ 204</span>. מבחן 2: כיוונון 6,000, מחיר 2,000, ביקוש 4,000, יכולת 7,500. <span class="m">h' ≈ 186.67</span>, <span class="m">Q* ≈ 507</span>, <span class="m">H* ≈ 237</span>. בשניהם זו התשובה הראשונה, הנכונה.</p></div>
+
+  <h3>דוגמה 2: זמנים ועלות</h3>
+  <p class="q">ממשיכים עם הכיסאות. כמה ימים נמשך כל מחזור, כמה מהם הקו מייצר, ומה העלות השנתית? (365 ימים בשנה.)</p>
+  <ol class="steps">
+   <li><span class="m">T = 690.07 / 5,000 ≈ 0.138</span> שנים, כלומר <span class="m">0.138 × 365 ≈ 50.4</span> ימים.</li>
+   <li><span class="m">T₁ = 690.07 / 12,000 ≈ 0.0575</span> שנים, כ־21 ימים של ייצור.</li>
+   <li><span class="m">T₂ = T − T₁ ≈ 29.4</span> ימים של צריכה בלבד.</li>
+   <li><b>עלות:</b> <span class="m long">G* = 5,000 × 900 + √(2 × 5,000 × 4,500 × 94.5) ≈ 4,500,000 + 65,211 = 4,565,211</span> ₪ לשנה.</li>
+  </ol>
+
+  <h3>דוגמה 3: יחידות זמן שונות</h3>
+  <p class="q">ביקוש 600 יחידות בחודש, קצב ייצור 1,500 בחודש, עלות כיוונון 1,200 ₪, ועלות החזקה 2.4 ₪ ליחידה לחודש. מהי הכמות המיטבית ומה משך המחזור?</p>
+  <ol class="steps">
+   <li>הכול בחודשים, ולכן אפשר לעבוד ישר: <span class="m long">h' = 2.4 × (1 − 600/1,500) = 2.4 × 0.6 = 1.44</span>.</li>
+   <li><span class="m long">Q* = √(2 × 600 × 1,200 / 1.44) = √1,000,000 = 1,000</span>.</li>
+   <li><span class="m">T = 1,000/600 ≈ 1.67</span> חודשים, <span class="m">T₁ = 1,000/1,500 ≈ 0.67</span> חודשים, <span class="m">T₂ = 1</span> חודש. <span class="m">H = 600</span>.</li>
+   <li><b>בדיקה בשנים:</b> <span class="m">D = 7,200</span>, <span class="m">P = 18,000</span>, <span class="m">h = 28.8</span>, ו־<span class="m">h' = 17.28</span>. <span class="m long">√(2 × 7,200 × 1,200 / 17.28) = 1,000</span>. אותה תשובה, כי כל היחידות הומרו יחד.</li>
+  </ol>
+
+  <h3>דוגמה 4: לייצר או לקנות?</h3>
+  <p class="q">במקום לייצר את הכיסאות מדוגמה 1, אפשר לקנות אותם מספק באותו מחיר, 900 ₪, עם עלות טיפול בהזמנה של 1,500 ₪. מה זול יותר?</p>
+  <ol class="steps">
+   <li><b>קנייה, מודל שיעור 5:</b> <span class="m long">G* = 5,000 × 900 + √(2 × 5,000 × 1,500 × 162) ≈ 4,500,000 + 49,295 = 4,549,295</span>.</li>
+   <li><b>ייצור, מדוגמה 2:</b> 4,565,211.</li>
+   <li><b>מסקנה:</b> קנייה זולה בכ־15,916 ₪ לשנה. היתרון של ייצור הדרגתי לא מכסה על עלות כיוונון שגבוהה פי שלושה מעלות ההזמנה.</li>
+  </ol>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>החזקה מתוקנת</td><td><span class="m">h' = h·(1 − D/P)</span></td></tr>
+   <tr><td>כמות</td><td><span class="m">Q* = √(2DA/h')</span></td></tr>
+   <tr><td>מלאי מרבי</td><td><span class="m">H = (1 − D/P)·Q</span>. ממוצע: <span class="m">H/2</span>.</td></tr>
+   <tr><td>זמנים</td><td><span class="m">T = Q/D</span>, <span class="m">T₁ = Q/P</span>, <span class="m">T₂ = H/D = T − T₁</span></td></tr>
+   <tr><td>עלות</td><td><span class="m">G = DA/Q + Dc + h'Q/2</span>. במינימום: <span class="m">G* = Dc + √(2DAh')</span>.</td></tr>
+   <tr><td>קצוות</td><td><span class="m">P → ∞</span>: שיעור 5. <span class="m">P = D</span>: אין מלאי. <span class="m">P &lt; D</span>: המודל לא מתאים.</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>מלאי מרבי שווה ל־<span class="m">Q</span>.</b> בייצור עצמי <span class="m">H = (1 − D/P)·Q</span>, קטן יותר.</li>
+   <li><b>להפוך את היחס:</b> <span class="m">1 − P/D</span> במקום <span class="m">1 − D/P</span>. התוצאה שלילית, וזה סימן לטעות.</li>
+   <li><b>לשכוח את התיקון</b> ולהשתמש ב־<span class="m">h</span> הרגיל בנוסחת השורש. יוצאת הכמות של הזמנה חיצונית.</li>
+   <li><b>לערבב יחידות זמן:</b> ביקוש רבעוני עם ריבית שנתית.</li>
+   <li><b>להכפיל את <span class="m">H</span> בחצי פעמיים:</b> הממוצע הוא <span class="m">H/2</span>, לא <span class="m">H/4</span> ולא <span class="m">Q/2</span>.</li>
+   <li><b>לשכוח את עלות הייצור <span class="m">D·c</span></b> כשמבקשים עלות שנתית כוללת.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">למה בייצור עצמי המלאי המרבי קטן מהכמות שמייצרים במחזור?</p>
+   <label><input type="radio" name="q1">כי עלות הכיוונון גבוהה מעלות ההזמנה</label>
+   <label><input type="radio" name="q1">כי מחזיקים מלאי ביטחון</label>
+   <label><input type="radio" name="q1">כי חלק מהיחידות נזרקות</label>
+   <label><input type="radio" name="q1">כי בזמן הייצור חלק מהיחידות נצרכות מיד, לפני שהן הופכות למלאי</label>
+   <label><input type="radio" name="q1">כי קצב הייצור קטן מקצב הביקוש</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המלאי עולה רק בקצב <span class="m">P − D</span>. המצגת: "חלק מהפריטים נצרכים ישירות מהמכונה לפני שהם הופכים למלאי".<ul><li>עלות הכיוונון: משפיעה על גודל המנה, לא על היחס בין השיא לכמות.</li><li>מלאי ביטחון: היה <b>מגדיל</b> את השיא.</li><li>יחידות נזרקות: אין דבר כזה במודל.</li><li><span class="m">P &lt; D</span>: אז המודל בכלל לא מתאים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">עלות כיוונון 2,000, ביקוש 3,000 בשנה, יכולת ייצור 5,000 בשנה, עלות החזקה 60 ליחידה לשנה. מהן כמות הייצור המיטבית ורמת המלאי המקסימלית?</p>
+   <label><input type="radio" name="q2">כמות 707, מלאי מרבי 283</label>
+   <label><input type="radio" name="q2">כמות 447, מלאי מרבי 447</label>
+   <label><input type="radio" name="q2">כמות 707, מלאי מרבי 707</label>
+   <label><input type="radio" name="q2">כמות 707, מלאי מרבי 424</label>
+   <label><input type="radio" name="q2">כמות 447, מלאי מרבי 179</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">h' = 60 × (1 − 0.6) = 24</span>, <span class="m long">Q* = √(2 × 3,000 × 2,000 / 24) ≈ 707</span>, <span class="m">H = 0.4 × 707 ≈ 283</span>.<ul><li>447 ו־447: זו הכמות של הזמנה חיצונית, בלי התיקון.</li><li>707 ו־707: שכחת שהשיא קטן מהכמות.</li><li>707 ו־424: כפלת ב־<span class="m">D/P = 0.6</span> במקום ב־<span class="m">1 − D/P = 0.4</span>.</li><li>447 ו־179: נוסחת השורש בלי תיקון, ואז תיקון רק לשיא.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">מייצרים 1,000 יחידות במחזור, ויכולת הייצור 8,000 יחידות בשנה. כמה זמן הקו מייצר בכל מחזור?</p>
+   <label><input type="radio" name="q3">8 שנים</label>
+   <label><input type="radio" name="q3">1.2 חודשים</label>
+   <label><input type="radio" name="q3">1.5 חודשים</label>
+   <label><input type="radio" name="q3">0.67 חודשים</label>
+   <label><input type="radio" name="q3">0.125 חודשים</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">T₁ = Q/P = 1,000 / 8,000 = 0.125</span> שנים, כלומר <span class="m">0.125 × 12 = 1.5</span> חודשים.<ul><li>8 שנים: הפכת את השבר.</li><li>1.2 חודשים: חילקת ב־10,000 במקום ב־8,000.</li><li>0.67 חודשים: חילקת 8,000 ב־1,000 ואז ב־12. השבר הפוך.</li><li>0.125 חודשים: זה בשנים. שכחת להמיר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">מה קורה למודל כשקצב הייצור שואף לאינסוף?</p>
+   <label><input type="radio" name="q4">הכמות המיטבית שואפת לאינסוף</label>
+   <label><input type="radio" name="q4">המלאי המרבי שואף לאפס</label>
+   <label><input type="radio" name="q4">העלות שואפת לאפס</label>
+   <label><input type="radio" name="q4">זמן הצריכה בלבד שואף לאפס</label>
+   <label><input type="radio" name="q4">הוא הופך למודל הכמות הכלכלית של הזמנה חיצונית</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">D/P → 0</span>, ולכן <span class="m">h' → h</span> ו־<span class="m">H → Q</span>. כל המנה מגיעה ברגע אחד, כמו בשיעור 5.<ul><li>כמות לאינסוף: זה קורה כש־<span class="m">P = D</span>, לא כש־<span class="m">P</span> עצום.</li><li>מלאי מרבי לאפס: שוב, זה <span class="m">P = D</span>.</li><li>עלות לאפס: העלות שואפת לעלות של הזמנה חיצונית.</li><li>זמן הצריכה: דווקא <b>זמן הייצור</b> <span class="m">T₁</span> שואף לאפס.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">מה קורה כשקצב הייצור שווה בדיוק לקצב הביקוש?</p>
+   <label><input type="radio" name="q5">המודל זהה לשיעור 5</label>
+   <label><input type="radio" name="q5">אין מלאי בכלל: מייצרים ברציפות בדיוק מה שנצרך</label>
+   <label><input type="radio" name="q5">יש מחסור קבוע</label>
+   <label><input type="radio" name="q5">המלאי המרבי שווה לכמות</label>
+   <label><input type="radio" name="q5">מייצרים פעם בשנה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">h' = 0</span> ו־<span class="m">H = 0</span>. זה "בדיוק בזמן", כמו שכתוב במצגת.<ul><li>שיעור 5: זה המקרה של <span class="m">P</span> אינסופי.</li><li>מחסור: יש מחסור רק כש־<span class="m">P &lt; D</span>.</li><li>מלאי מרבי שווה לכמות: שוב <span class="m">P</span> אינסופי.</li><li>פעם בשנה: מייצרים כל הזמן, בלי הפסקות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">אותם נתונים בדיוק, ועלות הכיוונון שווה לעלות ההזמנה מספק. מה נכון לגבי ייצור עצמי לעומת הזמנה חיצונית?</p>
+   <label><input type="radio" name="q6">כמות קטנה יותר, מלאי מרבי גבוה יותר</label>
+   <label><input type="radio" name="q6">כמות גדולה יותר, עלות שנתית גבוהה יותר</label>
+   <label><input type="radio" name="q6">כמות גדולה יותר, מלאי מרבי נמוך יותר, עלות נמוכה יותר</label>
+   <label><input type="radio" name="q6">אותה כמות, אותו מלאי מרבי</label>
+   <label><input type="radio" name="q6">כמות קטנה יותר, עלות נמוכה יותר</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">אלה שלוש המסקנות במצגת, ובדוגמה: 1,826 מול 1,633, שיא 1,461 מול 1,633, ועלות 110,954 מול 112,248.<ul><li>כמות קטנה יותר: <span class="m">h' &lt; h</span> ולכן הכמות <b>גדלה</b>.</li><li>עלות גבוהה יותר: המלאי הממוצע נמוך יותר, ולכן העלות נמוכה יותר.</li><li>אותה כמות: רק אם <span class="m">P</span> אינסופי.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">המלאי המרבי בייצור עצמי הוא 600 יחידות. מהו המלאי הממוצע?</p>
+   <label><input type="radio" name="q7">300</label>
+   <label><input type="radio" name="q7">600</label>
+   <label><input type="radio" name="q7">150</label>
+   <label><input type="radio" name="q7">תלוי בכמות המיוצרת, ואי אפשר לדעת</label>
+   <label><input type="radio" name="q7">1,200</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המלאי הוא משולש מאפס עד השיא ובחזרה, ולכן <span class="m">I<sub>avg</sub> = H/2 = 300</span>.<ul><li>600: זה השיא.</li><li>150: חילקת בשתיים פעמיים.</li><li>"אי אפשר לדעת": השיא מספיק.</li><li>1,200: הכפלת במקום לחלק.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">ביקוש 500 יחידות בחודש, יכולת ייצור 2,000 בחודש, ועלות החזקה 36 ₪ ליחידה לשנה. מהו <span class="m">h'</span>, בעלות לחודש?</p>
+   <label><input type="radio" name="q8">27</label>
+   <label><input type="radio" name="q8">0.75</label>
+   <label><input type="radio" name="q8">3</label>
+   <label><input type="radio" name="q8">9</label>
+   <label><input type="radio" name="q8">2.25</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">החזקה לחודש: <span class="m">36/12 = 3</span>. <span class="m long">h' = 3 × (1 − 500/2,000) = 3 × 0.75 = 2.25</span>.<ul><li>27: זה <span class="m">h'</span> לשנה. השאלה ביקשה לחודש.</li><li>0.75: זה רק הגורם <span class="m">1 − D/P</span>.</li><li>3: שכחת את התיקון.</li><li>9: כפלת ב־<span class="m">D/P = 0.25</span> במקום ב־0.75, על השנתי.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">ביקוש 4,000 בשנה, עלות ייצור 20 ₪, עלות כיוונון 900 ₪, ו־<span class="m">h' = 2</span>. מייצרים בדיוק את הכמות המיטבית. מהי העלות השנתית הכוללת?</p>
+   <label><input type="radio" name="q9">3,795 ₪</label>
+   <label><input type="radio" name="q9">80,000 ₪</label>
+   <label><input type="radio" name="q9">87,589 ₪</label>
+   <label><input type="radio" name="q9">83,795 ₪</label>
+   <label><input type="radio" name="q9">82,683 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">G* = 4,000 × 20 + √(2 × 4,000 × 900 × 2) = 80,000 + √14,400,000 ≈ 80,000 + 3,795 = 83,795</span>.<ul><li>3,795: שכחת את עלות הייצור.</li><li>80,000: רק עלות הייצור.</li><li>87,589: ספרת את 3,795 פעמיים.</li><li>82,683: השתמשת ב־<span class="m">h' = 1</span>, כאילו חילקת בשתיים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">איך מחשבים את משך הזמן שבו רק צורכים, בלי לייצר?</p>
+   <label><input type="radio" name="q10"><span class="m">Q/P</span></label>
+   <label><input type="radio" name="q10"><span class="m">H/D</span></label>
+   <label><input type="radio" name="q10"><span class="m">Q/D</span></label>
+   <label><input type="radio" name="q10"><span class="m">H/(P − D)</span></label>
+   <label><input type="radio" name="q10"><span class="m">H/P</span></label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">המלאי יורד מהשיא <span class="m">H</span> לאפס בקצב <span class="m">D</span>: <span class="m">T₂ = H/D</span>. זה גם <span class="m">T − T₁</span>.<ul><li><span class="m">Q/P</span> ו־<span class="m">H/(P − D)</span>: אלה <span class="m">T₁</span>, זמן הייצור.</li><li><span class="m">Q/D</span>: זה המחזור כולו.</li><li><span class="m">H/P</span>: אין לזה משמעות במודל.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson08.html">→ שיעור 8: ביקוש משתנה</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson10.html">שיעור 10: בעיית מוכר העיתונים ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- EBQ lab ----------
+(function(){
+  const svg=document.getElementById('blab'); if(!svg) return;
+  const ids=['bd','bp','ba','bh'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+  function draw(){
+    const D=+el.bd.value, A=+el.ba.value, h=+el.bh.value; let P=+el.bp.value;
+    if(P<=D*1.05){P=Math.ceil(D*1.05/200)*200; el.bp.value=P;}
+    document.querySelector('output[for=bd]').textContent=fmt(D);
+    document.querySelector('output[for=bp]').textContent=fmt(P);
+    document.querySelector('output[for=ba]').textContent=fmt(A)+' ₪';
+    document.querySelector('output[for=bh]').textContent=fmt(h,1)+' ₪';
+    const r=1-D/P, hp=h*r, Q=Math.sqrt(2*D*A/hp), H=r*Q, T=Q/D, T1=Q/P;
+    const Qe=Math.sqrt(2*D*A/h), Te=Qe/D;
+    const span=Math.max(2.2*T,2.2*Te), top=Math.max(Q,Qe)*1.1;
+    const X=t=>55+t/span*480, Y=q=>205-q/top*185;
+    let s=`<line x1="55" y1="205" x2="545" y2="205" stroke="var(--ink)"/><line x1="55" y1="205" x2="55" y2="12" stroke="var(--ink)"/>`;
+    // EOQ dashed
+    for(let a=0;a<span;a+=Te){const b=Math.min(a+Te,span);s+=`<line x1="${X(a)}" y1="${Y(Qe)}" x2="${X(b)}" y2="${Y(Qe*(1-(b-a)/Te))}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="5 4"/>`; if(a>0) s+=`<line x1="${X(a)}" y1="205" x2="${X(a)}" y2="${Y(Qe)}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="5 4"/>`;}
+    for(let a=0;a<span;a+=T){
+      const up=Math.min(a+T1,span); s+=`<line x1="${X(a)}" y1="205" x2="${X(up)}" y2="${Y(H*(up-a)/T1)}" stroke="var(--blu)" stroke-width="2.6"/>`;
+      if(a+T1<span){const b=Math.min(a+T,span);s+=`<line x1="${X(a+T1)}" y1="${Y(H)}" x2="${X(b)}" y2="${Y(H*(1-(b-a-T1)/(T-T1)))}" stroke="var(--mag)" stroke-width="2.6"/>`;}
+    }
+    s+=`<text x="50" y="${Y(H)+4}" text-anchor="end" style="fill:var(--mag);font-size:12px;font-weight:700">${fmt(H)}</text>`;
+    s+=`<text x="50" y="${Y(Qe)+(Math.abs(Y(Qe)-Y(H))<14?-8:4)}" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:700">${fmt(Qe)}</text>`;
+    s+=`<text x="540" y="222" text-anchor="end" style="fill:var(--soft);font-size:12px;font-weight:700">זמן</text>`;
+    svg.innerHTML=s;
+    const G=D*A/Q+hp*Q/2, Ge=D*A/Qe+h*Qe/2;
+    document.getElementById('bread').innerHTML=`ייצור עצמי: <span class="m">Q* ≈ ${fmt(Q)}</span>, <span class="m">H ≈ ${fmt(H)}</span>, מחזור ${fmt(T*365)} ימים, מתוכם ${fmt(T1*365)} ימי ייצור. עלות כיוונון ואחסנה: ${fmt(G)} ₪ לשנה.<br>הזמנה חיצונית באותם נתונים: <span class="m">Q* ≈ ${fmt(Qe)}</span>, עלות הזמנה ואחסנה: ${fmt(Ge)} ₪ לשנה.`;
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

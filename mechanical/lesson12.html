@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 12: ריכוזי מאמצים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 12: ריכוזי מאמצים</h1>
+  <p>השיעור האחרון של הקורס, לפי ההרצאה. קודם סוגרים שני דברים פתוחים: <b>כוח צירי ומומנט יחד</b>, וחתך עם <b>חור לא במרכז</b>. אחר כך מגיעים למה שקראנו לו בשיעור "ההגבלה החמורה ביותר" של כל מה שלמדנו: <b>ריכוז מאמצים</b>. חור קטן לבורג יכול להגדיל את המאמץ פי שלושה, ולמחוק את כל מקדם הביטחון.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#recap">איפה עצרנו</a><a href="#nm">כוח צירי ומומנט יחד</a><a href="#ecc">חור לא במרכז</a><a href="#limits">הגבולות של הקורס</a><a href="#hole">לוח עם חור</a><a href="#see">לראות מאמצים</a><a href="#radius">רדיוס וסדקים</a><a href="#charts">הגרפים</a><a href="#fatigue">רגישות לסדק</a><a href="#tips">איך מקטינים</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">דף הנוסחאות</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <!-- ===================== recap ===================== -->
+ <section id="recap">
+  <h2>איפה עצרנו</h2>
+  <p class="lead">יש לנו שני סוגי מאמצים, ושני קריטריונים:</p>
+  <div class="eq">σ = N/A − M·y/I &nbsp; , &nbsp; τ = V/A<br>
+   σ · n ≤ σ<sub>y</sub> &nbsp; , &nbsp; τ · n ≤ τ<sub>y</sub></div>
+  <p>יש קריטריונים יותר מורכבים, שמערבבים את שניהם ביחד, אבל אנחנו לא צריכים אותם. ואיפה בודקים? בחתך הבעייתי ביותר: איפה ש־<span class="m">M</span> ו־<span class="m">N</span> גדולים יחד, או איפה שהגזירה הגדולה ביותר. בערך מוחלט: לא משנה אם דוחפים או מושכים.</p>
+  <p>ועוד שאלה שעלתה: איך יודעים אם סיב נמתח או נלחץ? מציבים בנוסחה. אם יוצא גדול מאפס, זה מתיחה. ואם לא, זה לחיצה.</p>
+ </section>
+
+ <!-- ===================== nm ===================== -->
+ <section id="nm">
+  <h2>כוח צירי ומומנט יחד</h2>
+  <p class="lead">קורה מכופפת, ובנוסף מישהו מותח אותה. מה שנלחץ, נלחץ קצת פחות. מה שנמתח, נמתח קצת יותר.</p>
+  <div class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="פיזור המאמצים במגה־פסקל: מומנט לבד נותן מינוס 60 עד 60, כוח צירי לבד 20 בכל החתך, וביחד מינוס 40 למעלה ו־80 למטה, עם סיב נייטרלי שעלה"><defs><marker id="nsi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="nsm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="nsg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="nsb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="nss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="600.0" y="24.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">רק מומנט</text><line x1="540.0" y1="34.0" x2="540.0" y2="206.0" stroke="var(--soft)" stroke-width="1.3"/><polygon points="540,40 486.0,40 540,120.0" fill="var(--mag)" fill-opacity=".3" stroke="var(--mag)"/><polygon points="540,120.0 594.0,200 540,200" fill="var(--blu)" fill-opacity=".3" stroke="var(--blu)"/><line x1="500.0" y1="120.0" x2="640.0" y2="120.0" stroke="var(--grn)" stroke-width="1.8" stroke-dasharray="7 4"/><text x="480.0" y="45.0" text-anchor="end" style="fill:var(--mag);font-size:13px;font-weight:700">-60</text><text x="600.0" y="205.0" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700">60</text><text x="470.0" y="125.0" text-anchor="middle" style="fill:var(--ink);font-size:22px;font-weight:700">+</text><text x="430.0" y="24.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">רק כוח צירי</text><line x1="370.0" y1="34.0" x2="370.0" y2="206.0" stroke="var(--soft)" stroke-width="1.3"/><polygon points="370,40 388.0,40 388.0,200 370,200" fill="var(--blu)" fill-opacity=".3" stroke="var(--blu)"/><text x="394.0" y="45.0" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700">20</text><text x="394.0" y="205.0" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700">20</text><text x="300.0" y="125.0" text-anchor="middle" style="fill:var(--ink);font-size:22px;font-weight:700">=</text><text x="230.0" y="24.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">ביחד</text><line x1="170.0" y1="34.0" x2="170.0" y2="206.0" stroke="var(--soft)" stroke-width="1.3"/><polygon points="170,40 134.0,40 170,93.33333333333334" fill="var(--mag)" fill-opacity=".3" stroke="var(--mag)"/><polygon points="170,93.33333333333334 242.0,200 170,200" fill="var(--blu)" fill-opacity=".3" stroke="var(--blu)"/><line x1="130.0" y1="93.3" x2="270.0" y2="93.3" stroke="var(--grn)" stroke-width="1.8" stroke-dasharray="7 4"/><text x="128.0" y="45.0" text-anchor="end" style="fill:var(--mag);font-size:13px;font-weight:700">-40</text><text x="248.0" y="205.0" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700">80</text><text x="340.0" y="236.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">הסיב הנייטרלי (ירוק) עלה: עכשיו יש יותר מתיחה ופחות לחיצה</text></svg></div>
+  <p class="cap">חתך מלבני <span class="m">40 × 100 mm</span>, עם <span class="m">N = 80 kN</span> ו־<span class="m">M = 4 kN·m</span>. מהכוח הצירי <span class="m">80,000/4,000 = 20 MPa</span> בכל החתך. מהמומנט <span class="m">±60 MPa</span> בפאות. ביחד: <span class="m">−40</span> למעלה ו־<span class="m">+80</span> למטה.</p>
+  <h3>לאן זז הסיב הנייטרלי</h3>
+  <p>הסיב הנייטרלי מוגדר כמקום שבו <span class="m">σ = 0</span>. משווים לאפס ומבודדים את <span class="m">y</span>:</p>
+  <div class="eq">N/A − M·y/I = 0 &nbsp;⟹&nbsp; Δy = N·I / (M·A)</div>
+  <p>זו בדיוק השורה בדף הנוסחאות, "תזוזת הסיב הנייטרלי כתוצאה מתוספת כוח צירי". <span class="m">Δy</span> נמדד מהסיב הנייטרלי הרגיל, זה שבמרכז השטח. בדוגמה: <span class="m">80,000 · 3.33·10⁶ / (4·10⁶ · 4,000) ≈ 16.7 mm</span> מעליו.</p>
+  <div class="box key"><p style="margin:0"><b>ואם <span class="m">Δy</span> יוצא מחוץ לחתך?</b> אז אין בכלל סיב נייטרלי: כל החתך נמתח (או כולו נלחץ). אם מותחים קורה ב־15 טון, ומכופפים אותה במומנט מאוד קטן, כל הסיבים במתיחה. וזה גם עונה למה בכלל לחפש אותו: כדי לדעת לאיזה סיב לא צריך לדאוג, ושם אולי אפשר לוותר על חומר.</p></div>
+ </section>
+
+ <!-- ===================== ecc ===================== -->
+ <section id="ecc">
+  <h2>חתך עם חור שלא במרכז</h2>
+  <p>בשיעור 11 ראינו פרופיל חלול: מלא פחות חור, כי יש להם אותו סיב נייטרלי. אבל אם החור <b>לא</b> במרכז, אי אפשר פשוט לחסר. צריך לחסר עם שטיינר.</p>
+  <div class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="ריבוע של 100 על 100 מילימטר עם חור ריבועי של 40 על 40 שמרכזו 70 מילימטר מעל התחתית. הסיב הנייטרלי ירד ל־46.2 מילימטר"><defs><marker id="eci" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="ecm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="ecg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="ecb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="ecs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="260" y="20" width="200.0" height="200.0" fill="var(--line)" stroke="var(--ink)" stroke-width="1.8"/><rect x="320.0" y="40.0" width="80.0" height="80.0" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><line x1="230.0" y1="127.6" x2="490.0" y2="127.6" stroke="var(--grn)" stroke-width="2" stroke-dasharray="8 5"/><text x="496.0" y="132.6" text-anchor="end" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">הסיב הנייטרלי, 46.2 מהתחתית</text><line x1="240.0" y1="120.0" x2="260.0" y2="120.0" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 3"/><text x="236.0" y="125.0" text-anchor="start" style="fill:var(--soft);font-size:12px;direction:rtl;unicode-bidi:embed">מרכז הריבוע</text><line x1="480.0" y1="220.0" x2="480.0" y2="80.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="475.0" y1="220.0" x2="485.0" y2="220.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="475.0" y1="80.0" x2="485.0" y2="80.0" stroke="var(--soft)" stroke-width="1.3"/><text x="488.0" y="155.0" text-anchor="start" style="fill:var(--soft);font-size:13px">70</text><line x1="260.0" y1="242.0" x2="460.0" y2="242.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="260.0" y1="237.0" x2="260.0" y2="247.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="460.0" y1="237.0" x2="460.0" y2="247.0" stroke="var(--soft)" stroke-width="1.3"/><text x="360.0" y="235.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">100</text><text x="360.0" y="85.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">40 × 40</text></svg></div>
+  <ol class="steps">
+   <li><b>סיב נייטרלי משותף.</b> החור נכנס עם שטח שלילי:
+    <div class="eq" style="margin-top:6px">y<sub>c</sub> = (A₁y₁ − A₂y₂) / (A₁ − A₂)</div>
+    <p style="margin:0">קל להתבלבל בסימן במכנה. הנכון הוא מינוס: במכנה צריך להיות השטח שבאמת נשאר, <span class="m">A₁ − A₂</span>.</p></li>
+   <li><b>מומנט האינרציה של כל אחד</b> סביב המרכז שלו: <span class="m">I₁</span>, <span class="m">I₂</span>.</li>
+   <li><b>שטיינר לשניהם, וחיסור:</b>
+    <div class="eq" style="margin-top:6px">I = (I₁ + A₁d₁²) − (I₂ + A₂d₂²)</div></li>
+  </ol>
+  <p>בדוגמה שבאיור (מידות במילימטרים, מהתחתית): <span class="m">A₁ = 10,000</span> במרכז <span class="m">50</span>, <span class="m">A₂ = 1,600</span> במרכז <span class="m">70</span>.</p>
+  <div class="eq">y<sub>c</sub> = (10,000·50 − 1,600·70)/(10,000 − 1,600) = 388,000/8,400 ≈ 46.2 mm<br>
+   I = (8,333,333 + 10,000·3.81²) − (213,333 + 1,600·23.81²) ≈ 7.36 · 10<sup>6</sup> mm⁴</div>
+  <p>הסיב הנייטרלי ירד מתחת למרכז הריבוע: החור "הוריד חומר" מלמעלה.</p>
+ </section>
+
+ <!-- ===================== limits ===================== -->
+ <section id="limits">
+  <h2>הגבולות של מה שלמדנו</h2>
+  <p class="lead">כל מה שלמדנו שווה רק אם יודעים את ההגבלות שלו.</p>
+  <ul>
+   <li>למדנו רק <b>סטטיקה</b>. אם החלק עובר <b>מכות</b>, החישוב הזה כבר לא מתאים.</li>
+   <li>אם הוא עובר <b>התעייפות</b> משמעותית, הלוך ושוב, החישוב כאן כבר לא מספיק.</li>
+   <li>והגבלה אחת "חמורה מכולם ביחד", שאיתה <b>כן</b> אפשר להתמודד: <b>ריכוז מאמצים</b>. היא קורית בכל פעם שיש בחלק חור או שינוי בגאומטריה.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== hole ===================== -->
+ <section id="hole">
+  <h2>לוח עם חור</h2>
+  <p class="lead">לוח ברוחב <span class="m">w</span> ובעובי <span class="m">t</span>, שנמתח בכוח <span class="m">F</span>. בלי חור, <span class="m">σ = F/(w·t)</span>. עכשיו קודחים באמצע חור בקוטר <span class="m">d</span>.</p>
+  <p>איפה הבעיה? בחתך שעובר דרך החור, שם יש הכי פחות חומר. החשבון הרגיל נותן:</p>
+  <div class="eq">σ<sub><span class="h">נומינלי</span></sub> = F / ((w − d) · t)</div>
+  <p>אבל זה לא נכון. למה?</p>
+  <div class="fig"><svg viewBox="0 0 680 310" role="img" aria-label="לוח עם חור באמצע שנמשך למעלה ולמטה. קווי הכוח עוקפים את החור ומצטופפים בשני צדדיו, שם המאמץ הגדול ביותר"><defs><marker id="pli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="plm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="plg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="plb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="pls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="220" y="50" width="240" height="200" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><polyline points="232.9,52.0 232.9,55.3 232.9,58.5 232.9,61.8 232.9,65.1 232.9,68.3 232.9,71.6 232.9,74.9 232.9,78.1 232.9,81.4 232.9,84.7 232.9,87.9 232.9,91.2 232.9,94.5 232.9,97.7 232.9,101.0 232.9,104.3 232.9,107.5 232.9,110.8 232.9,114.1 232.9,117.3 232.9,120.6 232.9,123.9 232.9,127.1 232.9,130.4 232.9,133.7 232.9,136.9 232.9,140.2 232.9,143.5 232.9,146.7 232.9,150.0 232.9,153.3 232.9,156.5 232.9,159.8 232.9,163.1 232.9,166.3 232.9,169.6 232.9,172.9 232.9,176.1 232.9,179.4 232.9,182.7 232.9,185.9 232.9,189.2 232.9,192.5 232.9,195.7 232.9,199.0 232.9,202.3 232.9,205.5 232.9,208.8 232.9,212.1 232.9,215.3 232.9,218.6 232.9,221.9 232.9,225.1 232.9,228.4 232.9,231.7 232.9,234.9 232.9,238.2 232.9,241.5 232.9,244.7 232.9,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="250.8,52.0 250.8,55.3 250.8,58.5 250.8,61.8 250.8,65.1 250.8,68.3 250.8,71.6 250.8,74.9 250.8,78.1 250.8,81.4 250.8,84.7 250.8,87.9 250.8,91.2 250.8,94.5 250.8,97.7 250.8,101.0 250.8,104.3 250.8,107.5 250.8,110.8 250.8,114.1 250.8,117.3 250.8,120.6 250.8,123.9 250.8,127.1 250.8,130.4 250.8,133.7 250.8,136.9 250.8,140.2 250.8,143.5 250.8,146.7 250.8,150.0 250.8,153.3 250.8,156.5 250.8,159.8 250.8,163.1 250.8,166.3 250.8,169.6 250.8,172.9 250.8,176.1 250.8,179.4 250.8,182.7 250.8,185.9 250.8,189.2 250.8,192.5 250.8,195.7 250.8,199.0 250.8,202.3 250.8,205.5 250.8,208.8 250.8,212.1 250.8,215.3 250.8,218.6 250.8,221.9 250.8,225.1 250.8,228.4 250.8,231.7 250.8,234.9 250.8,238.2 250.8,241.5 250.8,244.7 250.8,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="268.6,52.0 268.6,55.3 268.6,58.5 268.6,61.8 268.6,65.1 268.6,68.3 268.6,71.6 268.6,74.9 268.6,78.1 268.6,81.4 268.6,84.7 268.6,87.9 268.6,91.2 268.6,94.5 268.6,97.7 268.6,101.0 268.6,104.3 268.6,107.5 268.6,110.8 268.6,114.1 268.6,117.3 268.6,120.6 268.6,123.9 268.6,127.1 268.6,130.4 268.6,133.7 268.6,136.9 268.6,140.2 268.6,143.5 268.6,146.7 268.6,150.0 268.6,153.3 268.6,156.5 268.6,159.8 268.6,163.1 268.6,166.3 268.6,169.6 268.6,172.9 268.6,176.1 268.6,179.4 268.6,182.7 268.6,185.9 268.6,189.2 268.6,192.5 268.6,195.7 268.6,199.0 268.6,202.3 268.6,205.5 268.6,208.8 268.6,212.1 268.6,215.3 268.6,218.6 268.6,221.9 268.6,225.1 268.6,228.4 268.6,231.7 268.6,234.9 268.6,238.2 268.6,241.5 268.6,244.7 268.6,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="286.2,52.0 286.2,55.3 286.1,58.5 286.1,61.8 286.0,65.1 285.9,68.3 285.8,71.6 285.7,74.9 285.6,78.1 285.5,81.4 285.3,84.7 285.2,87.9 285.0,91.2 284.9,94.5 284.7,97.7 284.5,101.0 284.3,104.3 284.1,107.5 283.9,110.8 283.7,114.1 283.5,117.3 283.3,120.6 283.1,123.9 282.9,127.1 282.8,130.4 282.7,133.7 282.5,136.9 282.5,140.2 282.4,143.5 282.3,146.7 282.3,150.0 282.3,153.3 282.4,156.5 282.5,159.8 282.5,163.1 282.7,166.3 282.8,169.6 282.9,172.9 283.1,176.1 283.3,179.4 283.5,182.7 283.7,185.9 283.9,189.2 284.1,192.5 284.3,195.7 284.5,199.0 284.7,202.3 284.9,205.5 285.0,208.8 285.2,212.1 285.3,215.3 285.5,218.6 285.6,221.9 285.7,225.1 285.8,228.4 285.9,231.7 286.0,234.9 286.1,238.2 286.1,241.5 286.2,244.7 286.2,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="304.0,52.0 303.9,55.3 303.8,58.5 303.7,61.8 303.6,65.1 303.5,68.3 303.4,71.6 303.2,74.9 303.0,78.1 302.9,81.4 302.6,84.7 302.4,87.9 302.2,91.2 301.9,94.5 301.6,97.7 301.4,101.0 301.1,104.3 300.8,107.5 300.5,110.8 300.2,114.1 299.9,117.3 299.6,120.6 299.3,123.9 299.1,127.1 298.9,130.4 298.7,133.7 298.5,136.9 298.4,140.2 298.3,143.5 298.2,146.7 298.2,150.0 298.2,153.3 298.3,156.5 298.4,159.8 298.5,163.1 298.7,166.3 298.9,169.6 299.1,172.9 299.3,176.1 299.6,179.4 299.9,182.7 300.2,185.9 300.5,189.2 300.8,192.5 301.1,195.7 301.4,199.0 301.6,202.3 301.9,205.5 302.2,208.8 302.4,212.1 302.6,215.3 302.9,218.6 303.0,221.9 303.2,225.1 303.4,228.4 303.5,231.7 303.6,234.9 303.7,238.2 303.8,241.5 303.9,244.7 304.0,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="321.5,52.0 321.4,55.3 321.2,58.5 321.0,61.8 320.8,65.1 320.6,68.3 320.3,71.6 320.0,74.9 319.6,78.1 319.3,81.4 318.9,84.7 318.4,87.9 317.9,91.2 317.4,94.5 316.9,97.7 316.3,101.0 315.7,104.3 315.2,107.5 314.6,110.8 314.0,114.1 313.4,117.3 312.8,120.6 312.3,123.9 311.8,127.1 311.3,130.4 311.0,133.7 310.6,136.9 310.4,140.2 310.2,143.5 310.0,146.7 310.0,150.0 310.0,153.3 310.2,156.5 310.4,159.8 310.6,163.1 311.0,166.3 311.3,169.6 311.8,172.9 312.3,176.1 312.8,179.4 313.4,182.7 314.0,185.9 314.6,189.2 315.2,192.5 315.7,195.7 316.3,199.0 316.9,202.3 317.4,205.5 317.9,208.8 318.4,212.1 318.9,215.3 319.3,218.6 319.6,221.9 320.0,225.1 320.3,228.4 320.6,231.7 320.8,234.9 321.0,238.2 321.2,241.5 321.4,244.7 321.5,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="341.6,52.0 341.9,55.3 342.3,58.5 342.8,61.8 343.3,65.1 343.9,68.3 344.6,71.6 345.3,74.9 346.2,78.1 347.1,81.4 348.1,84.7 349.2,87.9 350.4,91.2 351.7,94.5 353.0,97.7 354.4,101.0 355.8,104.3 357.3,107.5 358.8,110.8 360.2,114.1 361.7,117.3 363.0,120.6 364.3,123.9 365.6,127.1 366.7,130.4 367.7,133.7 368.5,136.9 369.1,140.2 369.6,143.5 369.9,146.7 370.0,150.0 369.9,153.3 369.6,156.5 369.1,159.8 368.5,163.1 367.7,166.3 366.7,169.6 365.6,172.9 364.3,176.1 363.0,179.4 361.7,182.7 360.2,185.9 358.8,189.2 357.3,192.5 355.8,195.7 354.4,199.0 353.0,202.3 351.7,205.5 350.4,208.8 349.2,212.1 348.1,215.3 347.1,218.6 346.2,221.9 345.3,225.1 344.6,228.4 343.9,231.7 343.3,234.9 342.8,238.2 342.3,241.5 341.9,244.7 341.6,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="358.5,52.0 358.6,55.3 358.8,58.5 359.0,61.8 359.2,65.1 359.4,68.3 359.7,71.6 360.0,74.9 360.4,78.1 360.7,81.4 361.1,84.7 361.6,87.9 362.1,91.2 362.6,94.5 363.1,97.7 363.7,101.0 364.3,104.3 364.8,107.5 365.4,110.8 366.0,114.1 366.6,117.3 367.2,120.6 367.7,123.9 368.2,127.1 368.7,130.4 369.0,133.7 369.4,136.9 369.6,140.2 369.8,143.5 370.0,146.7 370.0,150.0 370.0,153.3 369.8,156.5 369.6,159.8 369.4,163.1 369.0,166.3 368.7,169.6 368.2,172.9 367.7,176.1 367.2,179.4 366.6,182.7 366.0,185.9 365.4,189.2 364.8,192.5 364.3,195.7 363.7,199.0 363.1,202.3 362.6,205.5 362.1,208.8 361.6,212.1 361.1,215.3 360.7,218.6 360.4,221.9 360.0,225.1 359.7,228.4 359.4,231.7 359.2,234.9 359.0,238.2 358.8,241.5 358.6,244.7 358.5,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="376.0,52.0 376.1,55.3 376.2,58.5 376.3,61.8 376.4,65.1 376.5,68.3 376.6,71.6 376.8,74.9 377.0,78.1 377.1,81.4 377.4,84.7 377.6,87.9 377.8,91.2 378.1,94.5 378.4,97.7 378.6,101.0 378.9,104.3 379.2,107.5 379.5,110.8 379.8,114.1 380.1,117.3 380.4,120.6 380.7,123.9 380.9,127.1 381.1,130.4 381.3,133.7 381.5,136.9 381.6,140.2 381.7,143.5 381.8,146.7 381.8,150.0 381.8,153.3 381.7,156.5 381.6,159.8 381.5,163.1 381.3,166.3 381.1,169.6 380.9,172.9 380.7,176.1 380.4,179.4 380.1,182.7 379.8,185.9 379.5,189.2 379.2,192.5 378.9,195.7 378.6,199.0 378.4,202.3 378.1,205.5 377.8,208.8 377.6,212.1 377.4,215.3 377.1,218.6 377.0,221.9 376.8,225.1 376.6,228.4 376.5,231.7 376.4,234.9 376.3,238.2 376.2,241.5 376.1,244.7 376.0,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="393.8,52.0 393.8,55.3 393.9,58.5 393.9,61.8 394.0,65.1 394.1,68.3 394.2,71.6 394.3,74.9 394.4,78.1 394.5,81.4 394.7,84.7 394.8,87.9 395.0,91.2 395.1,94.5 395.3,97.7 395.5,101.0 395.7,104.3 395.9,107.5 396.1,110.8 396.3,114.1 396.5,117.3 396.7,120.6 396.9,123.9 397.1,127.1 397.2,130.4 397.3,133.7 397.5,136.9 397.5,140.2 397.6,143.5 397.7,146.7 397.7,150.0 397.7,153.3 397.6,156.5 397.5,159.8 397.5,163.1 397.3,166.3 397.2,169.6 397.1,172.9 396.9,176.1 396.7,179.4 396.5,182.7 396.3,185.9 396.1,189.2 395.9,192.5 395.7,195.7 395.5,199.0 395.3,202.3 395.1,205.5 395.0,208.8 394.8,212.1 394.7,215.3 394.5,218.6 394.4,221.9 394.3,225.1 394.2,228.4 394.1,231.7 394.0,234.9 393.9,238.2 393.9,241.5 393.8,244.7 393.8,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="411.4,52.0 411.4,55.3 411.4,58.5 411.4,61.8 411.4,65.1 411.4,68.3 411.4,71.6 411.4,74.9 411.4,78.1 411.4,81.4 411.4,84.7 411.4,87.9 411.4,91.2 411.4,94.5 411.4,97.7 411.4,101.0 411.4,104.3 411.4,107.5 411.4,110.8 411.4,114.1 411.4,117.3 411.4,120.6 411.4,123.9 411.4,127.1 411.4,130.4 411.4,133.7 411.4,136.9 411.4,140.2 411.4,143.5 411.4,146.7 411.4,150.0 411.4,153.3 411.4,156.5 411.4,159.8 411.4,163.1 411.4,166.3 411.4,169.6 411.4,172.9 411.4,176.1 411.4,179.4 411.4,182.7 411.4,185.9 411.4,189.2 411.4,192.5 411.4,195.7 411.4,199.0 411.4,202.3 411.4,205.5 411.4,208.8 411.4,212.1 411.4,215.3 411.4,218.6 411.4,221.9 411.4,225.1 411.4,228.4 411.4,231.7 411.4,234.9 411.4,238.2 411.4,241.5 411.4,244.7 411.4,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="429.2,52.0 429.2,55.3 429.2,58.5 429.2,61.8 429.2,65.1 429.2,68.3 429.2,71.6 429.2,74.9 429.2,78.1 429.2,81.4 429.2,84.7 429.2,87.9 429.2,91.2 429.2,94.5 429.2,97.7 429.2,101.0 429.2,104.3 429.2,107.5 429.2,110.8 429.2,114.1 429.2,117.3 429.2,120.6 429.2,123.9 429.2,127.1 429.2,130.4 429.2,133.7 429.2,136.9 429.2,140.2 429.2,143.5 429.2,146.7 429.2,150.0 429.2,153.3 429.2,156.5 429.2,159.8 429.2,163.1 429.2,166.3 429.2,169.6 429.2,172.9 429.2,176.1 429.2,179.4 429.2,182.7 429.2,185.9 429.2,189.2 429.2,192.5 429.2,195.7 429.2,199.0 429.2,202.3 429.2,205.5 429.2,208.8 429.2,212.1 429.2,215.3 429.2,218.6 429.2,221.9 429.2,225.1 429.2,228.4 429.2,231.7 429.2,234.9 429.2,238.2 429.2,241.5 429.2,244.7 429.2,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><polyline points="447.1,52.0 447.1,55.3 447.1,58.5 447.1,61.8 447.1,65.1 447.1,68.3 447.1,71.6 447.1,74.9 447.1,78.1 447.1,81.4 447.1,84.7 447.1,87.9 447.1,91.2 447.1,94.5 447.1,97.7 447.1,101.0 447.1,104.3 447.1,107.5 447.1,110.8 447.1,114.1 447.1,117.3 447.1,120.6 447.1,123.9 447.1,127.1 447.1,130.4 447.1,133.7 447.1,136.9 447.1,140.2 447.1,143.5 447.1,146.7 447.1,150.0 447.1,153.3 447.1,156.5 447.1,159.8 447.1,163.1 447.1,166.3 447.1,169.6 447.1,172.9 447.1,176.1 447.1,179.4 447.1,182.7 447.1,185.9 447.1,189.2 447.1,192.5 447.1,195.7 447.1,199.0 447.1,202.3 447.1,205.5 447.1,208.8 447.1,212.1 447.1,215.3 447.1,218.6 447.1,221.9 447.1,225.1 447.1,228.4 447.1,231.7 447.1,234.9 447.1,238.2 447.1,241.5 447.1,244.7 447.1,248.0" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/><circle cx="340" cy="150" r="26" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="311" cy="150" r="9" fill="none" stroke="var(--mag)" stroke-width="2.4"/><circle cx="369" cy="150" r="9" fill="none" stroke="var(--mag)" stroke-width="2.4"/><line x1="240.0" y1="46.0" x2="240.0" y2="20.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="240.0" y1="254.0" x2="240.0" y2="280.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="280.0" y1="46.0" x2="280.0" y2="20.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="280.0" y1="254.0" x2="280.0" y2="280.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="320.0" y1="46.0" x2="320.0" y2="20.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="320.0" y1="254.0" x2="320.0" y2="280.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="360.0" y1="46.0" x2="360.0" y2="20.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="360.0" y1="254.0" x2="360.0" y2="280.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="400.0" y1="46.0" x2="400.0" y2="20.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="400.0" y1="254.0" x2="400.0" y2="280.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="440.0" y1="46.0" x2="440.0" y2="20.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><line x1="440.0" y1="254.0" x2="440.0" y2="280.0" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#pli)"/><text x="476.0" y="142.0" text-anchor="end" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">כאן הקווים</text><text x="476.0" y="160.0" text-anchor="end" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">מצטופפים</text><line x1="472.0" y1="150.0" x2="378.0" y2="150.0" stroke="var(--mag)" stroke-width="1" stroke-dasharray="3 3"/><text x="206.0" y="142.0" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">קווי הכוח</text><text x="206.0" y="160.0" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">עוקפים את החור</text><line x1="220.0" y1="296.0" x2="460.0" y2="296.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="220.0" y1="291.0" x2="220.0" y2="301.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="460.0" y1="291.0" x2="460.0" y2="301.0" stroke="var(--soft)" stroke-width="1.3"/><text x="340.0" y="289.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">w</text><text x="340.0" y="155.0" text-anchor="middle" style="fill:var(--soft);font-size:14px;font-weight:700;font-style:italic">d</text></svg></div>
+  <p>אפשר לחשוב על <b>קווי כוח</b>. אלמנט חומר רחוק מהחור מעביר מאמץ לשכן שלו, וזה לשכן הבא, בקו ישר. בשפת החור, למעלה ולמטה, אין שום חומר, ולכן שם המאמץ אפס. אז הקווים שהיו אמורים לעבור דרך החור "חייבים לעשות מעקף". ואלמנט חומר ממש בצד החור מרגיש גם את זה שמגיע לו בקו ישר, וגם את מי שעושה עיקוף: כל הקווים עוברים דרכו.</p>
+  <div class="eq" style="font-size:20px">σ<sub>max</sub> = K<sub>t</sub> · σ<sub><span class="h">נומינלי</span></sub></div>
+  <p><span class="m">K<sub>t</sub></span> הוא <b>מקדם ריכוז המאמצים</b>. הוא תלוי רק בגאומטריה, ומוצאים אותו בטבלאות ובגרפים.</p>
+  <div class="story"><p style="margin:0">הדגמנו עם דף נייר: עושים בו חור עגול ומושכים משני הצדדים. הנקודות למעלה ולמטה בחור "לא מרגישות כלום", ואפילו יצאו מהמישור של הדף. והקריעה? "מתחילה מהנקודה הקריטית", בצד החור, וממשיכה הלאה. נסי בבית.</p></div>
+  <div class="box key"><p style="margin:0"><b>למה זה כל כך קריטי:</b> <span class="m">K<sub>t</sub></span> יכול להיות 3. עשינו את כל החישובים, ויצא שהחלק לא נכשל. בסוף קודחים חור בשביל בורג, ובכל חלק כמעט צריך בורג, והמאמץ גדל פי 3. ומקדם ביטחון 3 משתמשים רק במעט מקומות. כלומר החלק נכשל כבר מהרגע שייצרו אותו.</p></div>
+ </section>
+
+ <!-- ===================== see ===================== -->
+ <section id="see">
+  <h2>איך רואים ריכוז מאמצים</h2>
+  <p>זה לא רק "סתם מילים": אפשר לראות את זה בניסוי.</p>
+  <ul>
+   <li><b>פוטואלסטיות.</b> מדביקים על החלק שכבה מחומר מיוחד, ומסתכלים עליה דרך מסננים מקטבים, כמו של משקפי שמש. איפה שהחומר מתאמץ, האור משתנה, ונוצרים פסים. כל פס הוא קו של מאמץ שווה, כמו קווי גובה במפה. הרבה פסים צפופים פירושם מאמץ גדול, "כמו הר תלול". מעט פסים פירושם אזור רגוע, "כמו עמק".</li>
+   <li><b>מצלמת חום.</b> כשחומר מתאמץ, הטמפרטורה שלו משתנה מעט, ומצלמה רגישה רואה את זה.</li>
+  </ul>
+  <p>בכל התמונות רואים אותו דבר: ריכוז גדול בצידי חורים, בצוואר, וליד נקודות שבהן הכוח נכנס לחלק. ובקצה של <b>סדק</b> רואים ריכוז עצום, "כמו שמש קטנה".</p>
+ </section>
+
+ <!-- ===================== radius ===================== -->
+ <section id="radius">
+  <h2>הרדיוס קובע הכול, ולמה סדק לא עוצר</h2>
+  <p class="lead">בניסוי עם חריצים ברדיוסים שונים, ככל שהרדיוס קטן יותר, הפסים צפופים יותר. כלומר חור קטן יותר מסוכן יותר.</p>
+  <p>לחור בצורת אליפסה בלוח רחב יש נוסחה פשוטה, שכתבנו בסוף ההרצאה:</p>
+  <div class="eq">K<sub>t</sub> = 1 + 2b / a</div>
+  <p><span class="m">b</span> הוא חצי הרוחב של החור, <b>בניצב לכוח</b>, ו־<span class="m">a</span> חצי הגובה, <b>בכיוון הכוח</b>.</p>
+  <div class="fig"><svg viewBox="0 0 680 245" role="img" aria-label="שלושה חורים בלוח מתוח: עיגול עם מקדם ריכוז מאמצים 3, אליפסה רחבה עם 7, וסדק דק שבו המקדם עצום"><defs><marker id="eli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="elm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="elg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="elb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="els" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="520.0" y="26.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">עיגול</text><rect x="445" y="40" width="150" height="140" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/><ellipse cx="520" cy="110" rx="30" ry="30" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="490.0" cy="110.0" r="4.5" fill="var(--mag)"/><circle cx="550.0" cy="110.0" r="4.5" fill="var(--mag)"/><text x="520.0" y="204.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700">Kt = 3</text><text x="300.0" y="26.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">אליפסה רחבה</text><rect x="225" y="40" width="150" height="140" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/><ellipse cx="300" cy="110" rx="48" ry="16" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="252.0" cy="110.0" r="4.5" fill="var(--mag)"/><circle cx="348.0" cy="110.0" r="4.5" fill="var(--mag)"/><text x="300.0" y="204.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700">Kt = 7</text><text x="90.0" y="26.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">סדק</text><rect x="15" y="40" width="150" height="140" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/><ellipse cx="90" cy="110" rx="58" ry="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="32.0" cy="110.0" r="4.5" fill="var(--mag)"/><circle cx="148.0" cy="110.0" r="4.5" fill="var(--mag)"/><text x="90.0" y="204.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">Kt עצום</text><line x1="640.0" y1="120.0" x2="640.0" y2="50.0" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#eli)"/><line x1="640.0" y1="120.0" x2="640.0" y2="180.0" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#eli)"/><text x="650.0" y="118.0" text-anchor="start" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">σ</text><text x="330.0" y="230.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">b: חצי הרוחב, ניצב לכוח · a: חצי הגובה, בכיוון הכוח · Kt = 1 + 2b/a</text></svg></div>
+  <ul>
+   <li><b>עיגול</b>: <span class="m">b = a</span>, ולכן <span class="m">K<sub>t</sub> = 3</span>. זה ה"פי שלושה".</li>
+   <li><b>אליפסה רחבה</b>, ניצבת לכוח: <span class="m">b = 3a</span> נותן <span class="m">K<sub>t</sub> = 7</span>.</li>
+   <li><b>סדק</b>: אליפסה דקה מאוד, <span class="m">a → 0</span>. <span class="m">K<sub>t</sub></span> עצום.</li>
+  </ul>
+  <p>ולכן סדק לא יכול להפסיק להתפשט: בקצה שלו המאמץ עצום, החומר נשבר שם, והסדק מתארך. הקצה החדש חד בדיוק כמו הקודם, וחוזר חלילה. לכן סדק בחלון כדאי לתקן מיד, ומדבקה לא תעזור. מהנוסחה רואים גם מה כן עוזר: קידוח חור עגול קטן בקצה הסדק. הקצה החד הופך לעיגול, ו־<span class="m">K<sub>t</sub></span> יורד מעצום לבערך 3.</p>
+ </section>
+
+ <!-- ===================== charts ===================== -->
+ <section id="charts">
+  <h2>הגרפים שמצורפים למבחן</h2>
+  <p class="lead">רוב העבודה כאן היא עבודה בטבלאות. למבחן מצורפות "טבלאות ריכוזי מאמצים": גרפים של <span class="m">K<sub>t</sub></span> למקרים נפוצים.</p>
+  <div class="fig"><svg viewBox="0 0 680 220" role="img" aria-label="מוט עגול מדורג תחת מתיחה: קוטר גדול D, קוטר קטן d, ופינה מעוגלת ברדיוס r במעבר ביניהם, שם נוצר ריכוז המאמצים"><defs><marker id="shi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="shm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="shg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="shb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="shs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><path d="M80 50 L330 50 Q350 50 350 70 L350 70 L560 70 L560 170 L350 170 Q350 190 330 190 L80 190 Z" fill="var(--line)" stroke="var(--ink)" stroke-width="1.8"/><path d="M330 50 Q350 50 350 70" fill="none" stroke="var(--mag)" stroke-width="3.4"/><text x="352.0" y="40.0" text-anchor="start" style="fill:var(--mag);font-size:16px;font-weight:700;font-style:italic">r</text><line x1="60.0" y1="50.0" x2="60.0" y2="190.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="55.0" y1="50.0" x2="65.0" y2="50.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="55.0" y1="190.0" x2="65.0" y2="190.0" stroke="var(--soft)" stroke-width="1.3"/><text x="52.0" y="125.0" text-anchor="end" style="fill:var(--soft);font-size:13px">D</text><line x1="590.0" y1="70.0" x2="590.0" y2="170.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="585.0" y1="70.0" x2="595.0" y2="70.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="585.0" y1="170.0" x2="595.0" y2="170.0" stroke="var(--soft)" stroke-width="1.3"/><text x="598.0" y="125.0" text-anchor="start" style="fill:var(--soft);font-size:13px">d</text><line x1="560.0" y1="120.0" x2="640.0" y2="120.0" stroke="var(--ink)" stroke-width="3" marker-end="url(#shi)"/><line x1="80.0" y1="120.0" x2="20.0" y2="120.0" stroke="var(--ink)" stroke-width="3" marker-end="url(#shi)"/><text x="644.0" y="125.0" text-anchor="start" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">P</text><text x="16.0" y="125.0" text-anchor="end" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">P</text><circle cx="350.0" cy="70.0" r="5" fill="var(--mag)"/><circle cx="350.0" cy="170.0" r="5" fill="var(--mag)"/><text x="450.0" y="205.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">המאמץ הנומינלי מחושב בחתך הקטן</text></svg></div>
+  <p>הדוגמה הנפוצה: מוט עגול מדורג, עם פינה מעוגלת ברדיוס <span class="m">r</span> במעבר בין הקוטר הגדול <span class="m">D</span> לקטן <span class="m">d</span>. לכל אופן עמיסה יש גרף אחר: מתיחה, כפיפה ופיתול. איך קוראים אותו:</p>
+  <ol class="steps">
+   <li><b>מחשבים שני יחסים:</b> <span class="m">D/d</span> ו־<span class="m">r/d</span>.</li>
+   <li><b>בגרף של אופן העמיסה הנכון</b>, מוצאים על הציר האופקי את <span class="m">r/d</span>.</li>
+   <li><b>עולים עד העקומה של <span class="m">D/d</span></b>, וקוראים את <span class="m">K<sub>t</sub></span> בציר האנכי. אם אין עקומה בדיוק לערך, מעריכים בין שתיים.</li>
+   <li><b>מחשבים את המאמץ הנומינלי בחתך הקטן</b>, בקוטר <span class="m">d</span>, ומכפילים ב־<span class="m">K<sub>t</sub></span>.</li>
+  </ol>
+  <p>בכל הגרפים רואים את אותם שני דברים: ככל ש־<span class="m">r/d</span> קטן, <span class="m">K<sub>t</sub></span> עולה בחדות. וככל שהמדרגה גבוהה יותר (<span class="m">D/d</span> גדול), <span class="m">K<sub>t</sub></span> גדול יותר.</p>
+ </section>
+
+ <!-- ===================== fatigue ===================== -->
+ <section id="fatigue">
+  <h2>רגישות לסדק, ומתי זה באמת מסוכן</h2>
+  <p>בטבלאות שמצורפות למבחן יש עוד גרף, "מקדם רגישות לסדק" <span class="m">q</span>. הוא בא מניסויי התעייפות: חלקים עם חריץ נשברו בעומס מחזורי מוקדם פחות ממה ש־<span class="m">K<sub>t</sub></span> חוזה. לא כל חומר "מרגיש" את החריץ במלואו. לכן בהתעייפות משתמשים במקדם מוקטן:</p>
+  <div class="eq">K<sub>f</sub> = 1 + q · (K<sub>t</sub> − 1) &nbsp; , &nbsp; 0 ≤ q ≤ 1</div>
+  <ul>
+   <li><span class="m">q = 1</span>: החומר רגיש לגמרי, ו־<span class="m">K<sub>f</sub> = K<sub>t</sub></span>.</li>
+   <li><span class="m">q = 0</span>: לא רגיש בכלל, ו־<span class="m">K<sub>f</sub> = 1</span>.</li>
+   <li>בגרף, <span class="m">q</span> תלוי ברדיוס החריץ ובחוזק החומר. לפלדות חזקות <span class="m">q</span> גבוה, קרוב ל־1. אם אין נתון, בטוח להשתמש ב־<span class="m">K<sub>t</sub></span> עצמו.</li>
+  </ul>
+  <div class="box"><p style="margin:0"><b>ובעומס סטטי, בחומר משיך:</b> במצגת יש גם שקף על כך ש"עיוותים פלסטיים משחררים ריכוזי מאמצים". נקודת השיא נכנעת, מתעוותת קצת, והעומס עובר לחומר שלידה. לכן ריכוז מאמצים מסוכן במיוחד בחומרים <b>פריכים</b> ובעומס <b>מחזורי</b>.</p></div>
+ </section>
+
+ <!-- ===================== tips ===================== -->
+ <section id="tips">
+  <h2>חמישה כללים להקטנת ריכוזי מאמצים</h2>
+  <p>מהמצגת, "התמודדות עם ריכוזי מאמצים":</p>
+  <ol class="steps">
+   <li><b>להקטין מכשולים בדרך של קווי הכוח.</b> שני חורים אחד אחרי השני, בכיוון הכוח, עדיפים על שני חורים זה לצד זה.</li>
+   <li><b>להגדיל את רדיוס העקמומיות</b> בחריצים ובפינות. פינה מעוגלת ולא חדה.</li>
+   <li><b>להרחיק את מרכזי הריכוז מאזורי מתיחה.</b> בקורה מכופפת, חור עדיף בצד הלחוץ או ליד הסיב הנייטרלי.</li>
+   <li><b>"להחליק" את המעבר בין חלק קשיח לחלק גמיש.</b> לא קפיצה פתאומית בעובי.</li>
+   <li><b>להפריד ככל האפשר</b> בין נקודות של ריכוז מאמצים, כדי שהשיאים לא יתחברו.</li>
+  </ol>
+  <div class="fig"><svg viewBox="0 0 690 185" role="img" aria-label="שני כללים לתכנון: חורים אחד אחרי השני בכיוון הכוח עדיפים על חורים זה לצד זה, ופינה מעוגלת עדיפה על פינה חדה"><defs><marker id="tpi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="tpm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="tpg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="tpb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="tps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="570.0" y="24.0" text-anchor="middle" style="fill:var(--grn);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">חורים בכיוון הכוח</text><rect x="520" y="40" width="100" height="130" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="570" cy="85" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="570" cy="125" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><text x="410.0" y="24.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">חורים לרוחב</text><rect x="360" y="40" width="100" height="130" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="392" cy="105" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="428" cy="105" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><text x="250.0" y="24.0" text-anchor="middle" style="fill:var(--grn);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">פינה מעוגלת</text><path d="M200 170 L200 40 L250 40 L250 82 Q250 110 278 110 L300 110 L300 170 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><text x="90.0" y="24.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">פינה חדה</text><path d="M40 170 L40 40 L90 40 L90 110 L140 110 L140 170 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="90.0" cy="110.0" r="4.5" fill="var(--mag)"/><line x1="660.0" y1="150.0" x2="660.0" y2="60.0" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#tpi)"/><text x="666.0" y="110.0" text-anchor="end" style="fill:var(--ink);font-size:12px;font-weight:700;direction:rtl;unicode-bidi:embed">כוח</text></svg></div>
+  <p class="cap">מימין לשמאל: חורים בכיוון הכוח (נכון) מול חורים לרוחב, ופינה מעוגלת (נכון) מול פינה חדה. בפרופילים אמיתיים מוסיפים גם "חריצי הקלה" ליד חור או מדרגה, כדי לפזר את קווי הכוח בהדרגה.</p>
+ </section>
+
+ <!-- ===================== play ===================== -->
+ <section id="play">
+  <h2>מעבדה: חור אליפטי בלוח</h2>
+  <p>שני את הרוחב ואת הגובה של החור, ואת המאמץ הנומינלי. ראי את <span class="m">K<sub>t</sub></span> ואת המאמץ המרבי בצד החור, מול מאמץ הכניעה של פלדה רגילה, <span class="m">250 MPa</span>.</p>
+  <p>נסי: (1) <b>עיגול</b>: <span class="m">K<sub>t</sub> = 3</span>. (2) <b>הפכי את החור לסדק</b> ניצב לכוח: גובה קטן מאוד, רוחב גדול. (3) <b>אותו סדק, מסובב</b> בכיוון הכוח: כמעט אין ריכוז.</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="klab" viewBox="0 0 560 300" role="img" aria-label="לוח מתוח עם חור אליפטי, וקווי הכוח שעוקפים אותו"></svg></div>
+    <div class="legend"><span><i style="background:var(--blu)"></i>קווי כוח</span><span><i style="background:var(--mag)"></i>נקודות השיא</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="kb">חצי הרוחב b (מ"מ)</label><input type="range" id="kb" min="1" max="30" step="1" value="10"><output for="kb"></output>
+     <label for="ka">חצי הגובה a (מ"מ)</label><input type="range" id="ka" min="1" max="30" step="1" value="10"><output for="ka"></output>
+     <label for="ks">מאמץ נומינלי (מגה־פסקל)</label><input type="range" id="ks" min="10" max="150" step="5" value="60"><output for="ks"></output>
+    </div>
+    <div class="read" id="kread"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ===================== examples ===================== -->
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+  <p>נסי לפתור לבד לפני שאת פותחת את הפתרון.</p>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 1: לוח עם חור לבורג</h3>
+   <p>לוח פלדה ברוחב <span class="m">60 mm</span> ובעובי <span class="m">10 mm</span>, עם חור בקוטר <span class="m">20 mm</span> באמצע. הלוח נמתח ב־<span class="m">40 kN</span>. מהגרף של לוח עם חור, ל־<span class="m">d/w = 1/3</span> יוצא <span class="m">K<sub>t</sub> ≈ 2.2</span>. <span class="m">σ<sub>y</sub> = 250 MPa</span>. מה המאמץ המרבי, ומה מקדם הביטחון?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq">σ<sub><span class="h">נומינלי</span></sub> = 40,000 / ((60 − 20) · 10) = 100 MPa<br>
+     σ<sub>max</sub> = 2.2 · 100 = 220 MPa &nbsp;⟹&nbsp; n = 250 / 220 ≈ 1.14</div>
+    <p>בלי לחשוב על ריכוז מאמצים היינו אומרות שמקדם הביטחון <span class="m">2.5</span>. בפועל הוא <span class="m">1.14</span>. בדיוק התרחיש שהוזכר בהרצאה.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 2: סדק, ומה עושה קידוח</h3>
+   <p>בלוח מתוח נמצא פגם בצורת אליפסה דקה: חצי הרוחב, בניצב לכוח, <span class="m">10 mm</span>, וחצי הגובה <span class="m">2 mm</span>. מה <span class="m">K<sub>t</sub></span>? ומה יהיה אחרי שקודחים בקצוות שלו חורים עגולים?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq">K<sub>t</sub> = 1 + 2 · 10 / 2 = 11</div>
+    <p>המאמץ בקצוות גדול פי 11 מהנומינלי. אחרי קידוח, הקצוות הם חצאי עיגולים, ו־<span class="m">K<sub>t</sub></span> יורד בערך ל־<span class="m">3</span>, כמו בחור עגול. פי ארבעה פחות.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 3: כוח צירי ומומנט</h3>
+   <p>חתך מלבני <span class="m">40 × 100 mm</span> (הגובה <span class="m">100</span>). בחתך <span class="m">N = 80 kN</span> מתיחה ו־<span class="m">M = 4 kN·m</span> חיובי. מה המאמצים בפאות, ואיפה הסיב הנייטרלי?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq">N/A = 80,000 / 4,000 = 20 MPa &nbsp; , &nbsp; I = 40 · 100³ / 12 ≈ 3.33 · 10⁶ mm⁴<br>
+     M·c/I = 4·10⁶ · 50 / 3.33·10⁶ = 60 MPa</div>
+    <div class="eq"><span class="h">למעלה:</span> σ = 20 − 60 = −40 MPa &nbsp; , &nbsp; <span class="h">למטה:</span> σ = 20 + 60 = 80 MPa</div>
+    <div class="eq">Δy = N·I / (M·A) = 80,000 · 3.33·10⁶ / (4·10⁶ · 4,000) ≈ 16.7 mm</div>
+    <p>הסיב הנייטרלי עלה <span class="m">16.7 mm</span> מעל המרכז. הוא עדיין בתוך החתך (חצי הגובה <span class="m">50</span>), ולכן יש גם לחיצה וגם מתיחה.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 4: מקדם בהתעייפות</h3>
+   <p>לגל מדורג יש <span class="m">K<sub>t</sub> = 2.0</span> בפינה. מגרף הרגישות לסדק, לפלדה ולרדיוס הזה <span class="m">q = 0.8</span>. מה <span class="m">K<sub>f</sub></span>?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq">K<sub>f</sub> = 1 + 0.8 · (2.0 − 1) = 1.8</div>
+    <p>בעומס מחזורי המאמץ בפינה גדול פי <span class="m">1.8</span> מהנומינלי, ולא פי <span class="m">2.0</span>. אם לא היה לנו <span class="m">q</span>, היינו משתמשות ב־<span class="m">2.0</span>: זה בטוח יותר.</p>
+   </details>
+  </div>
+ </section>
+
+ <!-- ===================== sheet ===================== -->
+ <section id="sheet">
+  <h2>מה כתוב בדף הנוסחאות, ומה זה אומר</h2>
+  <table class="sheet">
+   <tr><th>בדף</th><th>מה זה אומר</th><th>איפה בשיעור</th></tr>
+   <tr><td><span class="m">σ<sub>max</sub> = σ<sub>nom</sub> · k<sub>t</sub></span>: ריכוז מאמצים</td><td>המאמץ האמיתי בשיא שווה למאמץ הנומינלי כפול המקדם</td><td><a href="#hole">לוח עם חור</a></td></tr>
+   <tr><td><span class="m">σ<sub>nom</sub></span>: המאמץ המתפתח בחתך עם השינוי הגאומטרי</td><td>מחשבים בחתך הקטן ביותר: <span class="m">(w − d)·t</span> בלוח עם חור, או הקוטר <span class="m">d</span> במוט מדורג</td><td><a href="#charts">הגרפים</a></td></tr>
+   <tr><td><span class="m">k<sub>t</sub></span>: מקדם ריכוז מאמצים, לפי הגרף המתאים</td><td>מהטבלאות שמצורפות למבחן: לפי אופן העמיסה, <span class="m">D/d</span> ו־<span class="m">r/d</span></td><td><a href="#charts">הגרפים</a></td></tr>
+   <tr><td>תזוזת הסיב הנייטרלי כתוצאה מתוספת כוח צירי: <span class="m">Δy = N·I/(M·A)</span></td><td>כשיש גם <span class="m">N</span> וגם <span class="m">M</span>, איפה <span class="m">σ = 0</span></td><td><a href="#nm">כוח צירי ומומנט</a></td></tr>
+   <tr><td>(בטבלאות) מקדם רגישות לסדק</td><td>הגרף של <span class="m">q</span>, ל־<span class="m">K<sub>f</sub> = 1 + q(K<sub>t</sub> − 1)</span></td><td><a href="#fatigue">רגישות לסדק</a></td></tr>
+  </table>
+  <p style="margin-top:12px">מה <b>לא</b> כתוב בדף: <span class="m">K<sub>t</sub> = 1 + 2b/a</span>, ש־<span class="m">K<sub>t</sub> = 3</span> לחור עגול, הנוסחה של <span class="m">K<sub>f</sub></span>, וחמשת הכללים.</p>
+ </section>
+
+ <!-- ===================== mistakes ===================== -->
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לחשב את המאמץ הנומינלי בחתך המלא.</b> בחתך של החור: <span class="m">(w − d)·t</span>.</li>
+   <li><b>לשכוח את <span class="m">K<sub>t</sub></span> בכלל.</b> כל חור, חריץ או מדרגה מכפילים את המאמץ.</li>
+   <li><b>לבלבל בין <span class="m">a</span> ל־<span class="m">b</span> בנוסחת האליפסה.</b> <span class="m">b</span> הוא הממד <b>בניצב</b> לכוח. סדק ניצב לכוח מסוכן; סדק בכיוון הכוח כמעט לא.</li>
+   <li><b>לקרוא את הגרף של אופן העמיסה הלא נכון.</b> מתיחה, כפיפה ופיתול הם גרפים שונים.</li>
+   <li><b>לחשוב שחור קטן "פחות מסוכן".</b> <span class="m">K<sub>t</sub></span> תלוי בצורה, לא בגודל. רדיוס קטן יחסית לחלק מעלה אותו.</li>
+   <li><b>במכנה של <span class="m">y<sub>c</sub></span> עם חור: פלוס.</b> השטח שנשאר הוא <span class="m">A₁ − A₂</span>.</li>
+   <li><b>לחבר את <span class="m">N/A</span> רק לאחת הפאות.</b> הוא מתווסף בכל מקום בחתך.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== exam ===================== -->
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>המבחן הסופי אמריקאי: 12 שאלות, לכל אחת חמש תשובות. בחרי תשובה וקבלי משוב והסבר מיד.</p>
+  <div id="quiz">
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 1</div>
+    <p class="qt">מה מגדיר מקדם ריכוז המאמצים <span class="m">K<sub>t</sub></span>?</p>
+    <label><input type="radio" name="q1">את היחס בין מאמץ הכניעה למאמץ המחושב</label>
+    <label><input type="radio" name="q1">את היחס בין המאמץ המרבי ליד השינוי הגאומטרי לבין המאמץ הנומינלי</label>
+    <label><input type="radio" name="q1">את מספר המחזורים עד שבר</label>
+    <label><input type="radio" name="q1">את היחס בין הקוטר הגדול לקטן</label>
+    <label><input type="radio" name="q1">את מקדם הביטחון של החלק</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">K<sub>t</sub> = σ<sub>max</sub> / σ<sub>nom</sub></span>. היחס בין מאמץ הכניעה למאמץ הוא מקדם הביטחון, ו־<span class="m">D/d</span> הוא רק אחד הנתונים לגרף.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 2</div>
+    <p class="qt">לוח ברוחב <span class="m">w</span> ובעובי <span class="m">t</span> עם חור בקוטר <span class="m">d</span> נמתח בכוח <span class="m">F</span>. מה המאמץ הנומינלי?</p>
+    <label><input type="radio" name="q2"><span class="m">F / ((w − d) · t)</span></label>
+    <label><input type="radio" name="q2"><span class="m">F / (w · t)</span></label>
+    <label><input type="radio" name="q2"><span class="m">F / (d · t)</span></label>
+    <label><input type="radio" name="q2"><span class="m">3F / (w · t)</span></label>
+    <label><input type="radio" name="q2"><span class="m">F / (π d²/4)</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">בחתך של החור נשאר רוחב <span class="m">w − d</span>. <span class="m">F/(dt)</span> זה מאמץ מעיכה משיעור 11.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 3</div>
+    <p class="qt">מה בערך <span class="m">K<sub>t</sub></span> של חור עגול קטן בלוח רחב שנמתח?</p>
+    <label><input type="radio" name="q3"><span class="m">1</span></label>
+    <label><input type="radio" name="q3"><span class="m">1.5</span></label>
+    <label><input type="radio" name="q3"><span class="m">2</span></label>
+    <label><input type="radio" name="q3"><span class="m">3</span></label>
+    <label><input type="radio" name="q3">תלוי בקוטר של החור בלבד</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">עיגול: <span class="m">b = a</span>, ולכן <span class="m">K<sub>t</sub> = 1 + 2 = 3</span>. "פי שלושה", כמו בשיעור.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 4 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">במוט מדורג מקטינים את רדיוס העיגול בפינה, ומשאירים את שני הקטרים. מה קורה?</p>
+    <label><input type="radio" name="q4"><span class="m">K<sub>t</sub></span> קטן</label>
+    <label><input type="radio" name="q4">שום דבר, הקטרים לא השתנו</label>
+    <label><input type="radio" name="q4"><span class="m">K<sub>t</sub></span> גדל</label>
+    <label><input type="radio" name="q4">המאמץ הנומינלי גדל</label>
+    <label><input type="radio" name="q4"><span class="m">K<sub>t</sub></span> הופך לאחד</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">רדיוס קטן, <span class="m">r/d</span> קטן, ובגרף <span class="m">K<sub>t</sub></span> עולה בחדות. המאמץ הנומינלי לא משתנה, כי הקוטר הקטן אותו קוטר.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 5</div>
+    <p class="qt">חור אליפטי בלוח מתוח: חצי הרוחב בניצב לכוח <span class="m">12 mm</span>, חצי הגובה בכיוון הכוח <span class="m">3 mm</span>. מה <span class="m">K<sub>t</sub></span>?</p>
+    <label><input type="radio" name="q5"><span class="m">3</span></label>
+    <label><input type="radio" name="q5"><span class="m">1.5</span></label>
+    <label><input type="radio" name="q5"><span class="m">5</span></label>
+    <label><input type="radio" name="q5"><span class="m">4</span></label>
+    <label><input type="radio" name="q5"><span class="m">9</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">K<sub>t</sub> = 1 + 2·12/3 = 9</span>. התשובה <span class="m">1.5</span> מתקבלת כשמחליפים בין <span class="m">a</span> ל־<span class="m">b</span>: אותו חור מסובב בכיוון הכוח.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 6 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">למה סדק ממשיך להתפשט, ומה מאט אותו?</p>
+    <label><input type="radio" name="q6">כי החומר מתעייף; מדבקה עוצרת אותו</label>
+    <label><input type="radio" name="q6">כי בקצה החד <span class="m">K<sub>t</sub></span> עצום, והקצה החדש חד כמו הקודם; חור עגול בקצה מוריד את <span class="m">K<sub>t</sub></span></label>
+    <label><input type="radio" name="q6">כי המאמץ הנומינלי גדל עם הזמן</label>
+    <label><input type="radio" name="q6">סדק לא מתפשט בעומס סטטי</label>
+    <label><input type="radio" name="q6">כי <span class="m">E</span> קטן ליד הסדק</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">סדק הוא אליפסה דקה מאוד: <span class="m">a → 0</span>, ו־<span class="m">K<sub>t</sub></span> עצום. עיגול בקצה הופך אותו לבערך 3.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 7</div>
+    <p class="qt"><span class="m">K<sub>t</sub> = 3</span>, ומגרף הרגישות לסדק <span class="m">q = 0.5</span>. מה <span class="m">K<sub>f</sub></span>?</p>
+    <label><input type="radio" name="q7"><span class="m">2</span></label>
+    <label><input type="radio" name="q7"><span class="m">1.5</span></label>
+    <label><input type="radio" name="q7"><span class="m">3.5</span></label>
+    <label><input type="radio" name="q7"><span class="m">6</span></label>
+    <label><input type="radio" name="q7"><span class="m">1</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">K<sub>f</sub> = 1 + 0.5·(3 − 1) = 2</span>. <span class="m">1.5</span> זה <span class="m">q·K<sub>t</sub></span>, בלי ה־<span class="m">1 +</span> וה־<span class="m">− 1</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 8 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">צריך לקדוח שני חורים בלוח שנמתח למעלה ולמטה. מה עדיף?</p>
+    <label><input type="radio" name="q8">זה לצד זה, לרוחב הלוח</label>
+    <label><input type="radio" name="q8">צמודים מאוד זה לזה</label>
+    <label><input type="radio" name="q8">ממש בשפת הלוח</label>
+    <label><input type="radio" name="q8">אחד מעל השני, בכיוון הכוח</label>
+    <label><input type="radio" name="q8">זה לא משנה</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">חורים בכיוון הכוח "מסתירים" זה את זה, וקווי הכוח עוקפים כמעט מכשול אחד. לרוחב הם חוסמים יותר מהדרך, וקווי הכוח מצטופפים יותר.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 9</div>
+    <p class="qt">חתך <span class="m">20 × 50 mm</span> (הגובה <span class="m">50</span>). <span class="m">N = 50 kN</span> מתיחה ו־<span class="m">M = 1 kN·m</span> חיובי. מה המאמץ בפאה העליונה?</p>
+    <label><input type="radio" name="q9"><span class="m">+170 MPa</span></label>
+    <label><input type="radio" name="q9"><span class="m">−120 MPa</span></label>
+    <label><input type="radio" name="q9"><span class="m">−70 MPa</span></label>
+    <label><input type="radio" name="q9"><span class="m">+50 MPa</span></label>
+    <label><input type="radio" name="q9"><span class="m">+70 MPa</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why"><span class="m">N/A = 50,000/1,000 = 50</span>. <span class="m">I = 20·50³/12 ≈ 208,333</span>, ו־<span class="m">M·c/I = 10⁶·25/208,333 = 120</span>. למעלה, עם מומנט חיובי: <span class="m">50 − 120 = −70 MPa</span>, לחיצה. <span class="m">+170</span> זו הפאה התחתונה.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 10 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">יצא <span class="m">Δy = N·I/(M·A)</span> גדול מחצי הגובה של החתך. מה המשמעות?</p>
+    <label><input type="radio" name="q10">יש טעות בחישוב</label>
+    <label><input type="radio" name="q10">הסיב הנייטרלי באמצע</label>
+    <label><input type="radio" name="q10">החתך נכשל</label>
+    <label><input type="radio" name="q10">אין מומנט בחתך</label>
+    <label><input type="radio" name="q10">אין סיב נייטרלי בחתך: כל החתך נמתח (או כולו נלחץ)</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">המקום שבו <span class="m">σ = 0</span> נמצא מחוץ לחומר. כל הסיבים כולם כרגע נמתחים. זה קורה כשהכוח הצירי גדול והמומנט קטן.</div>
+   </div>
+
+  </div>
+  <p class="score" id="score" aria-live="polite"></p>
+  <div class="box good" style="margin-top:16px"><p style="margin:0"><b>סוף הקורס.</b> עכשיו הזמן למבחנים הקודמים, שכולם נמצאים במודל עם פתרונות. מי שעוברת על כולם ומבינה אותם, מגיעה מוכנה. בכל שאלה שלא הלכה, חזרי לשיעור המתאים כאן, לטעויות הנפוצות ולשאלות שבסופו.</p></div>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson11.html">→ שיעור 11: מומנט אינרציה של חתך מורכב, ומחברים</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="review.html">פרק החזרה: המבחנים הקודמים ←</a></p>
+ </footer>
+</div>
+<script>
+// ---------- elliptic hole lab ----------
+(function(){
+  const svg=document.getElementById('klab'); if(!svg) return;
+  const ids=['kb','ka','ks'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const SY=250;
+  function draw(){
+    const b=+el.kb.value, a=+el.ka.value, sn=+el.ks.value;
+    ids.forEach(i=>document.querySelector(`output[for=${i}]`).textContent=el[i].value);
+    const Kt=1+2*b/a, smax=Kt*sn;
+    const x1=150, x2=410, y1=30, y2=270, cx=280, cy=150, S=3.2;
+    const A=b*S, B=a*S;                       // rx across, ry along the load
+    let s=`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>`;
+    // force lines bending around the hole
+    const n=15;
+    for(let k=0;k<n;k++){
+      const x0=x1+6+(x2-x1-12)*(k+0.5)/n; let pts=[];
+      for(let t=0;t<=60;t++){
+        const y=y1+2+(y2-y1-4)*t/60, dy=(y-cy)/(Math.max(B,8)*1.6+18), dx=x0-cx, g=Math.exp(-dy*dy);
+        let push=0;
+        if(Math.abs(dx)<A+6){ push=((A+5)*(dx>=0?1:-1)-dx)*g; }
+        else { push=(A+6)**2/(Math.abs(dx)+1)*(dx>=0?1:-1)*0.22*g; }
+        pts.push(`${(x0+push).toFixed(1)},${y.toFixed(1)}`);
+      }
+      s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--blu)" stroke-width="1.3" stroke-opacity=".75"/>`;
+    }
+    s+=`<ellipse cx="${cx}" cy="${cy}" rx="${A}" ry="${B}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/>`;
+    const r=Math.min(6+Kt*0.9,16);
+    for(const sg of [-1,1]) s+=`<circle cx="${cx+sg*A}" cy="${cy}" r="${r}" fill="var(--mag)" fill-opacity=".35" stroke="var(--mag)" stroke-width="1.6"/>`;
+    for(let k=0;k<6;k++){ const x=x1+22+k*43;
+      s+=`<line x1="${x}" y1="${y1-2}" x2="${x}" y2="${y1-20}" stroke="var(--ink)" stroke-width="2"/><line x1="${x}" y1="${y2+2}" x2="${x}" y2="${y2+20}" stroke="var(--ink)" stroke-width="2"/>`; }
+    s+=`<text x="${x2+18}" y="${cy-6}" style="fill:var(--mag);font-weight:700;font-size:14px">K<tspan dy="4" font-size="10">t</tspan><tspan dy="-4"> = ${Math.round(Kt*100)/100}</tspan></text>`;
+    s+=`<text x="${x2+18}" y="${cy+16}" style="fill:var(--soft);font-size:12px">1 + 2b/a</text>`;
+    svg.innerHTML=s;
+    const R=(t,v)=>`<div><small>${t}</small><b class="m">${v}</b></div>`;
+    let note;
+    if(smax>SY) note=`<span style="color:var(--mag)">מעל מאמץ הכניעה של פלדה רגילה: כשל מקומי בצד החור</span>`;
+    else if(Kt<1.5) note='החור צר בניצב לכוח: כמעט אין ריכוז';
+    else if(Math.abs(b-a)<0.5) note='עיגול: פי שלושה מהנומינלי';
+    else note=`מקדם ביטחון ${Math.round(SY/smax*100)/100}, מול ${Math.round(SY/sn*100)/100} בלי החור`;
+    document.getElementById('kread').innerHTML=
+      R('מקדם ריכוז המאמצים',`${Math.round(Kt*100)/100}`)+
+      R('מאמץ מרבי בצד החור',`${Math.round(smax)} MPa`)+
+      R('מה רואים',`<span style="font-size:16px">${note}</span>`);
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות.`;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

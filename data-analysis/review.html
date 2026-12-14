@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>פרק חזרה למבחן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a> · <a class="crumb" href="sheet.html">דף הנוסחאות</a>
+  <h1>פרק חזרה למבחן</h1>
+  <p>הפרק הזה מחבר את תשעת השיעורים למבחן אחד. הוא מסביר איך נראה יום המבחן, איך לחלק את השעתיים, אילו סוגי שאלות צפויים ובאיזה שיעור נמצא כל אחד, ואיפה נופלים הכי הרבה. הוא גם מלמד שלושה כלים שמופיעים בחומרים של הקורס ועוד לא הופיעו בשיעורים, ומרכז את כל חומר העזר בדף אחד להדפסה. בסוף יש מבחן תרגול מלא, בזמן אמת, עם בדיקה אוטומטית ופתרון.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#day">יום המבחן</a><a href="#time">השעתיים</a><a href="#lab">מעבדה: שעון מבחן</a><a href="#map">מפת השאלות</a><a href="#more">שלושה כלים נוספים</a><a href="#checks">בדיקות שפיות</a><a href="#mistakes">טעויות נפוצות</a><a href="#sheet">חומר העזר המלא</a><a href="#exam">שאלות חזרה</a><a href="#practice">מבחן תרגול</a><a href="#last">רגע לפני ההגשה</a>
+ </nav>
+
+ <!-- ===================== why ===================== -->
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>במבחן הזה לא שואלים "מה זה חציון". שואלים "מה החציון של התשלום של המנויים השנתיים", ואת צריכה לכתוב את הקוד, להריץ אותו ולקבל מספר, בשעתיים, על קובץ שלא ראית קודם. מי שיודעת את החומר אבל מחפשת כל פקודה מאפס לא מספיקה. מי שמתרגלת מבחן שלם בזמן אמת, עם חומר עזר מסודר, נכנסת למבחן כשהיא כבר יודעת איך הוא מרגיש.</p></div>
+  <p class="lead">ולכן הפרק בנוי כמו הכנה אמיתית: קודם הנוהל של היום עצמו, אחר כך החומר בקיצור, ובסוף מבחן מלא.</p>
+  <div class="rules">
+   <div class="box"><h3>מה יש במבחן</h3><p>קובץ נתונים ומחברת עם תא לכל שאלה. בדרך כלל חמש שאלות, עם שניים או שלושה סעיפים.</p></div>
+   <div class="box"><h3>מה מותר</h3><p>כל חומר מודפס, וגם דיסק־און־קי. טלפון, מחשב נייד ושעון חכם אסורים.</p></div>
+   <div class="box"><h3>מה נבדק</h3><p>קוד שמחשב את התשובה, רק בכלים שנלמדו בקורס, והסברים קצרים בתאי טקסט.</p></div>
+  </div>
+ </section>
+
+ <!-- ===================== day ===================== -->
+ <section id="day">
+  <h2>יום המבחן, צעד אחר צעד</h2>
+  <p>הנוהל הזה מבוסס על מסמך ההנחיות למבחן שבאתר הקורס. הוא נכתב בשנה שעברה, ולכן כדאי לבדוק לפני המבחן אם פורסמה גרסה חדשה.</p>
+  <ol class="steps">
+   <li><b>לפתוח את אנקונדה.</b> מחפשים בשורת החיפוש של וינדוס <span dir="ltr">Anaconda Prompt</span>, לוחצים עליו קליק ימני ובוחרים "הפעלה כמנהל" (<span dir="ltr">Run as administrator</span>). בחלון השחור כותבים <code>jupyter lab</code>. אפשר גם דרך הממשק של אנקונדה.</li>
+   <li><b>להכין תיקייה בכונן D.</b> שם התיקייה: מספר תעודת הזהות שלך. מותר למחוק כל מה שכבר נמצא בכונן D.</li>
+   <li><b>להוריד את שני הקבצים ממתזמן הבחינות</b> (קובץ הנתונים עם הסיומת <code>csv</code>, ומחברת התשובות עם הסיומת <code>ipynb</code>), ולשים את שניהם באותה תיקייה.</li>
+   <li><b>לפתוח את המחברת בג'ופיטר לאב</b> ולנווט לתיקייה שלך. בתא הראשון כותבים את <b>מספר תעודת הזהות בלבד</b>, בלי שם.</li>
+   <li><b>לא לגעת בתאים שכתוב בהם <code>DO NOT CHANGE THIS CELL</code>.</b> הם קוראים את קובץ הנתונים. מריצים אותם, ואחריהם את <code>df.head()</code>.</li>
+   <li><b>לא לפתוח את קובץ הנתונים באקסל</b>, גם לא "רק כדי לראות". אקסל עלול לשמור אותו עם קידוד אחר, ואז <code>read_csv</code> כבר לא קורא אותו נכון. אם זה קרה, מורידים אותו שוב ממתזמן הבחינות.</li>
+   <li><b>לעבוד בתאים של <span dir="ltr">Q1</span> עד <span dir="ltr">Q5</span>.</b> מותר להוסיף מתחת לכל שאלה עוד תאי קוד ועוד תאי טקסט.</li>
+   <li><b>לשמור כל כמה דקות, גם על הדיסק־און־קי.</b> המחשב יכול להיתקע, ויכולה להיות הפסקת חשמל. מותר להגיש כמה פעמים: כל הגשה דורסת את הקודמת.</li>
+   <li><b>להגיש כרבע שעה לפני הסוף.</b> אין הארכות בגלל בעיות בהגשה. אם נשאר זמן, ממשיכים לעבוד ומגישים שוב.</li>
+   <li><b>לבדוק שהקובץ שמוגש הוא <code>ipynb</code>.</b> בשמירה דרך הדפדפן, לוודא שהסיומת לא הפכה ל־<code>txt</code>. בתיבת הטקסט של ההגשה לא כותבים כלום (אם יש הערות, כותבים אותן בתוך המחברת), ומעלים את הקובץ.</li>
+  </ol>
+  <div class="tip"><b>טיפ:</b> אם הכיתה פנויה לפני המבחן, מותר להיכנס ולנסות לפתוח את ג'ופיטר ולהריץ <code>read_csv</code> על קובץ כלשהו, רק כדי לראות שהתוכנה בעמדה עובדת. לא מתקינים שום דבר: אסור לשנות את ההתקנה בעמדות, וכל מה שצריך כבר מותקן.</div>
+ </section>
+
+ <!-- ===================== time ===================== -->
+ <section id="time">
+  <h2>איך לחלק את השעתיים</h2>
+  <p>במבחן של השנה שעברה היו שעתיים, והוא תוכנן לשעה וחצי. זו ההצעה שלנו לחלוקה. היא לא רשמית, אבל היא שומרת זמן להגשה ולתיקונים.</p>
+  <div class="scroll"><table>
+   <tr><th>דקות</th><th>מה עושים</th></tr>
+   <tr><td>0 עד 5</td><td>פתיחה: תיקייה, קבצים, תא תעודת הזהות, הרצת התאים הקבועים, <code>df.head()</code>, <code>df.info()</code> ו־<code>df.isnull().sum()</code>.</td></tr>
+   <tr><td>5 עד 12</td><td>קוראים את <b>כל</b> השאלות פעם אחת. מסמנים מה קל, ושמים לב לסעיפים שבונים זה על זה (למשל עמודה חדשה שצריך בהמשך).</td></tr>
+   <tr><td>12 עד 92</td><td>חמש שאלות, בערך 16 דקות לכל אחת. סעיף שתקוע יותר מחמש דקות: כותבים בתא טקסט מה ניסית ועוברים הלאה.</td></tr>
+   <tr><td>92 עד 105</td><td>חוזרים לסעיפים שדילגת עליהם. "אתחול הקרנל והרצת כל התאים" (<span dir="ltr">Restart Kernel and Run All</span>), ומתקנים כל שגיאה.</td></tr>
+   <tr><td>105</td><td><b>הגשה ראשונה.</b> אחר כך אפשר להמשיך לשפר ולהגיש שוב.</td></tr>
+   <tr><td>105 עד 120</td><td>הסברים בתאי טקסט, בדיקות שפיות, הגשה אחרונה.</td></tr>
+  </table></div>
+  <div class="exam-note"><b>למה לקרוא הכל בהתחלה?</b> כי לפעמים סעיף בשאלה 4 צריך עמודה שיוצרים בשאלה 1, ולפעמים שאלה 5 קלה ממש ושווה לפתור אותה ראשונה. שבע דקות של קריאה חוסכות הרבה יותר מזה.</div>
+  <details><summary>בדקי את עצמך: בדקה ה־60 את עדיין בשאלה 2, וסעיף ג שלה לא עובד. מה עושים?</summary><p>לפי החלוקה, בדקה 60 צריך כבר להיות באמצע שאלה 4. כותבים תא טקסט קצר: "ניסיתי לחשב כך וכך, קיבלתי שגיאה כזו", ועוברים לשאלה 3. על ניסיון מתועד אפשר לקבל ניקוד חלקי. על שאלות שלא הגעת אליהן לא מקבלים כלום. חוזרים לסעיף בדקה 92.</p></details>
+ </section>
+
+ <!-- ===================== lab ===================== -->
+ <section id="lab">
+  <h2>מעבדה: שעון מבחן</h2>
+  <p>הזיזי את המחוון כדי לראות איפה כדאי להיות בכל רגע של המבחן. כשאת פותרת את מבחן התרגול בסוף הפרק, לחצי "התחלה" והשאירי את הדף פתוח: השעון ירוץ בזמן אמת ויגיד לך איפה את אמורה להיות.</p>
+  <div class="lab" id="clockLab">
+   <div class="ctl"><label for="ckM">דקות מתחילת המבחן: <b id="ckMv" dir="ltr"></b></label><input type="range" id="ckM" min="0" max="120" step="1" value="0"></div>
+   <div id="ckBar" aria-hidden="true"></div>
+   <div class="read">
+    <div><small>עכשיו</small><b id="ckNow"></b></div>
+    <div><small>דקות עד ההגשה הראשונה</small><b id="ckSub" dir="ltr"></b></div>
+    <div><small>דקות עד הסוף</small><b id="ckEnd" dir="ltr"></b></div>
+   </div>
+   <p id="ckTip" class="cap"></p>
+   <p><button type="button" id="ckGo" class="btn">התחלה בזמן אמת</button> <button type="button" id="ckStop" class="btn">עצירה</button></p>
+  </div>
+ </section>
+
+ <!-- ===================== map ===================== -->
+ <section id="map">
+  <h2>מפת השאלות: מה צפוי, ואיפה זה בקורס</h2>
+  <p>מבחנים קודמים לא נמצאו באתר הקורס. המפה נבנתה לפי מה שנאמר בשיעורים, תרגילי הבית, התרגולים, ודף העזר שסטודנטים מהשנה שעברה כתבו (שלא נבדק על ידי צוות הקורס). הוא מרמז שבמבחן היו קיבוץ, טבלת ציר, חיבור טבלאות ועצי החלטה.</p>
+  <div class="scroll"><table>
+   <tr><th>סוג השאלה</th><th>הכלים</th><th>שיעור</th></tr>
+   <tr><td>כמה שורות, כמה חסרים, מה הסוג של עמודה</td><td><code>shape</code>, <code>info()</code>, <code>isnull().sum()</code>, <code>describe()</code></td><td><a href="lesson02.html">2</a></td></tr>
+   <tr><td>כמה (או איזה אחוז) עומדים בתנאי</td><td><code>(cond).sum()</code>, <code>mean() * 100</code>, <code>value_counts(normalize=True)</code></td><td><a href="lesson01.html">1</a>, <a href="lesson02.html">2</a></td></tr>
+   <tr><td>סינון ובחירה</td><td><code>df[(a) &amp; (b)]</code>, <code>loc</code>, <code>iloc</code>, <code>isin</code></td><td><a href="lesson02.html">2</a></td></tr>
+   <tr><td>גרף מתאים לשאלה, וממצא</td><td><code>histplot</code>, <code>boxplot</code>, <code>countplot</code>, <code>barplot</code>, <code>scatterplot</code></td><td><a href="lesson03.html">3</a>, <a href="lesson08.html">8</a></td></tr>
+   <tr><td>חריגים</td><td><code>quantile</code>, הגבולות של ה־IQR</td><td><a href="lesson03.html">3</a></td></tr>
+   <tr><td>תאריכים: שנה, חודש, יום בשבוע, הפרשים</td><td><code>to_datetime(..., format=...)</code>, <code>dt.year</code>, <code>dt.day_name()</code></td><td><a href="lesson04.html">4</a></td></tr>
+   <tr><td>מי הכי גבוה בכל קבוצה</td><td><code>groupby</code>, <code>idxmax</code>, <code>agg</code>, <code>unstack</code>, <code>pivot_table</code></td><td><a href="lesson04.html">4</a>, <a href="#more">כאן</a></td></tr>
+   <tr><td>קשר בין שני משתנים</td><td><code>corr</code> (פירסון, ספירמן, קנדל), <code>heatmap</code></td><td><a href="lesson05.html">5</a></td></tr>
+   <tr><td>מילים למספרים</td><td><code>map</code> עם מילון, <code>Categorical</code>, <code>get_dummies</code></td><td><a href="lesson05.html">5</a>, <a href="lesson07.html">7</a></td></tr>
+   <tr><td>ניקוי: טקסט של כסף, רווחים בשמות, חסרים</td><td><code>str.replace</code>, <code>astype(float)</code>, <code>fillna</code>, <code>transform</code>, <code>dropna</code></td><td><a href="lesson06.html">6</a>, <a href="#more">כאן</a></td></tr>
+   <tr><td>טווחים: קבוצות גיל, קבוצות מחיר</td><td><code>pd.cut</code></td><td><a href="#more">כאן</a></td></tr>
+   <tr><td>תשובות עם כמה בחירות</td><td><code>str.split(..., expand=True)</code>, <code>melt</code>, <code>value_counts</code></td><td><a href="lesson07.html">7</a></td></tr>
+   <tr><td>חיבור שתי טבלאות</td><td><code>merge</code>, <code>concat</code>, בדיקת <code>len</code></td><td><a href="lesson04.html">4</a>, <a href="lesson07.html">7</a></td></tr>
+   <tr><td>חיזוי: חלוקה, אימון, דיוק, מטריצת בלבול, שורה חדשה</td><td><code>train_test_split</code>, <code>DecisionTreeClassifier</code>, <code>accuracy_score</code>, <code>confusion_matrix</code></td><td><a href="lesson09.html">9</a></td></tr>
+   <tr><td>"מה מטעה בגרף הזה?" ו"כתבי ממצא"</td><td>ציר מאפס, אחוז ולא ספירה, סדר, משתנה מבלבל</td><td><a href="lesson06.html">6</a>, <a href="lesson08.html">8</a></td></tr>
+  </table></div>
+ </section>
+
+ <!-- ===================== more ===================== -->
+ <section id="more">
+  <h2>שלושה כלים נוספים מחומרי הקורס</h2>
+  <p>שלושה כלים מופיעים בחומרים של הקורס ולא קיבלו מקום בשיעורים: טבלת ציר (<code>pivot_table</code>, במחברת של יחידה 6), חלוקה לטווחים (<code>pd.cut</code>, בתרגול 4 ובחזרה על יחידה 3), ומחיקת שורות עם חסרים (<code>dropna</code>, ברשימת הכלים של יחידה 6). כולם קצרים, וכולם יכולים לחסוך זמן במבחן. הדוגמאות על קובץ העגבניות משיעור 9.</p>
+
+  <h3>טבלת ציר: קיבוץ לפי שני משתנים, כטבלה</h3>
+  <p>בשיעור 4 קיבצנו לפי שתי עמודות, וקיבלנו סדרה ארוכה עם שתי רמות של אינדקס. עם <code>unstack()</code> הרמה הפנימית הופכת לעמודות, ומתקבלת טבלה שקל לקרוא:</p>
+<div class="cell"><pre class="code" dir="ltr">tom.groupby([<span class="ts">&quot;variety&quot;</span>, <span class="ts">&quot;farm&quot;</span>])[<span class="ts">&quot;brix&quot;</span>].mean().unstack().<span class="tb">round</span>(<span class="tn">2</span>)</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th>farm</th>
+      <th>North</th>
+      <th>South</th>
+      <th>Valley</th>
+    </tr>
+    <tr>
+      <th>variety</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Beefsteak</th>
+      <td>4.86</td>
+      <td>4.64</td>
+      <td>4.81</td>
+    </tr>
+    <tr>
+      <th>Cherry</th>
+      <td>8.10</td>
+      <td>8.09</td>
+      <td>7.86</td>
+    </tr>
+    <tr>
+      <th>Roma</th>
+      <td>5.36</td>
+      <td>5.33</td>
+      <td>5.31</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>טבלת ציר עושה בדיוק את אותו דבר בפקודה אחת. אומרים לה על איזו עמודה לחשב (<code>values</code>), מה בשורות (<code>index</code>), מה בעמודות (<code>columns</code>), ואיזה חישוב (<code>aggfunc</code>). ברירת המחדל היא ממוצע:</p>
+<div class="cell"><pre class="code" dir="ltr">tom.pivot_table(values=<span class="ts">&quot;brix&quot;</span>, index=<span class="ts">&quot;variety&quot;</span>, columns=<span class="ts">&quot;farm&quot;</span>, aggfunc=<span class="ts">&quot;mean&quot;</span>).<span class="tb">round</span>(<span class="tn">2</span>)</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th>farm</th>
+      <th>North</th>
+      <th>South</th>
+      <th>Valley</th>
+    </tr>
+    <tr>
+      <th>variety</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Beefsteak</th>
+      <td>4.86</td>
+      <td>4.64</td>
+      <td>4.81</td>
+    </tr>
+    <tr>
+      <th>Cherry</th>
+      <td>8.10</td>
+      <td>8.09</td>
+      <td>7.86</td>
+    </tr>
+    <tr>
+      <th>Roma</th>
+      <td>5.36</td>
+      <td>5.33</td>
+      <td>5.31</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>עם <code>aggfunc="count"</code> מקבלים ספירה לכל צירוף, ועם <code>"median"</code> או <code>"sum"</code> את החישובים האלה. למה טבלה? כמו שההרצאה אומרת: בטבלה קל יותר לראות מה קורה, ולהחליט מה לצייר. הגרף שמתאים לטבלה כזו הוא <code>barplot</code> עם <code>x</code> לשורות ו־<code>hue</code> לעמודות.</p>
+  <details><summary>בדקי את עצמך: איך מוציאים מהטבלה רק את המתיקות הממוצעת של עגבניות רומא מהחווה <code>Valley</code>?</summary><p>שומרים את הטבלה במשתנה, למשל <code>t</code>, ואז <code>t.loc["Roma", "Valley"]</code>: קודם השורה, אחר כך העמודה, כמו בכל טבלה. כאן יוצא 5.31.</p></details>
+
+
+  <h3>חלוקה לטווחים עם <code>pd.cut</code></h3>
+  <p>לפעמים השאלה היא על קבוצות של מספרים: "עגבניות קטנות, בינוניות וגדולות", או "עד גיל 30, 30 עד 50, מעל 50". <code>pd.cut</code> מקבלת עמודה מספרית ורשימת גבולות (<code>bins</code>), ומחזירה לכל שורה את הטווח שלה. <code>labels</code> נותן שם לכל טווח:</p>
+<div class="cell"><pre class="code" dir="ltr">tom[<span class="ts">&quot;size&quot;</span>] = pd.cut(tom[<span class="ts">&quot;weight_g&quot;</span>], bins=[<span class="tn">0</span>, <span class="tn">50</span>, <span class="tn">150</span>, <span class="tn">300</span>], labels=[<span class="ts">&quot;small&quot;</span>, <span class="ts">&quot;medium&quot;</span>, <span class="ts">&quot;large&quot;</span>])
+tom[[<span class="ts">&quot;weight_g&quot;</span>, <span class="ts">&quot;size&quot;</span>]].head()</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>weight_g</th>
+      <th>size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>18.8</td>
+      <td>small</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>16.9</td>
+      <td>small</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>18.3</td>
+      <td>small</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>93.2</td>
+      <td>medium</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>14.9</td>
+      <td>small</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<div class="cell"><pre class="code" dir="ltr">tom[<span class="ts">&quot;size&quot;</span>].value_counts()</pre><div class="outs"><pre class="out">size
+medium    73
+small     70
+large     37
+Name: count, dtype: int64</pre></div></div>
+  <p>שלושה דברים שכדאי לזכור:</p>
+  <ul>
+   <li><b>כמה שמות?</b> תמיד אחד פחות ממספר הגבולות. ארבעה גבולות הם שלושה טווחים.</li>
+   <li><b>הגבול הימני בפנים, השמאלי בחוץ.</b> הטווח הראשון הוא "מעל 0 ועד 50, כולל 50". עגבנייה של בדיוק 50 גרם היא <code>small</code>. ערך ששווה בדיוק לגבול הראשון (כאן 0) לא נכנס לשום טווח ומקבל <code>NaN</code>, אלא אם מוסיפים <code>include_lowest=True</code>, כמו בתרגול. גם ערך שמעבר לגבול האחרון מקבל <code>NaN</code>.</li>
+   <li><b>העמודה החדשה היא קטגוריה עם סדר.</b> כשמקבצים לפיה, מוסיפים <code>observed=True</code>, כמו בתרגול. בלי זה פנדס מזהירה שברירת המחדל עומדת להשתנות.</li>
+  </ul>
+<div class="cell"><pre class="code" dir="ltr">tom.groupby(<span class="ts">&quot;size&quot;</span>, observed=<span class="tk">True</span>)[<span class="ts">&quot;brix&quot;</span>].mean().<span class="tb">round</span>(<span class="tn">2</span>)</pre><div class="outs"><pre class="out">size
+small     8.04
+medium    5.27
+large     4.71
+Name: brix, dtype: float64</pre></div></div>
+<div class="cell"><pre class="code" dir="ltr">tom.pivot_table(values=<span class="ts">&quot;tomato_id&quot;</span>, index=<span class="ts">&quot;variety&quot;</span>, columns=<span class="ts">&quot;size&quot;</span>, aggfunc=<span class="ts">&quot;count&quot;</span>, observed=<span class="tk">True</span>)</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th>size</th>
+      <th>small</th>
+      <th>medium</th>
+      <th>large</th>
+    </tr>
+    <tr>
+      <th>variety</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Beefsteak</th>
+      <td>NaN</td>
+      <td>15.0</td>
+      <td>35.0</td>
+    </tr>
+    <tr>
+      <th>Cherry</th>
+      <td>70.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Roma</th>
+      <td>NaN</td>
+      <td>58.0</td>
+      <td>2.0</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>הטבלה האחרונה מראה ספירה לכל צירוף של זן וגודל. כל השרי קטנות, ורוב הרומא בינוניות. צירוף שאין בו אף עגבנייה מקבל <code>NaN</code> ולא 0, ובגלל ה־<code>NaN</code> כל העמודה מוצגת כמספרים עשרוניים (70.0). כשקוראים טבלה כזו, <code>NaN</code> פירושו "אין אף שורה כזו".</p>
+  <details><summary>בדקי את עצמך: מה יקבל ערך של 300 גרם, ומה יקבל ערך של 300.5?</summary><p>300 הוא הגבול הימני של הטווח האחרון, ולכן הוא בפנים: <code>large</code>. ‏300.5 גדול מהגבול האחרון, ולכן הוא מקבל <code>NaN</code>. כדאי לבחור גבול אחרון גדול מהמקסימום (כאן המקסימום הוא 244.5), ולבדוק אחרי החלוקה עם <code>isnull().sum()</code>.</p></details>
+
+  <h3>מחיקת שורות עם חסרים: <code>dropna</code></h3>
+  <p>בשיעור 6 מילאנו חסרים עם <code>fillna</code>. האפשרות השנייה היא למחוק את השורות. טבלה קטנה ומומצאת, כדי לראות בדיוק מה נמחק:</p>
+<div class="cell"><pre class="code" dir="ltr">small = pd.DataFrame({<span class="ts">&quot;member&quot;</span>: [<span class="tn">1</span>, <span class="tn">2</span>, <span class="tn">3</span>, <span class="tn">4</span>, <span class="tn">5</span>],
+                      <span class="ts">&quot;age&quot;</span>: [<span class="tn">24</span>, np.nan, <span class="tn">31</span>, np.nan, <span class="tn">52</span>],
+                      <span class="ts">&quot;city&quot;</span>: [<span class="ts">&quot;Ariel&quot;</span>, <span class="ts">&quot;Ariel&quot;</span>, np.nan, <span class="ts">&quot;Elkana&quot;</span>, <span class="ts">&quot;Barkan&quot;</span>]})
+<span class="tb">print</span>(<span class="tb">len</span>(small.dropna()))
+<span class="tb">print</span>(<span class="tb">len</span>(small.dropna(subset=[<span class="ts">&quot;age&quot;</span>])))
+small.dropna(subset=[<span class="ts">&quot;age&quot;</span>])</pre><div class="outs"><pre class="out">2
+3</pre><div class="out tbl"><table class="dataframe df">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>member</th>
+      <th>age</th>
+      <th>city</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>24.0</td>
+      <td>Ariel</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>31.0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>52.0</td>
+      <td>Barkan</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+  <p>בלי <code>subset</code>, נמחקת כל שורה שחסר בה ערך <b>באיזושהי</b> עמודה: נשארו רק 2 מתוך 5. נמחק גם המנוי 3, שחסרה אצלו רק העיר. עם <code>subset=["age"]</code> נמחקות רק השורות שחסר בהן הגיל. כמו כל פעולה שמחזירה טבלה, צריך לשמור את התוצאה: <code>small = small.dropna(subset=["age"])</code>.</p>
+  <div class="warn"><b>מתי למחוק ומתי למלא?</b> מחיקה פשוטה, אבל היא מקטינה את הנתונים, ויכולה להטות אותם אם החסרים לא מקריים (למשל אם בעיקר סטודנטים לא מילאו גיל). אם השאלה לא אומרת מה לעשות, כתבי בתא טקסט מה בחרת ולמה. ובכל מקרה, בדקי כמה שורות נשארו.</div>
+ </section>
+
+ <!-- ===================== checks ===================== -->
+ <section id="checks">
+  <h2>בדיקות שפיות: איך לדעת שהתשובה הגיונית</h2>
+  <p>במבחן אין תא בדיקה. מה שיש: שורה אחת של קוד אחרי כל צעד, שתופסת את רוב הטעויות.</p>
+  <div class="scroll"><table class="sheet">
+   <tr><th>אחרי...</th><th>בודקים</th></tr>
+   <tr><td><code>merge</code>, <code>concat</code></td><td>את <code>len</code> לפני ואחרי. שורות שנעלמו או הוכפלו הן הטעות הנפוצה ביותר בחיבור.</td></tr>
+   <tr><td><code>map</code> עם מילון, <code>pd.cut</code>, <code>to_datetime</code></td><td><code>isnull().sum()</code>. ערך שלא במילון, או מחוץ לגבולות, הופך ל־<code>NaN</code> בשקט.</td></tr>
+   <tr><td>המרת טקסט למספר</td><td><code>describe()</code>: המינימום והמקסימום הגיוניים? הסכום דומה למה שציפית?</td></tr>
+   <tr><td>אחוזים</td><td>האם הם מסתכמים ל־100? אם לא, האם זה בכוונה (למשל כשמשיב יכול לבחור כמה תשובות)?</td></tr>
+   <tr><td>סינון</td><td>כמה שורות נשארו (<code>len</code>), ו־<code>head()</code> של התוצאה.</td></tr>
+   <tr><td>קיבוץ</td><td>מספר הקבוצות (<code>nunique</code>), וכמה שורות בכל קבוצה (<code>size()</code>). ממוצע של שלוש שורות לא שווה הרבה.</td></tr>
+   <tr><td>דיוק של מודל</td><td>להשוות לניחוש של הסוג הנפוץ (<code>value_counts(normalize=True)</code> על <code>y_test</code>). דיוק של 0.65 כשהסוג הנפוץ הוא 0.60 הוא כמעט כלום.</td></tr>
+  </table></div>
+ </section>
+
+ <!-- ===================== mistakes ===================== -->
+ <section id="mistakes">
+  <h2>טעויות נפוצות מכל הקורס</h2>
+  <p>הטעויות שחוזרות הכי הרבה בשיעורים. ליד כל אחת: השיעור שבו היא מוסברת.</p>
+  <ul class="mist">
+   <li><b>להקליד תוצאה במקום לחשב.</b> <code>answer = 42</code> אחרי שקראת 42 בפלט. כותבים קוד שמחשב, כמו <code>idxmax()</code>. (<a href="lesson02.html">2</a>)</li>
+   <li><b>תנאים בלי סוגריים, או עם <code>and</code>.</b> <code>df[(df["a"] &gt; 1) &amp; (df["b"] == "x")]</code>: כל תנאי בסוגריים, ו־<code>&amp;</code>. (<a href="lesson02.html">2</a>)</li>
+   <li><b>לבלבל בין <code>loc</code> ל־<code>iloc</code>.</b> ב־<code>loc</code> הקצה של טווח נכלל, ב־<code>iloc</code> לא. (<a href="lesson02.html">2</a>)</li>
+   <li><b>חלק במקום אחוז.</b> <code>value_counts(normalize=True)</code> ו־<code>mean()</code> של 0/1 נותנים מספר בין 0 ל־1. אם השאלה מבקשת אחוז, כופלים ב־100. (<a href="lesson02.html">2</a>, <a href="lesson08.html">8</a>)</li>
+   <li><b>תאריך בלי <code>format</code> או <code>dayfirst</code>.</b> 04/06 יכול להיות 4 ביוני או 6 באפריל. (<a href="lesson04.html">4</a>)</li>
+   <li><b>ספירה במקום ממוצע בגרף.</b> <code>countplot</code> סופר שורות. ממוצע של עמודה: <code>barplot</code> עם <code>y</code>. (<a href="lesson08.html">8</a>)</li>
+   <li><b>לשכוח לשמור.</b> <code>df.dropna()</code>, <code>df.sort_values(...)</code> ו־<code>df.rename(...)</code> לא משנות את <code>df</code>. צריך <code>df = ...</code>. (<a href="lesson02.html">2</a>)</li>
+   <li><b>למלא חסרים בלי לחשוב.</b> ממוצע כשההתפלגות מוטה, או ממוצע כללי כשהקבוצות שונות. (<a href="lesson06.html">6</a>)</li>
+   <li><b>מתאם הוא סיבה.</b> ממצא כותבים כ"הולך יחד עם", ובודקים משתנה מבלבל. (<a href="lesson05.html">5</a>)</li>
+   <li><b>אחוז מהבחירות במקום מהמשיבים.</b> כשאפשר לבחור כמה תשובות, מחלקים ב־<code>len(df)</code>. (<a href="lesson07.html">7</a>)</li>
+   <li><b>ציר של גרף עמודות שלא מתחיל מאפס.</b> הבדל קטן נראה ענק. (<a href="lesson08.html">8</a>)</li>
+   <li><b>לבדוק מודל על נתוני האימון</b>, או להשאיר את המטרה בתוך <code>X</code>. (<a href="lesson09.html">9</a>)</li>
+   <li><b>מחברת שלא רצה מההתחלה.</b> תא שנמחק, משתנה ששונה בסדר אחר. בסוף: אתחול הקרנל והרצת הכל. (<a href="lesson01.html">1</a>)</li>
+  </ul>
+ </section>
+
+ <!-- ===================== sheet ===================== -->
+ <section id="sheet">
+  <h2>חומר העזר המלא, להדפסה</h2>
+  <p class="sheet-link"><span>כל הפקודות של הקורס, לפי נושא ועם חיפוש, נמצאות ב<a href="sheet.html">דף הנוסחאות</a>. כאן: רק הפקודות של כל שיעור בנפרד.</span></p>
+  <p>כאן כל הטבלאות של "מה להכניס לחומר העזר" מתשעת השיעורים, ועוד טבלה לשלושת הכלים של הפרק הזה. הטבלאות נלקחות ישר מהשיעורים, ולכן כל שורה בהן נבדקה בפייתון. אפשר להדפיס את הדף הזה (בהדפסה מהדפדפן). כדאי להוסיף בכתב יד את מה שלמדת מהטעויות שלך במבחן התרגול.</p>
+  <div class="tip"><b>איך לסדר את הקלסר:</b> הטבלאות לפי הסדר של השיעורים, ואחריהן המחברות הפתורות של התרגול. עם מדבקה לכל שיעור קל למצוא דברים תוך שניות. על הדיסק־און־קי: המחברות והפתרונות, כגיבוי. כדאי להביא חומר מודפס גם אם יש דיסק־און־קי.</div>
+  <h3>שיעור 1: מחברות ג'ופיטר ואבני הבניין של טבלה</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>import numpy as np</code><br><code>import pandas as pd</code></td><td>ייבוא הספריות, תמיד בתא הראשון.</td></tr>
+   <tr><td><code>df = pd.read_csv("file.csv")</code></td><td>קריאת קובץ שנמצא באותה תיקייה כמו המחברת.</td></tr>
+   <tr><td><code>df["col"]</code></td><td>עמודה אחת, כסדרה.</td></tr>
+   <tr><td><code>df.head(n)</code></td><td>השורות הראשונות. בלי מספר: חמש.</td></tr>
+   <tr><td><code>len(df)</code></td><td>מספר השורות.</td></tr>
+   <tr><td><code>(df["col"] &gt; 5).sum()</code></td><td>כמה שורות עומדות בתנאי.</td></tr>
+   <tr><td><code>(df["col"] &gt; 5).sum() / len(df)</code></td><td>איזה חלק מהשורות עומד בתנאי.</td></tr>
+   <tr><td><code>df["a"] * df["b"]</code></td><td>חישוב שורה־שורה, מחזיר סדרה חדשה.</td></tr>
+   <tr><td><code>abs(x - y) &lt; 0.01</code></td><td>השוואה בטוחה של מספרים עשרוניים.</td></tr>
+   <tr><td><code>np.array([...])</code>, <code>arr.shape</code></td><td>יצירת מערך, וגודלו (שורות, עמודות).</td></tr>
+   <tr><td><code>lst.append(x)</code> / <code>lst.extend(x)</code></td><td>הוספת איבר אחד / הוספת כל האיברים של רשימה.</td></tr>
+   <tr><td><code>try: ... except ValueError as ve:</code></td><td>תפיסת שגיאה בלי לעצור את התא.</td></tr>
+   <tr><td><code>f"{x:.2f}"</code>, <code>f"{p:.1%}"</code></td><td>הצגת מספר עם שתי ספרות אחרי הנקודה / כאחוז.</td></tr>
+  </table></div>
+  <h3>שיעור 2: קריאה, תיאור ובחירה של נתונים</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>df.head(n)</code>, <code>df.tail(n)</code></td><td>השורות הראשונות / האחרונות.</td></tr>
+   <tr><td><code>df.shape</code>, <code>rows, cols = df.shape</code></td><td>(שורות, עמודות). בלי סוגריים אחרי.</td></tr>
+   <tr><td><code>df.columns</code>, <code>df.info()</code></td><td>שמות העמודות / סוגים וערכים חסרים.</td></tr>
+   <tr><td><code>df.describe()</code></td><td>סיכום של העמודות המספריות.</td></tr>
+   <tr><td><code>df.describe(include="object")</code></td><td>סיכום של עמודות הטקסט: כמה, כמה שונים, הנפוץ, כמה פעמים.</td></tr>
+   <tr><td><code>s.unique()</code>, <code>s.nunique()</code></td><td>הערכים השונים / כמה כאלה יש. על סדרה בלבד.</td></tr>
+   <tr><td><code>s.value_counts()</code></td><td>ספירה לכל ערך, מהנפוץ לנדיר. לא סופרת חסרים.</td></tr>
+   <tr><td><code>s.value_counts(normalize=True)</code></td><td>חלק במקום ספירה.</td></tr>
+   <tr><td><code>s.value_counts().index[0]</code></td><td>רק השם של הערך הנפוץ ביותר.</td></tr>
+   <tr><td><code>s.mode().values[0]</code></td><td>הערך השכיח כמספר אחד (גם אם יש תיקו).</td></tr>
+   <tr><td><code>df["a"]</code> / <code>df[["a"]]</code> / <code>df[["a", "b"]]</code></td><td>סדרה / טבלה עם עמודה אחת / כמה עמודות.</td></tr>
+   <tr><td><code>df[(cond1) &amp; (cond2)]</code></td><td>וגם. <code>|</code> = או, <code>~</code> = לא. כל תנאי בסוגריים.</td></tr>
+   <tr><td><code>df[df["a"].isin([x, y])]</code></td><td>הערך הוא אחד מהרשימה.</td></tr>
+   <tr><td><code>m = df["a"].max()</code><br><code>df[df["a"] == m]</code></td><td>השורות עם הערך המקסימלי.</td></tr>
+   <tr><td><code>df.loc[mask, ["a", "b"]]</code></td><td>שורות לפי תנאי, עמודות לפי שם. הקצה של טווח נכלל.</td></tr>
+   <tr><td><code>df.loc[mask, "a"].mean()</code></td><td>חישוב על עמודה אחת בקבוצה.</td></tr>
+   <tr><td><code>df.iloc[0:3, [0, 2]]</code></td><td>לפי מיקום. הקצה של טווח לא נכלל.</td></tr>
+   <tr><td><code>df.iloc[-1]</code> / <code>df.iloc[[-1]]</code></td><td>השורה האחרונה כסדרה / כטבלה.</td></tr>
+   <tr><td><code>df.reset_index()</code></td><td>מספור מחדש מ־0. התוויות הישנות עוברות לעמודה <code>index</code>.</td></tr>
+   <tr><td><code>backup = df.copy()</code></td><td>העתק אמיתי. <code>backup = df</code> הוא רק שם נוסף.</td></tr>
+   <tr><td><code>pd.notna(x)</code>, <code>s.apply(func)</code></td><td>האם ערך אינו חסר / הפעלת פונקציה על כל ערך.</td></tr>
+  </table></div>
+  <h3>שיעור 3: הצגה גרפית תיאורית</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>import seaborn as sns</code><br><code>import matplotlib.pyplot as plt</code></td><td>הייבוא בתחילת המחברת.</td></tr>
+   <tr><td><code>plt.figure(figsize=(6, 3))</code></td><td>גודל הציור: רוחב, גובה.</td></tr>
+   <tr><td><code>plt.title("...")</code>, <code>plt.xlabel("...")</code>, <code>plt.ylabel("...")</code>, <code>plt.show()</code></td><td>כותרת ושמות צירים (באנגלית), והצגה.</td></tr>
+   <tr><td><code>sns.countplot(data=df, x="cat", order=df["cat"].value_counts().index)</code></td><td>ספירה לכל קטגוריה, מהנפוצה לנדירה.</td></tr>
+   <tr><td><code>sns.histplot(data=df, x="num")</code></td><td>היסטוגרמה. אפשר להוסיף <code>stat="percent"</code>, <code>bins=10</code> או <code>binwidth=5</code>.</td></tr>
+   <tr><td><code>sns.histplot(..., hue="cat", multiple="layer")</code></td><td>קבוצות באותו גרף: <code>layer</code>, <code>dodge</code>, <code>stack</code>, <code>fill</code>. אחוזים מתוך הכל!</td></tr>
+   <tr><td><code>sns.boxplot(data=df, x="num")</code></td><td>תרשים קופסה אחד, שוכב.</td></tr>
+   <tr><td><code>sns.boxplot(data=df, x="cat", y="num", order=[...])</code></td><td>קופסה לכל קבוצה.</td></tr>
+   <tr><td><code>sns.boxplot(data=df[["a", "b"]])</code></td><td>קופסה לכל עמודה, באותו ציור.</td></tr>
+   <tr><td><code>sns.scatterplot(data=df, x="a", y="b", alpha=0.5)</code></td><td>נקודה לכל שורה. <code>alpha</code> לשקיפות.</td></tr>
+   <tr><td><code>plt.axvline(s.mean(), color="tomato", label="mean")</code> ואז <code>plt.legend()</code></td><td>קו אנכי בערך מסוים, ומקרא.</td></tr>
+   <tr><td><code>fig, axes = plt.subplots(1, 3, figsize=(12, 3))</code></td><td>שלושה חלונות בשורה. מציירים עם <code>ax=axes[i]</code>.</td></tr>
+   <tr><td><code>axes[0, 1]</code>, <code>axes[i].set_title("...")</code>, <code>plt.tight_layout()</code></td><td>חלון ברשת (שורה, עמודה), כותרת לחלון, ריווח.</td></tr>
+   <tr><td><code>for i, col in enumerate(cols):</code></td><td>לולאה עם מספר סידורי, לגרף לכל עמודה.</td></tr>
+   <tr><td><code>g = sns.FacetGrid(df, col="cat", col_wrap=3)</code><br><code>g.map(sns.histplot, "num")</code></td><td>אותו גרף לכל קבוצה, עם אותם צירים.</td></tr>
+   <tr><td><code>plt.savefig("name.png", bbox_inches="tight")</code></td><td>שמירה לקובץ, לפני <code>plt.show()</code>.</td></tr>
+   <tr><td><code>q1, med, q3 = s.quantile([0.25, 0.5, 0.75])</code></td><td>שלושת הרבעונים.</td></tr>
+   <tr><td><code>iqr = q3 - q1</code><br><code>upper = q3 + 1.5 * iqr</code><br><code>lower = q1 - 1.5 * iqr</code></td><td>הגבולות. חריג: גדול מ־<code>upper</code> או קטן מ־<code>lower</code>.</td></tr>
+   <tr><td><code>s.skew()</code>, <code>s.std()</code></td><td>הטיה (חיובי: זנב ימינה) / סטיית תקן.</td></tr>
+   <tr><td><code>df.sort_values("a", ascending=False).head()</code></td><td>השורות עם הערכים הגדולים ביותר.</td></tr>
+  </table></div>
+  <h3>שיעור 4: תאריכים וקיבוץ</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>pd.concat([a, b], ignore_index=True)</code></td><td>חיבור טבלאות עם אותן עמודות, ומספור מחדש. בדיקה: <code>len(df) == len(a) + len(b)</code>.</td></tr>
+   <tr><td><code>df["c"].dtypes</code></td><td>הסוג של עמודה. <code>object</code> הוא טקסט.</td></tr>
+   <tr><td><code>pd.to_datetime(df["c"], format="%d/%m/%Y")</code></td><td>טקסט יום/חודש/שנה לתאריך. או <code>dayfirst=True</code>. לעולם לא בלי!</td></tr>
+   <tr><td><code>s.dt.year</code>, <code>s.dt.month</code>, <code>s.dt.day</code>, <code>s.dt.hour</code></td><td>חלקים של תאריך. בהרצאה: <code>pd.DatetimeIndex(s).month</code>.</td></tr>
+   <tr><td><code>s.dt.day_name()</code>, <code>s.dt.strftime("%Y-%m")</code></td><td>שם היום / תאריך כטקסט בצורה שבוחרים (<code>%A</code> שם היום).</td></tr>
+   <tr><td><code>(b - a).dt.days</code>, <code>.dt.total_seconds() / 60</code></td><td>הפרש בין תאריכים בימים / בדקות.</td></tr>
+   <tr><td><code>df[["a", "b"]].sum(axis=1)</code></td><td>סכום לרוחב, לכל שורה. <code>axis=0</code>: למטה, לכל עמודה.</td></tr>
+   <tr><td><code>df[rows].groupby("by")["col"].calc()</code></td><td>ארבע השאלות: שורות, לפי מה, עמודה, חישוב.</td></tr>
+   <tr><td><code>.size()</code> / <code>["c"].count()</code></td><td>שורות בכל קבוצה / ערכים לא חסרים בעמודה.</td></tr>
+   <tr><td><code>.sum()</code>, <code>.mean()</code>, <code>.median()</code>, <code>.max()</code>, <code>.min()</code>, <code>.nunique()</code></td><td>חישובים נפוצים על כל קבוצה.</td></tr>
+   <tr><td><code>[["col"]]</code> ואז <code>.reset_index()</code></td><td>תוצאה כטבלה, ועמודת הקיבוץ חוזרת מהאינדקס.</td></tr>
+   <tr><td><code>.size().reset_index(name="n")</code></td><td>ספירה לטבלה, עם שם לעמודת הספירה.</td></tr>
+   <tr><td><code>res.sort_values(ascending=False).head(3)</code></td><td>שלוש הקבוצות הגדולות.</td></tr>
+   <tr><td><code>res.idxmax()</code>, <code>res.idxmin()</code></td><td>רק השם של הקבוצה הגדולה / הקטנה.</td></tr>
+   <tr><td><code>df.loc[df.groupby("g")["c"].idxmax()]</code></td><td>השורה המלאה של המקסימום בכל קבוצה ("מי").</td></tr>
+   <tr><td><code>df.sort_values("c", ascending=False).groupby("g").head(1)</code></td><td>אותו דבר, בדרך של מיון.</td></tr>
+   <tr><td><code>groupby(["a", "b"])</code></td><td>קבוצה לכל צירוף. הראשונה ברשימה היא החיצונית.</td></tr>
+   <tr><td><code>.agg({"c": ["mean", "max"]})</code><br><code>.droplevel(0, axis=1)</code></td><td>כמה חישובים (מילון), והורדת שורת הכותרת העליונה.</td></tr>
+   <tr><td><code>.agg(new=("c", "mean"), n=("c", "size"))</code></td><td>כמה חישובים, עם שם לכל אחד.</td></tr>
+   <tr><td><code>df.groupby("g").filter(lambda x: len(x) &gt; 100)</code></td><td>משאיר שורות מקוריות של קבוצות שעומדות בתנאי.</td></tr>
+   <tr><td><code>sns.barplot(data=df, x="g", y="c", estimator="sum", errorbar=None)</code></td><td>גרף שמקבץ לבד. ברירת המחדל: ממוצע.</td></tr>
+   <tr><td><code>df.to_pickle("f")</code>, <code>pd.read_pickle("f")</code></td><td>שמירה וקריאה של טבלה עם כל השינויים, כולל סוגי תאריכים.</td></tr>
+  </table></div>
+  <h3>שיעור 5: מתאמים וקידוד משתנים</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>df["a"].corr(df["b"])</code></td><td>מתאם פירסון בין שתי עמודות. סימטרי.</td></tr>
+   <tr><td><code>df["a"].corr(df["b"], method="spearman")</code></td><td>ספירמן (על דירוגים). גם <code>"kendall"</code>. כשההתפלגות לא נורמלית או יש ערכים קיצוניים.</td></tr>
+   <tr><td><code>df[cols].corr(numeric_only=True, method="spearman").round(2)</code></td><td>טבלת כל המתאמים. אלכסון 1, סימטרית.</td></tr>
+   <tr><td><code>cm[target_features].transpose()</code></td><td>רק העמודות של המטרות, והפיכה לשורות.</td></tr>
+   <tr><td><code>sns.heatmap(data=t, cmap="coolwarm", annot=True)</code></td><td>מפת חום עם המספרים בתאים. אופציונלי: <code>vmin=-1, vmax=1</code>.</td></tr>
+   <tr><td><code>cm["y"].drop("y").abs().idxmax()</code></td><td>המשתנה הכי קשור ל־y, בערך מוחלט.</td></tr>
+   <tr><td><code>pd.Categorical(df["c"], categories=order, ordered=True).codes</code></td><td>קידוד לפי סדר: הראשון ברשימה 0. ערך שלא ברשימה: <b>1-</b>.</td></tr>
+   <tr><td><code>df["c"].str.lower()</code></td><td>אותיות קטנות, לפני קידוד.</td></tr>
+   <tr><td><code>pd.get_dummies(df[cols])</code></td><td>עמודה לכל ערך של עמודות המילים: <code>c_value</code>. מספרים עוברים כמו שהם.</td></tr>
+   <tr><td><code>ax.set_yscale("log")</code> / <code>plt.yscale("log")</code></td><td>סולם לוגריתמי לציר. רק הציור משתנה. אפסים לא יופיעו.</td></tr>
+   <tr><td><code>sns.stripplot(data=df, x="few_values", y="c")</code></td><td>נקודה לכל שורה, כשב־x יש מעט ערכים.</td></tr>
+   <tr><td><code>sns.barplot(..., order=order)</code></td><td>ממוצע לכל ערך, כשב־y יש מעט ערכים או רוצים השוואה פשוטה.</td></tr>
+   <tr><td><code>for c in df["g"].unique():</code><br><code>&nbsp;&nbsp;part = df[df["g"] == c]</code></td><td>מתאם בתוך כל קבוצה, לבדיקת משתנה מבלבל.</td></tr>
+   <tr><td>כיוון, עוצמה</td><td>הסימן: כיוון. הערך המוחלט: עוצמה. לא שיפוע, לא סיבה, ורק קשר בקו ישר (פירסון) או עולה תמיד (ספירמן).</td></tr>
+   <tr><td>מתאם / רגרסיה</td><td>מתאם: תיאור, סימטרי, שניהם אקראיים. רגרסיה: חיזוי של y מתוך x קבוע.</td></tr>
+  </table></div>
+  <h3>שיעור 6: ניתוח חוקר על נתוני שיווק</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>df.columns = df.columns.str.replace(" ", "")</code></td><td>מוחקת רווחים מכל שמות העמודות.</td></tr>
+   <tr><td><code>s.str.replace("₪", "", regex=False).str.replace(",", "").astype(float)</code></td><td>טקסט של סכום כסף למספר. בדיקה: <code>s.sum()</code>.</td></tr>
+   <tr><td><code>df.select_dtypes(include="number")</code> / <code>"object"</code></td><td>רק העמודות המספריות / רק עמודות הטקסט.</td></tr>
+   <tr><td><code>pd.melt(df, id_vars="ID", value_vars=cols)</code></td><td>רחבה לארוכה: עמודות <code>variable</code> ו־<code>value</code>. שורות: n × מספר העמודות.</td></tr>
+   <tr><td><code>var_name="a", value_name="b"</code></td><td>שמות משלך לשתי העמודות החדשות.</td></tr>
+   <tr><td><code>g = sns.FacetGrid(m, col="variable", col_wrap=5, height=2, sharey=False)</code><br><code>g.map_dataframe(sns.boxplot, y="value")</code></td><td>קופסה לכל משתנה, כל אחת עם ציר משלה.</td></tr>
+   <tr><td><code>g.map_dataframe(sns.histplot, x="value", discrete=True)</code></td><td>משתנים בינאריים: עמודה על 0 ועל 1.</td></tr>
+   <tr><td><code>g.map(sns.countplot, "value", order=None)</code> עם <code>sharex=False</code></td><td>משתנים קטגוריאליים.</td></tr>
+   <tr><td><code>for ax in g.axes.flat: ax.tick_params(axis="x", rotation=45)</code></td><td>סיבוב השמות בכל הגרפים.</td></tr>
+   <tr><td><code>df.isnull().sum().sort_values(ascending=False)</code></td><td>כמה חסרים בכל עמודה.</td></tr>
+   <tr><td><code>s.fillna(s.median())</code></td><td>מילוי בחציון (התפלגות מוטה).</td></tr>
+   <tr><td><code>s.fillna(df.groupby("g")["c"].transform("mean"))</code></td><td>מילוי בממוצע של הקבוצה של כל שורה.</td></tr>
+   <tr><td><code>sns.histplot(s, log_scale=True)</code></td><td>היסטוגרמה בסולם לוגריתמי.</td></tr>
+   <tr><td><code>df = df[df["c"] &gt; x].copy()</code></td><td>הורדת שגיאות, וטבלה עצמאית.</td></tr>
+   <tr><td><code>df[cols].sum(axis=1)</code></td><td>סכום לכל שורה (לרוחב).</td></tr>
+   <tr><td><code>df[cols].corr(method="kendall")</code>, <code>heatmap(..., center=0)</code></td><td>מפת מתאמים, 0 בצבע בהיר.</td></tr>
+   <tr><td><code>sns.regplot(data=df, x="a", y="b")</code></td><td>פיזור עם קו מגמה. למשתנה בדיד: <code>boxplot</code>.</td></tr>
+   <tr><td><code>df[df["c"].isin(["a", "b"])]</code></td><td>השורות שבהן הערך אחד מהרשימה. כמו כמה <code>|</code>.</td></tr>
+   <tr><td><code>fig, ax = plt.subplots(1, 2)</code>, <code>plt.subplots_adjust(wspace=0.3)</code></td><td>שני גרפים זה לצד זה, עם רווח.</td></tr>
+   <tr><td>ממצא</td><td>מה שיש, לא מה שאין. לא טריוויאלי. מתאם, לא סיבה. כמה שורות מאחורי המספר.</td></tr>
+  </table></div>
+  <h3>שיעור 7: ניתוח חוקר על נתוני סקר</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>df["c"].unique()</code></td><td>הערכים השונים בעמודה. לפני כל מיפוי.</td></tr>
+   <tr><td><code>m = {"Low": 1, "High": 2}</code><br><code>df["c_num"] = df["c"].map(m)</code></td><td>מילים עם סדר למספרים. ערך שלא במילון: <code>NaN</code>. בדיקה: <code>isnull().sum()</code>.</td></tr>
+   <tr><td><code>df.select_dtypes(include=[np.number]).columns[1:]</code></td><td>העמודות המספריות, בלי הראשונה.</td></tr>
+   <tr><td><code>sns.heatmap(..., cmap="Blues")</code></td><td>סולם של צבע אחד. למתאמים שליליים: <code>coolwarm</code>.</td></tr>
+   <tr><td><code>d["a"] + d["b"] + d["c"]</code> על עמודות דמה</td><td>"אחת מהן". בדיקה: הסכום מול <code>isin</code> על המקור.</td></tr>
+   <tr><td><code>sns.countplot(data=df, x="a", hue="b")</code></td><td>ספירה לכל צירוף.</td></tr>
+   <tr><td><code>ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")</code></td><td>שמות מסובבים שיושבים מתחת לעמודה שלהם.</td></tr>
+   <tr><td><code>plt.xticks(rotation=60, ha="right", rotation_mode="anchor")</code></td><td>אותו דבר בגרף אחד.</td></tr>
+   <tr><td><code>ax.set_xlabel("")</code>, <code>errorbar=None</code></td><td>בלי שם ציר / בלי קווי רווח סמך.</td></tr>
+   <tr><td><code>fig, ax = plt.subplots(2, 2)</code> ואז <code>ax[1, 0]</code></td><td>רשת 2×2: שורה, עמודה.</td></tr>
+   <tr><td><code>k = s.str.count(";").max()</code></td><td>מספר המפרידים המרבי. עמודות אחרי הפיצול: k+1.</td></tr>
+   <tr><td><code>s.str.split(";", n=k, expand=True)</code></td><td>פיצול לעמודות 0, 1, 2... חסר: <code>None</code>.</td></tr>
+   <tr><td><code>merged = a.merge(b)</code> / <code>a.merge(b, on="id")</code></td><td>חיבור לפי עמודות משותפות. שם חדש, ובדיקת <code>len</code>.</td></tr>
+   <tr><td><code>pd.melt(df, id_vars=ids, value_vars=values)</code></td><td>טבלה ארוכה של הבחירות.</td></tr>
+   <tr><td><code>df.rename(columns={"variable": "choice", "value": "method"})</code></td><td>שינוי שמות עמודות.</td></tr>
+   <tr><td><code>long["method"].value_counts()</code></td><td>ספירת בחירות. <code>None</code> לא נספר.</td></tr>
+   <tr><td><code>counts / len(df) * 100</code></td><td>אחוז מה<b>משיבים</b>. <code>counts / counts.sum()</code>: אחוז מהבחירות.</td></tr>
+   <tr><td><code>order = long.groupby("m")["y"].mean().sort_values().index</code></td><td>סדר לגרף לפי הממוצע.</td></tr>
+   <tr><td><code>color_map = dict(zip(order, colors))</code>, <code>palette=color_map</code></td><td>אותו צבע לכל קטגוריה בכל הגרפים.</td></tr>
+   <tr><td><code>t.div(s, axis=0)</code></td><td>חלוקה של כל שורה בטבלה במספר משלה.</td></tr>
+  </table></div>
+  <h3>שיעור 8: עקרונות של הצגה גרפית</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>sns.countplot(data=df, x="a")</code></td><td>גובה = מספר השורות לכל ערך.</td></tr>
+   <tr><td><code>sns.barplot(data=df, x="a", y="b", errorbar=None)</code></td><td>גובה = הממוצע של <code>b</code> לכל ערך.</td></tr>
+   <tr><td><code>sns.barplot(..., estimator=sum)</code></td><td>גובה = הסכום במקום הממוצע.</td></tr>
+   <tr><td><code>sns.barplot(data=df, x="a", y="flag01")</code></td><td>ממוצע של 0/1 = החלק של האחדים (אחוז כשבר).</td></tr>
+   <tr><td><code>df["p"] = df["c"] / df["c"].sum() * 100</code></td><td>אחוז מהסכום. עם <code>estimator=sum</code>: אחוז לכל קבוצה.</td></tr>
+   <tr><td><code>df["a"].value_counts(normalize=True)</code></td><td>החלק של כל ערך מהשורות.</td></tr>
+   <tr><td><code>sns.stripplot(data=df, x="a", y="b", jitter=0.3)</code></td><td>נקודה לכל שורה, עם פיזור לצדדים. <code>jitter=0</code>: בלי.</td></tr>
+   <tr><td><code>ax.set_yscale("log")</code> / <code>plt.yscale("log")</code></td><td>סולם לוגריתמי לציר.</td></tr>
+   <tr><td><code>sns.histplot(df["c"], bins=25, log_scale=True)</code></td><td>היסטוגרמה עם עמודות בסולם לוגריתמי.</td></tr>
+   <tr><td><code>ax2 = ax.twinx()</code></td><td>ציר <code>y</code> שני, מימין, על אותו <code>x</code>.</td></tr>
+   <tr><td><code>Line2D([], [], color="g", label="x")</code> ואז <code>ax.figure.legend(handles=[...])</code></td><td>מקרא שבונים ביד.</td></tr>
+   <tr><td><code>plt.legend(bbox_to_anchor=(1.04, 0.5), loc="center left")</code></td><td>מקרא מחוץ לגרף, מימין.</td></tr>
+   <tr><td><code>order=df["a"].value_counts().index</code></td><td>סדר מהנפוץ לנדיר.</td></tr>
+   <tr><td><code>order=df["a"].value_counts().index[0:2]</code></td><td>רק שתי הקבוצות הגדולות.</td></tr>
+   <tr><td><code>order=df.groupby("a")["b"].median().sort_values().index</code></td><td>סדר לפי החציון. <code>ascending=False</code>: הפוך.</td></tr>
+   <tr><td><code>hue_order=[...]</code></td><td>סדר הצבעים.</td></tr>
+   <tr><td><code>palette="colorblind"</code></td><td>צבעים שקל להבדיל ביניהם.</td></tr>
+   <tr><td><code>ax.text(x, y, "label", size=12, color="black")</code></td><td>טקסט בקואורדינטות של הנתונים.</td></tr>
+   <tr><td><code>ax.get_legend().remove()</code></td><td>מחיקת המקרא.</td></tr>
+   <tr><td><code>ax.set(ylim=(0, 200))</code> / <code>plt.ylim(0, 200)</code></td><td>גבולות הציר. עמודות: תמיד מאפס.</td></tr>
+   <tr><td><code>ax[1].set_ylim(ax[0].get_ylim())</code></td><td>אותו ציר בשני גרפים.</td></tr>
+  </table></div>
+  <h3>שיעור 9: חיזוי בעזרת עצי החלטה</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>from sklearn import tree, model_selection</code><br><code>from sklearn.tree import DecisionTreeClassifier, export_text</code><br><code>from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, accuracy_score</code></td><td>הייבוא.</td></tr>
+   <tr><td><code>df["c"].value_counts().plot.pie(autopct="%1.1f%%")</code></td><td>עוגה עם אחוזים. <code>plt.ylabel("")</code> מוחקת את השם בצד.</td></tr>
+   <tr><td><code>X = df[features]</code>, <code>y = df["target"]</code></td><td>תכונות (טבלה) ומטרה (עמודה).</td></tr>
+   <tr><td><code>X = pd.get_dummies(df[cols])</code></td><td>עמודות טקסט לעמודות דמה, לפני האימון.</td></tr>
+   <tr><td><code>X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.3, random_state=1)</code></td><td>70% אימון, 30% בדיקה. הסדר של הארבעה קבוע.</td></tr>
+   <tr><td><code>m = DecisionTreeClassifier(criterion="gini", random_state=0)</code></td><td>להגדיר עץ.</td></tr>
+   <tr><td><code>m.fit(X_train, y_train)</code></td><td>לאמן. רק על האימון.</td></tr>
+   <tr><td><code>pred = m.predict(X_test)</code></td><td>לחזות. מקבלת טבלה של תכונות בלבד.</td></tr>
+   <tr><td><code>m.predict(pd.DataFrame({"a": [1], "b": [2]}))</code></td><td>חיזוי לשורה חדשה, עם אותן עמודות.</td></tr>
+   <tr><td><code>accuracy_score(y_test, pred)</code></td><td>נכונים חלקי הכל.</td></tr>
+   <tr><td><code>(y_test != pred).sum()</code></td><td>מספר הטעויות.</td></tr>
+   <tr><td><code>confusion_matrix(y_test, pred, labels=m.classes_)</code></td><td>שורה = אמיתי, עמודה = חיזוי. <code>normalize="true"</code>: חלק מכל שורה.</td></tr>
+   <tr><td><code>ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=m.classes_).plot(cmap=plt.cm.Blues)</code></td><td>ציור של המטריצה.</td></tr>
+   <tr><td><code>cm.diagonal() / cm.sum(axis=1)</code></td><td>החלק שזוהה נכון בכל סוג.</td></tr>
+   <tr><td><code>print(export_text(m, feature_names=features))</code></td><td>העץ כטקסט. בלי שמות: <code>feature_0</code>, <code>feature_1</code>...</td></tr>
+   <tr><td><code>tree.plot_tree(m, feature_names=features, class_names=m.classes_, filled=True, rounded=True)</code></td><td>העץ כציור. שמאלה = <code>True</code>.</td></tr>
+   <tr><td><code>m.classes_</code></td><td>הסוגים, לפי האלף־בית. זה הסדר של <code>value</code> בציור.</td></tr>
+   <tr><td><code>m.feature_importances_</code></td><td>כמה כל תכונה תרמה. הסכום 1.</td></tr>
+  </table></div>
+  <h3>פרק החזרה: שלושה כלים נוספים</h3>
+  <div class="scroll"><table class="sheet">
+   <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+   <tr><td><code>df.groupby(["a", "b"])["c"].mean().unstack()</code></td><td>ממוצע לכל צירוף, כטבלה: <code>a</code> בשורות, <code>b</code> בעמודות.</td></tr>
+   <tr><td><code>df.pivot_table(values="c", index="a", columns="b", aggfunc="mean")</code></td><td>אותה טבלה בפקודה אחת. גם <code>"count"</code>, <code>"sum"</code>, <code>"median"</code>.</td></tr>
+   <tr><td><code>t.loc["row", "col"]</code></td><td>תא אחד מהטבלה.</td></tr>
+   <tr><td><code>pd.cut(df["n"], bins=[0, 30, 50, 100], labels=["a", "b", "c"])</code></td><td>טווחים. הגבול הימני בפנים. שמות: אחד פחות מהגבולות.</td></tr>
+   <tr><td><code>pd.cut(..., include_lowest=True)</code></td><td>גם הערך ששווה לגבול הראשון נכנס. בלי זה הוא <code>NaN</code>.</td></tr>
+   <tr><td><code>df.groupby("range_col", observed=True)</code></td><td>קיבוץ לפי עמודה שנוצרה ב־<code>pd.cut</code>, בלי אזהרה.</td></tr>
+   <tr><td><code>df = df.dropna(subset=["c"])</code></td><td>מחיקת השורות שחסר בהן <code>c</code>. בלי <code>subset</code>: חסר בכל עמודה שהיא.</td></tr>
+   <tr><td><code>int(s.str.count(";").max())</code></td><td>מספר המפרידים המרבי, כמספר שלם. כשיש חסרים בעמודה התוצאה עשרונית, ו־<code>split</code> צריכה מספר שלם.</td></tr>
+  </table></div>
+ </section>
+
+ <!-- ===================== exam ===================== -->
+ <section id="exam">
+  <h2>שאלות חזרה מכל הקורס</h2>
+  <p>עשר שאלות על נושאים מכל השיעורים. כל התשובות נבדקו בפייתון.</p>
+
+  <div class="mcq" data-ans="3"><div class="qn">שאלה 1</div>
+   <div class="qt">מה מחזיר <code>pd.to_datetime("04/06/2024", format="%d/%m/%Y").month</code>?</div>
+   <label><input type="radio" name="q1">4</label>
+   <label><input type="radio" name="q1">2024</label>
+   <label><input type="radio" name="q1">שגיאה, כי חסרה השעה</label>
+   <label><input type="radio" name="q1">6</label>
+   <label><input type="radio" name="q1">0</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: 6.</b> הפורמט אומר שהחלק הראשון הוא היום (<code>%d</code>) והשני הוא החודש (<code>%m</code>). כלומר 4 ביוני.</p><ul>
+    <li>4 הוא היום. זו התשובה בלי פורמט, אם פנדס הייתה מניחה חודש קודם.</li>
+    <li>2024 היא השנה: <code>.year</code>.</li>
+    <li>שעה לא חובה. בלעדיה היא 00:00.</li>
+    <li>אין חודש 0. החודשים הם 1 עד 12.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0"><div class="qn">שאלה 2</div>
+   <div class="qt">בעמודה <code>a</code> יש שלושה ערכים: <code>3</code>, <code>NaN</code>, <code>5</code>. מה מחזיר <code>df["a"].mean()</code>?</div>
+   <label><input type="radio" name="q2">4.0</label>
+   <label><input type="radio" name="q2">2.67</label>
+   <label><input type="radio" name="q2"><code>NaN</code></label>
+   <label><input type="radio" name="q2">שגיאה</label>
+   <label><input type="radio" name="q2">8.0</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: 4.0.</b> פנדס מדלגת על חסרים: (3 + 5) / 2.</p><ul>
+    <li>2.67 היא חלוקה ב־3, כאילו החסר הוא 0. זה קורה רק אחרי <code>fillna(0)</code>.</li>
+    <li>בנאמפיי, <code>np.mean</code> על מערך עם <code>NaN</code> כן מחזירה <code>NaN</code>. בפנדס לא.</li>
+    <li>אין שגיאה: חסרים הם דבר רגיל בפנדס.</li>
+    <li>8 הוא הסכום, <code>sum()</code>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4"><div class="qn">שאלה 3</div>
+   <div class="qt">בעמודה <code>plan</code> שלושה סוגי מנוי. איזו שורה נותנת את <b>אחוז</b> המנויים השנתיים, כמספר בין 0 ל־100?</div>
+   <label><input type="radio" name="q3"><code>df["plan"].value_counts()["Yearly"]</code></label>
+   <label><input type="radio" name="q3"><code>df["plan"].value_counts(normalize=True)["Yearly"]</code></label>
+   <label><input type="radio" name="q3"><code>(df["plan"] == "Yearly").sum() * 100</code></label>
+   <label><input type="radio" name="q3"><code>len(df[df["plan"] == "Yearly"]) / 100</code></label>
+   <label><input type="radio" name="q3"><code>(df["plan"] == "Yearly").mean() * 100</code></label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: ממוצע של אמת ושקר, כפול 100.</b> אמת היא 1 ושקר הוא 0, ולכן הממוצע הוא החלק של השורות שעומדות בתנאי.</p><ul>
+    <li>זו ספירה, לא אחוז.</li>
+    <li>זה חלק, בין 0 ל־1. חסר הכפל ב־100.</li>
+    <li>זו הספירה כפול 100. צריך לחלק במספר השורות.</li>
+    <li>זו הספירה חלקי 100, לא חלקי מספר השורות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1"><div class="qn">שאלה 4</div>
+   <div class="qt">בעמודה <code>fee</code> יש טקסט כמו <code>₪1,560</code>. מה יקרה ב־<code>df.groupby("plan")["fee"].mean()</code>?</div>
+   <label><input type="radio" name="q4">יתקבל הממוצע הנכון, כי פנדס מתעלמת מ־₪</label>
+   <label><input type="radio" name="q4">תתקבל שגיאה, כי אי אפשר לחשב ממוצע של טקסט. קודם מנקים עם <code>str.replace</code> וממירים עם <code>astype(float)</code></label>
+   <label><input type="radio" name="q4">יתקבל ממוצע בלי הפסיק, כלומר פי 1000 פחות</label>
+   <label><input type="radio" name="q4">יתקבל <code>NaN</code> לכל סוג מנוי</label>
+   <label><input type="radio" name="q4">יתקבלו מספר השורות בכל סוג</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: שגיאה, ולכן קודם מנקים.</b> בדיוק כמו עמודת ההכנסה בשיעור 6: שני <code>str.replace</code> ואז <code>astype(float)</code>.</p><ul>
+    <li>פנדס לא מנקה טקסט לבד.</li>
+    <li>לא מתבצע שום חישוב על טקסט כזה.</li>
+    <li>פנדס לא מחזירה <code>NaN</code> בשקט על עמודת טקסט, אלא נותנת שגיאה.</li>
+    <li>ספירה היא <code>size()</code> או <code>count()</code>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2"><div class="qn">שאלה 5</div>
+   <div class="qt">לטבלה יש 10 שורות עם האינדקס 0 עד 9. כמה שורות ב־<code>df.loc[0:3]</code>, וכמה ב־<code>df.iloc[0:3]</code>?</div>
+   <label><input type="radio" name="q5">3 ו־3</label>
+   <label><input type="radio" name="q5">4 ו־4</label>
+   <label><input type="radio" name="q5">4 ו־3</label>
+   <label><input type="radio" name="q5">3 ו־4</label>
+   <label><input type="radio" name="q5">שגיאה ב־<code>loc</code>, כי הוא מקבל רק שמות של עמודות</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: 4 ו־3.</b> <code>loc</code> עובד לפי התוויות, והקצה נכלל: 0, 1, 2, 3. <code>iloc</code> עובד לפי מיקום, כמו רשימה בפייתון, והקצה לא נכלל: 0, 1, 2.</p><ul>
+    <li>זה נכון רק ל־<code>iloc</code>.</li>
+    <li>זה נכון רק ל־<code>loc</code>.</li>
+    <li>הפוך.</li>
+    <li><code>loc</code> מקבל קודם שורות, ואחר כך עמודות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4"><div class="qn">שאלה 6</div>
+   <div class="qt">איזו שורה נותנת את אותה טבלה כמו <code>df.pivot_table(values="visits", index="plan", columns="city", aggfunc="mean")</code>?</div>
+   <label><input type="radio" name="q6"><code>df.groupby("plan")["visits"].mean()</code></label>
+   <label><input type="radio" name="q6"><code>df.groupby(["city", "plan"])["visits"].mean().unstack()</code></label>
+   <label><input type="radio" name="q6"><code>df.groupby(["plan", "city"]).size().unstack()</code></label>
+   <label><input type="radio" name="q6"><code>pd.melt(df, id_vars="plan", value_vars="city")</code></label>
+   <label><input type="radio" name="q6"><code>df.groupby(["plan", "city"])["visits"].mean().unstack()</code></label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: קיבוץ לפי סוג המנוי ואז היישוב, ו־<code>unstack</code>.</b> העמודה הראשונה ברשימה נשארת בשורות, והשנייה עוברת לעמודות.</p><ul>
+    <li>זה ממוצע לכל סוג מנוי בלבד, בלי יישובים.</li>
+    <li>סדר הפוך: יישובים בשורות וסוגי מנוי בעמודות.</li>
+    <li>זו ספירה, לא ממוצע של הביקורים.</li>
+    <li><code>melt</code> הופכת טבלה רחבה לארוכה, לא מחשבת ממוצעים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0"><div class="qn">שאלה 7</div>
+   <div class="qt">אחרי <code>pd.cut(df["age"], bins=[0, 30, 50, 100], labels=["young", "middle", "senior"])</code>: מה יקבל מנוי בן 30 בדיוק?</div>
+   <label><input type="radio" name="q7"><code>young</code></label>
+   <label><input type="radio" name="q7"><code>middle</code></label>
+   <label><input type="radio" name="q7"><code>NaN</code></label>
+   <label><input type="radio" name="q7">שגיאה, כי 30 הוא גבול</label>
+   <label><input type="radio" name="q7">גם <code>young</code> וגם <code>middle</code></label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: <code>young</code>.</b> הגבול הימני של כל טווח נכלל: הטווח הראשון הוא "מעל 0 ועד 30, כולל".</p><ul>
+    <li><code>middle</code> מתחיל מעל 30.</li>
+    <li><code>NaN</code> מקבלים רק ערכים מחוץ לכל הטווחים, למשל 0 עצמו או 101.</li>
+    <li>גבול הוא ערך רגיל.</li>
+    <li>כל ערך נכנס לטווח אחד לכל היותר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3"><div class="qn">שאלה 8</div>
+   <div class="qt">השאלה: "באיזה יישוב <b>הכי הרבה מנויים</b>, ובאיזה יישוב <b>ממוצע הביקורים</b> הכי גבוה?" אילו שני גרפים מתאימים?</div>
+   <label><input type="radio" name="q8">שני <code>countplot</code></label>
+   <label><input type="radio" name="q8"><code>histplot</code> של הביקורים, ו־<code>countplot</code> של היישובים</label>
+   <label><input type="radio" name="q8"><code>scatterplot</code> של היישוב מול הביקורים</label>
+   <label><input type="radio" name="q8"><code>countplot</code> עם <code>x="city"</code>, ו־<code>barplot</code> עם <code>x="city"</code> ו־<code>y="visits"</code></label>
+   <label><input type="radio" name="q8">שני <code>barplot</code> עם <code>y="visits"</code></label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: <code>countplot</code> לספירה, <code>barplot</code> לממוצע.</b> כל שאלה צריכה גרף אחר, כמו בשיעור 8.</p><ul>
+    <li><code>countplot</code> סופר שורות, ולא יודע לחשב ממוצע של הביקורים.</li>
+    <li>היסטוגרמה מראה את ההתפלגות של כל המנויים יחד, לא לכל יישוב.</li>
+    <li>פיזור מתאים לשני משתנים מספריים.</li>
+    <li><code>barplot</code> עם <code>y</code> הוא ממוצע, לא מספר המנויים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1"><div class="qn">שאלה 9</div>
+   <div class="qt">בטבלה 600 שורות. כמה שורות יהיו ב־<code>X_test</code> אחרי <code>train_test_split(X, y, test_size=0.25, random_state=3)</code>?</div>
+   <label><input type="radio" name="q9">450</label>
+   <label><input type="radio" name="q9">150</label>
+   <label><input type="radio" name="q9">25</label>
+   <label><input type="radio" name="q9">3</label>
+   <label><input type="radio" name="q9">תלוי בעץ</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: 150.</b> רבע מ־600 הולך לבדיקה.</p><ul>
+    <li>450 הן שורות האימון.</li>
+    <li><code>0.25</code> הוא חלק, לא מספר שורות.</li>
+    <li><code>random_state</code> רק קובע איזו חלוקה אקראית יוצאת.</li>
+    <li>החלוקה קורית לפני שיש עץ בכלל.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2"><div class="qn">שאלה 10</div>
+   <div class="qt">בטבלת המנויים 4 שורות, מהיישובים <code>A</code>, <code>B</code>, <code>C</code>, <code>A</code>. בטבלת היישובים רק <code>A</code> ו־<code>B</code>. כמה שורות ב־<code>members.merge(cities, on="city")</code>?</div>
+   <label><input type="radio" name="q10">4</label>
+   <label><input type="radio" name="q10">2</label>
+   <label><input type="radio" name="q10">3</label>
+   <label><input type="radio" name="q10">6</label>
+   <label><input type="radio" name="q10">שגיאה, כי <code>C</code> חסר</label>
+   <p class="fb"></p>
+   <div class="why"><p><b>התשובה: 3.</b> <code>merge</code> שומרת רק שורות שיש להן התאמה בשתי הטבלאות. המנוי מ־<code>C</code> נעלם בשקט. לכן תמיד בודקים <code>len</code> לפני ואחרי.</p><ul>
+    <li>זה היה נכון אם לכל היישובים הייתה התאמה.</li>
+    <li>2 הוא מספר השורות בטבלת היישובים.</li>
+    <li>שורות מוכפלות רק כשיש כמה התאמות לאותה שורה.</li>
+    <li>אין שגיאה, וזו בדיוק הסכנה.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <!-- ===================== practice ===================== -->
+ <section id="practice">
+  <h2>מבחן תרגול מלא</h2>
+  <p>חמש שאלות עם שניים עד שלושה סעיפים, כמו שצפוי במבחן, על קובץ חדש: 600 מנויים של בריכה עירונית מומצאת. המבחן עובר על כל הקורס: ניקוי וחסרים, חריגים וגרפים, טבלת ציר וטווחים, תאריכים, חיבור טבלאות, מתאם, תשובות מרובות ועץ החלטה. הנתונים והשאלות נבנו לתרגול הזה, ואינם מתרגילי הבית.</p>
+  <ol class="steps">
+   <li><b>להתכונן כמו למבחן.</b> מורידים את שני הקבצים לתיקייה אחת, מדפיסים (או פותחים) רק את חומר העזר, ומכבים את הטלפון.</li>
+   <li><b>להפעיל את השעון</b> במעבדה למעלה, ולעבוד שעתיים בלי הפסקה.</li>
+   <li><b>לבדוק.</b> תא הבדיקה מתחת לכל סעיף אומר אם התשובה נכונה, בלי לגלות אותה. במבחן האמיתי אין תא כזה, ולכן כדאי לעשות קודם את בדיקות השפיות, ורק אחר כך להריץ את תא הבדיקה.</li>
+   <li><b>להשוות לפתרון.</b> רק אחרי השעתיים. גם בסעיפים שיצאו נכון, כדאי לראות אם הפתרון קצר יותר. את תשובות הטקסט משווים לתשובות לדוגמה.</li>
+   <li><b>לרשום כל טעות</b> בחומר העזר, ליד הפקודה המתאימה.</li>
+  </ol>
+  <p><a class="dl" href="data/pool_members.csv" download>⬇ קובץ המנויים</a><a class="dl" href="exam_practice.zip" data-files="exam_practice.ipynb data/pool_members.csv" download>⬇ מבחן התרגול (zip)</a><a class="dl" href="exam_practice_solution.zip" data-files="exam_practice_solution.ipynb data/pool_members.csv" download>⬇ הפתרון (zip)</a></p>
+  <div class="exam-note"><b>ואחרי מבחן התרגול?</b> לחזור על מחברות התרגול של השיעורים שבהם היו הכי הרבה טעויות, ולפתור אותן שוב מאפס, בלי להסתכל בפתרון.</div>
+ </section>
+
+ <!-- ===================== last ===================== -->
+ <section id="last">
+  <h2>רגע לפני ההגשה</h2>
+  <ul class="mist">
+   <li><b>תעודת הזהות</b> בתא הראשון, בלי שם.</li>
+   <li><b>התאים הקבועים</b> לא השתנו.</li>
+   <li><b>כל שאלה ענתה בתא שלה</b>, והתשובה מודפסת או מוצגת בסוף התא.</li>
+   <li><b>הנחות</b> כתובות בתאי טקסט.</li>
+   <li><b>כל המחברת רצה מההתחלה</b> בלי שגיאות, אחרי אתחול הקרנל.</li>
+   <li><b>הקוד מחשב</b>, ואין בו תוצאות מוקלדות ביד.</li>
+   <li><b>רק כלים שנלמדו בקורס.</b></li>
+   <li><b>הקובץ נשמר</b> כ־<code>ipynb</code>, גם על הדיסק־און־קי, והוגש. ההגשה הראשונה כרבע שעה לפני הסוף.</li>
+  </ul>
+  <p class="lead">בהצלחה!</p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson09.html">השיעור הקודם: חיזוי בעזרת עצי החלטה</a> · <a href="index.html">דף הקורס</a> · <a href="sheet.html">דף הנוסחאות</a></p>
+ </footer>
+</div>
+
+<script>
+(function(){
+  const SEG=[[0,5,"פתיחה","פ"],[5,12,"קריאת כל השאלות","ק"],[12,28,"שאלה 1","1"],[28,44,"שאלה 2","2"],[44,60,"שאלה 3","3"],
+             [60,76,"שאלה 4","4"],[76,92,"שאלה 5","5"],[92,105,"חזרה והרצת הכל","ח"],[105,120,"הגשה ושיפורים","ה"]];
+  const TIP={"פתיחה":"תיקייה בכונן D בשם תעודת הזהות, שני הקבצים בתוכה, תעודת הזהות בתא הראשון, הרצת התאים הקבועים ו־df.head().",
+    "קריאת כל השאלות":"לקרוא את כל השאלות פעם אחת, לסמן מה קל, ולשים לב לסעיפים שבונים זה על זה.",
+    "חזרה והרצת הכל":"לחזור לסעיפים שדילגת עליהם, ואז אתחול הקרנל והרצת כל התאים. לתקן כל שגיאה.",
+    "הגשה ושיפורים":"להגיש גרסה ראשונה, ואז להוסיף הסברים בתאי טקסט, לעשות בדיקות שפיות ולהגיש שוב."};
+  const $=id=>document.getElementById(id);
+  const rng=$("ckM"), bar=$("ckBar");
+  bar.innerHTML=SEG.map(s=>`<span class="sg${/\d/.test(s[3])?" q":""}" style="width:${(s[1]-s[0])/120*100}%" title="${s[2]}">${s[3]}</span>`).join("")+'<i id="ckMark"></i>';
+  let timer=null, t0=0;
+  function fmt(sec){sec=Math.max(0,Math.round(sec));const m=Math.floor(sec/60),s=sec%60;return m+":"+String(s).padStart(2,"0");}
+  function show(min, sec){
+    const m=Math.min(120,min);
+    const seg=SEG.find(s=>m>=s[0]&&m<s[1])||SEG[SEG.length-1];
+    $("ckMark").style.right=(m/120*100)+"%";
+    [...bar.querySelectorAll(".sg")].forEach((el,i)=>el.classList.toggle("on",SEG[i]===seg));
+    $("ckMv").textContent= sec==null ? String(m) : fmt(sec);
+    $("ckNow").textContent= m>=120 ? "הזמן נגמר" : seg[2];
+    $("ckSub").textContent= sec==null ? String(Math.max(0,105-m)) : fmt(105*60-sec);
+    $("ckEnd").textContent= sec==null ? String(Math.max(0,120-m)) : fmt(120*60-sec);
+    let tip = m>=120 ? "הזמן נגמר. במבחן האמיתי, ההגשה האחרונה כבר צריכה להיות במודל."
+      : (TIP[seg[2]] || "בערך 16 דקות לשאלה. תקועה יותר מחמש דקות בסעיף? כותבים בתא טקסט מה ניסית, וממשיכים.");
+    if(m>=103&&m<106) tip="עכשיו: הגשה ראשונה. אחר כך ממשיכים לשפר ומגישים שוב.";
+    else if(m>5&&m<120&&m%10===0) tip+=" וזה גם זמן טוב לשמור, גם על הדיסק־און־קי.";
+    $("ckTip").textContent=tip;
+  }
+  rng.addEventListener("input",()=>{ if(timer){clearInterval(timer);timer=null;} show(+rng.value); });
+  $("ckGo").addEventListener("click",()=>{
+    if(timer) clearInterval(timer);
+    t0=Date.now()-(+rng.value)*60000;
+    const tick=()=>{const sec=(Date.now()-t0)/1000; rng.value=Math.min(120,Math.floor(sec/60)); show(sec/60,sec); if(sec>=7200){clearInterval(timer);timer=null;}};
+    tick(); timer=setInterval(tick,1000);
+  });
+  $("ckStop").addEventListener("click",()=>{ if(timer){clearInterval(timer);timer=null;} show(+rng.value); });
+  show(0);
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+// ---------- downloads: inside the claude.ai viewer use the downloads capability ----------
+// .ipynb cannot be saved there, so a notebook link carries data-files and the zip is built here, in the page
+(function(){
+  const links=[...document.querySelectorAll('a.dl[download]')]; if(!links.length||!window.claude||!window.claude.use) return;
+  function crc32(b){let t=crc32.t;if(!t){t=crc32.t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}}
+    let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function makeZip(files){
+    const enc=new TextEncoder(), loc=[], cen=[]; let off=0; const date=((2026-1980)<<9)|(12<<5)|6;
+    for(const f of files){
+      const nm=enc.encode(f.name), crc=crc32(f.data), n=f.data.length;
+      const h=new DataView(new ArrayBuffer(30));
+      [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,date,2],[14,crc,4],[18,n,4],[22,n,4],[26,nm.length,2],[28,0,2]]
+        .forEach(([o,v,w])=>w===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+      loc.push(new Uint8Array(h.buffer),nm,f.data);
+      const c=new DataView(new ArrayBuffer(46));
+      [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,date,2],[16,crc,4],[20,n,4],[24,n,4],[28,nm.length,2],
+       [30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,w])=>w===4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+      cen.push(new Uint8Array(c.buffer),nm); off+=30+nm.length+n;
+    }
+    const cs=cen.reduce((a,x)=>a+x.length,0), e=new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
+    return new Blob([...loc,...cen,new Uint8Array(e.buffer)],{type:"application/zip"});
+  }
+  window._makeZip=makeZip;
+  claude.use("downloads").then(dl=>{
+    if(!dl) return;
+    links.forEach(a=>a.addEventListener('click',async e=>{
+      e.preventDefault();
+      try{
+        let blob;
+        if(a.dataset.files){
+          const files=[];
+          for(const p of a.dataset.files.split(' ')){const r=await fetch(p); if(!r.ok) throw {code:'fetch'}; files.push({name:p.split('/').pop(), data:new Uint8Array(await r.arrayBuffer())});}
+          blob=makeZip(files);
+        } else { const r=await fetch(a.getAttribute('href')); blob=await r.blob(); }
+        await dl.save({filename:a.getAttribute('href').split('/').pop(), data:blob});
+      }catch(err){ if(err&&err.code==='declined') return; let m=a.nextElementSibling; if(!m||!m.classList.contains('dlerr')){m=document.createElement('span');m.className='dlerr';a.after(m);} m.textContent='ההורדה לא הצליחה'+(err&&err.code?' ('+err.code+')':'')+'. נסי שוב.'; }
+    }));
+  }).catch(()=>{});
+})();
+
+</script>
+</body>
+</html>

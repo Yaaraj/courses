@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 12: אחזקה מונעת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 12: אחזקה מונעת</h1>
+  <p>השיעור מבוסס על שתי המצגות על תדירות אחזקה מונעת, "מינימום זמן השבתה" ו"מקסימום רווח", ועל קובצי התרגול שלו עם פתרונות. <b>ההרצאה על הנושא עוד לא הוקלטה</b>. השיעור יעודכן אחרי ההרצאה. נלמד כמה טיפולים מונעים כדאי לעשות למכונה בחודש.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#terms">סימונים</a><a href="#model1">מינימום זמן השבתה</a><a href="#hours">הקיצור בשעות</a><a href="#model2">מקסימום רווח</a><a href="#sens">ניתוח רגישות</a><a href="#cost">עלות אחזקה שנתית</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לכתוב בדפי העזר</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>מכונה במפעל מתקלקלת מדי פעם. כל תקלה עוצרת אותה לכמה שעות של תיקון. אפשר לעשות לה טיפולים מונעים: לעצור אותה לזמן קצר, להחליף חלקים ולשמן. אבל גם טיפול מונע עוצר אותה. אז כמה טיפולים לעשות?</p></div>
+  <p class="lead">המצגת מסבירה את המתח בשלוש שורות: תיקונים וטיפולים יוצרים השבתה. כשעושים <b>מעט מדי</b> טיפולים, יש יותר תקלות שבר, והן יוצרות השבתה. כשעושים <b>יותר מדי</b>, ההשבתה נוצרת מהטיפולים עצמם. יש נקודה באמצע.</p>
+  <p>זה אותו רעיון כמו בכמות ההזמנה הכלכלית בשיעור 5: עלות אחת יורדת, השנייה עולה, ומחפשים את המינימום של הסכום.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> בשני המבחנים לדוגמה אין שאלה על הנושא, אבל יש עליו שתי מצגות ושני קובצי תרגול עם פתרונות. החישוב הוא נוסחה אחת עם לוגריתם טבעי, <span class="m">ln</span>. ודאי שהמחשבון שלך מחשב אותו, ושאת מבדילה בינו לבין <span class="m">log</span>.</div>
+ </section>
+
+ <section id="terms">
+  <h2>הסימונים</h2>
+  <div class="scroll"><table class="data">
+   <tr><th>סימון</th><th>משמעות</th></tr>
+   <tr><td><span class="m">n</span></td><td>מספר הטיפולים המונעים בחודש. זה <b>משתנה ההחלטה</b>.</td></tr>
+   <tr><td><span class="m">λ(n)</span></td><td>קצב תקלות השבר בחודש, כשעושים <span class="m">n</span> טיפולים.</td></tr>
+   <tr><td><span class="m">Φ</span></td><td>קצב הטיפולים המונעים האפשרי בחודש: כמה טיפולים היו נכנסים בחודש אם רק מטפלים.</td></tr>
+   <tr><td><span class="m">μ</span></td><td>קצב תיקוני השבר האפשרי בחודש.</td></tr>
+   <tr><td><span class="m">1/Φ</span>, <span class="m">1/μ</span></td><td>הזמן של טיפול מונע אחד, ושל תיקון שבר אחד, בחודשים.</td></tr>
+   <tr><td><span class="m">f</span></td><td>מספר תקלות השבר בחודש <b>כשלא עושים טיפולים בכלל</b>.</td></tr>
+  </table></div>
+  <p><b>מאיפה מקבלים את <span class="m">Φ</span> ואת <span class="m">μ</span>?</b> לפעמים הם נתונים. לפעמים נתונים זמנים בשעות, כמו בדוגמה השנייה במצגת: תיקון שבר 12 שעות, טיפול מונע 3 שעות, ו־200 שעות עבודה בחודש. אז:</p>
+  <div class="eq">Φ = 200 / 3 ≈ 66.7 &nbsp;&nbsp;&nbsp; μ = 200 / 12 ≈ 16.7</div>
+  <p>המצגת שואלת גם: מה ההבדל בין <span class="m">λ(n)</span> לבין <span class="m">μ</span>? <span class="m">λ(n)</span> הוא כמה תקלות <b>קורות</b> בחודש. <span class="m">μ</span> הוא כמה תיקונים <b>היה אפשר</b> לעשות בחודש. ומה ההבדל בין <span class="m">Φ</span> לבין <span class="m">n</span>? <span class="m">n</span> הוא כמה טיפולים <b>עושים</b>, ו־<span class="m">Φ</span> כמה <b>היה אפשר</b> לעשות.</p>
+  <p><b>פונקציית התקלות.</b> בכל הדוגמאות <span class="m">λ(n) = f·e<sup>−n</sup></span>. כל טיפול נוסף מקטין את התקלות פי <span class="m">e ≈ 2.72</span>. ב־<span class="m">n = 0</span> מקבלים <span class="m">λ = f</span>, ולכן <span class="m">f</span> הוא מספר התקלות בלי טיפולים.</p>
+ </section>
+
+ <section id="model1">
+  <h2>מודל 1: מינימום זמן השבתה</h2>
+  <p>זמן ההשבתה הכולל, <span class="m">TDT</span>, הוא השבתה מתיקוני שבר, <span class="m">DTR</span>, ועוד השבתה מטיפולים מונעים, <span class="m">DTI</span>:</p>
+  <div class="eq">TDT = DTR + DTI = λ(n)·(1/μ) + n·(1/Φ)</div>
+  <p>מספר התקלות כפול הזמן של תיקון אחד, ועוד מספר הטיפולים כפול הזמן של טיפול אחד. התוצאה בחודשים.</p>
+  <p><b>גוזרים לפי <span class="m">n</span> ומשווים לאפס.</b> המצגת מקבלת תנאי כללי, שמתאים לכל פונקציית תקלות:</p>
+  <div class="eq">λ′(n) = −μ / Φ</div>
+  <p>עם <span class="m">λ(n) = f·e<sup>−n</sup></span> הנגזרת היא <span class="m">−f·e<sup>−n</sup></span>. משווים: <span class="m">e<sup>−n</sup> = μ / (f·Φ)</span>. לוקחים <span class="m">ln</span> לשני הצדדים:</p>
+  <div class="eq">n* = ln( f·Φ / μ )</div>
+  <p class="q">הדוגמה השנייה מהמצגת: <span class="m">f = 4</span>, <span class="m">Φ ≈ 66.7</span>, <span class="m">μ ≈ 16.7</span>.</p>
+  <div class="eq">n* = ln( 4 × 66.7 / 16.7 ) = ln(16) ≈ 2.77</div>
+  <p>כ־2.77 טיפולים בחודש. התוצאה לא מעוגלת: זה <b>קצב</b>, בממוצע. גם בשיעור השארנו אותה כך.</p>
+  <div class="fig"><svg viewBox="0 0 560 240" role="img" aria-label="זמן ההשבתה החודשי לפי מספר הטיפולים המונעים בדוגמה מהמצגת. השבתה מתקלות יורדת, השבתה מטיפולים עולה, והסכום מינימלי ב־2.77 טיפולים"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="60.0" y1="215.0" x2="548.0" y2="215.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="60.0" y1="215.0" x2="60.0" y2="18.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="237.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >n</text><text x="66.0" y="12.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >שעות השבתה בחודש</text><line x1="60.0" y1="177.0" x2="525.0" y2="177.0" stroke="var(--grid)" stroke-width="1"/><text x="55.0" y="181.0" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >10</text><line x1="60.0" y1="139.0" x2="525.0" y2="139.0" stroke="var(--grid)" stroke-width="1"/><text x="55.0" y="143.0" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >20</text><line x1="60.0" y1="101.0" x2="525.0" y2="101.0" stroke="var(--grid)" stroke-width="1"/><text x="55.0" y="105.0" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >30</text><line x1="60.0" y1="63.0" x2="525.0" y2="63.0" stroke="var(--grid)" stroke-width="1"/><text x="55.0" y="67.0" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >40</text><text x="60.0" y="232.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >0</text><text x="136.7" y="232.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1</text><text x="213.3" y="232.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >2</text><text x="290.0" y="232.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >3</text><text x="366.7" y="232.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >4</text><text x="443.3" y="232.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >5</text><text x="520.0" y="232.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >6</text><polyline points="60.0,32.6 63.8,41.5 67.7,50.0 71.5,58.0 75.3,65.7 79.2,72.9 83.0,79.9 86.8,86.5 90.7,92.7 94.5,98.7 98.3,104.4 102.2,109.8 106.0,114.9 109.8,119.8 113.7,124.4 117.5,128.8 121.3,133.0 125.2,137.0 129.0,140.8 132.8,144.5 136.7,147.9 140.5,151.2 144.3,154.3 148.2,157.2 152.0,160.1 155.8,162.7 159.7,165.3 163.5,167.7 167.3,170.0 171.2,172.2 175.0,174.3 178.8,176.3 182.7,178.2 186.5,180.0 190.3,181.7 194.2,183.3 198.0,184.8 201.8,186.3 205.7,187.7 209.5,189.0 213.3,190.3 217.2,191.5 221.0,192.7 224.8,193.8 228.7,194.8 232.5,195.8 236.3,196.7 240.2,197.6 244.0,198.5 247.8,199.3 251.7,200.0 255.5,200.8 259.3,201.5 263.2,202.1 267.0,202.7 270.8,203.3 274.7,203.9 278.5,204.4 282.3,205.0 286.2,205.5 290.0,205.9 293.8,206.4 297.7,206.8 301.5,207.2 305.3,207.6 309.2,207.9 313.0,208.3 316.8,208.6 320.7,208.9 324.5,209.2 328.3,209.5 332.2,209.8 336.0,210.0 339.8,210.3 343.7,210.5 347.5,210.7 351.3,210.9 355.2,211.1 359.0,211.3 362.8,211.5 366.7,211.7 370.5,211.8 374.3,212.0 378.2,212.1 382.0,212.3 385.8,212.4 389.7,212.5 393.5,212.6 397.3,212.8 401.2,212.9 405.0,213.0 408.8,213.1 412.7,213.2 416.5,213.3 420.3,213.3 424.2,213.4 428.0,213.5 431.8,213.6 435.7,213.6 439.5,213.7 443.3,213.8 447.2,213.8 451.0,213.9 454.8,213.9 458.7,214.0 462.5,214.0 466.3,214.1 470.2,214.1 474.0,214.2 477.8,214.2 481.7,214.3 485.5,214.3 489.3,214.3 493.2,214.4 497.0,214.4 500.8,214.4 504.7,214.4 508.5,214.5 512.3,214.5 516.2,214.5 520.0,214.5" fill="none" stroke="var(--mag)" stroke-width="2" stroke-dasharray="6 4"/><polyline points="60.0,215.0 63.8,214.4 67.7,213.9 71.5,213.3 75.3,212.7 79.2,212.2 83.0,211.6 86.8,211.0 90.7,210.4 94.5,209.9 98.3,209.3 102.2,208.7 106.0,208.2 109.8,207.6 113.7,207.0 117.5,206.4 121.3,205.9 125.2,205.3 129.0,204.7 132.8,204.2 136.7,203.6 140.5,203.0 144.3,202.5 148.2,201.9 152.0,201.3 155.8,200.8 159.7,200.2 163.5,199.6 167.3,199.0 171.2,198.5 175.0,197.9 178.8,197.3 182.7,196.8 186.5,196.2 190.3,195.6 194.2,195.1 198.0,194.5 201.8,193.9 205.7,193.3 209.5,192.8 213.3,192.2 217.2,191.6 221.0,191.1 224.8,190.5 228.7,189.9 232.5,189.3 236.3,188.8 240.2,188.2 244.0,187.6 247.8,187.1 251.7,186.5 255.5,185.9 259.3,185.4 263.2,184.8 267.0,184.2 270.8,183.7 274.7,183.1 278.5,182.5 282.3,181.9 286.2,181.4 290.0,180.8 293.8,180.2 297.7,179.7 301.5,179.1 305.3,178.5 309.2,177.9 313.0,177.4 316.8,176.8 320.7,176.2 324.5,175.7 328.3,175.1 332.2,174.5 336.0,174.0 339.8,173.4 343.7,172.8 347.5,172.2 351.3,171.7 355.2,171.1 359.0,170.5 362.8,170.0 366.7,169.4 370.5,168.8 374.3,168.3 378.2,167.7 382.0,167.1 385.8,166.6 389.7,166.0 393.5,165.4 397.3,164.8 401.2,164.3 405.0,163.7 408.8,163.1 412.7,162.6 416.5,162.0 420.3,161.4 424.2,160.8 428.0,160.3 431.8,159.7 435.7,159.1 439.5,158.6 443.3,158.0 447.2,157.4 451.0,156.9 454.8,156.3 458.7,155.7 462.5,155.2 466.3,154.6 470.2,154.0 474.0,153.4 477.8,152.9 481.7,152.3 485.5,151.7 489.3,151.2 493.2,150.6 497.0,150.0 500.8,149.4 504.7,148.9 508.5,148.3 512.3,147.7 516.2,147.2 520.0,146.6" fill="none" stroke="var(--blu)" stroke-width="2" stroke-dasharray="6 4"/><polyline points="60.0,32.6 63.8,40.9 67.7,48.8 71.5,56.3 75.3,63.4 79.2,70.1 83.0,76.5 86.8,82.5 90.7,88.2 94.5,93.6 98.3,98.7 102.2,103.5 106.0,108.1 109.8,112.4 113.7,116.4 117.5,120.3 121.3,123.9 125.2,127.3 129.0,130.6 132.8,133.6 136.7,136.5 140.5,139.2 144.3,141.7 148.2,144.1 152.0,146.4 155.8,148.5 159.7,150.5 163.5,152.3 167.3,154.1 171.2,155.7 175.0,157.2 178.8,158.6 182.7,159.9 186.5,161.2 190.3,162.3 194.2,163.4 198.0,164.3 201.8,165.2 205.7,166.1 209.5,166.8 213.3,167.5 217.2,168.1 221.0,168.7 224.8,169.2 228.7,169.7 232.5,170.1 236.3,170.5 240.2,170.8 244.0,171.1 247.8,171.3 251.7,171.5 255.5,171.7 259.3,171.8 263.2,171.9 267.0,172.0 270.8,172.0 274.7,172.0 278.5,172.0 282.3,171.9 286.2,171.8 290.0,171.7 293.8,171.6 297.7,171.4 301.5,171.3 305.3,171.1 309.2,170.9 313.0,170.7 316.8,170.4 320.7,170.2 324.5,169.9 328.3,169.6 332.2,169.3 336.0,169.0 339.8,168.6 343.7,168.3 347.5,168.0 351.3,167.6 355.2,167.2 359.0,166.8 362.8,166.5 366.7,166.1 370.5,165.7 374.3,165.2 378.2,164.8 382.0,164.4 385.8,163.9 389.7,163.5 393.5,163.1 397.3,162.6 401.2,162.1 405.0,161.7 408.8,161.2 412.7,160.7 416.5,160.2 420.3,159.8 424.2,159.3 428.0,158.8 431.8,158.3 435.7,157.8 439.5,157.3 443.3,156.8 447.2,156.3 451.0,155.7 454.8,155.2 458.7,154.7 462.5,154.2 466.3,153.7 470.2,153.1 474.0,152.6 477.8,152.1 481.7,151.6 485.5,151.0 489.3,150.5 493.2,149.9 497.0,149.4 500.8,148.9 504.7,148.3 508.5,147.8 512.3,147.2 516.2,146.7 520.0,146.1" fill="none" stroke="var(--ink)" stroke-width="2.8"/><line x1="272.6" y1="215.0" x2="272.6" y2="172.0" stroke="var(--grn)" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="272.6" cy="172.0" r="5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><text x="280.6" y="162.0" text-anchor="start" style="fill:var(--grn);font-size:13px;font-weight:700" >2.77</text><text x="86.8" y="47.8" text-anchor="start" style="fill:var(--mag);font-size:12px;font-weight:700" >תקלות שבר</text><text x="512.3" y="138.6" text-anchor="end" style="fill:var(--blu);font-size:12px;font-weight:700" >טיפולים מונעים</text><text x="512.3" y="167.2" text-anchor="end" style="fill:var(--ink);font-size:12px;font-weight:700" >סך הכול</text></svg></div>
+  <p class="cap">ציר מספר הטיפולים עולה משמאל לימין. הקו המקווקו הוורוד הוא ההשבתה מתקלות, והכחול הוא ההשבתה מטיפולים. הסכום, בשחור, מינימלי ב־2.77.</p>
+  <div class="box"><p style="margin:0"><b>שתי טעויות במצגת.</b> בדוגמה הראשונה (<span class="m">f = 3</span>, <span class="m">Φ = 300</span>, <span class="m">μ = 30</span>) כתוב <span class="m">n* = 4.6</span>. אבל <span class="m">3 × 300 / 30 = 30</span>, ו־<span class="m">ln(30) ≈ 3.40</span>. התוצאה 4.6 היא <span class="m">ln(100)</span>. בדוגמה השנייה כתוב בתוך הלוגריתם 3 במקום 4, כלומר <span class="m">3 × 67 / 16.7</span>. התוצאה 2.77 נכונה, והיא מתאימה ל־<span class="m">f = 4</span>, כמו בנתונים.</p></div>
+  <h3>זמן ההשבתה בנקודה האופטימלית</h3>
+  <p>מציבים את <span class="m">n*</span> בחזרה. בדוגמה: <span class="m">λ(2.77) = 4·e<sup>−2.77</sup> = 0.25</span> תקלות בחודש, ולכן:</p>
+  <div class="eq">TDT = 0.25 / 16.7 + 2.77 / 66.7 ≈ 0.0150 + 0.0416 = 0.0566</div>
+  <p>זה בחודשים. כפול 200 שעות בחודש: כ־<b>11.3 שעות</b> השבתה בחודש. בלי טיפולים בכלל: <span class="m">4 × 12 = 48</span> שעות.</p>
+  <details><summary>בדקי את עצמך: למה <span class="m">λ(n*)</span> יצא עגול כל כך, 0.25?</summary><p>מהתנאי: <span class="m">f·e<sup>−n*</sup> = μ / Φ</span>, כלומר <span class="m">λ(n*) = μ/Φ = 16.7/66.7 = 0.25</span>. בנקודה האופטימלית מספר התקלות תמיד שווה ל־<span class="m">μ/Φ</span>. זו בדיקה מהירה לחישוב.</p></details>
+ </section>
+
+ <section id="hours">
+  <h2>הקיצור בשעות</h2>
+  <p>כשהנתונים בשעות, אפשר לחשוב ישר בשעות. טיפול לוקח <span class="m">t<sub>i</sub></span> שעות, ותיקון <span class="m">t<sub>r</sub></span> שעות. אז:</p>
+  <div class="eq">f·Φ / μ = f · (H/t<sub>i</sub>) / (H/t<sub>r</sub>) = f·t<sub>r</sub> / t<sub>i</sub></div>
+  <p>שעות העבודה בחודש, <span class="m">H</span>, מתבטלות. בדוגמה: <span class="m">4 × 12 / 3 = 16</span>, אותו דבר. ובאותו אופן, שעות ההשבתה בחודש הן פשוט <span class="m">λ(n)·t<sub>r</sub> + n·t<sub>i</sub></span>: מספר התקלות כפול שעות תיקון, ועוד מספר הטיפולים כפול שעות טיפול. בדוגמה: <span class="m">0.25 × 12 + 2.77 × 3 ≈ 11.3</span>.</p>
+  <div class="box"><p style="margin:0"><b>זה קיצור לבדיקה, לא שיטה אחרת.</b> מחשבים עם <span class="m">Φ</span> ו־<span class="m">μ</span>, ובמבחן כדאי לכתוב כך. הקיצור עוזר לוודא שלא התבלבלת בין המונה למכנה.</p></div>
+ </section>
+
+ <section id="model2">
+  <h2>מודל 2: מקסימום רווח</h2>
+  <p>עכשיו לכל שעת השבתה יש מחיר. סימונים נוספים מהמצגת:</p>
+  <ul class="mist">
+   <li><span class="m">P</span>: הרווח בחודש בתנאים אידיאליים, כשאין השבתה בכלל.</li>
+   <li><span class="m">C<sub>i</sub></span>: עלות ממוצעת של ביקורת, כלומר טיפול מונע, ליחידת זמן. כולל כוח אדם, חומרים וחלפים.</li>
+   <li><span class="m">C<sub>r</sub></span>: עלות ממוצעת של תיקון שבר ליחידת זמן.</li>
+  </ul>
+  <p>הרווח בפועל הוא <span class="m">P</span> פחות ארבעה הפסדים: הפסד הייצור בזמן הטיפולים, הפסד הייצור בזמן התיקונים, עלות הטיפולים, ועלות התיקונים:</p>
+  <div class="eq">PR = P − P·n/Φ − P·λ(n)/μ − C<sub>i</sub>·n/Φ − C<sub>r</sub>·λ(n)/μ</div>
+  <p>מקבצים: <span class="m long">PR = P − (P + C<sub>i</sub>)·n/Φ − (P + C<sub>r</sub>)·λ(n)/μ</span>. גוזרים, משווים לאפס, ועם <span class="m">λ(n) = f·e<sup>−n</sup></span>:</p>
+  <div class="eq">n* = ln( f·Φ·(P + C<sub>r</sub>) / (μ·(P + C<sub>i</sub>)) )</div>
+  <p class="q">הדוגמה מהמצגת: <span class="m">P = 10,000$</span>, <span class="m">f = 2</span>, <span class="m">Φ = 100</span>, <span class="m">μ = 25</span>, <span class="m">C<sub>i</sub> = 75$</span>, <span class="m">C<sub>r</sub> = 400$</span>.</p>
+  <ol class="steps">
+   <li><span class="m long">n* = ln( 2 × 100 × 10,400 / (25 × 10,075) ) = ln(8.26) ≈ 2.11</span>.</li>
+   <li><span class="m">λ(2.11) = 2·e<sup>−2.11</sup> ≈ 0.242</span>.</li>
+   <li><span class="m long">PR = 10,000 − 10,075 × 2.11/100 − 10,400 × 0.242/25 ≈ 10,000 − 212.7 − 100.8 ≈ 9,686$</span>. כמו במצגת.</li>
+  </ol>
+  <div class="fig"><svg viewBox="0 0 560 235" role="img" aria-label="הרווח החודשי לפי מספר הטיפולים בדוגמה מהמצגת השנייה. המקסימום ב־2.11 טיפולים, רווח 9,686 דולר. בלי טיפולים בכלל: 9,168"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="70.0" y1="210.0" x2="548.0" y2="210.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><line x1="70.0" y1="210.0" x2="70.0" y2="26.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/><text x="548.0" y="232.0" text-anchor="end" style="fill:var(--soft);font-size:13px;font-weight:400" >n</text><text x="76.0" y="20.0" text-anchor="start" style="fill:var(--soft);font-size:13px;font-weight:400" >רווח בחודש</text><line x1="70.0" y1="183.6" x2="525.0" y2="183.6" stroke="var(--grid)" stroke-width="1"/><text x="65.0" y="187.6" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >9,200</text><line x1="70.0" y1="130.7" x2="525.0" y2="130.7" stroke="var(--grid)" stroke-width="1"/><text x="65.0" y="134.7" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >9,400</text><line x1="70.0" y1="77.9" x2="525.0" y2="77.9" stroke="var(--grid)" stroke-width="1"/><text x="65.0" y="81.9" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >9,600</text><line x1="70.0" y1="25.0" x2="525.0" y2="25.0" stroke="var(--grid)" stroke-width="1"/><text x="65.0" y="29.0" text-anchor="end" style="fill:var(--soft);font-size:11px;font-weight:400" >9,800</text><text x="70.0" y="227.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >0</text><text x="145.0" y="227.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >1</text><text x="220.0" y="227.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >2</text><text x="295.0" y="227.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >3</text><text x="370.0" y="227.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >4</text><text x="445.0" y="227.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >5</text><text x="520.0" y="227.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >6</text><polyline points="70.0,192.0 73.8,182.6 77.5,173.8 81.2,165.4 85.0,157.5 88.8,150.0 92.5,143.0 96.2,136.4 100.0,130.2 103.8,124.3 107.5,118.8 111.2,113.7 115.0,108.8 118.8,104.2 122.5,100.0 126.2,96.0 130.0,92.2 133.8,88.8 137.5,85.5 141.2,82.5 145.0,79.7 148.8,77.0 152.5,74.6 156.2,72.4 160.0,70.3 163.8,68.4 167.5,66.7 171.2,65.1 175.0,63.6 178.8,62.3 182.5,61.1 186.2,60.1 190.0,59.1 193.8,58.3 197.5,57.6 201.2,57.0 205.0,56.4 208.8,56.0 212.5,55.6 216.2,55.3 220.0,55.2 223.7,55.0 227.5,55.0 231.2,55.0 235.0,55.1 238.8,55.2 242.5,55.4 246.2,55.7 250.0,56.0 253.8,56.4 257.5,56.8 261.2,57.2 265.0,57.7 268.8,58.2 272.5,58.8 276.2,59.4 280.0,60.1 283.8,60.7 287.5,61.5 291.2,62.2 295.0,63.0 298.8,63.8 302.5,64.6 306.2,65.4 310.0,66.3 313.8,67.2 317.5,68.1 321.2,69.1 325.0,70.0 328.8,71.0 332.5,72.0 336.2,73.0 340.0,74.0 343.8,75.0 347.5,76.1 351.2,77.2 355.0,78.2 358.8,79.3 362.5,80.4 366.2,81.6 370.0,82.7 373.7,83.8 377.5,85.0 381.3,86.1 385.0,87.3 388.8,88.4 392.5,89.6 396.2,90.8 400.0,92.0 403.8,93.2 407.5,94.4 411.2,95.6 415.0,96.8 418.8,98.1 422.5,99.3 426.2,100.5 430.0,101.8 433.7,103.0 437.5,104.3 441.3,105.5 445.0,106.8 448.8,108.0 452.5,109.3 456.2,110.5 460.0,111.8 463.8,113.1 467.5,114.4 471.2,115.6 475.0,116.9 478.8,118.2 482.5,119.5 486.2,120.8 490.0,122.1 493.8,123.4 497.5,124.7 501.2,125.9 505.0,127.2 508.8,128.5 512.5,129.8 516.2,131.1 520.0,132.4" fill="none" stroke="var(--grn)" stroke-width="2.8"/><line x1="228.3" y1="210.0" x2="228.3" y2="55.0" stroke="var(--grn)" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="228.3" cy="55.0" r="5" fill="var(--grn)" stroke="none" stroke-width="1.5"/><text x="228.3" y="43.0" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700" >2.11  ·  9,686</text><circle cx="70.0" cy="192.0" r="4" fill="var(--mag)" stroke="none" stroke-width="1.5"/><text x="80.0" y="196.0" text-anchor="start" style="fill:var(--mag);font-size:12px;font-weight:700" >9,168</text></svg></div>
+  <p class="cap">ציר מספר הטיפולים עולה משמאל לימין. בלי טיפולים הרווח 9,168. המקסימום ב־2.11 טיפולים, 9,686.</p>
+  <div class="box key"><p style="margin:0"><b>הקשר בין המודלים.</b> במודל 2 מופיע בתוך הלוגריתם אותו <span class="m">f·Φ/μ</span>, כפול <span class="m">(P + C<sub>r</sub>)/(P + C<sub>i</sub>)</span>. אם תיקון יקר מטיפול, היחס גדול מ־1, ועושים יותר טיפולים ממודל 1. אם <span class="m">C<sub>i</sub> = C<sub>r</sub></span>, שני המודלים נותנים אותה תשובה.</p></div>
+  <p>בקובץ התרגול יש עוד דוגמה: <span class="m">P = 15,000$</span>, <span class="m">f = 4</span>, <span class="m">Φ = 120</span>, <span class="m">μ = 30</span>, <span class="m">C<sub>i</sub> = 120$</span>, <span class="m">C<sub>r</sub> = 600$</span>. שם <span class="m">n* ≈ 2.8</span> והרווח 14,520.74. בלי טיפולים הרווח היה 12,920.</p>
+ </section>
+
+ <section id="sens">
+  <h2>ניתוח רגישות</h2>
+  <p>המצגת שואלת "מה יקרה כשהערכים השונים גדלים או קטנים". קוראים את זה מהנוסחה: מה שבמונה מגדיל את <span class="m">n*</span>, ומה שבמכנה מקטין אותו.</p>
+  <div class="scroll"><table class="data">
+   <tr><th>מה גדל</th><th>מה קורה ל־<span class="m">n*</span></th><th>ההסבר הלוגיסטי</th></tr>
+   <tr><td><span class="m">f</span>, תקלות בלי טיפול</td><td>גדל</td><td>המכונה מתקלקלת יותר, וכדאי למנוע יותר.</td></tr>
+   <tr><td><span class="m">Φ</span>, טיפול מהיר יותר</td><td>גדל</td><td>טיפול זול יותר בזמן.</td></tr>
+   <tr><td><span class="m">μ</span>, תיקון מהיר יותר</td><td>קטן</td><td>תקלה פחות מזיקה, ופחות צריך למנוע אותה.</td></tr>
+   <tr><td><span class="m">C<sub>r</sub></span>, תיקון יקר</td><td>גדל</td><td>תקלה יקרה יותר.</td></tr>
+   <tr><td><span class="m">C<sub>i</sub></span>, טיפול יקר</td><td>קטן</td><td>מניעה יקרה יותר.</td></tr>
+  </table></div>
+  <p><b>בגלל הלוגריתם השינוי מתון.</b> אם <span class="m">f</span> מוכפל פי 2, <span class="m">n*</span> גדל רק ב־<span class="m">ln 2 ≈ 0.69</span>. וכשמה שבתוך הלוגריתם קטן מ־1, יוצא <span class="m">n*</span> שלילי. המשמעות: לא כדאי לעשות טיפולים בכלל.</p>
+  <p>בקובץ התרגול יש גם שאלה מילולית: מה המשמעות של ביצוע פחות טיפולים מ־<span class="m">n*</span>, או יותר? <b>פחות:</b> זמן ההשבתה גדל בגלל יותר מדי תקלות שבר. <b>יותר:</b> זמן ההשבתה גדל בגלל יותר מדי טיפולים מונעים.</p>
+ </section>
+
+ <section id="cost">
+  <h2>עלות אחזקה שנתית</h2>
+  <p>באתר הקורס יש גם תרגיל בלי פתרון, "תרגיל בעלויות אחזקה": מחשבים את עלות האחזקה השנתית של כלי, ואת ה־<span class="m">MTBF</span> שלו. לא נפתור אותו כאן. במקום זה, דוגמה 4 למטה בנויה באותו מבנה ועם מספרים אחרים.</p>
+  <p>הרעיון: לכל אירוע, טיפול מונע או תקלת שבר, סוכמים שלושה רכיבים, ואז כופלים במספר האירועים בשנה:</p>
+  <ol class="steps">
+   <li><b>עבודה:</b> מספר הטכנאים × משך האירוע × התעריף.</li>
+   <li><b>חומרים או חלקים.</b></li>
+   <li><b>אובדן הכנסה:</b> שעות ההשבתה × ההפסד לשעה.</li>
+  </ol>
+  <div class="box"><p style="margin:0"><b><span class="m">MTBF</span>, הזמן הממוצע בין תקלות:</b> אם יש תקלה בממוצע כל חצי שנה, ה־<span class="m">MTBF</span> הוא חצי שנה. בסילבוס מופיעים גם "זמינות ואמינות", "מודל עלות מחזור חיים" ו"החלפה לפי גיל", אבל אין עליהם מצגות באתר. אין כאן פתרון, ולכן לא ידוע אם הוא סופר את <span class="m">MTBF</span> בזמן קלנדרי או רק בשעות העבודה. נעדכן כשההרצאה תעלה.</p></div>
+ </section>
+
+ <section id="play">
+  <h2>מעבדה: כמה טיפולים לעשות</h2>
+  <p>הזיזי את הנתונים. הקו השחור הוא שעות ההשבתה בחודש, והנקודה הירוקה היא המינימום. ערכי ההתחלה הם הדוגמה השנייה מהמצגת.</p>
+  <p>נסי: (1) הכפילי את <span class="m">f</span>. בכמה זז <span class="m">n*</span>? (2) שני את שעות העבודה בחודש. האם <span class="m">n*</span> משתנה? למה? (3) הקטיני את זמן התיקון עד שהוא קצר מזמן הטיפול. מה קורה?</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="mlab" viewBox="0 0 560 230" role="img" aria-label="שעות השבתה בחודש לפי מספר הטיפולים"></svg></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="lf">תקלות בלי טיפול</label><input type="range" id="lf" min="0.5" max="12" step="0.5" value="4"><output for="lf"></output>
+     <label for="lt">שעות לטיפול</label><input type="range" id="lt" min="0.5" max="12" step="0.5" value="3"><output for="lt"></output>
+     <label for="lr">שעות לתיקון</label><input type="range" id="lr" min="1" max="48" step="1" value="12"><output for="lr"></output>
+     <label for="lh">שעות בחודש</label><input type="range" id="lh" min="100" max="300" step="10" value="200"><output for="lh"></output>
+    </div>
+    <p id="mread" class="cap" aria-live="polite"></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: מינימום זמן השבתה</h3>
+  <p class="q">מכבש במפעל מתקלקל 5 פעמים בחודש כשלא מטפלים בו. תיקון שבר לוקח 8 שעות, טיפול מונע לוקח 2 שעות, ויש 160 שעות עבודה בחודש. <span class="m">λ(n) = f·e<sup>−n</sup></span>. כמה טיפולים לעשות, ומה זמן ההשבתה?</p>
+  <ol class="steps">
+   <li><b>קצבים:</b> <span class="m">Φ = 160/2 = 80</span>, <span class="m">μ = 160/8 = 20</span>.</li>
+   <li><b>אופטימום:</b> <span class="m long">n* = ln(5 × 80 / 20) = ln(20) ≈ </span><span class="ok">3.00 טיפולים בחודש</span>.</li>
+   <li><b>תקלות:</b> <span class="m">λ(3.00) = 5·e<sup>−3</sup> ≈ 0.25</span>. בדיקה: <span class="m">μ/Φ = 20/80 = 0.25</span>.</li>
+   <li><b>השבתה:</b> <span class="m long">TDT = 0.25/20 + 3.00/80 = 0.0125 + 0.0374 ≈ 0.0499</span> חודש. כפול 160: <span class="ok">כ־8 שעות בחודש</span>, לעומת 40 בלי טיפולים.</li>
+  </ol>
+
+  <h3>דוגמה 2: ניתוח רגישות</h3>
+  <p class="q">ממשיכים עם המכבש. מה קורה ל־<span class="m">n*</span> אם (א) התקלות בלי טיפול מוכפלות ל־10? (ב) התיקון מתארך ל־16 שעות? (ג) הטיפול המונע מתארך ל־4 שעות?</p>
+  <ol class="steps">
+   <li><b>(א)</b> <span class="m long">ln(10 × 80 / 20) = ln(40) ≈ 3.69</span>. עלה ב־<span class="m">ln 2 ≈ 0.69</span>.</li>
+   <li><b>(ב)</b> <span class="m">μ = 10</span>, ולכן <span class="m long">ln(5 × 80 / 10) = ln(40) ≈ 3.69</span>. תיקון ארוך יותר, כדאי למנוע יותר.</li>
+   <li><b>(ג)</b> <span class="m">Φ = 40</span>, ולכן <span class="m long">ln(5 × 40 / 20) = ln(10) ≈ 2.30</span>. טיפול ארוך יותר, עושים פחות.</li>
+  </ol>
+
+  <h3>דוגמה 3: מקסימום רווח</h3>
+  <p class="q">אותו מכבש: <span class="m">f = 5</span>, <span class="m">Φ = 80</span>, <span class="m">μ = 20</span>. בלי השבתה הוא מרוויח 20,000 ₪ בחודש. <span class="m">C<sub>i</sub> = 200</span>, <span class="m">C<sub>r</sub> = 1,000</span>. כמה טיפולים, ומה הרווח?</p>
+  <ol class="steps">
+   <li><span class="m long">n* = ln( 5 × 80 × 21,000 / (20 × 20,200) ) = ln(20.79) ≈ </span><span class="ok">3.03</span>. מעט יותר ממודל 1, כי תיקון יקר מטיפול.</li>
+   <li><span class="m">λ(3.03) ≈ 5/20.79 ≈ 0.2405</span>.</li>
+   <li><span class="m long">PR = 20,000 − 20,200 × 3.03/80 − 21,000 × 0.2405/20 ≈ 20,000 − 766.2 − 252.5 ≈ </span><span class="ok">18,981 ₪</span>.</li>
+   <li>בלי טיפולים: <span class="m long">20,000 − 21,000 × 5/20 = 14,750</span>.</li>
+  </ol>
+
+  <h3>דוגמה 4: עלות אחזקה שנתית</h3>
+  <p class="q">למכונת אריזה עושים טיפול מונע אחת לחודשיים: 4 שעות, טכנאי אחד, וחלקים ב־300 ₪. תקלת שבר קורית בממוצע אחת ל־4 חודשים, והתיקון לוקח 16 שעות של שני טכנאים, עם חומרים ב־2,000 ₪. טכנאי עולה 60 ₪ לשעה, וכל שעת השבתה עולה 900 ₪ בהכנסה. מהי עלות האחזקה השנתית?</p>
+  <ol class="steps">
+   <li><b>טיפול מונע אחד:</b> <span class="m long">4 × 60 + 300 + 4 × 900 = 240 + 300 + 3,600 = 4,140</span>. שישה בשנה: <span class="m">24,840</span>.</li>
+   <li><b>תקלה אחת:</b> <span class="m long">2 × 16 × 60 + 2,000 + 16 × 900 = 1,920 + 2,000 + 14,400 = 18,320</span>. שלוש בשנה: <span class="m">54,960</span>.</li>
+   <li><b>סך הכול:</b> <span class="ok">79,800 ₪ בשנה</span>. הזמן הממוצע בין תקלות: 4 חודשים.</li>
+   <li>רוב העלות היא <b>אובדן ההכנסה</b> בזמן ההשבתה, לא הטכנאים או החלקים.</li>
+  </ol>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לכתוב בדפי העזר</h2>
+  <div class="scroll"><table class="sheet">
+   <tr><th>מה</th><th>מה לכתוב</th></tr>
+   <tr><td>קצבים משעות</td><td><span class="m">Φ = H / t<sub>i</sub></span>, <span class="m">μ = H / t<sub>r</sub></span></td></tr>
+   <tr><td>תקלות</td><td><span class="m">λ(n) = f·e<sup>−n</sup></span>. <span class="m">f</span> = תקלות בלי טיפולים.</td></tr>
+   <tr><td>זמן השבתה</td><td><span class="m">TDT = λ(n)/μ + n/Φ</span> (בחודשים)</td></tr>
+   <tr><td>מודל 1</td><td><span class="m">n* = ln( f·Φ / μ )</span>. בנקודה: <span class="m">λ(n*) = μ/Φ</span>.</td></tr>
+   <tr><td>רווח</td><td><span class="m long">PR = P − (P + C<sub>i</sub>)·n/Φ − (P + C<sub>r</sub>)·λ(n)/μ</span></td></tr>
+   <tr><td>מודל 2</td><td><span class="m long">n* = ln( f·Φ·(P + C<sub>r</sub>) / (μ·(P + C<sub>i</sub>)) )</span></td></tr>
+   <tr><td>רגישות</td><td>במונה (<span class="m">f, Φ, C<sub>r</sub></span>) מגדיל, במכנה (<span class="m">μ, C<sub>i</sub></span>) מקטין.</td></tr>
+   <tr><td>עלות שנתית</td><td>לכל אירוע: עבודה + חומרים + שעות השבתה × הפסד לשעה. כפול מספר האירועים.</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>להשתמש ב־<span class="m">log</span></b> (בסיס 10) במקום <span class="m">ln</span>.</li>
+   <li><b>להפוך את <span class="m">Φ</span> ו־<span class="m">μ</span>:</b> <span class="m">Φ</span> שייך לטיפולים המונעים, <span class="m">μ</span> לתיקוני השבר.</li>
+   <li><b>להציב שעות במקום קצבים:</b> <span class="m">Φ</span> הוא כמה טיפולים בחודש, לא כמה שעות לטיפול.</li>
+   <li><b>לשכוח להמיר</b> את <span class="m">TDT</span> מחודשים לשעות, כשהשאלה מבקשת שעות.</li>
+   <li><b>במודל 2, להפוך את <span class="m">C<sub>i</sub></span> ו־<span class="m">C<sub>r</sub></span>:</b> עלות התיקון במונה, עלות הטיפול במכנה.</li>
+   <li><b>לעגל את <span class="m">n*</span></b> למספר שלם. זה קצב ממוצע, וגם בשיעור השארנו אותו עשרוני.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות מבחן</h2>
+  <p>עשר שאלות אמריקאיות, חמש תשובות לכל שאלה ותשובה נכונה אחת. אחרי כל תשובה יופיע הסבר, שאומר גם איזו טעות מובילה לכל תשובה שגויה.</p>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">טיפול מונע לוקח 4 שעות, ובחודש יש 160 שעות עבודה. מהו <span class="m">Φ</span>?</p>
+   <label><input type="radio" name="q1">4</label>
+   <label><input type="radio" name="q1">40</label>
+   <label><input type="radio" name="q1">0.025</label>
+   <label><input type="radio" name="q1">640</label>
+   <label><input type="radio" name="q1">156</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">Φ = 160 / 4 = 40</span> טיפולים אפשריים בחודש.<ul><li>4: זה הזמן של טיפול, לא הקצב.</li><li>0.025: זה <span class="m">1/Φ</span>, הזמן של טיפול בחודשים.</li><li>640: כפלת במקום לחלק.</li><li>156: החסרת.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 2</div>
+   <p class="qt"><span class="m">λ(n) = f·e<sup>−n</sup></span>, <span class="m">f = 5</span>, <span class="m">Φ = 100</span>, <span class="m">μ = 20</span>. מהו מספר הטיפולים שמביא למינימום זמן השבתה?</p>
+   <label><input type="radio" name="q2">25</label>
+   <label><input type="radio" name="q2">1.61</label>
+   <label><input type="radio" name="q2">1.40</label>
+   <label><input type="radio" name="q2">3.22</label>
+   <label><input type="radio" name="q2">0</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">n* = ln(5 × 100 / 20) = ln(25) ≈ 3.22</span>.<ul><li>25: שכחת את הלוגריתם.</li><li>1.61: זה <span class="m">ln 5</span>, בלי היחס בין הקצבים.</li><li>1.40: השתמשת ב־<span class="m">log</span> בבסיס 10.</li><li>0: הפכת את <span class="m">Φ</span> ו־<span class="m">μ</span>, וקיבלת <span class="m">ln 1</span>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">בפונקציה <span class="m">λ(n) = f·e<sup>−n</sup></span>, מה המשמעות של <span class="m">f</span>?</p>
+   <label><input type="radio" name="q3">מספר תקלות השבר בחודש כשלא עושים טיפולים מונעים כלל</label>
+   <label><input type="radio" name="q3">מספר תקלות השבר בחודש במדיניות האופטימלית</label>
+   <label><input type="radio" name="q3">קצב התיקונים האפשרי בחודש</label>
+   <label><input type="radio" name="q3">קצב הטיפולים המונעים האפשרי בחודש</label>
+   <label><input type="radio" name="q3">מספר התקלות שכל טיפול מונע מונע</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">ב־<span class="m">n = 0</span> מקבלים <span class="m">λ = f·e<sup>0</sup> = f</span>. כך במצגת.<ul><li>במדיניות האופטימלית: זה <span class="m">λ(n*) = μ/Φ</span>.</li><li>קצב התיקונים הוא <span class="m">μ</span>.</li><li>קצב הטיפולים הוא <span class="m">Φ</span>.</li><li>כל טיפול מקטין את התקלות <b>פי</b> <span class="m">e</span>, לא במספר קבוע.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">המפעל עושה פחות טיפולים מונעים מ־<span class="m">n*</span> של מודל 1. מה קורה?</p>
+   <label><input type="radio" name="q4">זמן ההשבתה קטן, כי יש פחות טיפולים</label>
+   <label><input type="radio" name="q4">זמן ההשבתה גדל, בגלל יותר מדי טיפולים מונעים</label>
+   <label><input type="radio" name="q4">זמן ההשבתה לא משתנה</label>
+   <label><input type="radio" name="q4">הרווח גדל</label>
+   <label><input type="radio" name="q4">זמן ההשבתה גדל, בגלל יותר מדי תקלות שבר</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">כך בפתרון: פחות מ־<span class="m">n*</span>, זמן ההשבתה גדל עקב אירועי שבר רבים מדי.<ul><li>"קטן": <span class="m">n*</span> הוא מינימום, וכל סטייה ממנו מגדילה.</li><li>"יותר מדי טיפולים": זה מה שקורה מעל <span class="m">n*</span>.</li><li>"לא משתנה": רק ב־<span class="m">n*</span> עצמו הנגזרת אפס.</li><li>"הרווח גדל": השבתה גדולה יותר מקטינה רווח.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">תיקון שבר מתארך, כלומר <span class="m">μ</span> קטן. מה קורה ל־<span class="m">n*</span> של מודל 1?</p>
+   <label><input type="radio" name="q5">קטן</label>
+   <label><input type="radio" name="q5">לא משתנה</label>
+   <label><input type="radio" name="q5">גדל</label>
+   <label><input type="radio" name="q5">יורד לאפס</label>
+   <label><input type="radio" name="q5">אי אפשר לדעת בלי <span class="m">f</span></label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">μ</span> במכנה, ולכן כשהוא קטן הלוגריתם גדל. תקלה ארוכה יותר, ולכן כדאי למנוע יותר.<ul><li>"קטן": הפכת את הכיוון.</li><li>"לא משתנה": <span class="m">μ</span> בנוסחה.</li><li>"לאפס": זה קורה רק כשהיחס בתוך הלוגריתם יורד ל־1.</li><li>הכיוון לא תלוי ב־<span class="m">f</span>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 6</div>
+   <p class="qt"><span class="m">f = 8</span>, <span class="m">Φ = 100</span>, <span class="m">μ = 25</span>. כמה תקלות שבר צפויות בחודש במדיניות של מודל 1?</p>
+   <label><input type="radio" name="q6">8</label>
+   <label><input type="radio" name="q6">2.31</label>
+   <label><input type="radio" name="q6">0.031</label>
+   <label><input type="radio" name="q6">0.25</label>
+   <label><input type="radio" name="q6">3.47</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">n* = ln(32) ≈ 3.47</span>, ו־<span class="m">λ = 8·e<sup>−3.47</sup> = 8/32 = 0.25</span>. או ישר: <span class="m">μ/Φ = 25/100 = 0.25</span>.<ul><li>8: אלה התקלות בלי טיפולים.</li><li>2.31: חילקת את <span class="m">f</span> ב־<span class="m">n*</span>.</li><li>0.031: זה <span class="m">1/32</span>, בלי לכפול ב־<span class="m">f</span>.</li><li>3.47: זה מספר הטיפולים, לא התקלות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">במודל מקסימום רווח, איזה שינוי <b>מגדיל</b> את <span class="m">n*</span>?</p>
+   <label><input type="radio" name="q7">עלייה בעלות הטיפול המונע <span class="m">C<sub>i</sub></span></label>
+   <label><input type="radio" name="q7">עלייה בעלות תיקון השבר <span class="m">C<sub>r</sub></span></label>
+   <label><input type="radio" name="q7">עלייה בקצב התיקונים <span class="m">μ</span></label>
+   <label><input type="radio" name="q7">ירידה ב־<span class="m">f</span></label>
+   <label><input type="radio" name="q7">ירידה ב־<span class="m">Φ</span></label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">C<sub>r</sub></span> במונה: תקלה יקרה יותר, ולכן מונעים יותר.<ul><li><span class="m">C<sub>i</sub></span> ו־<span class="m">μ</span> במכנה, ולכן מקטינים.</li><li>ירידה ב־<span class="m">f</span> או ב־<span class="m">Φ</span>, שניהם במונה, מקטינה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 8</div>
+   <p class="qt"><span class="m">f = 3</span>, <span class="m">Φ = 100</span>, <span class="m">μ = 20</span>, <span class="m">P = 5,000</span>, <span class="m">C<sub>i</sub> = 100</span>, <span class="m">C<sub>r</sub> = 500</span>. מהו <span class="m">n*</span> של מודל מקסימום רווח?</p>
+   <label><input type="radio" name="q8">2.78</label>
+   <label><input type="radio" name="q8">2.71</label>
+   <label><input type="radio" name="q8">16.18</label>
+   <label><input type="radio" name="q8">1.21</label>
+   <label><input type="radio" name="q8">2.63</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">ln( 3 × 100 × 5,500 / (20 × 5,100) ) = ln(16.18) ≈ 2.78</span>.<ul><li>2.71: זה <span class="m">ln 15</span>, מודל 1, בלי העלויות.</li><li>16.18: שכחת את הלוגריתם.</li><li>1.21: <span class="m">log</span> בבסיס 10.</li><li>2.63: הפכת את <span class="m">C<sub>i</sub></span> ו־<span class="m">C<sub>r</sub></span>.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">במודל מקסימום רווח, עלות הטיפול שווה לעלות התיקון: <span class="m">C<sub>i</sub> = C<sub>r</sub></span>. מה אפשר לומר על <span class="m">n*</span>?</p>
+   <label><input type="radio" name="q9">הוא אפס</label>
+   <label><input type="radio" name="q9">הוא כפול מזה של מודל 1</label>
+   <label><input type="radio" name="q9">הוא חצי מזה של מודל 1</label>
+   <label><input type="radio" name="q9">הוא תלוי ברווח <span class="m">P</span></label>
+   <label><input type="radio" name="q9">הוא שווה לזה של מודל 1</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">היחס <span class="m">(P + C<sub>r</sub>)/(P + C<sub>i</sub>)</span> שווה 1, ונשאר <span class="m">ln(f·Φ/μ)</span>, בדיוק מודל 1.<ul><li>אפס, כפול או חצי: היחס פשוט נעלם מהנוסחה.</li><li><span class="m">P</span> מופיע במונה ובמכנה באותה צורה, ומתבטל.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 10</div>
+   <p class="qt"><span class="m">f = 3</span>, <span class="m">Φ = 300</span>, <span class="m">μ = 30</span>. מהו מספר הטיפולים שמביא למינימום זמן השבתה?</p>
+   <label><input type="radio" name="q10">4.6</label>
+   <label><input type="radio" name="q10">30</label>
+   <label><input type="radio" name="q10">3.40</label>
+   <label><input type="radio" name="q10">1.48</label>
+   <label><input type="radio" name="q10">2.30</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">ln(3 × 300 / 30) = ln(30) ≈ 3.40</span>.<ul><li>4.6: זה מה שכתוב במצגת, אבל זה <span class="m">ln(100)</span>, ולא מתאים לנתונים.</li><li>30: שכחת את הלוגריתם.</li><li>1.48: <span class="m">log</span> בבסיס 10.</li><li>2.30: זה <span class="m">ln(10)</span>, בלי <span class="m">f</span>.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson11.html">→ שיעור 11: נקודת איזון</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="review.html">פרק חזרה למבחן ←</a></p>
+ </footer>
+</div>
+
+<script>
+// ---------- preventive maintenance lab ----------
+(function(){
+  const svg=document.getElementById('mlab'); if(!svg) return;
+  const ids=['lf','lt','lr','lh'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const fmt=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+  function draw(){
+    const f=+el.lf.value, ti=+el.lt.value, tr=+el.lr.value, H=+el.lh.value;
+    document.querySelector('output[for=lf]').textContent=fmt(f,1);
+    document.querySelector('output[for=lt]').textContent=fmt(ti,1);
+    document.querySelector('output[for=lr]').textContent=fmt(tr);
+    document.querySelector('output[for=lh]').textContent=fmt(H);
+    const Phi=H/ti, mu=H/tr, ratio=f*Phi/mu, raw=Math.log(ratio), ns=Math.max(0,raw);
+    const hrs=n=>f*Math.exp(-n)*tr+n*ti, rep=n=>f*Math.exp(-n)*tr, pm=n=>n*ti;
+    const nmax=Math.max(6,Math.ceil(ns+3)), top=Math.max(hrs(0),hrs(nmax))*1.08;
+    const X=n=>60+n/nmax*470, Y=h=>200-h/top*185;
+    let s=`<line x1="60" y1="200" x2="545" y2="200" stroke="var(--ink)"/><line x1="60" y1="200" x2="60" y2="10" stroke="var(--ink)"/>`;
+    const pts=fn=>{let p='';for(let i=0;i<=120;i++){const n=nmax*i/120;p+=`${X(n).toFixed(1)},${Y(fn(n)).toFixed(1)} `;}return p;};
+    s+=`<polyline points="${pts(rep)}" fill="none" stroke="var(--mag)" stroke-width="2" stroke-dasharray="6 4"/>`;
+    s+=`<polyline points="${pts(pm)}" fill="none" stroke="var(--blu)" stroke-width="2" stroke-dasharray="6 4"/>`;
+    s+=`<polyline points="${pts(hrs)}" fill="none" stroke="var(--ink)" stroke-width="2.8"/>`;
+    s+=`<line x1="${X(ns)}" y1="200" x2="${X(ns)}" y2="${Y(hrs(ns))}" stroke="var(--grn)" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    s+=`<circle cx="${X(ns)}" cy="${Y(hrs(ns))}" r="5" fill="var(--grn)"/>`;
+    const lx=X(ns)>420?X(ns)-8:X(ns)+8;
+    s+=`<text x="${lx}" y="${Math.max(24,Y(hrs(ns))-12)}" text-anchor="${X(ns)>420?'end':'start'}" style="fill:var(--grn);font-size:13px;font-weight:700">${fmt(ns,2)}</text>`;
+    for(let n=0;n<=nmax;n+=(nmax>8?2:1)) s+=`<text x="${X(n)}" y="217" text-anchor="middle" style="fill:var(--soft);font-size:12px">${n}</text>`;
+    svg.innerHTML=s;
+    const lam=f*Math.exp(-ns), tdt=lam/mu+ns/Phi;
+    let r=`<span class="m">Φ = ${fmt(H)} / ${fmt(ti,1)} ≈ ${fmt(Phi,1)}</span>, <span class="m">μ = ${fmt(H)} / ${fmt(tr)} ≈ ${fmt(mu,1)}</span>.<br>`;
+    if(raw<=0) r+=`<span class="m">f·Φ/μ = ${fmt(ratio,2)}</span>, לא יותר מ־1: <b>לא כדאי לעשות טיפולים מונעים</b>. השבתה בחודש: ${fmt(hrs(0),1)} שעות.`;
+    else r+=`<span class="m">n* = ln(${fmt(ratio,2)}) ≈ ${fmt(ns,2)}</span> טיפולים בחודש. תקלות: <span class="m">λ(n*) ≈ ${fmt(lam,3)}</span>.<br><span class="m">TDT ≈ ${fmt(tdt,4)}</span> חודש, כלומר <b>${fmt(tdt*H,1)} שעות</b> בחודש. בלי טיפולים: ${fmt(hrs(0),1)} שעות.`;
+    document.getElementById('mread').innerHTML=r;
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw)); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

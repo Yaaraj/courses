@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקורסים שלי</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* A shelf of course booklets: one flat colour and one drawing per course, in exam order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131a);--ink:light-dark(#16181d,#e9ecf2);--soft:light-dark(#5b6170,#a4abba);--line:light-dark(#dfe3ec,#2a303d);--link:light-dark(#2347c4,#8aa4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rubik,Assistant,Arial,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+header{padding:26px 0 20px}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}
+header p{color:var(--soft);font-size:18px;margin-top:6px}
+a{color:var(--link)}
+header a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding:0 0 40px;margin:0;list-style:none}
+.c{grid-column:span 2;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--cv);color:var(--ct)}
+.c:nth-child(-n+2){grid-column:span 3}
+.c svg{display:block;width:100%;height:150px}
+.c .in{padding:4px 20px 18px;display:flex;flex-direction:column;flex:1}
+.c h2{font-size:27px}
+.c .what{margin:6px 0 14px}
+.c .ex{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-top:auto}
+.c .ex b{font:700 30px/1.1 Rubik,Assistant,sans-serif}
+.c .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.c .go a{flex:1 1 auto;min-height:46px;display:flex;align-items:center;justify-content:center;padding:6px 16px;border-radius:9px;background:var(--ct);color:var(--cv);font-weight:700;text-decoration:none;text-align:center}
+.c .go a:hover{text-decoration:underline}
+.c a:focus-visible{outline-color:var(--ct)}
+.acct{--cv:#c31a57;--ct:#ffffff}
+.stat{--cv:#0b4f8a;--ct:#ffffff}
+.prod{--cv:#f5c33b;--ct:#16181d}
+.mech{--cv:#1f2c4d;--ct:#ffffff}
+.music svg{overflow:visible}
+.music{--cv:#4b2a86;--ct:#ffffff}
+.orgb{--cv:#f08a4b;--ct:#10243a}
+.detm{--cv:#17603f;--ct:#ffffff}
+.data{--cv:#bfe0f2;--ct:#10243a}
+@media(max-width:900px){.c{grid-column:span 3}}
+@media(max-width:600px){.shelf{display:block}.c{margin-bottom:12px}.c svg{height:104px}.c .in{padding:2px 16px 16px}header{padding:18px 0 14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div><h1>הקורסים שלי</h1><p>הכריכות מסודרות לפי סדר המבחנים.</p></div>
+</div></header>
+
+<main class="wrap">
+<ul class="shelf">
+ <li class="c music">
+  <svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g stroke="#b9a2e6" stroke-width="2.5"><path d="M-900 39H1500"/><path d="M-900 57H1500"/><path d="M-900 75H1500"/><path d="M-900 93H1500"/><path d="M-900 111H1500"/></g><ellipse cx="120" cy="111" rx="14" ry="10.5" transform="rotate(-20 120 111)" fill="#fff"/><path d="M132.5 107V49" stroke="#fff" stroke-width="4.5"/><ellipse cx="190" cy="93" rx="14" ry="10.5" transform="rotate(-20 190 93)" fill="#fff"/><path d="M202.5 89V31" stroke="#fff" stroke-width="4.5"/><ellipse cx="260" cy="102" rx="14" ry="10.5" transform="rotate(-20 260 102)" fill="#ffd23f"/><path d="M272.5 98V40" stroke="#ffd23f" stroke-width="4.5"/><ellipse cx="316" cy="84" rx="14" ry="10.5" transform="rotate(-20 316 84)" fill="#ffd23f"/><path d="M328.5 80V22" stroke="#ffd23f" stroke-width="4.5"/><path d="M270.5 42 330.5 24V14L270.5 32Z" fill="#ffd23f"/><ellipse cx="400" cy="84" rx="14" ry="10.5" transform="rotate(-20 400 84)" fill="#fff"/><path d="M412.5 80V22" stroke="#fff" stroke-width="4.5"/><ellipse cx="470" cy="102" rx="14" ry="10.5" transform="rotate(-20 470 102)" fill="#fff"/><path d="M482.5 98V40" stroke="#fff" stroke-width="4.5"/><path d="M540 39V111" stroke="#fff" stroke-width="3"/><path d="M551 39V111" stroke="#fff" stroke-width="8"/></svg>
+  <div class="in"><h2>החוויה המוסיקלית</h2><p class="what">8 שיעורים ופרק חזרה עם מבחן תרגול</p>
+  <p class="ex" data-d="2027-01-13"><b></b><span>13.1.2027, 13:00</span></p>
+  <div class="go"><a href="music/index.html">לקורס החוויה המוסיקלית</a></div></div>
+ </li>
+ <li class="c acct">
+  <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff"><rect x="60" y="92" width="44" height="58"/><rect x="128" y="74" width="44" height="76"/><rect x="196" y="56" width="44" height="94"/><rect x="264" y="38" width="44" height="112"/></g><g fill="#ffb3cc"><rect x="60" y="120" width="44" height="30"/><rect x="128" y="120" width="44" height="30"/><rect x="196" y="120" width="44" height="30"/><rect x="264" y="120" width="44" height="30"/></g><path d="M40 98 330 21" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="in"><h2>חשבונאות ותמחיר</h2><p class="what">7 שיעורים ופרק חזרה עם מבחן תרגול</p>
+  <p class="ex" data-d="2027-01-13"><b></b><span>13.1.2027, 14:30 עד 16:00</span></p>
+  <div class="go"><a href="accounting/index.html">לקורס חשבונאות ותמחיר</a></div></div>
+ </li>
+ <li class="c orgb">
+  <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M200 58V76M74 96V76H326V96M200 76V96" fill="none" stroke="#10243a" stroke-width="4"/><circle cx="200" cy="20" r="11" fill="#fff"/><path d="M180 54a20 20 0 0 1 40 0Z" fill="#fff"/><circle cx="74" cy="108" r="11" fill="#10243a"/><path d="M54 142a20 20 0 0 1 40 0Z" fill="#10243a"/><circle cx="200" cy="108" r="11" fill="#10243a"/><path d="M180 142a20 20 0 0 1 40 0Z" fill="#10243a"/><circle cx="326" cy="108" r="11" fill="#10243a"/><path d="M306 142a20 20 0 0 1 40 0Z" fill="#10243a"/></svg>
+  <div class="in"><h2>התנהגות ארגונית</h2><p class="what">9 שיעורים ופרק חזרה עם מבחן תרגול</p>
+  <p class="ex" data-d="2027-01-17"><b></b><span>17.1.2027, 17:30</span></p>
+  <div class="go"><a href="org-behavior/index.html">לקורס התנהגות ארגונית</a></div></div>
+ </li>
+ <li class="c detm">
+  <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M60 138V44L170 62 250 138Z" fill="#8fd3a8"/><path d="M60 8V138H380" fill="none" stroke="#fff" stroke-width="4"/><path d="M40 41 340 90" stroke="#fff" stroke-width="3.5"/><path d="M124 18 260 147" stroke="#fff" stroke-width="3.5"/><path d="M90 8 300 108" stroke="#ffd23f" stroke-width="4" stroke-dasharray="10 8"/><circle cx="170" cy="62" r="9" fill="#ffd23f"/></svg>
+  <div class="in"><h2>מודלים דטרמיניסטיים</h2><p class="what">14 שיעורים ופרק חזרה עם מבחן תרגול</p>
+  <p class="ex" data-d="2027-01-21"><b></b><span>21.1.2027, 13:00</span></p>
+  <div class="go"><a href="deterministic-models/index.html">לקורס מודלים דטרמיניסטיים</a></div></div>
+ </li>
+ <li class="c stat">
+  <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M30 138C120 138 140 24 200 24S280 138 370 138Z" fill="#5fa3dc"/><path d="M264 138V96C284 126 310 138 370 138Z" fill="#ff8a8a"/><path d="M30 138C120 138 140 24 200 24S280 138 370 138" fill="none" stroke="#fff" stroke-width="4"/><path d="M14 138H386" stroke="#fff" stroke-width="3"/><path d="M264 138V76" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/></svg>
+  <div class="in"><h2>סטטיסטיקה</h2><p class="what">13 שיעורים, פרק חזרה עם מבחן תרגול, ופתרונות לקובץ התרגילים</p>
+  <p class="ex" data-d="2027-01-27"><b></b><span>27.1.2027, 17:30 עד 19:00</span></p>
+  <div class="go"><a href="statistics/index.html">לקורס סטטיסטיקה</a><a href="statistics-solutions/index.html">לפתרונות</a></div></div>
+ </li>
+ <li class="c prod">
+  <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M40 30 140 128V30L240 128V30L340 128V138H40Z" fill="#fff3cc"/><path d="M40 138V30L140 128V30L240 128V30L340 128" fill="none" stroke="#16181d" stroke-width="5" stroke-linejoin="round"/><path d="M22 138H378" stroke="#16181d" stroke-width="3"/><path d="M22 96H378" stroke="#c31a57" stroke-width="4" stroke-dasharray="10 8"/></svg>
+  <div class="in"><h2>ניהול הייצור 1</h2><p class="what">12 שיעורים ופרק חזרה עם מבחן תרגול</p>
+  <p class="ex" data-d="2027-01-31"><b></b><span>31.1.2027, 13:00 עד 14:30</span></p>
+  <div class="go"><a href="production/index.html">לקורס ניהול הייצור</a></div></div>
+ </li>
+ <li class="c data">
+  <svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M100 14V138H510" fill="none" stroke="#10243a" stroke-width="4"/><path d="M120 124 490 28" stroke="#c31a57" stroke-width="5" stroke-linecap="round"/><g fill="#0b4f8a"><circle cx="140" cy="108" r="8"/><circle cx="172" cy="122" r="8"/><circle cx="204" cy="92" r="8"/><circle cx="238" cy="104" r="8"/><circle cx="268" cy="74" r="8"/><circle cx="304" cy="88" r="8"/><circle cx="334" cy="58" r="8"/><circle cx="372" cy="72" r="8"/><circle cx="402" cy="38" r="8"/><circle cx="436" cy="54" r="8"/><circle cx="470" cy="22" r="8"/></g></svg>
+  <div class="in"><h2>ניתוח נתונים</h2><p class="what">9 שיעורים, דף נוסחאות, מחברות תרגול ופרק חזרה</p>
+  <p class="ex" data-d="2027-02-03"><b></b><span>3.2.2027</span></p>
+  <div class="go"><a href="data-analysis/index.html">לקורס ניתוח נתונים</a></div></div>
+ </li>
+ <li class="c mech">
+  <svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"><path d="M120 118H480L420 48H180Z"/><path d="M180 48 240 118 300 48 360 118 420 48"/></g><g fill="#ffd23f"><circle cx="120" cy="118" r="8"/><circle cx="240" cy="118" r="8"/><circle cx="360" cy="118" r="8"/><circle cx="480" cy="118" r="8"/><circle cx="180" cy="48" r="8"/><circle cx="300" cy="48" r="8"/><circle cx="420" cy="48" r="8"/></g><path d="M120 126 104 148H136ZM480 126 464 148H496Z" fill="#8fb0ff"/><path d="M300 2V26" stroke="#ff6a9c" stroke-width="6"/><path d="M289 22H311L300 39Z" fill="#ff6a9c"/></svg>
+  <div class="in"><h2>מבוא להנדסת מכונות</h2><p class="what">12 שיעורים ופרק חזרה עם מבחן תרגול</p>
+  <p class="ex" data-d="2027-02-08"><b></b><span>8.2.2027</span></p>
+  <div class="go"><a href="mechanical/index.html">לקורס מבוא להנדסת מכונות</a></div></div>
+ </li>
+</ul>
+</main>
+<script>
+{
+  const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  for (const e of document.querySelectorAll('.ex')) {
+    const [y, m, d] = e.dataset.d.split('-').map(Number);
+    const n = Math.round((Date.UTC(y, m - 1, d) - today) / 864e5);
+    e.querySelector('b').textContent = n > 1 ? 'עוד ' + n + ' ימים' : n === 1 ? 'מחר' : n === 0 ? 'היום' : 'המועד עבר';
+  }
+}
+</script>
+</body>
+</html>

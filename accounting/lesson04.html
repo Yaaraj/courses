@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 4: תעריף העמסה מפעלי ומחלקתי</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 4: תעריף העמסה מפעלי ומחלקתי</h1>
+  <p>השיעור מבוסס על הרצאה 4 ותרגול 4 (9.11.26), על לשונית 9.11 בקובץ האקסל ועל תרגילים 4 ו־5 בחוברת "העמסת עלויות עקיפות". בשיעור 3 היה לכל המפעל תעריף אחד. כאן נלמד מה עושים כשלמפעל יש כמה מחלקות, ולכל אחת "סוג" אחר של עקיפות.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#two">שתי השיטות</a><a href="#when">מתי כל שיטה</a><a href="#dominant">הגורם הדומיננטי</a><a href="#cost">עלות מוצר והזמנה</a><a href="#var">סטייה לכל מחלקה</a><a href="#lab">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">מה לזכור בעל פה</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>במפעל יש מחלקת יציקה מלאה במכונות שצורכות חשמל, ומחלקת הרכבה שבה עובדים בעיקר בידיים. אם נחלק את כל העקיפות לפי שעות עבודה, מוצר שעובר הרבה זמן במכונות ומעט זמן בידיים יקבל מעט מאוד עקיפות. בפועל הוא "אכל" הרבה חשמל. עלותו תצא נמוכה מדי, ואולי נמכור אותו בהפסד בלי לדעת.</p></div>
+  <p class="lead">לכן יש שתי דרכים לחשב תעריף. <b>תעריף מפעלי</b> הוא תעריף אחד לכל המפעל, מהיר ופשוט. <b>תעריף מחלקתי</b> נותן לכל מחלקה תעריף משלה, לפי הבסיס שמתאים לה, והוא מדויק יותר. ההבדל בין השיטות הוא <b>רק בעקיפות</b>. העלויות הישירות לא משתנות.</p>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> תרגיל 5 בחוברת הוא התבנית: לחשב תעריף לכל מחלקה, לחשב את עלות היחידה בשיטה המחלקתית, ואז את התעריף המפעלי ואת עלות היחידה בשיטה המפעלית. במבחן יהיו 20 שאלות.</div>
+ </section>
+
+ <section id="two">
+  <h2>שתי השיטות</h2>
+  <div class="two">
+   <div class="box key">
+    <h3>תעריף מפעלי</h3>
+    <p>סוכמים את העקיפות הצפויות של <b>כל</b> המחלקות, ומחלקים בסך בסיס אחד של כל המפעל, למשל סך שעות העבודה הישירה. לכל המפעל, לכל המוצרים, תעריף העמסה זהה. כך היה בתרגילים 2 ו־3 בשיעור 3.</p>
+   </div>
+   <div class="box good">
+    <h3>תעריף מחלקתי</h3>
+    <p>לכל מחלקה מחשבים <b>בנפרד</b>: העקיפות הצפויות שלה חלקי הבסיס שלה. כל מחלקה יכולה לבחור בסיס אחר. אפשר לחשוב על זה כזום אין לכל מחלקה.</p>
+   </div>
+  </div>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 300" role="img" aria-label="תעריף מפעלי מול תעריף מחלקתי בחברת אלומה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><text x="572.5" y="22.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:16px;font-weight:700" >תעריף מפעלי</text><rect x="638.3" y="38.0" width="111.7" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="694.2" y="59.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >יציקה</text><text x="694.2" y="75.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >720,000</text><line x1="694.2" y1="90.0" x2="572.5" y2="130.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="516.7" y="38.0" width="111.7" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="572.5" y="59.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >הרכבה</text><text x="572.5" y="75.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >540,000</text><line x1="572.5" y1="90.0" x2="572.5" y2="130.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="395.0" y="38.0" width="111.7" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="450.8" y="59.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >צביעה</text><text x="450.8" y="75.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >240,000</text><line x1="450.8" y1="90.0" x2="572.5" y2="130.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="430.5" y="134.0" width="284.0" height="52.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="572.5" y="156.2" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >סך עקיפות 1,500,000</text><text x="572.5" y="173.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >חלקי סך שעות העבודה 60,000</text><line x1="572.5" y1="188.0" x2="572.5" y2="212.0" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><rect x="448.2" y="216.0" width="248.5" height="44.0" rx="8" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.6"/><text x="572.5" y="243.2" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:600" >25 ₪ לשעת עבודה</text><text x="572.5" y="284.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >תעריף אחד לכל המפעל ולכל המוצרים</text><text x="187.5" y="22.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:16px;font-weight:700" >תעריף מחלקתי</text><rect x="253.3" y="38.0" width="111.7" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="309.2" y="59.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >יציקה</text><text x="309.2" y="75.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >720,000</text><line x1="309.2" y1="90.0" x2="309.2" y2="130.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="253.3" y="134.0" width="111.7" height="52.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="309.2" y="156.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:13px;font-weight:600" >חלקי</text><text x="309.2" y="172.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >שעות מכונה</text><line x1="309.2" y1="188.0" x2="309.2" y2="212.0" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><rect x="253.3" y="216.0" width="111.7" height="44.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="309.2" y="234.2" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:600" >15 ₪</text><text x="309.2" y="251.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >לשעת מכונה</text><rect x="131.7" y="38.0" width="111.7" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="187.5" y="59.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >הרכבה</text><text x="187.5" y="75.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >540,000</text><line x1="187.5" y1="90.0" x2="187.5" y2="130.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="131.7" y="134.0" width="111.7" height="52.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="187.5" y="156.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:13px;font-weight:600" >חלקי</text><text x="187.5" y="172.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >שעות עבודה</text><line x1="187.5" y1="188.0" x2="187.5" y2="212.0" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><rect x="131.7" y="216.0" width="111.7" height="44.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="187.5" y="234.2" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:600" >12 ₪</text><text x="187.5" y="251.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >לשעת עבודה</text><rect x="10.0" y="38.0" width="111.7" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="65.8" y="59.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >צביעה</text><text x="65.8" y="75.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >240,000</text><line x1="65.8" y1="90.0" x2="65.8" y2="130.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="10.0" y="134.0" width="111.7" height="52.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="65.8" y="156.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:13px;font-weight:600" >חלקי</text><text x="65.8" y="172.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >ק"ג חומר</text><line x1="65.8" y1="188.0" x2="65.8" y2="212.0" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="216.0" width="111.7" height="44.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="65.8" y="234.2" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:600" >8 ₪</text><text x="65.8" y="251.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >לק"ג</text><text x="187.5" y="284.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >לכל מחלקה תעריף משלה, לפי הבסיס שלה</text><line x1="380.0" y1="20.0" x2="380.0" y2="280.0" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 4"/></svg><svg class="n" viewBox="0 0 380 610" role="img" aria-label="תעריף מפעלי מול תעריף מחלקתי בחברת אלומה"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><text x="190.0" y="22.0" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:16px;font-weight:700" >תעריף מפעלי</text><rect x="256.7" y="38.0" width="113.3" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="313.3" y="59.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >יציקה</text><text x="313.3" y="75.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >720,000</text><line x1="313.3" y1="90.0" x2="190.0" y2="130.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="133.3" y="38.0" width="113.3" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="190.0" y="59.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >הרכבה</text><text x="190.0" y="75.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >540,000</text><line x1="190.0" y1="90.0" x2="190.0" y2="130.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="10.0" y="38.0" width="113.3" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="66.7" y="59.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >צביעה</text><text x="66.7" y="75.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >240,000</text><line x1="66.7" y1="90.0" x2="190.0" y2="130.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="46.0" y="134.0" width="288.0" height="52.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="190.0" y="156.2" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:14px;font-weight:600" >סך עקיפות 1,500,000</text><text x="190.0" y="173.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >חלקי סך שעות העבודה 60,000</text><line x1="190.0" y1="188.0" x2="190.0" y2="212.0" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><rect x="64.0" y="216.0" width="252.0" height="44.0" rx="8" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="1.6"/><text x="190.0" y="243.2" text-anchor="middle" direction="rtl" style="fill:var(--mag);font-size:15px;font-weight:600" >25 ₪ לשעת עבודה</text><text x="190.0" y="284.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >תעריף אחד לכל המפעל ולכל המוצרים</text><text x="190.0" y="332.0" text-anchor="middle" direction="rtl" style="fill:var(--grn);font-size:16px;font-weight:700" >תעריף מחלקתי</text><rect x="256.7" y="348.0" width="113.3" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="313.3" y="369.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >יציקה</text><text x="313.3" y="385.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >720,000</text><line x1="313.3" y1="400.0" x2="313.3" y2="440.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="256.7" y="444.0" width="113.3" height="52.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="313.3" y="466.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:13px;font-weight:600" >חלקי</text><text x="313.3" y="482.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >שעות מכונה</text><line x1="313.3" y1="498.0" x2="313.3" y2="522.0" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><rect x="256.7" y="526.0" width="113.3" height="44.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="313.3" y="544.2" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:600" >15 ₪</text><text x="313.3" y="561.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >לשעת מכונה</text><rect x="133.3" y="348.0" width="113.3" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="190.0" y="369.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >הרכבה</text><text x="190.0" y="385.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >540,000</text><line x1="190.0" y1="400.0" x2="190.0" y2="440.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="133.3" y="444.0" width="113.3" height="52.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="190.0" y="466.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:13px;font-weight:600" >חלקי</text><text x="190.0" y="482.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >שעות עבודה</text><line x1="190.0" y1="498.0" x2="190.0" y2="522.0" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><rect x="133.3" y="526.0" width="113.3" height="44.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="190.0" y="544.2" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:600" >12 ₪</text><text x="190.0" y="561.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >לשעת עבודה</text><rect x="10.0" y="348.0" width="113.3" height="50.0" rx="8" fill="var(--t-if)" fill-opacity="1" stroke="var(--c-if)" stroke-width="1.6"/><text x="66.7" y="369.5" text-anchor="middle" direction="rtl" style="fill:var(--c-if);font-size:13px;font-weight:600" >צביעה</text><text x="66.7" y="385.6" text-anchor="middle" style="fill:var(--soft);font-size:12px;font-weight:400" >240,000</text><line x1="66.7" y1="400.0" x2="66.7" y2="440.0" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/><rect x="10.0" y="444.0" width="113.3" height="52.0" rx="8" fill="var(--paper)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.6"/><text x="66.7" y="466.5" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:13px;font-weight:600" >חלקי</text><text x="66.7" y="482.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:12px;font-weight:400" >ק"ג חומר</text><line x1="66.7" y1="498.0" x2="66.7" y2="522.0" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><rect x="10.0" y="526.0" width="113.3" height="44.0" rx="8" fill="var(--t-iv)" fill-opacity="1" stroke="var(--c-iv)" stroke-width="1.6"/><text x="66.7" y="544.2" text-anchor="middle" style="fill:var(--c-iv);font-size:14px;font-weight:600" >8 ₪</text><text x="66.7" y="561.6" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >לק"ג</text><text x="190.0" y="594.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:400" >לכל מחלקה תעריף משלה, לפי הבסיס שלה</text></svg></div>
+  <p class="cap">דוגמה 1 בתרשים. מימין, השיטה המפעלית: שלוש המחלקות נשפכות לקופה אחת ומתקבל תעריף אחד של 25 ₪ לשעת עבודה. משמאל, השיטה המחלקתית: כל מחלקה מחלקת בבסיס שלה ומקבלת תעריף משלה.</p>
+  <div class="eq"><span class="h">תעריף מפעלי</span> = <span class="h">סך העקיפות הצפויות של כל המחלקות</span> / <span class="h">סך הבסיס של כל המפעל</span></div>
+  <div class="eq"><span class="h">תעריף מחלקה</span> = <span class="h">עקיפות צפויות של המחלקה</span> / <span class="h">בסיס צפוי של המחלקה</span></div>
+ </section>
+
+ <section id="when">
+  <h2>מתי כל שיטה?</h2>
+  <p>עושים תעריף מפעלי כש<b>יש רק מחלקה אחת</b>, או כש<b>אין יותר מדי שונות בין המחלקות</b>. למשל, אם בשתי המחלקות רוב העקיפות הן חשמל, אפשר לקבץ אותן. אבל ברגע שיש שונות במהות העקיפות, עושים מחלקתי. הדוגמה: במחלקת שינוע ולוגיסטיקה אין כמעט חשמל, ולכן לא נכון להעמיס עליה עקיפות כמו על מחלקה של מכונות.</p>
+  <div class="fig dual"><svg class="w" viewBox="0 0 760 304" role="img" aria-label="עקיפות ליחידה בשתי השיטות: ענבר 56 מול 50, אופל 47.5 מול 87.5"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="14.0" y1="250.0" x2="746.0" y2="250.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="562.5" y="126.8" width="64.0" height="123.2" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--grn)" stroke-width="2"/><text x="594.5" y="118.8" text-anchor="middle" style="fill:var(--grn);font-size:14px;font-weight:700" >56 ₪</text><text x="594.5" y="268.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >מחלקתי</text><rect x="483.1" y="140.0" width="64.0" height="110.0" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="515.1" y="132.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >50 ₪</text><text x="515.1" y="268.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >מפעלי</text><text x="554.8" y="292.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >ענבר</text><rect x="212.9" y="145.5" width="64.0" height="104.5" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--grn)" stroke-width="2"/><text x="244.9" y="137.5" text-anchor="middle" style="fill:var(--grn);font-size:14px;font-weight:700" >47.5 ₪</text><text x="244.9" y="268.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >מחלקתי</text><rect x="133.5" y="57.5" width="64.0" height="192.5" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="165.5" y="49.5" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >87.5 ₪</text><text x="165.5" y="268.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >מפעלי</text><text x="205.2" y="292.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >אופל</text></svg><svg class="n" viewBox="0 0 380 304" role="img" aria-label="עקיפות ליחידה בשתי השיטות: ענבר 56 מול 50, אופל 47.5 מול 87.5"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="14.0" y1="250.0" x2="366.0" y2="250.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="282.9" y="126.8" width="46.0" height="123.2" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--grn)" stroke-width="2"/><text x="305.9" y="118.8" text-anchor="middle" style="fill:var(--grn);font-size:14px;font-weight:700" >56 ₪</text><text x="305.9" y="268.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >מחלקתי</text><rect x="225.9" y="140.0" width="46.0" height="110.0" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="248.9" y="132.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >50 ₪</text><text x="248.9" y="268.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >מפעלי</text><text x="277.4" y="292.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >ענבר</text><rect x="108.1" y="145.5" width="46.0" height="104.5" rx="3" fill="var(--t-iv)" fill-opacity="1" stroke="var(--grn)" stroke-width="2"/><text x="131.1" y="137.5" text-anchor="middle" style="fill:var(--grn);font-size:14px;font-weight:700" >47.5 ₪</text><text x="131.1" y="268.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >מחלקתי</text><rect x="51.1" y="57.5" width="46.0" height="192.5" rx="3" fill="var(--tint)" fill-opacity="1" stroke="var(--mag)" stroke-width="2"/><text x="74.1" y="49.5" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700" >87.5 ₪</text><text x="74.1" y="268.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:13px;font-weight:600" >מפעלי</text><text x="102.6" y="292.0" text-anchor="middle" direction="rtl" style="fill:var(--ink);font-size:15px;font-weight:700" >אופל</text></svg></div>
+  <p class="cap">עקיפות ליחידה בדוגמה 1. מימין, "ענבר" עובר הרבה זמן במכונות של מחלקת היציקה. בשיטה המפעלית הוא מקבל רק 50 ₪, פחות מ־56 ₪ במחלקתית, כי התעריף המפעלי "לא רואה" שעות מכונה. משמאל, "אופל" עובד הרבה בידיים, ובשיטה המפעלית מקבל 87.5 ₪ במקום 47.5 ₪.</p>
+  <div class="tip"><b>במבחן:</b> השאלה תגיד באיזו שיטה לעבוד ("בהנחה שהחברה מיישמת תעריף העמסה מחלקתי" או "מפעלי"). אל תבחרי לבד. השיקול "מתי עדיף" מופיע בשאלות עיוניות.</div>
+ </section>
+
+ <section id="dominant">
+  <h2>כשהבסיס לא נתון: הגורם הדומיננטי</h2>
+  <p>בתרגיל 5 בחוברת נותנים לכל מחלקה שלושה גורמי ייצור: שעות עבודה ישירה, שעות מכונה וכמות חומר גלם. אבל לא אומרים לפי מה כל מחלקה מעמיסה. מה עושים? כתבנו באקסל:</p>
+  <div class="box key"><p>יש לחפש בכל מחלקה את גורם הייצור הדומיננטי משאר גורמי הייצור, ועל בסיסו נחשב את תעריף ההעמסה. ובהמשך: לא נתון מהו בסיס ההעמסה של כל מחלקה בשאלה, ולכן אנו ניקח את גורם הייצור <b>הגבוה ביותר</b>.</p></div>
+  <p>כלומר, בכל מחלקה בנפרד מסתכלים על הנתונים שלה, ובוחרים את המספר הגדול ביותר. זה אותו כלל משיעור 3, מופעל על כל מחלקה לחוד. בתרגיל 5 זה יצא כמות חומר גלם במחלקה הראשונה, שעות עבודה בשנייה ושעות מכונה בשלישית.</p>
+  <div class="warn"><b>שימי לב:</b> משווים את <b>המספרים</b> עצמם, גם כשהיחידות שונות (ק"ג מול שעות). זה הכלל שלו לתרגילים, ובמבחן עובדים לפיו. ואם בשאלה <b>כתוב</b> מה הבסיס של כל מחלקה, משתמשים בו גם אם הוא לא הגבוה ביותר.</div>
+  <div class="warn"><b>ובתעריף מפעלי?</b> בתרגיל 5 השאלה אמרה במפורש שהתעריף המפעלי הוא לפי שעות עבודה ישירה. בתרגיל כזה משתמשים בבסיס שנאמר, ולא בגורם הדומיננטי של מחלקה כלשהי.</div>
+ </section>
+
+ <section id="cost">
+  <h2>עלות של מוצר או הזמנה</h2>
+  <p>העלות בנויה כמו בשיעור 3: חומרי גלם, שכר עבודה ישיר ועקיפות. ההבדל הוא רק באופן שבו מחשבים את העקיפות:</p>
+  <div class="scroll"><table class="data wrap">
+   <tr><th>שיטה</th><th>העקיפות של המוצר</th></tr>
+   <tr><td>מחלקתי</td><td>בכל מחלקה: התעריף שלה כפול <b>הבסיס שלה</b> שהמוצר צרך במחלקה הזו. אחר כך סוכמים את המחלקות.</td></tr>
+   <tr><td>מפעלי</td><td>התעריף האחד כפול <b>סך הבסיס המפעלי</b> שהמוצר צרך בכל המחלקות יחד. למשל, כל שעות העבודה שלו.</td></tr>
+  </table></div>
+  <p>העלויות הישירות זהות בשתי השיטות: בכל מה שקשור לעלויות הישירות, חומרי גלם ושכר עבודה ישיר, אין שינוי בין השיטות, ולכן העתקנו אותם כמו שהם. אם בשאלה מבקשים את שתי השיטות, מחשבים את הישירות <b>פעם אחת</b> ומעתיקים.</p>
+  <div class="tip"><b>היזהרי במחלקתי.</b> בכל מחלקה לוקחים את תעריף ההעמסה הרלוונטי לה, ומכפילים אותו בגורם הייצור הרלוונטי (תרגול 4). אם מחלקת היציקה מעמיסה לפי שעות מכונה, מכפילים את 15 ₪ בשעות המכונה של המוצר <b>ביציקה</b>, לא בשעות העבודה שלו ולא בשעות המכונה שלו במחלקה אחרת.</div>
+ </section>
+
+ <section id="var">
+  <h2>סטייה לכל מחלקה</h2>
+  <p>בשיטה המחלקתית גם הסטייה מחושבת בנפרד לכל מחלקה, בדיוק כמו בשיעור 3:</p>
+  <div class="eq"><span class="h">סטיית מחלקה</span> = <span class="h">תעריף המחלקה</span> × <span class="h">בסיס בפועל של המחלקה</span> − <span class="h">עקיפות בפועל של המחלקה</span></div>
+  <p>בתרגיל 4 בחוברת יצא שבמחלקה אחת הייתה העמסת יתר, ובשנייה העמסת חסר. סך הסטייה של החברה הוא סכום הסטיות. כך יכולה להיות סטייה קטנה בסך הכול, בזמן שבכל מחלקה לחוד יש סטייה גדולה.</p>
+ </section>
+
+ <section id="lab">
+  <h2>מעבדה: מה התעריף המפעלי "לא רואה"</h2>
+  <div class="lab">
+   <p>מוצר "ענבר" מדוגמה 1. הזיזי כמה שעות מכונה הוא צורך ביציקה, וכמה שעות עבודה בהרכבה. הצריכה שלו בצביעה קבועה: ק"ג אחד של חומר ו־0.3 שעות עבודה. התעריפים: מחלקתי 15 / 12 / 8 ₪, מפעלי 25 ₪ לשעת עבודה.</p>
+   <div class="ctl">
+    <label for="mh">שעות מכונה ביציקה</label><input id="mh" type="range" min="0" max="4" step="0.1" value="2">
+    <label for="dl">שעות עבודה בהרכבה</label><input id="dl" type="range" min="0.2" max="4" step="0.1" value="1.5">
+   </div>
+   <div class="read">
+    <div><small>עקיפות, מחלקתי</small><b class="iv" id="rd"></b></div>
+    <div><small>עקיפות, מפעלי</small><b id="rp" style="color:var(--mag)"></b></div>
+    <div><small>הפער</small><b id="rg"></b></div>
+   </div>
+   <p id="labsay" class="cap" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: שלוש מחלקות, בסיס לא נתון</h3>
+  <p>חברת "אלומה" מייצרת שני מוצרים, "ענבר" ו"אופל", בשלוש מחלקות. התחזית לשנה:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th></th><th>יציקה</th><th>הרכבה</th><th>צביעה</th><th>סה"כ</th></tr>
+   <tr><td>עקיפות צפויות (₪)</td><td class="n">720,000</td><td class="n">540,000</td><td class="n">240,000</td><td class="n">1,500,000</td></tr>
+   <tr><td>שעות עבודה ישירה</td><td class="n">6,000</td><td class="n">45,000</td><td class="n">9,000</td><td class="n">60,000</td></tr>
+   <tr><td>שעות מכונה</td><td class="n">48,000</td><td class="n">5,000</td><td class="n">4,000</td><td class="n">57,000</td></tr>
+   <tr><td>חומר גלם (ק"ג)</td><td class="n">20,000</td><td class="n">3,000</td><td class="n">30,000</td><td class="n">53,000</td></tr>
+  </table></div>
+  <p>צריכה ליחידה:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>ליחידה</th><th>ענבר</th><th>אופל</th></tr>
+   <tr><td>יציקה: שעות מכונה</td><td class="n">2</td><td class="n">0.5</td></tr>
+   <tr><td>יציקה: שעות עבודה</td><td class="n">0.2</td><td class="n">0.1</td></tr>
+   <tr><td>הרכבה: שעות עבודה</td><td class="n">1.5</td><td class="n">3</td></tr>
+   <tr><td>צביעה: ק"ג חומר</td><td class="n">1</td><td class="n">0.5</td></tr>
+   <tr><td>צביעה: שעות עבודה</td><td class="n">0.3</td><td class="n">0.4</td></tr>
+   <tr><td>חומרי גלם (₪)</td><td class="n">50</td><td class="n">30</td></tr>
+   <tr><td>שכר עבודה ישיר (₪)</td><td class="n">70</td><td class="n">110</td></tr>
+  </table></div>
+  <p><b>נדרש:</b> (א) תעריף לכל מחלקה, ועלות יחידה בשיטה המחלקתית. (ב) תעריף מפעלי לפי שעות עבודה ישירה, ועלות יחידה בשיטה המפעלית.</p>
+  <p><b>(א) תעריף מחלקתי.</b> הבסיס לא נתון, ולכן בכל מחלקה בוחרים את המספר הגבוה ביותר:</p>
+  <ul class="calc">
+   <li><b>יציקה:</b> הגבוה הוא שעות מכונה (48,000). <span class="m">720,000 / 48,000 = 15</span> ₪ לשעת מכונה</li>
+   <li><b>הרכבה:</b> הגבוה הוא שעות עבודה (45,000). <span class="m">540,000 / 45,000 = 12</span> ₪ לשעת עבודה</li>
+   <li><b>צביעה:</b> הגבוה הוא ק"ג חומר (30,000). <span class="m">240,000 / 30,000 = 8</span> ₪ לק"ג</li>
+  </ul>
+  <p>עקיפות ליחידה. בכל מחלקה, התעריף כפול <b>הבסיס של אותה מחלקה</b>:</p>
+  <ul class="calc">
+   <li><b>ענבר:</b> <span class="m long">2 × 15 + 1.5 × 12 + 1 × 8 = 30 + 18 + 8 = 56</span></li>
+   <li><b>אופל:</b> <span class="m long">0.5 × 15 + 3 × 12 + 0.5 × 8 = 7.5 + 36 + 4 = 47.5</span></li>
+  </ul>
+  <p><b>(ב) תעריף מפעלי.</b> <span class="m">1,500,000 / 60,000 = 25</span> ₪ לשעת עבודה. עכשיו סוכמים את <b>כל</b> שעות העבודה של המוצר, בכל המחלקות:</p>
+  <ul class="calc">
+   <li><b>ענבר:</b> <span class="m long">(0.2 + 1.5 + 0.3) × 25 = 2 × 25 = 50</span></li>
+   <li><b>אופל:</b> <span class="m long">(0.1 + 3 + 0.4) × 25 = 3.5 × 25 = 87.5</span></li>
+  </ul>
+  <div class="scroll"><table class="ledger">
+   <tr><th>עלות ליחידה (₪)</th><th>ענבר מחלקתי</th><th>ענבר מפעלי</th><th>אופל מחלקתי</th><th>אופל מפעלי</th></tr>
+   <tr><td>חומרים</td><td class="n">50</td><td class="n">50</td><td class="n">30</td><td class="n">30</td></tr>
+   <tr><td>שכר ישיר</td><td class="n">70</td><td class="n">70</td><td class="n">110</td><td class="n">110</td></tr>
+   <tr><td>עקיפות</td><td class="n">56</td><td class="n">50</td><td class="n">47.5</td><td class="n">87.5</td></tr>
+   <tr class="sum"><td>עלות ליחידה</td><td class="n">176</td><td class="n">170</td><td class="n">187.5</td><td class="n">227.5</td></tr>
+  </table></div>
+  <p>הישירות זהות בשתי השיטות, ורק שורת העקיפות זזה. בשיטה המפעלית "אופל" נראה יקר ב־40 ₪ יותר ממה שהוא באמת. הסיבה: הוא עובד הרבה בידיים, ו־25 ₪ לשעה כוללים גם את החשמל של מכונות היציקה.</p>
+  <details><summary>בדקי את עצמך: אם במחלקת הצביעה כתוב בשאלה שהבסיס הוא שעות עבודה ישירה, מה התעריף שלה?</summary>
+   <p><span class="m">240,000 / 9,000 = 26.67</span> ₪ לשעת עבודה. כשהבסיס נתון, משתמשים בו גם אם הוא לא הגבוה ביותר.</p>
+  </details>
+
+  <h3>דוגמה 2: הזמנה ושתי מחלקות, עם סטייה</h3>
+  <p>חברת "שחר" מייצרת ספות. במחלקת <b>חיתוך</b> העקיפות מועמסות לפי <b>שעות מכונה</b>, ובמחלקת <b>ריפוד</b> לפי <b>שעות עבודה ישירה</b>. התחזית לשנה: חיתוך, עקיפות 260,000 ₪ ו־13,000 שעות מכונה. ריפוד, עקיפות 180,000 ₪ ו־12,000 שעות עבודה.</p>
+  <p>הזמנה מספר 77 צרכה: בחיתוך, חומרים 1,800 ₪, שכר ישיר 600 ₪, 40 שעות מכונה ו־15 שעות עבודה. בריפוד, חומרים 900 ₪, שכר ישיר 1,500 ₪, 50 שעות עבודה ו־5 שעות מכונה.</p>
+  <p>בסוף השנה: בחיתוך עבדו 12,400 שעות מכונה, והעקיפות בפועל היו 251,000 ₪. בריפוד עבדו 12,600 שעות עבודה, והעקיפות בפועל היו 183,500 ₪.</p>
+  <ol class="steps">
+   <li><b>תעריפים:</b> חיתוך <span class="m">260,000 / 13,000 = 20</span> ₪ לשעת מכונה. ריפוד <span class="m">180,000 / 12,000 = 15</span> ₪ לשעת עבודה.</li>
+   <li><b>עקיפות להזמנה:</b> חיתוך <span class="m">40 × 20 = 800</span>. ריפוד <span class="m">50 × 15 = 750</span>. את 15 שעות העבודה בחיתוך ואת 5 שעות המכונה בריפוד <b>לא</b> מכפילים בשום תעריף, כי הם לא הבסיס של המחלקה שלהם.</li>
+   <li><b>עלות לפי מחלקה:</b> חיתוך <span class="m">1,800 + 600 + 800 = 3,200</span>. ריפוד <span class="m">900 + 1,500 + 750 = 3,150</span>.</li>
+   <li><b>עלות ההזמנה:</b> <span class="m">3,200 + 3,150 = 6,350</span> ₪.</li>
+   <li><b>סטייה בחיתוך:</b> הועמסו <span class="m">20 × 12,400 = 248,000</span>. <span class="m">248,000 − 251,000 = −3,000</span>. העמסת חסר.</li>
+   <li><b>סטייה בריפוד:</b> הועמסו <span class="m">15 × 12,600 = 189,000</span>. <span class="m">189,000 − 183,500 = +5,500</span>. העמסת יתר.</li>
+   <li><b>סך הסטייה:</b> <span class="m">−3,000 + 5,500 = +2,500</span>. העמסת יתר בסך הכול, למרות החסר בחיתוך.</li>
+  </ol>
+  <details><summary>בדקי את עצמך: מה הייתה עלות ההזמנה אם בטעות היו מכפילים בחיתוך את שעות העבודה (15) בתעריף 20?</summary>
+   <p>העקיפות בחיתוך היו <span class="m">15 × 20 = 300</span> במקום 800. עלות ההזמנה הייתה יוצאת 5,850 ₪, נמוכה ב־500 ₪. זה בדיוק המסיח שיופיע במבחן.</p>
+  </details>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לזכור בעל פה</h2>
+  <div class="scroll"><table class="data wrap sheet">
+   <tr><th>מה</th><th>מה לזכור</th></tr>
+   <tr><td>תעריף מפעלי</td><td>סך עקיפות צפויות של כל המפעל חלקי סך הבסיס של כל המפעל. תעריף אחד לכל המוצרים</td></tr>
+   <tr><td>תעריף מחלקתי</td><td>לכל מחלקה: העקיפות הצפויות שלה חלקי הבסיס שלה</td></tr>
+   <tr><td>בסיס לא נתון</td><td>בכל מחלקה, גורם הייצור הדומיננטי: המספר הגבוה ביותר</td></tr>
+   <tr><td>מתי מפעלי</td><td>מחלקה אחת, או מחלקות בלי שונות גדולה במהות העקיפות</td></tr>
+   <tr><td>מתי מחלקתי</td><td>כשיש שונות במהות העקיפות בין המחלקות</td></tr>
+   <tr><td>עקיפות במחלקתי</td><td>בכל מחלקה, התעריף שלה כפול הבסיס שלה. סוכמים את המחלקות</td></tr>
+   <tr><td>עקיפות במפעלי</td><td>התעריף כפול סך הבסיס של המוצר בכל המחלקות</td></tr>
+   <tr><td>ישירות</td><td>זהות בשתי השיטות</td></tr>
+   <tr><td>סטייה</td><td>לכל מחלקה בנפרד. הסך הוא הסכום שלהן</td></tr>
+  </table></div>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לחשב תעריף מפעלי כממוצע של התעריפים המחלקתיים.</b> מפעלי הוא סך כל העקיפות חלקי סך הבסיס. לא ממוצע.</li>
+   <li><b>במחלקתי, להכפיל בבסיס הלא נכון:</b> שעות עבודה במחלקה שמעמיסה לפי שעות מכונה, או שעות מכונה של מחלקה אחרת.</li>
+   <li><b>במפעלי, לקחת רק חלק מהשעות של המוצר.</b> צריך את סך השעות שלו בכל המחלקות.</li>
+   <li><b>לבחור את הגורם הדומיננטי לכל המפעל</b> במקום לכל מחלקה לחוד.</li>
+   <li><b>לבחור "הגבוה ביותר" כשהבסיס כן נתון.</b> הכלל הוא רק לשאלה שלא מגדירה בסיס.</li>
+   <li><b>לחשב מחדש את הישירות בשיטה השנייה,</b> ולטעות בדרך. הן זהות, אז מעתיקים אותן.</li>
+   <li><b>לקזז את הסטיות של המחלקות לפני שבודקים כל אחת.</b> אם שואלים על מחלקה מסוימת, עונים על הסטייה שלה.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>שאלות 1 עד 4 הן תרחיש אחד. <b>חברת "נחושת"</b> מעמיסה עקיפות בשיטה המחלקתית, ולא נאמר מה הבסיס של כל מחלקה. התחזית לשנה: מחלקת <b>עיבוד</b>, עקיפות 360,000 ₪, 4,000 שעות עבודה ו־24,000 שעות מכונה. מחלקת <b>אריזה</b>, עקיפות 140,000 ₪, 28,000 שעות עבודה ו־2,000 שעות מכונה. הזמנה 5 צרכה: בעיבוד, 30 שעות מכונה ו־4 שעות עבודה. באריזה, 12 שעות עבודה ושעת מכונה אחת. ההזמנה צרכה גם חומרים ב־2,000 ₪ ושכר ישיר ב־900 ₪.</p>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">מהו תעריף ההעמסה של מחלקת עיבוד?</p>
+   <label><input type="radio" name="q1">90 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q1">15.625 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q1">15 ₪ לשעת מכונה</label>
+   <label><input type="radio" name="q1">13.85 ₪ לשעת מכונה</label>
+   <label><input type="radio" name="q1">19.23 ₪ לשעת מכונה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הבסיס לא נתון, ולכן לוקחים את הגורם הדומיננטי במחלקה: שעות מכונה (24,000 מול 4,000). <span class="m">360,000 / 24,000 = 15</span>.<ul><li>90: חילקת בשעות העבודה, שהן הגורם הקטן.</li><li>15.625: זה תעריף מפעלי לפי שעות עבודה (500,000 / 32,000).</li><li>13.85: חילקת את עקיפות המחלקה בשעות המכונה של כל המפעל (26,000).</li><li>19.23: זה תעריף מפעלי לפי שעות מכונה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">מהי עלות הזמנה 5 בשיטה המחלקתית?</p>
+   <label><input type="radio" name="q2">3,150 ₪</label>
+   <label><input type="radio" name="q2">3,320 ₪</label>
+   <label><input type="radio" name="q2">2,900 ₪</label>
+   <label><input type="radio" name="q2">3,420 ₪</label>
+   <label><input type="radio" name="q2">3,410 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">אריזה: הגורם הדומיננטי הוא שעות עבודה (28,000), ולכן התעריף <span class="m">140,000 / 28,000 = 5</span>. עקיפות: <span class="m long">30 × 15 + 12 × 5 = 450 + 60 = 510</span>. עלות: <span class="m">2,000 + 900 + 510 = 3,410</span>.<ul><li>3,150: השתמשת בתעריף מפעלי (16 שעות כפול 15.625).</li><li>3,320: בעיבוד הכפלת שעות עבודה ב־90.</li><li>2,900: שכחת את העקיפות.</li><li>3,420: גם באריזה לקחת שעות מכונה (70 ₪ לשעה).</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">אילו "נחושת" הייתה מעמיסה בתעריף מפעלי לפי שעות עבודה ישירה, מה היה התעריף?</p>
+   <label><input type="radio" name="q3">15.625 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q3">10 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q3">47.5 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q3">19.23 ₪ לשעת עבודה</label>
+   <label><input type="radio" name="q3">20 ₪ לשעת עבודה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m long">(360,000 + 140,000) / (4,000 + 28,000) = 500,000 / 32,000 = 15.625</span>.<ul><li>10: זה הממוצע של 15 ו־5. תעריף מפעלי הוא לא ממוצע של תעריפים.</li><li>47.5: זה הממוצע של 90 ו־5 (תעריפי שעות העבודה של כל מחלקה).</li><li>19.23: זה לפי שעות מכונה, לא שעות עבודה.</li><li>20: אין לסכום הזה בסיס בנתונים.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">בסוף השנה עבדו בעיבוד 23,000 שעות מכונה, והעקיפות בפועל של המחלקה היו 352,000 ₪. מהי הסטייה בעיבוד?</p>
+   <label><input type="radio" name="q4">8,000 ₪, העמסת יתר</label>
+   <label><input type="radio" name="q4">7,000 ₪, העמסת יתר</label>
+   <label><input type="radio" name="q4">15,000 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q4">7,000 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q4">אין סטייה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הועמסו <span class="m">15 × 23,000 = 345,000</span>. <span class="m">345,000 − 352,000 = −7,000</span>: העמסת חסר.<ul><li>8,000: השווית את הצפויות (360,000) לבפועל. הסטייה היא מול מה שהועמס.</li><li>7,000 יתר: הסכום נכון, הסימן הפוך.</li><li>15,000: זה 1,000 שעות כפול 15, הפער בשעות בלבד. זו לא הסטייה בעקיפות.</li><li>יש סטייה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">לפי החומר בקורס, מתי נכון להשתמש בתעריף העמסה מפעלי?</p>
+   <label><input type="radio" name="q5">תמיד, כי הוא המדויק ביותר.</label>
+   <label><input type="radio" name="q5">כשיש מחלקה אחת, או כשאין שונות גדולה במהות העקיפות בין המחלקות.</label>
+   <label><input type="radio" name="q5">כשלכל מחלקה יש בסיס העמסה אחר.</label>
+   <label><input type="radio" name="q5">רק כשהבסיס הוא שעות מכונה.</label>
+   <label><input type="radio" name="q5">כשהעלויות הישירות שונות בין המחלקות.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">ברגע שיש שונות במהות העקיפות, עושים מחלקתי. כשאין שונות, אפשר לקבץ.<ul><li>המפעלי מהיר יותר, אבל לא מדויק יותר.</li><li>זה בדיוק המצב של תעריף מחלקתי.</li><li>אפשר תעריף מפעלי לפי כל בסיס.</li><li>הישירות לא משפיעות על הבחירה. השאלה היא מהות העקיפות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">חברה עוברת מתעריף מפעלי לתעריף מחלקתי. מה משתנה בעלות היחידה של מוצר?</p>
+   <label><input type="radio" name="q6">החומרים, השכר הישיר והעקיפות.</label>
+   <label><input type="radio" name="q6">רק השכר הישיר.</label>
+   <label><input type="radio" name="q6">שום דבר, כי סך העקיפות של המפעל לא השתנה.</label>
+   <label><input type="radio" name="q6">רק העקיפות שהועמסו על המוצר.</label>
+   <label><input type="radio" name="q6">רק החומרים.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">כל מהות ההבדל בין תעריף העמסה מפעלי או מחלקתי זה ביחס איך להעמיס את העלויות העקיפות.<ul><li>הישירות לא משתנות.</li><li>השכר הישיר זהה בשתי השיטות.</li><li>הסך לא משתנה, אבל החלוקה בין המוצרים משתנה, כמו בדוגמה 1.</li><li>החומרים זהים בשתי השיטות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">במחלקה נתונים: 5,000 שעות עבודה ישירה, 12,000 שעות מכונה ו־9,000 ק"ג חומר. לא נאמר מה הבסיס. לפי הכלל, מהו בסיס ההעמסה?</p>
+   <label><input type="radio" name="q7">שעות מכונה</label>
+   <label><input type="radio" name="q7">שעות עבודה ישירה</label>
+   <label><input type="radio" name="q7">ק"ג חומר</label>
+   <label><input type="radio" name="q7">הסכום של שלושתם</label>
+   <label><input type="radio" name="q7">אי אפשר לדעת</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הגורם הדומיננטי הוא המספר הגבוה ביותר, 12,000 שעות מכונה.<ul><li>שעות עבודה הן הגורם הקטן כאן.</li><li>9,000 קטן מ־12,000.</li><li>לא מחברים גורמים שונים.</li><li>לפי הכלל, אפשר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">במפעל מחלקה ממוכנת עם עקיפות גבוהות, ומחלקה ידנית עם עקיפות נמוכות. המפעל עובר לתעריף מפעלי לפי שעות עבודה ישירה. מה יקרה למוצר שעובר רוב הזמן במחלקה הממוכנת ומעט זמן במחלקה הידנית?</p>
+   <label><input type="radio" name="q8">יקבל יותר עקיפות מבשיטה המחלקתית.</label>
+   <label><input type="radio" name="q8">יקבל בדיוק אותן עקיפות.</label>
+   <label><input type="radio" name="q8">יקבל פחות עקיפות מבשיטה המחלקתית, ועלותו תיראה נמוכה מדי.</label>
+   <label><input type="radio" name="q8">העלויות הישירות שלו יעלו.</label>
+   <label><input type="radio" name="q8">לא תהיה לו עלות עקיפה בכלל.</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">בתעריף מפעלי לפי שעות עבודה, המוצר מקבל עקיפות רק לפי שעות העבודה שלו, שהן מעטות. הזמן הרב שלו במכונות "לא נראה", בדיוק כמו "ענבר" בדוגמה 1.<ul><li>זה המצב של מוצר ידני, כמו "אופל".</li><li>השיטות נותנות תוצאות שונות כשיש שונות בין המחלקות.</li><li>הישירות לא משתנות.</li><li>יש לו שעות עבודה, ולכן הוא מקבל עקיפות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">בחברה שתי מחלקות. במחלקה א נמצאה העמסת חסר של 3,000 ₪, ובמחלקה ב העמסת יתר של 5,000 ₪. מהי הסטייה הכוללת?</p>
+   <label><input type="radio" name="q9">8,000 ₪, העמסת יתר</label>
+   <label><input type="radio" name="q9">2,000 ₪, העמסת יתר</label>
+   <label><input type="radio" name="q9">2,000 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q9">8,000 ₪, העמסת חסר</label>
+   <label><input type="radio" name="q9">אי אפשר לחבר סטיות של מחלקות שונות</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">−3,000 + 5,000 = +2,000</span>: העמסת יתר בסך הכול.<ul><li>8,000: חיברת את הגדלים בלי הסימנים.</li><li>הסימן הפוך. היתר גדול מהחסר.</li><li>8,000 חסר: גם הסימנים וגם הסכום שגויים.</li><li>אפשר, כמו בתרגיל 4 בחוברת.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">במחלקת הרכבה הבסיס הוא <b>שכר עבודה ישיר</b>. עקיפות צפויות 90,000 ₪, שכר ישיר צפוי 120,000 ₪. הזמנה צרכה במחלקה שכר ישיר של 2,400 ₪ ו־60 שעות עבודה. כמה עקיפות יועמסו עליה במחלקה זו?</p>
+   <label><input type="radio" name="q10">45 ₪</label>
+   <label><input type="radio" name="q10">3,200 ₪</label>
+   <label><input type="radio" name="q10">2,400 ₪</label>
+   <label><input type="radio" name="q10">4,200 ₪</label>
+   <label><input type="radio" name="q10">1,800 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">תעריף: <span class="m">90,000 / 120,000 = 0.75</span> ₪ על כל ₪ שכר. העמסה: <span class="m">0.75 × 2,400 = 1,800</span>.<ul><li>45: הכפלת את 0.75 בשעות (60). הבסיס כספי.</li><li>3,200: חילקת את 2,400 ב־0.75 במקום להכפיל.</li><li>2,400: זה השכר עצמו.</li><li>4,200: חיברת את השכר לעקיפות. זו עלות המחלקה בלי החומרים, לא העקיפות.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson03.html">→ שיעור 3: העמסת עלויות עקיפות</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson05.html">שיעור 5: מערכת תמחיר הזמנה ←</a></p>
+ </footer>
+</div>
+
+<script>
+(function () {
+  const mh = document.getElementById('mh'), dl = document.getElementById('dl');
+  if (!mh) return;
+  const f = n => (Math.round(n * 100) / 100).toLocaleString('en-US');
+  function upd() {
+    const m = +mh.value, d = +dl.value;
+    const dep = 15 * m + 12 * d + 8 * 1, hrs = 0.2 + d + 0.3, pl = 25 * hrs, g = pl - dep;
+    document.getElementById('rd').textContent = f(dep) + ' ₪';
+    document.getElementById('rp').textContent = f(pl) + ' ₪';
+    const rg = document.getElementById('rg');
+    rg.dir = 'ltr'; rg.textContent = (g > 0 ? '+' : g < 0 ? '−' : '') + f(Math.abs(g)) + ' ₪';
+    let say = 'מחלקתי: ⁦' + '15 × ' + f(m) + ' + 12 × ' + f(d) + ' + 8 × 1 = ' + f(dep) + '⁩. ' +
+              'מפעלי: ⁦' + f(hrs) + ' × 25 = ' + f(pl) + '⁩. ';
+    if (Math.abs(g) < 0.005) say += 'במקרה, שתי השיטות נותנות אותו סכום.';
+    else if (g < 0) say += 'בשיטה המפעלית המוצר מקבל פחות עקיפות. שעות המכונה שלו ביציקה לא משפיעות עליה בכלל.';
+    else say += 'בשיטה המפעלית המוצר מקבל יותר עקיפות. הוא נושא חלק מהחשמל של מכונות היציקה, למרות שהוא כמעט לא משתמש בהן.';
+    document.getElementById('labsay').textContent = say;
+  }
+  mh.addEventListener('input', upd); dl.addEventListener('input', upd); upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 9: ניסוי מתיחה, כניעה ומקדם ביטחון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 9: ניסוי מתיחה, כניעה ומקדם ביטחון</h1>
+  <p>השיעור התשיעי של הקורס, לפי ההרצאה. מתחילים בפתרון מלא של מבנה <b>לא מסוים סטטית</b>: קורה קשיחה על שלושה מוטות. אחר כך מגיעים ללב של חוזק החומרים: <b>ניסוי המתיחה</b> וגרף המאמץ מול העיבור. מה זה <b>כניעה</b>, למה מתכת מתקשה כשמעוותים אותה, מה ההבדל בין חומר <b>משיך</b> לחומר <b>פריך</b>, מה זו <b>התעייפות</b>, ואיך בוחרים <b>מקדם ביטחון</b>.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#recap">איפה עצרנו</a><a href="#rods">קורה על שלושה מוטות</a><a href="#test">ניסוי המתיחה</a><a href="#curve">הגרף</a><a href="#unload">פריקה ועיבור קבוע</a><a href="#atoms">מה קורה בפנים</a><a href="#offset">כניעה של 0.2%</a><a href="#brittle">משיך ופריך</a><a href="#fatigue">התעייפות</a><a href="#design">מקדם ביטחון</a><a href="#play">מעבדה</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">דף הנוסחאות</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <!-- ===================== recap ===================== -->
+ <section id="recap">
+  <h2>איפה עצרנו</h2>
+  <p class="lead">בשיעור 8 הגענו לנוסחת ההתארכות <span class="m">ΔL = F·L / (A·E)</span>, ולחוק הוק <span class="m">σ = E·ε</span>.</p>
+  <p>תזכורת אחת חשובה: <span class="m">F</span> בנוסחה הוא <b>הכוח הצירי בתוך המוט</b>, אותו <span class="m">N</span> שמוצאים בחתך. "תמיד שואלים אותי": מה אם צד אחד רתום והשני נמשך? אותו דבר, כי הקיר מחזיר <span class="m">F</span> לצד השני.</p>
+  <p>ובסוף ההרצאה הקודמת ראינו בעיה שאי אפשר לפתור רק עם שיווי משקל. הפעם נפתור אותה. אנחנו נפתור בעיה אחות עד הסוף.</p>
+ </section>
+
+ <!-- ===================== rods ===================== -->
+ <section id="rods">
+  <h2>קורה קשיחה על שלושה מוטות</h2>
+  <p class="lead">קורה קשיחה מאוד תלויה על שלושה מוטות פלדה זהים, במרחקים של <span class="m">0.3 m</span> זה מזה. עליה כוח של <span class="m">30 kN</span>, במרחק <span class="m">0.45 m</span> מהמוט הראשון. מה הכוח בכל מוט?</p>
+  <div class="fig"><svg viewBox="0 0 640 260" role="img" aria-label="קורה קשיחה תלויה על שלושה מוטות פלדה זהים, במרחקים של 0.3 מטר זה מזה, ועליה 30 קילוניוטון במרחק 0.45 מטר מהמוט הראשון"><defs><marker id="rdi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="rdm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="rdg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="rdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="rds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="80" y1="40" x2="580" y2="40" stroke="var(--ink)" stroke-width="2"/><line x1="84" y1="40" x2="77" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="93" y1="40" x2="86" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="102" y1="40" x2="95" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="111" y1="40" x2="104" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="120" y1="40" x2="113" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="129" y1="40" x2="122" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="138" y1="40" x2="131" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="147" y1="40" x2="140" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="156" y1="40" x2="149" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="165" y1="40" x2="158" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="174" y1="40" x2="167" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="183" y1="40" x2="176" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="192" y1="40" x2="185" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="201" y1="40" x2="194" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="210" y1="40" x2="203" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="219" y1="40" x2="212" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="228" y1="40" x2="221" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="237" y1="40" x2="230" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="246" y1="40" x2="239" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="255" y1="40" x2="248" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="264" y1="40" x2="257" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="273" y1="40" x2="266" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="282" y1="40" x2="275" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="291" y1="40" x2="284" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="300" y1="40" x2="293" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="309" y1="40" x2="302" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="318" y1="40" x2="311" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="327" y1="40" x2="320" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="336" y1="40" x2="329" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="345" y1="40" x2="338" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="354" y1="40" x2="347" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="363" y1="40" x2="356" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="372" y1="40" x2="365" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="381" y1="40" x2="374" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="390" y1="40" x2="383" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="399" y1="40" x2="392" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="408" y1="40" x2="401" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="417" y1="40" x2="410" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="426" y1="40" x2="419" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="435" y1="40" x2="428" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="444" y1="40" x2="437" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="453" y1="40" x2="446" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="462" y1="40" x2="455" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="471" y1="40" x2="464" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="480" y1="40" x2="473" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="489" y1="40" x2="482" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="498" y1="40" x2="491" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="507" y1="40" x2="500" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="516" y1="40" x2="509" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="525" y1="40" x2="518" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="534" y1="40" x2="527" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="543" y1="40" x2="536" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="552" y1="40" x2="545" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="561" y1="40" x2="554" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="570" y1="40" x2="563" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="579" y1="40" x2="572" y2="31" stroke="var(--soft)" stroke-width="1.3"/><line x1="130" y1="40" x2="130" y2="190" stroke="var(--ink)" stroke-width="3.2"/><text x="120.0" y="120.0" text-anchor="end" style="fill:var(--blu);font-size:15px;font-weight:700;font-style:italic">F<tspan dy="5" font-size="12">1</tspan></text><line x1="330" y1="40" x2="330" y2="190" stroke="var(--ink)" stroke-width="3.2"/><text x="320.0" y="120.0" text-anchor="end" style="fill:var(--blu);font-size:15px;font-weight:700;font-style:italic">F<tspan dy="5" font-size="12">2</tspan></text><line x1="530" y1="40" x2="530" y2="190" stroke="var(--ink)" stroke-width="3.2"/><text x="520.0" y="120.0" text-anchor="end" style="fill:var(--blu);font-size:15px;font-weight:700;font-style:italic">F<tspan dy="5" font-size="12">3</tspan></text><rect x="110" y="190" width="440" height="16" rx="3" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><line x1="430.0" y1="110.0" x2="430.0" y2="186.0" stroke="var(--ink)" stroke-width="3.4" marker-end="url(#rdi)"/><text x="440.0" y="128.0" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">30 kN</text><line x1="130.0" y1="240.0" x2="330.0" y2="240.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="130.0" y1="235.0" x2="130.0" y2="245.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="330.0" y1="235.0" x2="330.0" y2="245.0" stroke="var(--soft)" stroke-width="1.3"/><text x="230.0" y="233.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">0.3 m</text><line x1="330.0" y1="240.0" x2="430.0" y2="240.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="330.0" y1="235.0" x2="330.0" y2="245.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="430.0" y1="235.0" x2="430.0" y2="245.0" stroke="var(--soft)" stroke-width="1.3"/><text x="380.0" y="233.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">0.15 m</text><line x1="430.0" y1="240.0" x2="530.0" y2="240.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="430.0" y1="235.0" x2="430.0" y2="245.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="530.0" y1="235.0" x2="530.0" y2="245.0" stroke="var(--soft)" stroke-width="1.3"/><text x="480.0" y="233.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">0.15 m</text><text x="600.0" y="120.0" text-anchor="end" style="fill:var(--soft);font-size:13px">L = 500 mm</text><text x="600.0" y="138.0" text-anchor="end" style="fill:var(--soft);font-size:13px">A = 200 mm²</text><text x="600.0" y="156.0" text-anchor="end" style="fill:var(--soft);font-size:13px">E = 200 GPa</text><text x="130.0" y="222.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700">1</text><text x="330.0" y="222.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700">2</text><text x="530.0" y="222.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700">3</text></svg></div>
+  <h3>שלב 1: שיווי משקל, ולמה הוא לא מספיק</h3>
+  <p>המוטות הם מוטות שני כוחות, אז לכל אחד נעלם אחד: <span class="m">F<sub>1</sub></span>, <span class="m">F<sub>2</sub></span>, <span class="m">F<sub>3</sub></span>, חיוביים במתיחה. כל הכוחות אנכיים, ולכן יש רק שתי משוואות שימושיות:</p>
+  <div class="eq">ΣF<sub>y</sub> = 0: &nbsp; F<sub>1</sub> + F<sub>2</sub> + F<sub>3</sub> = 30<br>
+   ΣM<sub>1</sub> = 0: &nbsp; 0.3 F<sub>2</sub> + 0.6 F<sub>3</sub> = 30 · 0.45 = 13.5 &nbsp;⟹&nbsp; F<sub>2</sub> + 2 F<sub>3</sub> = 45</div>
+  <p>שתי משוואות, שלושה נעלמים. הבעיה לא מסוימת סטטית: יש אינסוף שלישיות של כוחות שמקיימות את שתי המשוואות.</p>
+  <h3>שלב 2: משוואת התאמה, ממשולשים דומים</h3>
+  <p>כל מוט מתארך, וכל נקודת חיבור יורדת. אבל הקורה קשיחה, ולכן שלוש הנקודות נשארות <b>על קו ישר</b>. מה המשוואה שמתקבלת מזה? התשובה: <b>משולשים דומים</b>.</p>
+  <div class="fig"><svg viewBox="0 0 650 255" role="img" aria-label="הקורה לפני ואחרי: שלוש תזוזות שנמצאות על קו ישר, ושני משולשים דומים"><defs><marker id="rfi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="rfm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="rfg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="rfb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="rfs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="110.0" y1="60.0" x2="560.0" y2="60.0" stroke="var(--soft)" stroke-width="1.6" stroke-dasharray="6 5"/><text x="570.0" y="65.0" text-anchor="end" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">לפני</text><line x1="110" y1="81" x2="560" y2="184" stroke="var(--mag)" stroke-width="3"/><text x="570.0" y="189.0" text-anchor="end" style="fill:var(--mag);font-size:13px;direction:rtl;unicode-bidi:embed">אחרי</text><line x1="130.0" y1="60.0" x2="130.0" y2="81.0" stroke="var(--blu)" stroke-width="2.6" marker-end="url(#rfb)"/><text x="122.0" y="77.5" text-anchor="end" style="fill:var(--blu);font-size:15px;font-weight:700;font-style:italic">δ<tspan dy="5" font-size="12">1</tspan></text><circle cx="130.0" cy="85.0" r="5" fill="var(--mag)"/><line x1="330.0" y1="60.0" x2="330.0" y2="126.0" stroke="var(--blu)" stroke-width="2.6" marker-end="url(#rfb)"/><text x="322.0" y="100.0" text-anchor="end" style="fill:var(--blu);font-size:15px;font-weight:700;font-style:italic">δ<tspan dy="5" font-size="12">2</tspan></text><circle cx="330.0" cy="130.0" r="5" fill="var(--mag)"/><line x1="530.0" y1="60.0" x2="530.0" y2="171.0" stroke="var(--blu)" stroke-width="2.6" marker-end="url(#rfb)"/><text x="522.0" y="122.5" text-anchor="end" style="fill:var(--blu);font-size:15px;font-weight:700;font-style:italic">δ<tspan dy="5" font-size="12">3</tspan></text><circle cx="530.0" cy="175.0" r="5" fill="var(--mag)"/><line x1="130.0" y1="85.0" x2="530.0" y2="85.0" stroke="var(--grn)" stroke-width="1.6" stroke-dasharray="4 4"/><polygon points="130,85 330,85 330,130" fill="var(--grn)" fill-opacity=".14"/><polygon points="130,85 530,85 530,175" fill="var(--grn)" fill-opacity=".08"/><text x="342.0" y="112.5" text-anchor="start" style="fill:var(--grn);font-size:14px;font-weight:700">δ₂ − δ₁</text><text x="542.0" y="135.0" text-anchor="start" style="fill:var(--grn);font-size:14px;font-weight:700">δ₃ − δ₁</text><line x1="130.0" y1="215.0" x2="330.0" y2="215.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="130.0" y1="210.0" x2="130.0" y2="220.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="330.0" y1="210.0" x2="330.0" y2="220.0" stroke="var(--soft)" stroke-width="1.3"/><text x="230.0" y="208.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">0.3</text><line x1="130.0" y1="240.0" x2="530.0" y2="240.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="130.0" y1="235.0" x2="130.0" y2="245.0" stroke="var(--soft)" stroke-width="1.3"/><line x1="530.0" y1="235.0" x2="530.0" y2="245.0" stroke="var(--soft)" stroke-width="1.3"/><text x="330.0" y="233.0" text-anchor="middle" style="fill:var(--soft);font-size:13px">0.6</text></svg></div>
+  <div class="eq">(δ<sub>2</sub> − δ<sub>1</sub>) / (δ<sub>3</sub> − δ<sub>1</sub>) = 0.3 / 0.6 &nbsp;⟹&nbsp; δ<sub>2</sub> = (δ<sub>1</sub> + δ<sub>3</sub>) / 2</div>
+  <p>המוט האמצעי נמצא בדיוק באמצע, ולכן התזוזה שלו היא הממוצע של שתי האחרות. זה חומר של בית ספר, ואפשר גם עם טנגנס של הזווית: זה בא מאותו מקור.</p>
+  <h3>שלב 3: מתזוזות לכוחות</h3>
+  <p>כל תזוזה היא ההתארכות של המוט שלה: <span class="m">δ<sub>i</sub> = F<sub>i</sub> · L / (A · E)</span>. כאן כל המוטות זהים, אז <span class="m">L/(AE)</span> משותף ומתבטל:</p>
+  <div class="eq">F<sub>2</sub> = (F<sub>1</sub> + F<sub>3</sub>) / 2</div>
+  <p>עכשיו יש שלוש משוואות. מהראשונה, <span class="m">F<sub>1</sub> + F<sub>3</sub> = 30 − F<sub>2</sub></span>, ולכן <span class="m">2F<sub>2</sub> = 30 − F<sub>2</sub></span>:</p>
+  <div class="eq">F<sub>2</sub> = 10 kN &nbsp; , &nbsp; F<sub>3</sub> = (45 − 10) / 2 = 17.5 kN &nbsp; , &nbsp; F<sub>1</sub> = 30 − 10 − 17.5 = 2.5 kN</div>
+  <p>כולם חיוביים: שלושת המוטות במתיחה. המוט הקרוב לכוח לוקח הכי הרבה, וזה הגיוני.</p>
+  <p><b>תזוזות ומאמצים:</b> הקשיחות של כל מוט <span class="m">A·E/L = 200 · 200 / 500 = 80 kN/mm</span>. לכן <span class="m">δ<sub>1</sub> ≈ 0.031 mm</span>, <span class="m">δ<sub>2</sub> = 0.125 mm</span>, <span class="m">δ<sub>3</sub> ≈ 0.219 mm</span>. ובדיקה: <span class="m">(0.031 + 0.219)/2 = 0.125</span> <span style="color:var(--grn);font-weight:700">✓</span>. המאמצים: <span class="m">12.5</span>, <span class="m">50</span> ו־<span class="m">87.5 MPa</span>.</p>
+  <div class="box key"><p style="margin:0"><b>אם המוטות שונים</b> (כמו בהרצאה, שבה שניים מאלומיניום ואחד מפלדה, בשטחים שונים), השלב השלישי נשאר אותו שלב, רק שמציבים לכל מוט את ה־<span class="m">L</span>, ה־<span class="m">A</span> וה־<span class="m">E</span> שלו. מוט קשיח יותר לוקח יותר כוח. ועוד הערה מההרצאה: "לא נפתור את זה עכשיו, כי זה הרבה עבודה סתם", אבל במבחן כן צריך להגיע למספר.</p></div>
+  <div class="box" style="margin-top:14px"><p style="margin:0"><b>הנחת העיוותים הקטנים:</b> בהרצאה נשאל אם הנקודות באמת יורדות ישר למטה, או שגם זזות קצת הצידה. התשובה: זה קירוב. כל הקורס שלנו זה בהנחה שהחומר כמעט לא זז. מוסיפים עליו כוח, אולי גדול מאוד, אבל הוא כמעט לא זז משם. עיוותים גדולים דורשים משוואות אחרות.</p></div>
+ </section>
+
+ <!-- ===================== test ===================== -->
+ <section id="test">
+  <h2>ניסוי המתיחה</h2>
+  <p class="lead">עד עכשיו הנחנו שהחומר הוא קפיץ. כדי לדעת עד מתי זה נכון, עושים ניסוי, בכל האוניברסיטאות בעולם, וגם בארץ, ובחברות גדולות.</p>
+  <div class="fig"><svg viewBox="0 0 640 325" role="img" aria-label="דגם לניסוי מתיחה, תפוס בשני מלחציים: חלק אמצעי דק ומלוטש, פינות מעוגלות, ואורך מדידה מסומן"><defs><marker id="sci" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="scm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="scg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="scb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="scs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="250" y="30" width="140" height="40" rx="4" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.8"/><rect x="250" y="250" width="140" height="40" rx="4" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.8"/><text x="400.0" y="55.0" text-anchor="end" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">מלחציים</text><text x="400.0" y="275.0" text-anchor="end" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">מלחציים</text><path d="M280 70 L280 105 Q280 125 300 130 L300 190 Q280 195 280 215 L280 250 L360 250 L360 215 Q360 195 340 190 L340 130 Q360 125 360 105 L360 70 Z" fill="var(--line)" stroke="var(--ink)" stroke-width="2"/><line x1="292.0" y1="140.0" x2="348.0" y2="140.0" stroke="var(--mag)" stroke-width="2"/><line x1="292.0" y1="180.0" x2="348.0" y2="180.0" stroke="var(--mag)" stroke-width="2"/><text x="240.0" y="165.0" text-anchor="start" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">אורך מדידה</text><line x1="244.0" y1="140.0" x2="290.0" y2="140.0" stroke="var(--mag)" stroke-width="1" stroke-dasharray="3 3"/><line x1="244.0" y1="180.0" x2="290.0" y2="180.0" stroke="var(--mag)" stroke-width="1" stroke-dasharray="3 3"/><text x="380.0" y="125.0" text-anchor="end" style="fill:var(--blu);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">פינות מעוגלות</text><line x1="378.0" y1="121.0" x2="352.0" y2="125.0" stroke="var(--blu)" stroke-width="1.2"/><text x="380.0" y="205.0" text-anchor="end" style="fill:var(--blu);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">משטח מלוטש</text><line x1="378.0" y1="201.0" x2="342.0" y2="175.0" stroke="var(--blu)" stroke-width="1.2"/><line x1="320.0" y1="26.0" x2="320.0" y2="2.0" stroke="var(--ink)" stroke-width="3" marker-end="url(#sci)"/><line x1="320.0" y1="294.0" x2="320.0" y2="318.0" stroke="var(--ink)" stroke-width="3" marker-end="url(#sci)"/><text x="330.0" y="14.0" text-anchor="start" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">F</text><text x="330.0" y="314.0" text-anchor="start" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">F</text></svg></div>
+  <p>מכינים <b>דגם</b> מהחומר, תופסים אותו "חזק, חזק, חזק" בשני מלחציים, ומושכים. תוך כדי מגדילים את הכוח בקצב קבוע, ומודדים כל הזמן שני דברים: את <b>הכוח</b> ואת <b>ההתארכות</b>. מהם מקבלים גרף של מאמץ מול עיבור.</p>
+  <p>שני פרטים בהכנה, ושניהם חשובים:</p>
+  <ul>
+   <li><b>מלטשים את הדגם</b>, בלי שום שריטה. סדק היה גורם לשבר להתחיל בו, וזה לא מה שאנחנו רוצים למדוד. רוצים את החוזק של החומר, לא דברים שקרו במקרה.</li>
+   <li><b>מעגלים את הפינות</b> בין החלק הרחב לחלק הדק. בפינה חדה נוצר <b>ריכוז מאמצים</b>, נושא שנלמד בשיעור 12, והשבר בטוח היה מתחיל שם.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== curve ===================== -->
+ <section id="curve">
+  <h2>גרף המאמץ מול העיבור</h2>
+  <div class="fig"><svg viewBox="0 0 660 330" role="img" aria-label="גרף מאמץ מול עיבור של פלדה: קו ישר אלסטי, קו כניעה אופקי, עלייה בהקשיית מעוותים עד מאמץ מרבי, ירידה בהיצרות עד שבר. בקו מקווקו: העקומה האמיתית ממשיכה לעלות"><defs><marker id="cvi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="cvm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="cvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="cvb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="cvs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="80.0" y1="300.0" x2="620.0" y2="300.0" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#cvs)"/><line x1="80.0" y1="300.0" x2="80.0" y2="20.0" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#cvs)"/><text x="620.0" y="322.0" text-anchor="start" style="fill:var(--soft);font-size:14px;direction:rtl;unicode-bidi:embed">ε  עיבור</text><text x="72.0" y="20.0" text-anchor="start" style="fill:var(--soft);font-size:14px;direction:rtl;unicode-bidi:embed">σ  מאמץ</text><polyline points="433.6,77.8 439.8,74.7 446.1,72.5 452.3,70.5 458.6,68.6 464.8,66.8 471.0,65.1 477.3,63.4 483.5,61.8 489.8,60.2 496.0,58.6 502.2,57.1 508.5,55.6 514.7,54.2 521.0,52.7 527.2,51.3 533.4,49.9 539.7,48.5 545.9,47.1 552.2,45.8 558.4,44.4" fill="none" stroke="var(--blu)" stroke-width="2.4" stroke-dasharray="7 5"/><polyline points="80.0,300.0 142.4,161.1 152.8,160.0 184.0,161.1 215.2,160.0 215.2,160.0 220.7,156.8 226.1,153.5 231.6,150.3 237.0,147.1 242.5,144.0 248.0,140.8 253.4,137.7 258.9,134.6 264.3,131.5 269.8,128.5 275.3,125.6 280.7,122.7 286.2,119.8 291.6,117.0 297.1,114.3 302.6,111.7 308.0,109.1 313.5,106.6 318.9,104.2 324.4,101.9 329.9,99.6 335.3,97.5 340.8,95.4 346.2,93.5 351.7,91.6 357.2,89.9 362.6,88.3 368.1,86.7 373.5,85.3 379.0,84.0 384.5,82.9 389.9,81.8 395.4,80.9 400.8,80.0 406.3,79.4 411.8,78.8 417.2,78.3 422.7,78.0 428.1,77.8 433.6,77.8 439.8,77.9 446.1,78.2 452.3,78.8 458.6,79.6 464.8,80.6 471.0,81.8 477.3,83.2 483.5,84.9 489.8,86.8 496.0,88.9 502.2,91.2 508.5,93.8 514.7,96.6 521.0,99.6 527.2,102.8 533.4,106.2 539.7,109.9 545.9,113.8 552.2,117.9 558.4,122.2" fill="none" stroke="var(--mag)" stroke-width="3"/><line x1="142.4" y1="300.0" x2="142.4" y2="55.6" stroke="var(--soft)" stroke-width="1" stroke-dasharray="4 5"/><line x1="215.2" y1="300.0" x2="215.2" y2="55.6" stroke="var(--soft)" stroke-width="1" stroke-dasharray="4 5"/><line x1="433.6" y1="300.0" x2="433.6" y2="55.6" stroke="var(--soft)" stroke-width="1" stroke-dasharray="4 5"/><text x="111.2" y="63.9" text-anchor="middle" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">אלסטי</text><text x="178.8" y="63.9" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">כניעה</text><text x="324.4" y="63.9" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">הקשיית מעוותים</text><text x="496.0" y="63.9" text-anchor="middle" style="fill:var(--soft);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">היצרות</text><line x1="80.0" y1="161.1" x2="142.4" y2="161.1" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 4"/><text x="74.0" y="166.1" text-anchor="end" style="fill:var(--ink);font-size:15px;font-weight:700;font-style:italic">σ<tspan dy="5" font-size="12">y</tspan></text><line x1="80.0" y1="77.8" x2="433.6" y2="77.8" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 4"/><text x="74.0" y="82.8" text-anchor="end" style="fill:var(--ink);font-size:15px;font-weight:700;font-style:italic">σ<tspan dy="5" font-size="12">u</tspan></text><circle cx="433.6" cy="77.8" r="5" fill="var(--ink)"/><text x="433.6" y="101.8" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">מאמץ מרבי</text><circle cx="558.4" cy="122.2" r="5" fill="var(--ink)"/><text x="566.4" y="142.2" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">שבר</text><text x="98.2" y="216.7" text-anchor="start" style="fill:var(--grn);font-size:14px;font-weight:700">σ = E · ε</text><text x="563.6" y="47.2" text-anchor="end" style="fill:var(--blu);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">אמיתית</text><text x="381.6" y="116.7" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">הנדסית</text></svg></div>
+  <p class="cap">גרף טיפוסי של פלדה, לא בקנה מידה: התחום האלסטי קצר בהרבה במציאות.</p>
+  <ol class="steps">
+   <li><b>התחום האלסטי.</b> קו ישר: חוק הוק, <span class="m">σ = E·ε</span>. השיפוע הוא <span class="m">E</span>. אם עוזבים, החומר חוזר לאותה נקודה בדיוק, כמו קפיץ.</li>
+   <li><b>כניעה.</b> בנקודה מסוימת "משהו קורה": מוסיפים מעט מאמץ, והעיבור גדל הרבה. פתאום מאוד קל לעוות את החומר. המאמץ שבו זה קורה הוא <b>מאמץ הכניעה</b> <span class="m">σ<sub>y</sub></span>. בפלדה רואים כאן קו כמעט אופקי.</li>
+   <li><b>הקשיית מעוותים.</b> החומר מתחזק שוב, וצריך יותר מאמץ כדי להמשיך לעוות אותו. חלק גדול מההתנהגות הוא פה.</li>
+   <li><b>מאמץ מרבי</b> <span class="m">σ<sub>u</sub></span>. הנקודה הגבוהה בגרף.</li>
+   <li><b>היצרות.</b> עד עכשיו הדגם נעשה דק בצורה אחידה לכל אורכו. עכשיו, פתאום, הוא נעשה דק <b>בנקודה אחת</b>: צוואר. משם מגיע השבר.</li>
+  </ol>
+  <p>מכל הקו הישר ועד השבר זה <b>התחום הפלסטי</b>: עיוות שלא חוזר, "כמו פלסטלינה".</p>
+  <h3>למה הגרף יורד בסוף, אם הכוח רק עולה</h3>
+  <p>שאלה טובה שנשאלה בהרצאה. התשובה: המכונה מודדת <b>כוח</b>, ומחלקים אותו ב<b>שטח המקורי</b>. אבל בצוואר השטח האמיתי קטן מאוד, ולכן קל יותר למשוך. זו <b>העקומה ההנדסית</b>, האדומה. אם מחלקים בשטח האמיתי, בנקודה הצרה ביותר, מקבלים את <b>העקומה האמיתית</b>, הכחולה, והיא ממשיכה לעלות עד השבר.</p>
+  <p>אז למה לומדים את האדומה? כי זה מה שמופיע ברוב הספרים. הטבלאות של החומרים בנויות עליה.</p>
+ </section>
+
+ <!-- ===================== unload ===================== -->
+ <section id="unload">
+  <h2>פריקה ועיבור קבוע</h2>
+  <p class="lead">השתמשנו בקפיץ: מותחים, עוזבים, והוא חוזר. מותחים יותר מדי, והוא כבר לא יחזור לאותה נקודה.</p>
+  <div class="fig"><svg viewBox="0 0 640 295" role="img" aria-label="פריקה מנקודה P בתחום הפלסטי: הקו יורד במקביל לקו האלסטי, ופוגש את הציר בעיבור קבוע שלא חוזר"><defs><marker id="uli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="ulm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="ulg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="ulb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="uls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="70.0" y1="260.0" x2="610.0" y2="260.0" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#uls)"/><line x1="70.0" y1="260.0" x2="70.0" y2="20.0" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#uls)"/><text x="610.0" y="282.0" text-anchor="end" style="fill:var(--soft);font-size:15px;font-style:italic">ε</text><text x="62.0" y="22.0" text-anchor="end" style="fill:var(--soft);font-size:15px;font-style:italic">σ</text><polyline points="70.0,260.0 132.4,137.8 142.8,136.8 174.0,137.8 205.2,136.8 205.2,136.8 210.7,134.0 216.1,131.1 221.6,128.3 227.0,125.5 232.5,122.7 238.0,119.9 243.4,117.2 248.9,114.4 254.3,111.8 259.8,109.1 265.3,106.5 270.7,104.0 276.2,101.4 281.6,99.0 287.1,96.6 292.6,94.3 298.0,92.0 303.5,89.8 308.9,87.7 314.4,85.6 319.9,83.7 325.3,81.8 330.8,80.0 336.2,78.3 341.7,76.6 347.2,75.1 352.6,73.7 358.1,72.3 363.5,71.1 369.0,70.0 374.5,68.9 379.9,68.0 385.4,67.2 390.8,66.4 396.3,65.8 401.8,65.3 407.2,64.9 412.7,64.7 418.1,64.5 423.6,64.4 429.8,64.5 436.1,64.8 442.3,65.3 448.6,66.0 454.8,66.9 461.0,68.0 467.3,69.2 473.5,70.7 479.8,72.4 486.0,74.2 492.2,76.3 498.5,78.5 504.7,81.0 511.0,83.6 517.2,86.4 523.4,89.5 529.7,92.7 535.9,96.1 542.2,99.7 548.4,103.6" fill="none" stroke="var(--soft)" stroke-width="2.4"/><circle cx="304.0" cy="89.6" r="6" fill="var(--mag)"/><text x="312.0" y="81.6" text-anchor="start" style="fill:var(--mag);font-size:15px;font-weight:700;font-style:italic">P</text><line x1="304.0" y1="89.6" x2="220.0" y2="256.0" stroke="var(--mag)" stroke-width="2.6" marker-end="url(#ulm)"/><text x="217.0" y="282.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">עיבור קבוע</text><line x1="101.2" y1="220.9" x2="122.0" y2="162.2" stroke="var(--grn)" stroke-width="2.4" marker-end="url(#ulg)"/><text x="85.6" y="98.7" text-anchor="end" style="fill:var(--grn);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">עד כאן: חוזר לאפס</text><text x="374.0" y="129.6" text-anchor="end" style="fill:var(--mag);font-size:13px;direction:rtl;unicode-bidi:embed">פורקים: הקו מקביל לקו האלסטי</text></svg></div>
+  <p>מה קורה בפריקה מנקודה בתחום הפלסטי? הקפיציות שלו היא אותה קפיציות, כי זה אותו חומר. לכן הוא חוזר <b>בקו מקביל לקו האלסטי</b>, באותו שיפוע <span class="m">E</span>. אבל הקו הזה לא מגיע לאפס: נשאר <b>עיבור קבוע</b>.</p>
+  <div class="eq">ε<sub><span class="h">קבוע</span></sub> = ε − σ / E</div>
+  <p>מהעיבור הכולל מורידים את החלק האלסטי, שחוזר. מה שנשאר הוא העיוות הפלסטי.</p>
+ </section>
+
+ <!-- ===================== atoms ===================== -->
+ <section id="atoms">
+  <h2>מה קורה בתוך החומר</h2>
+  <p class="lead">מתכות בנויות כמו <b>סריג</b>: אטומים מסודרים בשורות, וכל אטום "מחובר בקפיצים" לשכנים שלו. הקפיצים האלה הם בעצם הקפיציות של החומר, והם קובעים את <span class="m">E</span>.</p>
+  <div class="fig"><svg viewBox="0 0 660 235" role="img" aria-label="מימין: סריג מושלם של אטומים מחוברים בקפיצים. משמאל: סריג עם דיסלוקציה, שורת אטומים שנגמרת באמצע"><defs><marker id="lti" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="ltm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="ltg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="ltb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="lts" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><text x="500.0" y="28.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">סריג מושלם: אטומים וקפיצים</text><line x1="420.0" y1="50.0" x2="452.0" y2="50.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="420.0" y1="50.0" x2="420.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="420.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="420.0" y1="82.0" x2="452.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="420.0" y1="82.0" x2="420.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="420.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="420.0" y1="114.0" x2="452.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="420.0" y1="114.0" x2="420.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="420.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="420.0" y1="146.0" x2="452.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="420.0" y1="146.0" x2="420.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="420.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="420.0" y1="178.0" x2="452.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="420.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="452.0" y1="50.0" x2="484.0" y2="50.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="452.0" y1="50.0" x2="452.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="452.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="452.0" y1="82.0" x2="484.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="452.0" y1="82.0" x2="452.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="452.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="452.0" y1="114.0" x2="484.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="452.0" y1="114.0" x2="452.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="452.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="452.0" y1="146.0" x2="484.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="452.0" y1="146.0" x2="452.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="452.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="452.0" y1="178.0" x2="484.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="452.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="484.0" y1="50.0" x2="516.0" y2="50.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="484.0" y1="50.0" x2="484.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="484.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="484.0" y1="82.0" x2="516.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="484.0" y1="82.0" x2="484.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="484.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="484.0" y1="114.0" x2="516.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="484.0" y1="114.0" x2="484.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="484.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="484.0" y1="146.0" x2="516.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="484.0" y1="146.0" x2="484.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="484.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="484.0" y1="178.0" x2="516.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="484.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="516.0" y1="50.0" x2="548.0" y2="50.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="516.0" y1="50.0" x2="516.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="516.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="516.0" y1="82.0" x2="548.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="516.0" y1="82.0" x2="516.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="516.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="516.0" y1="114.0" x2="548.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="516.0" y1="114.0" x2="516.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="516.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="516.0" y1="146.0" x2="548.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="516.0" y1="146.0" x2="516.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="516.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="516.0" y1="178.0" x2="548.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="516.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="548.0" y1="50.0" x2="580.0" y2="50.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="548.0" y1="50.0" x2="548.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="548.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="548.0" y1="82.0" x2="580.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="548.0" y1="82.0" x2="548.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="548.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="548.0" y1="114.0" x2="580.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="548.0" y1="114.0" x2="548.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="548.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="548.0" y1="146.0" x2="580.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="548.0" y1="146.0" x2="548.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="548.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="548.0" y1="178.0" x2="580.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="548.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="580.0" y1="50.0" x2="580.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="580.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="580.0" y1="82.0" x2="580.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="580.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="580.0" y1="114.0" x2="580.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="580.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="580.0" y1="146.0" x2="580.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="580.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="580.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="150.0" y="28.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">עם דיסלוקציה</text><line x1="70.0" y1="50.0" x2="102.0" y2="50.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="70.0" y1="50.0" x2="70.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="70.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="70.0" y1="82.0" x2="102.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="70.0" y1="82.0" x2="70.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="70.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="70.0" y1="114.0" x2="102.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="70.0" y1="114.0" x2="70.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="70.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="70.0" y1="146.0" x2="102.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="70.0" y1="146.0" x2="70.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="70.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="70.0" y1="178.0" x2="102.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="70.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="102.0" y1="50.0" x2="134.0" y2="50.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="102.0" y1="50.0" x2="102.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="102.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="102.0" y1="82.0" x2="134.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="102.0" y1="82.0" x2="102.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="102.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="102.0" y1="114.0" x2="134.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="102.0" y1="114.0" x2="102.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="102.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="102.0" y1="146.0" x2="134.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="102.0" y1="146.0" x2="102.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="102.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="102.0" y1="178.0" x2="134.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="102.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="134.0" y1="50.0" x2="134.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="134.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="134.0" y1="82.0" x2="134.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="134.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="134.0" y1="114.0" x2="166.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="134.0" y1="114.0" x2="134.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="134.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="134.0" y1="146.0" x2="166.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="134.0" y1="146.0" x2="134.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="134.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="134.0" y1="178.0" x2="166.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="134.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="166.0" y1="114.0" x2="198.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="166.0" y1="114.0" x2="166.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="166.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="166.0" y1="146.0" x2="198.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="166.0" y1="146.0" x2="166.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="166.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="166.0" y1="178.0" x2="198.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="166.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="182.0" y1="50.0" x2="214.0" y2="50.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="182.0" y1="50.0" x2="182.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="182.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="182.0" y1="82.0" x2="214.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="182.0" y1="82.0" x2="198.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="182.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="198.0" y1="114.0" x2="230.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="198.0" y1="114.0" x2="198.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="198.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="198.0" y1="146.0" x2="230.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><line x1="198.0" y1="146.0" x2="198.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="198.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="198.0" y1="178.0" x2="230.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="198.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="214.0" y1="50.0" x2="214.0" y2="82.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="214.0" cy="50.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="214.0" y1="82.0" x2="230.0" y2="114.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="214.0" cy="82.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="230.0" y1="114.0" x2="230.0" y2="146.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="230.0" cy="114.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><line x1="230.0" y1="146.0" x2="230.0" y2="178.0" stroke="var(--soft)" stroke-width="1.4"/><circle cx="230.0" cy="146.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="230.0" cy="178.0" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="166" cy="98" r="22" fill="none" stroke="var(--mag)" stroke-width="2.4"/><text x="150.0" y="220.0" text-anchor="middle" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">שורה של אטומים "נגמרת" באמצע</text><text x="500.0" y="220.0" text-anchor="middle" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">הקפיצים קובעים את E</text></svg></div>
+  <p>אבל הסריג לא מושלם. יש בו <b>פגמים</b>: מקומות ריקים, גבולות בין גבישים, ובעיקר <b>דיסלוקציות</b>. דיסלוקציה היא שורת אטומים ש"נגמרת" באמצע. בתלת ממד היא נמשכת בתוך החומר כמו נחשים, כמו ספגטי.</p>
+  <ul>
+   <li><b>כניעה:</b> כשמושכים חזק מספיק, הדיסלוקציות <b>זזות</b>. קשר אחד נשבר, אטום מתחבר לשכן אחר, והסידור החדש כבר לא חוזר. זה העיוות הפלסטי.</li>
+   <li><b>הקשיית מעוותים:</b> כשהרבה דיסלוקציות זזות, הן נתקלות זו בזו, ובשביל לעבור זו את זו הן צריכות המון אנרגיה. לכן החומר מתקשה.</li>
+  </ul>
+  <div class="box good"><p style="margin:0"><b>יישום:</b> אם רוצים חומר קשה יותר, דוחסים בו יותר דיסלוקציות: <b>ערגול קר</b>, <b>חישול קר</b>, או "מכות עם כדורי ברזל קטנים", שמקשות את המעטפת. זה מעלה את <span class="m">σ<sub>y</sub></span>. אבל את <span class="m">E</span> זה <b>לא</b> משנה: השיפוע לא תלוי בתהליך שהחומר עובר.</p></div>
+ </section>
+
+ <!-- ===================== offset ===================== -->
+ <section id="offset">
+  <h2>כשאין קו כניעה ברור: הכלל של 0.2%</h2>
+  <p>בפלדה רואים את הכניעה יפה. באלומיניום, ובחומרים רבים אחרים, הגרף מתעקל בהדרגה, ואין נקודת כניעה ברורה. אבל המהנדסת צריכה מספר. לכן מגדירים אותו:</p>
+  <div class="fig"><svg viewBox="0 0 640 285" role="img" aria-label="אלומיניום בלי קו כניעה ברור: מותחים קו מקביל לקו האלסטי מעיבור של 0.2 אחוז, ונקודת החיתוך עם העקומה היא מאמץ הכניעה"><defs><marker id="ofi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="ofm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="ofg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="ofb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="ofs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="70.0" y1="250.0" x2="590.0" y2="250.0" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#ofs)"/><line x1="70.0" y1="250.0" x2="70.0" y2="20.0" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#ofs)"/><text x="590.0" y="272.0" text-anchor="end" style="fill:var(--soft);font-size:15px;font-style:italic">ε</text><text x="62.0" y="22.0" text-anchor="end" style="fill:var(--soft);font-size:15px;font-style:italic">σ</text><polyline points="70.0,250.0 74.2,245.4 78.3,240.8 82.5,236.2 86.7,231.7 90.8,227.1 95.0,222.6 99.2,218.1 103.3,213.7 107.5,209.3 111.7,204.9 115.8,200.5 120.0,196.3 124.2,192.0 128.3,187.9 132.5,183.8 136.7,179.7 140.8,175.8 145.0,171.9 149.2,168.0 153.3,164.3 157.5,160.6 161.7,157.0 165.8,153.4 170.0,150.0 174.2,146.6 178.3,143.3 182.5,140.1 186.7,137.0 190.8,134.0 195.0,131.0 199.2,128.1 203.3,125.3 207.5,122.6 211.7,120.0 215.8,117.5 220.0,115.0 224.2,112.6 228.3,110.3 232.5,108.0 236.7,105.9 240.8,103.8 245.0,101.7 249.2,99.8 253.3,97.9 257.5,96.1 261.7,94.3 265.8,92.6 270.0,91.0 274.2,89.4 278.3,87.9 282.5,86.5 286.7,85.1 290.8,83.7 295.0,82.4 299.2,81.2 303.3,80.0 307.5,78.9 311.7,77.8 315.8,76.7 320.0,75.7 324.2,74.7 328.3,73.8 332.5,72.9 336.7,72.0 340.8,71.2 345.0,70.4 349.2,69.7 353.3,68.9 357.5,68.3 361.7,67.6 365.8,67.0 370.0,66.3 374.2,65.8 378.3,65.2 382.5,64.7 386.7,64.2 390.8,63.7 395.0,63.2 399.2,62.7 403.3,62.3 407.5,61.9 411.7,61.5 415.8,61.1 420.0,60.8 424.2,60.4 428.3,60.1 432.5,59.8 436.7,59.5 440.8,59.2 445.0,58.9 449.2,58.7 453.3,58.4 457.5,58.2 461.7,58.0 465.8,57.7 470.0,57.5 474.2,57.3 478.3,57.1 482.5,57.0 486.7,56.8 490.8,56.6 495.0,56.5 499.2,56.3 503.3,56.2 507.5,56.0 511.7,55.9 515.8,55.8 520.0,55.7 524.2,55.5 528.3,55.4 532.5,55.3 536.7,55.2 540.8,55.1 545.0,55.0 549.2,55.0 553.3,54.9 557.5,54.8 561.7,54.7 565.8,54.6 570.0,54.6" fill="none" stroke="var(--mag)" stroke-width="3"/><line x1="153.3" y1="250.0" x2="331.9" y2="53.1" stroke="var(--blu)" stroke-width="2" stroke-dasharray="7 5"/><circle cx="308.9" cy="78.5" r="6" fill="var(--ink)"/><line x1="70.0" y1="78.5" x2="308.9" y2="78.5" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 4"/><text x="64.0" y="83.5" text-anchor="end" style="fill:var(--ink);font-size:15px;font-weight:700;font-style:italic">σ<tspan dy="5" font-size="12">y</tspan></text><text x="153.3" y="272.0" text-anchor="middle" style="fill:var(--blu);font-size:14px;font-weight:700">0.2%</text><text x="193.3" y="190.9" text-anchor="end" style="fill:var(--blu);font-size:13px;direction:rtl;unicode-bidi:embed">קו מקביל לקו האלסטי</text></svg></div>
+  <p><b>מאמץ הכניעה הוא המאמץ שאחרי פריקה ממנו נשאר עיבור קבוע של 0.2%</b>, כלומר <span class="m">0.002</span>. בגרף: מותחים קו מקביל לקו האלסטי, שמתחיל מ־<span class="m">ε = 0.002</span>, ומוצאים איפה הוא חותך את העקומה. זה תנאי שאנחנו קובעים, בצורה שרירותית.</p>
+ </section>
+
+ <!-- ===================== brittle ===================== -->
+ <section id="brittle">
+  <h2>משיך ופריך</h2>
+  <div class="story"><p style="margin:0">ההסבר: הולכים למסעדה ומקבלים נקניק יבש וקשה, שנשבר "בום" כשמכופפים אותו. זה <b>פריך</b>. ואם מקבלים משהו שנמתח כמו פלסטלינה לפני שהוא נקרע, זה <b>משיך</b>.</p></div>
+  <div class="fig"><svg viewBox="0 0 640 240" role="img" aria-label="משמאל: עקומה של חומר משיך עם תחום פלסטי ארוך, ועקומה של חומר פריך שנשברת כמעט בלי עיוות. מימין: שבר משיך עם צוואר, ושבר פריך ישר"><defs><marker id="bti" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="btm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="btg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="btb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="bts" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="60.0" y1="210.0" x2="405.0" y2="210.0" stroke="var(--soft)" stroke-width="1.4" marker-end="url(#bts)"/><line x1="60.0" y1="210.0" x2="60.0" y2="25.0" stroke="var(--soft)" stroke-width="1.4" marker-end="url(#bts)"/><text x="405.0" y="230.0" text-anchor="end" style="fill:var(--soft);font-size:15px;font-style:italic">ε</text><text x="52.0" y="28.0" text-anchor="end" style="fill:var(--soft);font-size:15px;font-style:italic">σ</text><polyline points="60.0,210.0 99.6,115.6 106.2,114.8 126.0,115.6 145.8,114.8 145.8,114.8 149.3,112.6 152.7,110.4 156.2,108.2 159.7,106.1 163.1,103.9 166.6,101.7 170.1,99.6 173.5,97.5 177.0,95.4 180.4,93.4 183.9,91.4 187.4,89.4 190.8,87.5 194.3,85.6 197.8,83.7 201.2,81.9 204.7,80.2 208.2,78.5 211.6,76.8 215.1,75.3 218.6,73.7 222.0,72.3 225.5,70.9 229.0,69.6 232.4,68.3 235.9,67.1 239.4,66.0 242.8,65.0 246.3,64.0 249.7,63.1 253.2,62.3 256.7,61.6 260.1,61.0 263.6,60.4 267.1,60.0 270.5,59.6 274.0,59.3 277.5,59.1 280.9,58.9 284.4,58.9 288.4,59.0 292.3,59.2 296.3,59.6 300.2,60.1 304.2,60.8 308.2,61.6 312.1,62.6 316.1,63.7 320.0,65.0 324.0,66.4 328.0,68.0 331.9,69.8 335.9,71.7 339.8,73.7 343.8,75.9 347.8,78.2 351.7,80.7 355.7,83.4 359.6,86.2 363.6,89.1" fill="none" stroke="var(--blu)" stroke-width="2.6"/><polyline points="60,210.0 86.4,96.66666666666667 93.0,85.33333333333333" fill="none" stroke="var(--mag)" stroke-width="2.6"/><text x="99.0" y="79.7" text-anchor="end" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">פריך: נשבר מיד</text><text x="258.0" y="85.3" text-anchor="middle" style="fill:var(--blu);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">משיך</text><text x="490.0" y="30.0" text-anchor="middle" style="fill:var(--blu);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">משיך</text><text x="590.0" y="30.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">פריך</text><path d="M470 50 L510 50 L510 95 Q498 110 496 120 L484 120 Q482 110 470 95 Z" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><path d="M470 190 L510 190 L510 145 Q498 130 496 128 L484 128 Q482 130 470 145 Z" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><path d="M570 50 L610 50 L610 118 L570 122 Z" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><path d="M570 190 L610 190 L610 126 L570 130 Z" fill="var(--line)" stroke="var(--ink)" stroke-width="1.6"/><text x="490.0" y="210.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;direction:rtl;unicode-bidi:embed">צוואר, ואז שבר</text><text x="590.0" y="210.0" text-anchor="middle" style="fill:var(--soft);font-size:12px;direction:rtl;unicode-bidi:embed">שבר ישר וחד</text></svg></div>
+  <div class="two">
+   <div class="box"><h3 style="margin-top:0">משיכים</h3><p style="margin:0">תחום פלסטי ארוך, צוואר לפני השבר. פלדה, אלומיניום, זהב, עופרת, כסף ונחושת. רוב המתכות שמשתמשים בהן משיכות בכוונה: "רוצים לכופף אותן, לעוות אותן".</p></div>
+   <div class="box"><h3 style="margin-top:0">פריכים</h3><p style="margin:0">כמעט בלי תחום פלסטי: נשברים "פשוט, וזהו". ברזל יצוק, סיליקון, בטון, וזכוכית בטמפרטורת החדר. השבר ישר וחד.</p></div>
+  </div>
+  <p style="margin-top:12px">לפי <b>צורת השבר</b> אפשר לדעת אם החומר משיך או פריך. ושתי דוגמאות שקיבלנו בשיעור:</p>
+  <ul>
+   <li><b>בטון מזוין.</b> בטון פריך וחזק בלחיצה, אבל חלש במתיחה. לכן מכניסים בו מוטות פלדה, שנושאים את המתיחה.</li>
+   <li><b>כבל של מעלית.</b> אם הוא משיך, פקח שמגיע יראה שהוא התארך, ויעצור את המעלית. אם הוא פריך, הוא נקרע בלי אזהרה. חומר משיך מזהיר לפני שהוא נשבר.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== fatigue ===================== -->
+ <section id="fatigue">
+  <h2>התעייפות</h2>
+  <div class="story"><p style="margin:0">דמייני רגע משעמם במשרד, ויש מהדק נייר. מיישרים אותו, ואז מכופפים אותו הלוך ושוב עד שהוא נשבר בפינה. האם אפשר לשבור אותו במשיכה? לא. המאמץ שהידיים מפעילות קטן בהרבה מ־<span class="m">σ<sub>y</sub></span>, ובוודאי מ־<span class="m">σ<sub>u</sub></span>. ובכל זאת, בכיפוף חוזר הוא נשבר.</p></div>
+  <p>זו <b>התעייפות</b>: עומס מחזורי מחליש את החומר בהדרגה, כי הוא מזיז את הדיסלוקציות קצת בכל פעם, בלי להתאמץ יותר מדי. אחרי מספיק מחזורים החלק נשבר במאמץ נמוך בהרבה ממה שהיה שובר אותו פעם אחת.</p>
+  <div class="fig"><svg viewBox="0 0 640 250" role="img" aria-label="גרף התעייפות: המאמץ שהחומר עומד בו יורד עם מספר המחזורים. בפלדה הוא מתייצב על גבול התעייפות, באלומיניום ממשיך לרדת"><defs><marker id="fgi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="fgm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="fgg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="fgb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="fgs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="80.0" y1="220.0" x2="580.0" y2="220.0" stroke="var(--soft)" stroke-width="1.5" marker-end="url(#fgs)"/><line x1="80.0" y1="220.0" x2="80.0" y2="30.0" stroke="var(--soft)" stroke-width="1.5" marker-end="url(#fgs)"/><text x="580.0" y="242.0" text-anchor="start" style="fill:var(--soft);font-size:13px;direction:rtl;unicode-bidi:embed">מספר מחזורים (סקלה לוגריתמית)</text><text x="72.0" y="36.0" text-anchor="end" style="fill:var(--soft);font-size:15px;font-style:italic">σ</text><polyline points="80.0,50.0 88.0,57.9 96.0,62.8 104.0,67.0 112.0,70.7 120.0,74.3 128.0,77.6 136.0,80.7 144.0,83.7 152.0,86.6 160.0,89.4 168.0,92.1 176.0,94.8 184.0,97.3 192.0,99.9 200.0,102.3 208.0,104.7 216.0,107.1 224.0,109.4 232.0,111.7 240.0,114.0 248.0,116.2 256.0,118.4 264.0,120.6 272.0,122.7 280.0,124.8 288.0,126.9 296.0,129.0 304.0,131.0 312.0,133.0 320.0,135.0 328.0,135.0 336.0,135.0 344.0,135.0 352.0,135.0 360.0,135.0 368.0,135.0 376.0,135.0 384.0,135.0 392.0,135.0 400.0,135.0 408.0,135.0 416.0,135.0 424.0,135.0 432.0,135.0 440.0,135.0 448.0,135.0 456.0,135.0 464.0,135.0 472.0,135.0 480.0,135.0 488.0,135.0 496.0,135.0 504.0,135.0 512.0,135.0 520.0,135.0 528.0,135.0 536.0,135.0 544.0,135.0 552.0,135.0 560.0,135.0" fill="none" stroke="var(--blu)" stroke-width="2.6"/><polyline points="80.0,75.5 88.0,79.4 96.0,82.2 104.0,84.8 112.0,87.2 120.0,89.5 128.0,91.7 136.0,93.8 144.0,95.8 152.0,97.9 160.0,99.8 168.0,101.8 176.0,103.6 184.0,105.5 192.0,107.3 200.0,109.1 208.0,110.9 216.0,112.7 224.0,114.4 232.0,116.2 240.0,117.9 248.0,119.5 256.0,121.2 264.0,122.9 272.0,124.5 280.0,126.1 288.0,127.7 296.0,129.3 304.0,130.9 312.0,132.5 320.0,134.1 328.0,135.6 336.0,137.2 344.0,138.7 352.0,140.3 360.0,141.8 368.0,143.3 376.0,144.8 384.0,146.3 392.0,147.8 400.0,149.2 408.0,150.7 416.0,152.2 424.0,153.6 432.0,155.1 440.0,156.5 448.0,158.0 456.0,159.4 464.0,160.8 472.0,162.2 480.0,163.7 488.0,165.1 496.0,166.5 504.0,167.9 512.0,169.3 520.0,170.6 528.0,172.0 536.0,173.4 544.0,174.8 552.0,176.1 560.0,177.5" fill="none" stroke="var(--mag)" stroke-width="2.6"/><line x1="320.0" y1="135.0" x2="560.0" y2="135.0" stroke="var(--blu)" stroke-width="1"/><text x="552.0" y="125.0" text-anchor="start" style="fill:var(--blu);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">פלדה: גבול התעייפות</text><text x="552.0" y="199.5" text-anchor="start" style="fill:var(--mag);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">אלומיניום: ממשיך לרדת</text><text x="80.0" y="240.0" text-anchor="middle" style="fill:var(--soft);font-size:12px">10³</text><text x="320.0" y="240.0" text-anchor="middle" style="fill:var(--soft);font-size:12px">10⁶</text><text x="560.0" y="240.0" text-anchor="middle" style="fill:var(--soft);font-size:12px">10⁹</text></svg></div>
+  <p>יש מודלים אמפיריים לזה, שלא לומדים בקורס. מה שכן צריך לדעת: ל<b>פלדה</b> יש <b>גבול התעייפות</b>. מתחת למאמץ מסוים היא לא תישבר, לא משנה כמה מחזורים. ל<b>אלומיניום</b> אין גבול כזה: אם ממשיכים מספיק, הוא יישבר בסוף, גם בתנודות קטנות.</p>
+ </section>
+
+ <!-- ===================== design ===================== -->
+ <section id="design">
+  <h2>קריטריון התכנון ומקדם ביטחון</h2>
+  <p class="lead">כשבונים משהו, בדרך כלל לא רוצים לעבור את מאמץ הכניעה. אם מוט במסבך נכנע, הוא מתארך, הגאומטריה משתנה, כל החישובים כבר לא נכונים, הכוחות יכולים לגדול, "ואין לזה חזרה".</p>
+  <p>אבל לא מספיק לדרוש <span class="m">σ &lt; σ<sub>y</sub></span>. העומס לא ידוע בדיוק, החומר לא בדיוק כמו בספר, והייצור לא מושלם. לכן מוסיפים <b>מקדם ביטחון</b> <span class="m">n &gt; 1</span>:</p>
+  <div class="eq">σ · n ≤ σ<sub>y</sub></div>
+  <p>גם אם נכפיל את המאמץ הצפוי בשתיים, עדיין זה יהיה קטן מ־<span class="m">σ<sub>y</sub></span>: זו המשמעות של מקדם ביטחון 2. זו בדיוק השורה שבדף הנוסחאות. היוצא מן הכלל: כשרוצים לעצב חומר, למשל ללחוץ פח לצורת קערה, <b>חייבים</b> לעבור את <span class="m">σ<sub>y</sub></span>, אבל לא את <span class="m">σ<sub>u</sub></span>.</p>
+
+  <h3>ממה מורכב המקדם</h3>
+  <p>המקדם הוא <b>מכפלה</b> של חמישה גורמים: זה כמו חשבון סיכויים. הטבלה הזו <b>מופיעה בדף הנוסחאות</b>, ואלה הערכים שבה:</p>
+  <div class="eq">n = n<sub><span class="h">חומר</span></sub> · n<sub><span class="h">עמיסה</span></sub> · n<sub><span class="h">גאומטריה</span></sub> · n<sub><span class="h">כשל</span></sub> · n<sub><span class="h">אמינות</span></sub></div>
+  <table>
+   <tr><th>גורם</th><th>ערך</th><th>מתי</th></tr>
+   <tr><td rowspan="3"><b>חומר</b></td><td>1</td><td>נערכו ניסויים על החומר עצמו</td></tr>
+   <tr><td>1.1</td><td>התכונות ידועות מהספר או מהספק, בלי ניסוי</td></tr>
+   <tr><td>1.2 עד 1.4</td><td>החומר לא ידוע היטב ("כתוב פלדה, וזהו")</td></tr>
+   <tr><td rowspan="3"><b>עמיסה</b></td><td>1</td><td>העומס ידוע: סטטי, או התעייפות סימטרית, בלי מכות</td></tr>
+   <tr><td>1.2 עד 1.3</td><td>העומס ידוע בדיוק של עד כ־20%</td></tr>
+   <tr><td>1.4 עד 1.7</td><td>העומס ידוע רק בקווים כלליים</td></tr>
+   <tr><td rowspan="2"><b>גאומטריה</b></td><td>1</td><td>הטולרנסים נשמרים בייצור</td></tr>
+   <tr><td>1.1 עד 1.2</td><td>אחרת: קשה לעמוד בטולרנסים, או שהייצור לא מדויק</td></tr>
+   <tr><td rowspan="2"><b>כשל</b></td><td>1 עד 1.1</td><td>יש חישובי כשל: עומס סטטי או התעייפות סימטרית</td></tr>
+   <tr><td>1.2 עד 1.5</td><td>הערכות בלבד, למשל כשיש מכות</td></tr>
+   <tr><td rowspan="3"><b>אמינות</b></td><td>1.1</td><td>90% מהחלקים שורדים את זמן החיים</td></tr>
+   <tr><td>1.2 עד 1.3</td><td>92% עד 98%</td></tr>
+   <tr><td>1.4 עד 1.6</td><td>99% ויותר, למשל כשמדובר בחיי אדם</td></tr>
+  </table>
+  <p style="margin-top:12px">יש כאן שיקול דעת. מקדם גדול מדי, למשל 70, פירושו מבנה כבד ויקר פי 70, וזה תכנון לא טוב. דוגמאות שעלו בהרצאה:</p>
+  <ul>
+   <li><b>מכלי לחץ</b> (גז בישול, בקבוקי צלילה): מקדם גבוה, כי זה מסוכן.</li>
+   <li><b>תעשיית הרכב:</b> בערך 3.</li>
+   <li><b>חלל ותעופה:</b> בין 1 ל־1.5 בערך. "למה הכי פחות מכולם?" כי כל קילוגרם עולה בדלק ובביצועים, ולכן משקיעים בדיוק ובניסויים כדי להוריד את המקדם.</li>
+   <li><b>חומרים פריכים</b> צריכים מקדם <b>גדול</b> יותר ממשיכים, כי הם נשברים בלי אזהרה.</li>
+  </ul>
+  <div class="box key"><p style="margin:0"><b>במבחן:</b> בשאלה כזו יתאר מבנה, למשל אונייה מפלדה, בלי ניסויים, "ועליה אנשים ופינגווינים", ותצטרכי לבחור ערך לכל גורם <b>ולנמק</b>. אין תשובה אחת נכונה, אבל צריך שהבחירה תהיה מוצדקת.</p></div>
+ </section>
+
+ <!-- ===================== play ===================== -->
+ <section id="play">
+  <h2>מעבדה: למתוח ולשחרר</h2>
+  <p>בחרי חומר, והזיזי את המחוון כדי למתוח את הדגם. הנקודה המג'נטה היא המצב הנוכחי. הקו המקווקו מראה מה יקרה אם תשחררי עכשיו: לאן הדגם יחזור, וכמה עיבור קבוע יישאר.</p>
+  <p>נסי: (1) <b>פלדה, מתיחה קטנה.</b> הדגם חוזר לאפס. (2) <b>פלדה, אחרי הכניעה.</b> נשאר עיבור קבוע. (3) <b>החומר הפריך.</b> כמעט אין תחום פלסטי: הוא נשבר בלי אזהרה.</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="sslab" viewBox="0 0 560 330" role="img" aria-label="גרף מאמץ מול עיבור עם נקודה שזזה ועם קו פריקה"></svg></div>
+    <div class="legend"><span><i style="background:var(--mag)"></i>המצב הנוכחי</span><span><i style="background:var(--grn)"></i>פריקה</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="sm">חומר</label><input type="range" id="sm" min="0" max="2" step="1" value="0"><output for="sm"></output>
+     <label for="st">כמה למתוח</label><input type="range" id="st" min="0" max="100" step="1" value="8"><output for="st"></output>
+    </div>
+    <div class="read" id="ssread"></div>
+   </div>
+  </div>
+  <p style="margin-top:10px">הציר האופקי בגרף לא בקנה מידה: התחום האלסטי האמיתי צר מאוד, ולכן מתחו אותו כדי שיהיה אפשר לראות אותו. המספרים בתיבות הם האמיתיים.</p>
+ </section>
+
+ <!-- ===================== examples ===================== -->
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+  <p>נסי לפתור לבד לפני שאת פותחת את הפתרון.</p>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 1: איזה קוטר צריך מוט</h3>
+   <p>מוט פלדה עגול נושא כוח מתיחה של <span class="m">40 kN</span>. מאמץ הכניעה של הפלדה <span class="m">250 MPa</span>, ונדרש מקדם ביטחון של <span class="m">2.5</span>. מה הקוטר המינימלי?</p>
+   <details><summary>פתרון מלא</summary>
+    <p>מהדרישה <span class="m">σ · n ≤ σ<sub>y</sub></span>, המאמץ המותר הוא:</p>
+    <div class="eq">σ ≤ σ<sub>y</sub> / n = 250 / 2.5 = 100 MPa = 0.1 kN/mm²</div>
+    <div class="eq">A ≥ F / σ = 40 / 0.1 = 400 mm² &nbsp;⟹&nbsp; π d² / 4 ≥ 400 &nbsp;⟹&nbsp; d ≥ 22.6 mm</div>
+    <p>בפועל בוחרים את הקוטר הסטנדרטי הבא, למשל <span class="m">24 mm</span>. שאלה מהסוג הזה, עם מקדם ביטחון של 2.5 ורדיוס של מוט במסבך, הופיעה במבחן מועד ב של 2023.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 2: לבחור מקדם ביטחון</h3>
+   <p>זרוע של מנוף בנמל עשויה מפלדה, שהתכונות שלה ידועות מהקטלוג של הספק. העומס ידוע בדיוק של כ־20%. הייצור מדויק. העומס סטטי, וקריטריון הכשל הוא הכניעה. מדובר בחיי אדם, ונדרשת אמינות של 99%. בחרי מקדם ביטחון.</p>
+   <details><summary>פתרון מלא</summary>
+    <ul>
+     <li>חומר: מהקטלוג, בלי ניסוי: <span class="m">1.1</span></li>
+     <li>עמיסה: ידועה עד 20%: <span class="m">1.2</span>, בתחילת הטווח</li>
+     <li>גאומטריה: ייצור מדויק: <span class="m">1.0</span></li>
+     <li>כשל: סטטי, קריטריון מתאים: <span class="m">1.1</span></li>
+     <li>אמינות: 99%, חיי אדם: <span class="m">1.5</span></li>
+    </ul>
+    <div class="eq">n = 1.1 · 1.2 · 1.0 · 1.1 · 1.5 ≈ 2.2</div>
+    <p>מישהי אחרת יכולה לבחור <span class="m">1.3</span> לעמיסה או <span class="m">1.6</span> לאמינות, ולקבל <span class="m">2.4</span>. מה שחשוב הוא הנימוק של כל גורם, ושכל ערך נמצא בטווח שלו.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 3: כמה נשאר אחרי פריקה</h3>
+   <p>מוט פלדה באורך <span class="m">2 m</span>, <span class="m">E = 200 GPa</span>, נמתח מעבר לכניעה, עד מאמץ של <span class="m">300 MPa</span> ועיבור של <span class="m">0.03</span>. אחר כך משחררים אותו. בכמה הוא נשאר ארוך יותר?</p>
+   <details><summary>פתרון מלא</summary>
+    <p>בפריקה החומר חוזר בקו מקביל לקו האלסטי. החלק שחוזר הוא <span class="m">σ / E</span>:</p>
+    <div class="eq">σ / E = 300 / 200000 = 0.0015<br>
+     ε<sub><span class="h">קבוע</span></sub> = 0.03 − 0.0015 = 0.0285</div>
+    <div class="eq">ΔL<sub><span class="h">קבוע</span></sub> = 0.0285 · 2000 = 57 mm</div>
+    <p>רוב העיבור נשאר: החלק האלסטי זעיר לעומת הפלסטי. לכן מוט שנכנע לא "חוזר לעצמו".</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 4: האם המוט בטוח</h3>
+   <p>בקורה על שלושה מוטות מתחילת השיעור, המוט השלישי נושא <span class="m">17.5 kN</span> על שטח של <span class="m">200 mm²</span>. מאמץ הכניעה של הפלדה <span class="m">250 MPa</span>. מה מקדם הביטחון של המוט הזה? ואם רוצים מקדם 4, איזה עומס מרבי מותר על הקורה?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq">σ<sub>3</sub> = 17.5 / 200 = 0.0875 kN/mm² = 87.5 MPa &nbsp;⟹&nbsp; n = 250 / 87.5 ≈ 2.86</div>
+    <p>הכוחות במוטות פרופורציוניים לעומס: מוט 3 תמיד נושא <span class="m">17.5 / 30</span> ממנו. עם מקדם 4 המאמץ המותר הוא <span class="m">62.5 MPa</span>, כלומר <span class="m">12.5 kN</span> במוט, ולכן:</p>
+    <div class="eq">P<sub>max</sub> = 12.5 · 30 / 17.5 ≈ 21.4 kN</div>
+   </details>
+  </div>
+ </section>
+
+ <!-- ===================== sheet ===================== -->
+ <section id="sheet">
+  <h2>מה כתוב בדף הנוסחאות, ומה זה אומר</h2>
+  <table class="sheet">
+   <tr><th>בדף</th><th>מה זה אומר</th><th>איפה בשיעור</th></tr>
+   <tr><td>חומרים משיכים ופריכים: פריכים נחתכים כשמושכים אותם (כמו לחם), משיכים נמשכים (כמו פלדה)</td><td>ההגדרה, בדיוק כפי שהיא כתובה בדף</td><td><a href="#brittle">משיך ופריך</a></td></tr>
+   <tr><td>גרף של מאמץ מול עיבור, עם תחום אלסטי, תחום פלסטי, הקשיית מעוותים, מאמץ מרבי, שבר, ו־<span class="m">σ<sub>y</sub></span></td><td>הגרף של ניסוי המתיחה. בקו הישר: <span class="m">σ = E·ε</span>, והשיפוע הוא מודול יאנג</td><td><a href="#curve">הגרף</a></td></tr>
+   <tr><td><span class="m">σ · N<sub><span class="h">ביטחון</span></sub> ≤ σ<sub>y</sub></span></td><td>הדרישה על המאמץ המחושב: גם כשמכפילים אותו במקדם הביטחון, הוא קטן ממאמץ הכניעה</td><td><a href="#design">מקדם ביטחון</a></td></tr>
+   <tr><td>מקדם הביטחון כמכפלה של חמישה גורמים, וטבלה עם הערכים של כל אחד</td><td>בוחרים ערך לכל גורם לפי התיאור, ומנמקים. אין צורך לזכור את המספרים: הם בדף</td><td><a href="#design">מקדם ביטחון</a></td></tr>
+   <tr><td>התנהגות חומרים משיכים: אפשר להיעזר בטבלה</td><td>ערכי <span class="m">E</span>, <span class="m">σ<sub>y</sub></span> ו־<span class="m">σ<sub>u</sub></span> של חומרים נמצאים בטבלת החומרים שמצורפת למבחן</td><td><a href="#examples">דוגמה 1</a></td></tr>
+  </table>
+  <p style="margin-top:12px">מה <b>לא</b> כתוב בדף: הכלל של 0.2%, עיבור קבוע אחרי פריקה, וגבול ההתעייפות. את אלה צריך לדעת.</p>
+ </section>
+
+ <!-- ===================== mistakes ===================== -->
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לנסות לפתור קורה על שלושה מוטות רק בשיווי משקל.</b> יש שלושה נעלמים ושתי משוואות. המשוואה השלישית באה ממשולשים דומים.</li>
+   <li><b>משולשים דומים בלי להוריד את <span class="m">δ<sub>1</sub></span>.</b> היחס הוא בין ההפרשים, <span class="m">δ<sub>2</sub> − δ<sub>1</sub></span> ו־<span class="m">δ<sub>3</sub> − δ<sub>1</sub></span>, ולא בין התזוזות עצמן.</li>
+   <li><b>לחשוב שהעקומה ההנדסית יורדת כי החומר נחלש.</b> היא יורדת כי מחלקים בשטח המקורי, והשטח בצוואר קטן.</li>
+   <li><b>לחשוב שערגול קר משנה את <span class="m">E</span>.</b> הוא מעלה את <span class="m">σ<sub>y</sub></span>. השיפוע נשאר אותו שיפוע.</li>
+   <li><b>לחשב עיבור קבוע בלי להוריד את החלק האלסטי.</b> <span class="m">ε<sub><span class="h">קבוע</span></sub> = ε − σ/E</span>.</li>
+   <li><b>לחבר את גורמי מקדם הביטחון.</b> כופלים אותם.</li>
+   <li><b>להפוך את אי השוויון.</b> <span class="m">σ · n ≤ σ<sub>y</sub></span>: את המאמץ <b>המחושב</b> כופלים במקדם, ולא את מאמץ הכניעה.</li>
+   <li><b>"לאלומיניום יש גבול התעייפות".</b> לפלדה יש. לאלומיניום אין.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== exam ===================== -->
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>המבחן הסופי אמריקאי: 12 שאלות, לכל אחת חמש תשובות. בחרי תשובה וקבלי משוב והסבר מיד.</p>
+  <div id="quiz">
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 1</div>
+    <p class="qt">באיזה תחום של גרף המאמץ מול העיבור החומר חוזר לגמרי למצבו המקורי כשמשחררים אותו?</p>
+    <label><input type="radio" name="q1">בתחום האלסטי</label>
+    <label><input type="radio" name="q1">בתחום הכניעה</label>
+    <label><input type="radio" name="q1">בתחום הקשיית המעוותים</label>
+    <label><input type="radio" name="q1">בתחום ההיצרות</label>
+    <label><input type="radio" name="q1">בכל התחומים, אם משחררים לאט</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">רק בקו הישר, שבו חוק הוק מתקיים, החומר מתנהג כמו קפיץ. אחרי הכניעה נשאר עיבור קבוע.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 2</div>
+    <p class="qt">מה המשמעות של מאמץ הכניעה <span class="m">σ<sub>y</sub></span>?</p>
+    <label><input type="radio" name="q2">המאמץ שבו החומר נשבר</label>
+    <label><input type="radio" name="q2">המאמץ הגבוה ביותר בגרף</label>
+    <label><input type="radio" name="q2">המאמץ שמעליו מתחיל עיוות פלסטי, שלא חוזר</label>
+    <label><input type="radio" name="q2">השיפוע של הקו הישר</label>
+    <label><input type="radio" name="q2">המאמץ שבו מתחיל הצוואר</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">מעבר ל־<span class="m">σ<sub>y</sub></span> הדיסלוקציות זזות בהמוניהן, והעיוות לא חוזר. המאמץ הגבוה ביותר הוא <span class="m">σ<sub>u</sub></span>, והשיפוע הוא <span class="m">E</span>.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 3 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">למה העקומה ההנדסית יורדת אחרי המאמץ המרבי, למרות שהדגם עדיין מתנגד?</p>
+    <label><input type="radio" name="q3">כי הכוח של המכונה קטן</label>
+    <label><input type="radio" name="q3">כי מחלקים את הכוח בשטח המקורי, אבל בצוואר השטח האמיתי קטן מאוד</label>
+    <label><input type="radio" name="q3">כי <span class="m">E</span> קטן אחרי הכניעה</label>
+    <label><input type="radio" name="q3">כי החומר מתקרר</label>
+    <label><input type="radio" name="q3">כי הדיסלוקציות נעלמות</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">מודדים כוח ומחלקים בשטח ההתחלתי. בצוואר קל יותר למשוך, ולכן הכוח יורד. בעקומה האמיתית, עם השטח האמיתי, המאמץ ממשיך לעלות.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 4</div>
+    <p class="qt">איזה מהחומרים הבאים פריך בטמפרטורת החדר?</p>
+    <label><input type="radio" name="q4">פלדה</label>
+    <label><input type="radio" name="q4">אלומיניום</label>
+    <label><input type="radio" name="q4">נחושת</label>
+    <label><input type="radio" name="q4">זכוכית</label>
+    <label><input type="radio" name="q4">זהב</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">זכוכית, בטון, ברזל יצוק וסיליקון פריכים. השאר מתכות משיכות.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 5</div>
+    <p class="qt">לאלומיניום אין קו כניעה ברור. איך מגדירים את מאמץ הכניעה שלו?</p>
+    <label><input type="radio" name="q5">כמאמץ המרבי חלקי 2</label>
+    <label><input type="radio" name="q5">כמאמץ שבו מתחיל הצוואר</label>
+    <label><input type="radio" name="q5">כ־<span class="m">0.2 · E</span></label>
+    <label><input type="radio" name="q5">אי אפשר להגדיר לו מאמץ כניעה</label>
+    <label><input type="radio" name="q5">כמאמץ שאחרי פריקה ממנו נשאר עיבור קבוע של 0.2%</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">מותחים קו מקביל לקו האלסטי מ־<span class="m">ε = 0.002</span>, ולוקחים את נקודת החיתוך עם העקומה. זו הגדרה מוסכמת.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 6 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">מעבירים מתכת ערגול קר. מה משתנה?</p>
+    <label><input type="radio" name="q6">מודול האלסטיות <span class="m">E</span> גדל</label>
+    <label><input type="radio" name="q6">מאמץ הכניעה גדל, ו־<span class="m">E</span> נשאר כשהיה</label>
+    <label><input type="radio" name="q6">החומר הופך לפריך לגמרי</label>
+    <label><input type="radio" name="q6">שני הערכים קטנים</label>
+    <label><input type="radio" name="q6">שום דבר, זה רק משנה את הצורה</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">ערגול קר דוחס דיסלוקציות, והן נתקלות זו בזו מהר יותר: החומר קשה יותר לעיוות פלסטי. השיפוע האלסטי נקבע על ידי הקשרים בין האטומים, והוא לא משתנה.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 7</div>
+    <p class="qt">המאמץ המחושב במוט הוא <span class="m">80 MPa</span>, ומאמץ הכניעה של החומר <span class="m">240 MPa</span>. מה מקדם הביטחון?</p>
+    <label><input type="radio" name="q7"><span class="m">3</span></label>
+    <label><input type="radio" name="q7"><span class="m">1/3</span></label>
+    <label><input type="radio" name="q7"><span class="m">160</span></label>
+    <label><input type="radio" name="q7"><span class="m">320</span></label>
+    <label><input type="radio" name="q7"><span class="m">2</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">מ־<span class="m">σ · n ≤ σ<sub>y</sub></span>: <span class="m">n = 240 / 80 = 3</span>. מקדם ביטחון תמיד גדול מאחת.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 8</div>
+    <p class="qt">גורמי מקדם הביטחון שנבחרו: חומר <span class="m">1.1</span>, עמיסה <span class="m">1.2</span>, גאומטריה <span class="m">1.0</span>, כשל <span class="m">1.1</span>, אמינות <span class="m">1.4</span>. מה המקדם?</p>
+    <label><input type="radio" name="q8"><span class="m">5.8</span></label>
+    <label><input type="radio" name="q8"><span class="m">1.4</span></label>
+    <label><input type="radio" name="q8"><span class="m">2.03</span></label>
+    <label><input type="radio" name="q8"><span class="m">1.16</span></label>
+    <label><input type="radio" name="q8"><span class="m">1.1</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">כופלים: <span class="m">1.1 · 1.2 · 1.0 · 1.1 · 1.4 ≈ 2.03</span>. <span class="m">5.8</span> זה הסכום, <span class="m">1.16</span> הממוצע, ו־<span class="m">1.4</span> הגורם הגדול ביותר.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 9</div>
+    <p class="qt">מה נכון לגבי התעייפות?</p>
+    <label><input type="radio" name="q9">היא קורה רק מעל מאמץ הכניעה</label>
+    <label><input type="radio" name="q9">לאלומיניום יש גבול התעייפות, ולפלדה אין</label>
+    <label><input type="radio" name="q9">היא קורה רק בחומרים פריכים</label>
+    <label><input type="radio" name="q9">עומס מחזורי יכול לשבור חלק במאמץ נמוך מ־<span class="m">σ<sub>y</sub></span>, ולפלדה יש גבול התעייפות</label>
+    <label><input type="radio" name="q9">מספר המחזורים לא משנה, רק גודל המאמץ</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">כמו המהדק: כיפוף הלוך ושוב שובר אותו, למרות שבמשיכה אי אפשר. לפלדה יש גבול התעייפות, ולאלומיניום אין.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 10</div>
+    <p class="qt">קורה קשיחה תלויה על שלושה מוטות זהים במרחקים שווים, והכוח לא באמצע. מה המשוואה הנוספת שמשלימה את שיווי המשקל?</p>
+    <label><input type="radio" name="q10"><span class="m">F<sub>1</sub> = F<sub>2</sub> = F<sub>3</sub></span></label>
+    <label><input type="radio" name="q10">משוואת מומנטים נוספת סביב נקודה אחרת</label>
+    <label><input type="radio" name="q10"><span class="m">δ<sub>1</sub> + δ<sub>2</sub> + δ<sub>3</sub> = 0</span></label>
+    <label><input type="radio" name="q10"><span class="m">F<sub>2</sub> = 0</span></label>
+    <label><input type="radio" name="q10">התזוזות על קו ישר: <span class="m">δ<sub>2</sub> = (δ<sub>1</sub> + δ<sub>3</sub>) / 2</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">משוואת מומנטים נוספת לא נותנת מידע חדש. המידע החדש בא מהגאומטריה: הקורה לא מתכופפת, ולכן משולשים דומים. עם מוטות זהים זה גם <span class="m">F<sub>2</sub> = (F<sub>1</sub> + F<sub>3</sub>) / 2</span>.</div>
+   </div>
+
+  </div>
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson08.html">→ שיעור 8: התארכות, מאמץ וחוק הוק</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson10.html">שיעור 10: מאמצים תחת מומנט כפיפה ←</a></p>
+ </footer>
+</div>
+<script>
+// ---------- stress-strain lab ----------
+(function(){
+  const svg=document.getElementById('sslab'); if(!svg) return;
+  const el={m:document.getElementById('sm'), t:document.getElementById('st')};
+  const ox=70, oy=290, W=450, H=250;
+  const MAT=[
+    {name:'פלדה', E:200000, end:0.25, e0:0.001, smax:450,
+     s:e=>e<=0.00125?200000*e:(e<=0.02?250:(e<=0.15?250+150*Math.sin((e-0.02)/0.13*Math.PI/2):400-80*((e-0.15)/0.10)**2)),
+     region:e=>e<=0.00125?'אלסטי':(e<=0.02?'כניעה':(e<=0.15?'הקשיית מעוותים':'היצרות')), elast:0.00125},
+    {name:'אלומיניום', E:70000, end:0.17, e0:0.001, smax:350,
+     s:e=>e<=0.10?280*Math.tanh(70000*e/280)+30*e/0.10:310-30*((e-0.10)/0.07)**2,
+     region:e=>e<=0.0025?'אלסטי, בקירוב':(e<=0.10?'פלסטי, הקשיית מעוותים':'היצרות'), elast:0.0025},
+    {name:'חומר פריך', E:100000, end:0.003, e0:0.0003, smax:250,
+     s:e=>e<=0.0015?100000*e:150+50*Math.sin((e-0.0015)/0.0015*Math.PI/2),
+     region:e=>e<=0.0015?'אלסטי':'כמעט ישר, עד השבר', elast:0.0015}
+  ];
+  const fx=(v,d)=>{const p=10**d;return (Math.round(v*p)/p).toString()};
+  function draw(){
+    const M=MAT[+el.m.value], t=+el.t.value/100;
+    document.querySelector('output[for=sm]').textContent=M.name;
+    document.querySelector('output[for=st]').textContent=Math.round(t*100)+'%';
+    const g=e=>Math.log(1+e/M.e0)/Math.log(1+M.end/M.e0);           // screen mapping 0..1
+    const ginv=u=>M.e0*(Math.exp(u*Math.log(1+M.end/M.e0))-1);
+    const X=e=>ox+W*g(e), Y=s=>oy-H*s/M.smax;
+    let s=`<defs><marker id="ssa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs>`;
+    s+=`<line x1="${ox}" y1="${oy}" x2="${ox+W+20}" y2="${oy}" stroke="var(--soft)" stroke-width="1.5" marker-end="url(#ssa)"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-H-24}" stroke="var(--soft)" stroke-width="1.5" marker-end="url(#ssa)"/>`;
+    s+=`<text x="${ox+W+20}" y="${oy+22}" text-anchor="end" style="fill:var(--soft);font-size:14px;font-style:italic">ε</text><text x="${ox-8}" y="${oy-H-20}" text-anchor="end" style="fill:var(--soft);font-size:14px">σ (MPa)</text>`;
+    for(const v of [100,200,300,400]) if(v<=M.smax) s+=`<line x1="${ox-4}" y1="${Y(v)}" x2="${ox}" y2="${Y(v)}" stroke="var(--soft)"/><text x="${ox-8}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--soft);font-size:11px">${v}</text>`;
+    // full curve faint, travelled part strong
+    let all=[], done=[];
+    for(let k=0;k<=200;k++){const u=k/200, e=ginv(u), p=`${X(e).toFixed(1)},${Y(M.s(e)).toFixed(1)}`; all.push(p); if(u<=t) done.push(p);}
+    s+=`<polyline points="${all.join(' ')}" fill="none" stroke="var(--line)" stroke-width="2.4"/>`;
+    if(done.length>1) s+=`<polyline points="${done.join(' ')}" fill="none" stroke="var(--blu)" stroke-width="3"/>`;
+    const e=ginv(t), sg=M.s(e), P=[X(e),Y(sg)];
+    const broken=t>=0.999;
+    let ep=0;
+    if(!broken){
+      // unloading line: screen-parallel to the elastic segment
+      const ee=M.elast, slope=(Y(0)-Y(M.s(ee)))/(X(ee)-X(0));
+      const qx=P[0]-(Y(0)-P[1])/slope;
+      if(e>M.elast*1.0001){ s+=`<line x1="${P[0]}" y1="${P[1]}" x2="${Math.max(qx,ox)}" y2="${Y(0)}" stroke="var(--grn)" stroke-width="2.4" stroke-dasharray="7 5"/>`;
+        s+=`<circle cx="${Math.max(qx,ox)}" cy="${Y(0)}" r="5" fill="var(--grn)"/>`; ep=Math.max(e-sg/M.E,0); }
+      s+=`<circle cx="${P[0]}" cy="${P[1]}" r="7" fill="var(--mag)"/>`;
+    } else {
+      s+=`<text x="${P[0]}" y="${P[1]-14}" text-anchor="middle" style="fill:var(--mag);font-weight:700;font-size:16px">✕ שבר</text>`;
+    }
+    svg.innerHTML=s;
+    const R=(a,b)=>`<div><small>${a}</small><b class="m">${b}</b></div>`;
+    document.getElementById('ssread').innerHTML=
+      R('עיבור עכשיו',fx(e,4))+
+      R('מאמץ עכשיו',`${fx(sg,0)} MPa`)+
+      R('התחום',`<span style="font-size:17px">${broken?'נשבר':M.region(e)}</span>`)+
+      R('עיבור קבוע אחרי שחרור',broken?'—':fx(ep,4))+
+      R('מה רואים',`<span style="font-size:16px">${broken?(+el.m.value===2?'נשבר כמעט בלי עיוות קבוע: פריך':'נשבר אחרי עיוות פלסטי גדול: משיך'):(ep>0?'החומר לא יחזור לאורכו המקורי':'החומר יחזור לגמרי, כמו קפיץ')}</span>`);
+  }
+  el.m.addEventListener('input',draw); el.t.addEventListener('input',draw); draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות.`;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

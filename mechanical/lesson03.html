@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיעור 3: צמדי כוחות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 3: צמדי כוחות</h1>
+  <p>השיעור השלישי של הקורס, לפי ההרצאה והמצגת שלו על צמדי כוחות. כאן לומדים את <b>צמד הכוחות</b>: שני כוחות שווים והפוכים, שסך הכוח שלהם אפס אבל הם כן מסובבים. מוכיחים שהמומנט שלהם <b>לא תלוי בנקודה</b> (שאלה שהופיעה במבחן), לומדים איך <b>מעתיקים כוח</b> ממקום למקום, ואיך מחליפים מערכת שלמה של כוחות בכוח אחד ומומנט אחד. בסוף יש שאלות בסגנון המבחן האמריקאי.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#recap">חזרה קצרה</a><a href="#couple">מה זה צמד כוחות</a><a href="#proof">ההוכחה</a><a href="#pure">מומנט טהור</a><a href="#rules">מתי אין מומנט</a><a href="#move">העתקת כוח</a><a href="#reduce">כוח אחד ומומנט אחד</a><a href="#play">מעבדה</a><a href="#box">הכול ביחד: תיבה במרחב</a><a href="#examples">דוגמאות פתורות</a><a href="#sheet">דף הנוסחאות</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <!-- ===================== recap ===================== -->
+ <section id="recap">
+  <h2>חזרה קצרה: שלושה דברים מהשיעור הקודם</h2>
+  <p class="lead">נתחיל בחזרה, ובה דבר אחד חדש שלא נאמר בשיעור הקודם.</p>
+  <h3>מערכת צירים ימנית</h3>
+  <p>תמיד מציירים מערכת צירים <b>ימנית</b>: <span class="m">î × ĵ = k̂</span>, וממשיכים במעגל: <span class="m">ĵ × k̂ = î</span>, <span class="m">k̂ × î = ĵ</span>. במילים: שמים את האגודל של היד הימנית לכיוון <span class="m">z</span>, ואז האצבעות מסתובבות מ־<span class="m">x</span> אל <span class="m">y</span>. מותר לסובב את מערכת הצירים, אבל לא יותר מזה. אסור להעביר רק את <span class="m">z</span> לצד השני: זו כבר מערכת של יד שמאל, וכל הסימנים יתהפכו.</p>
+  <div class="box key"><p style="margin:0"><b>למה זה חשוב במבחן:</b> במבחנים מערכת הצירים מצוירת לפעמים מסובבת, למשל <span class="m">z</span> יוצא מהדף או מצביע אלייך באלכסון. לפני כל חישוב בודקים איך הצירים מצוירים, וקובעים ממנה מה חיובי. אין פה כלל קבוע. זה תלוי במערכת הצירים שלך.</p></div>
+  <h3>הזרוע</h3>
+  <p>וקטור שמתחיל בנקודה שבה מחשבים את המומנט, ומסתיים <b>בנקודה כלשהי על קו הפעולה</b> של הכוח. (ראי <a href="lesson02.html#arm">שיעור 2</a>.)</p>
+  <h3>שתי דרכים לכלל יד ימין</h3>
+  <ol class="steps">
+   <li><b>אגודל ואצבעות:</b> מצמידים את הזנבות של <span class="m">r</span> ו־<span class="m">F</span>, שמים את האגודל על הנקודה שבה מחשבים, ומסובבים את האצבעות מ־<span class="m">r</span> אל <span class="m">F</span>. האגודל הוא כיוון המומנט.</li>
+   <li><b>בקבוק על הדף:</b> מעמידים בקבוק על המישור ש־<span class="m">r</span> ו־<span class="m">F</span> פורסים, ומסובבים את הפקק בכיוון שהכוח מסובב. אם הפקק נסגר (נכנס פנימה), המומנט פנימה. אם הוא נפתח, המומנט החוצה.</li>
+  </ol>
+  <p>חשוב להבין את זה ממש. כדאי לשבת שעה אחרי השיעור ולשחק עם תרגילים. זה בדיוק מה שהדוגמאות והשאלות בסוף השיעור נועדו לעשות.</p>
+ </section>
+
+ <!-- ===================== couple ===================== -->
+ <section id="couple">
+  <h2>מה זה צמד כוחות</h2>
+  <p class="lead"><b>צמד כוחות</b> (באנגלית קוראים לו "קאפל") הוא זוג כוחות ששווים בגודלם, הפוכים בכיוונם, ופועלים על קווים מקבילים במרחק <span class="m">d</span> זה מזה.</p>
+  <p>שימי לב לשלושת התנאים: שווים, הפוכים, ו<b>לא על אותו קו</b>. אם הם על אותו קו, הם פשוט מבטלים זה את זה ולא קורה כלום. ההגה מהשיעור הקודם הוא בדיוק צמד: יד אחת מושכת למעלה, יד אחת למטה.</p>
+  <div class="fig"><svg viewBox="0 0 600 320" role="img" aria-label="צמד כוחות F ו־מינוס F בנקודות B ו־C, ונקודה A כלשהי עם הזרועות אליהן"><defs><marker id="cpi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="cpm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="cpg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="cpb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="cps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><path d="M110 120 C110 26.499999999999986 376.0 13.75 490 94.5 C518.5 162.5 319.0 222.0 205.0 196.5 C90.99999999999997 179.5 110 145.5 110 120Z" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><line x1="420.0" y1="80.0" x2="325.0" y2="65.0" stroke="var(--mag)" stroke-width="4" marker-end="url(#cpm)"/><text x="316.0" y="54.0" text-anchor="middle" style="fill:var(--mag);font-size:19px;font-weight:700;font-style:italic">F</text><line x1="230.0" y1="150.0" x2="325.0" y2="165.0" stroke="var(--mag)" stroke-width="4" marker-end="url(#cpm)"/><text x="336.0" y="184.0" text-anchor="middle" style="fill:var(--mag);font-size:19px;font-weight:700;font-style:italic">−F</text><circle cx="420.0" cy="80.0" r="5" fill="var(--ink)"/><text x="434.0" y="86.0" text-anchor="start" style="fill:var(--ink);font-size:17px;font-weight:700">B</text><circle cx="230.0" cy="150.0" r="5" fill="var(--ink)"/><text x="218.0" y="156.0" text-anchor="end" style="fill:var(--ink);font-size:17px;font-weight:700">C</text><circle cx="140.0" cy="300.0" r="6" fill="var(--ink)"/><text x="126.0" y="306.0" text-anchor="end" style="fill:var(--ink);font-size:18px;font-weight:700">A</text><line x1="140.0" y1="300.0" x2="416.0" y2="85.0" stroke="var(--blu)" stroke-width="2.6" marker-end="url(#cpb)"/><text x="302.0" y="216.0" text-anchor="middle" style="fill:var(--blu);font-size:18px;font-weight:700;font-style:italic">r₁</text><line x1="140.0" y1="300.0" x2="228.0" y2="156.0" stroke="var(--blu)" stroke-width="2.6" marker-end="url(#cpb)"/><text x="163.0" y="225.0" text-anchor="middle" style="fill:var(--blu);font-size:18px;font-weight:700;font-style:italic">r₂</text><line x1="230.0" y1="150.0" x2="415.0" y2="82.0" stroke="var(--grn)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#cpg)"/><text x="331.0" y="141.0" text-anchor="middle" style="fill:var(--grn);font-size:16px;font-weight:700">r₁ − r₂</text><text x="560.0" y="250.0" text-anchor="start" style="fill:var(--soft);font-size:14px;direction:rtl;unicode-bidi:embed">הנקודה A יכולה להיות בכל מקום</text><text x="560.0" y="272.0" text-anchor="start" style="fill:var(--soft);font-size:14px;direction:rtl;unicode-bidi:embed">גם בתל אביב</text></svg></div>
+  <p class="cap">צמד כוחות: F בנקודה B ו־−F בנקודה C. הנקודה A, שבה מחשבים את המומנט, נבחרה באקראי.</p>
+  <p>בואי נחשב את המומנט של הצמד סביב נקודה כלשהי <span class="m">A</span>, כמו בשיעור. לכל כוח יש זרוע משלו: <span class="m">r₁</span> מ־<span class="m">A</span> אל <span class="m">B</span>, ו־<span class="m">r₂</span> מ־<span class="m">A</span> אל <span class="m">C</span>. מומנטים הם וקטורים, ולכן מחברים אותם:</p>
+  <div class="eq">M = r₁ × F + r₂ × (−F) = r₁ × F − r₂ × F = (r₁ − r₂) × F</div>
+  <p>(את <span class="m">F</span> מותר "להוציא החוצה", כמו בכל כפל. זה חוק הפילוג שלמדתן באלגברה.) ומה זה <span class="m">r₁ − r₂</span>? לפי ראש פחות זנב, זה הווקטור <b>מ־C אל B</b>: מנקודת הכוח האחד לנקודת הכוח השני.</p>
+  <div class="eq"><span class="ok">M = CB × F</span> &nbsp;&nbsp;&nbsp; (CB = B − C)</div>
+  <p>ועכשיו העיקר: בביטוי הזה <b>אין זכר לנקודה A</b>. לא חשוב איפה היינו מודדים את המומנט. הוא היה יוצא אותו דבר. אבל הזרוע משתנה, אז איך זה יכול להיות? הזרועות באמת משתנות, אבל רק ההפרש ביניהן משנה, וההפרש תמיד <span class="m">CB</span>.</p>
+ </section>
+
+ <!-- ===================== proof ===================== -->
+ <section id="proof">
+  <h2>ההוכחה: המומנט של צמד לא תלוי בנקודה</h2>
+  <div class="box key"><p style="margin:0"><b>שימי לב:</b> במבחן מועד ב' 2023 סמסטר ב' הופיעה בדיוק השאלה "הוכיחו שמומנט שנובע מצמד כוחות הוא מומנט טהור וששיעורו אינו תלוי במקום בו הוא מופעל". המבחן שלך אמריקאי, אבל שאלת הבנה על זה יכולה להופיע כשאלה עם חמש תשובות.</p></div>
+  <h3>ההוכחה הווקטורית (ארבע שורות)</h3>
+  <ol class="steps">
+   <li><b>סך הכוחות:</b> <span class="m">F + (−F) = 0</span>. אין כוח שקול, ולכן הצמד לא מזיז את הגוף. זה החלק של "מומנט טהור".</li>
+   <li><b>המומנט סביב נקודה כלשהי A:</b> <span class="m">M<sub>A</sub> = r₁ × F + r₂ × (−F)</span>, כאשר <span class="m">r₁</span> ו־<span class="m">r₂</span> הם הזרועות מ־<span class="m">A</span> לנקודות ההפעלה.</li>
+   <li><b>פילוג:</b> <span class="m">M<sub>A</sub> = (r₁ − r₂) × F</span>.</li>
+   <li><b>מסקנה:</b> <span class="m">r₁ − r₂ = CB</span>, הווקטור בין שתי נקודות ההפעלה, והוא לא תלוי ב־<span class="m">A</span>. לכן <span class="m">M<sub>A</sub></span> זהה לכל נקודה. גודלו <span class="m">|CB| · F · sin θ = F · d</span>, כי <span class="m">|CB| sin θ</span> הוא בדיוק המרחק הניצב בין הקווים.</li>
+  </ol>
+  <h3>בדיקה במישור, כמו בלוח</h3>
+  <p>בדקנו את זה גם בלי וקטורים. שני כוחות אנכיים <span class="m">F</span>, אחד למעלה ואחד למטה, במרחק <span class="m">d</span>:</p>
+  <div class="fig"><svg viewBox="0 0 680 290" role="img" aria-label="בדיקה במישור: המומנט של צמד סביב נקודת האמצע, וסביב נקודה מחוץ לצמד, יוצא F כפול d"><defs><marker id="cki" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="ckm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="ckg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="ckb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="cks" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="40" y1="150" x2="300" y2="150" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/><line x1="110.0" y1="150.0" x2="110.0" y2="230.0" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#ckm)"/><text x="98.0" y="220.0" text-anchor="end" style="fill:var(--mag);font-size:17px;font-weight:700;font-style:italic">F</text><line x1="230.0" y1="150.0" x2="230.0" y2="70.0" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#ckm)"/><text x="242.0" y="88.0" text-anchor="start" style="fill:var(--mag);font-size:17px;font-weight:700;font-style:italic">F</text><line x1="110.0" y1="190.0" x2="230.0" y2="190.0" stroke="var(--soft)" stroke-width="1.3"/><text x="170.0" y="184.0" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">d</text><circle cx="170.0" cy="150.0" r="6" fill="var(--grn)"/><text x="170.0" y="136.0" text-anchor="middle" style="fill:var(--grn);font-size:16px;font-weight:700">P</text><text x="170.0" y="272.0" text-anchor="middle" style="fill:var(--grn);font-size:16px;font-weight:700">F·d/2 + F·d/2 = F·d</text><line x1="380" y1="150" x2="640" y2="150" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/><line x1="450.0" y1="150.0" x2="450.0" y2="230.0" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#ckm)"/><text x="438.0" y="220.0" text-anchor="end" style="fill:var(--mag);font-size:17px;font-weight:700;font-style:italic">F</text><line x1="570.0" y1="150.0" x2="570.0" y2="70.0" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#ckm)"/><text x="582.0" y="88.0" text-anchor="start" style="fill:var(--mag);font-size:17px;font-weight:700;font-style:italic">F</text><line x1="450.0" y1="190.0" x2="570.0" y2="190.0" stroke="var(--soft)" stroke-width="1.3"/><text x="510.0" y="184.0" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">d</text><circle cx="400.0" cy="150.0" r="6" fill="var(--grn)"/><text x="400.0" y="136.0" text-anchor="middle" style="fill:var(--grn);font-size:16px;font-weight:700">P</text><line x1="400.0" y1="116.0" x2="450.0" y2="116.0" stroke="var(--soft)" stroke-width="1.3"/><text x="425.0" y="110.0" text-anchor="middle" style="fill:var(--ink);font-size:16px;font-weight:700;font-style:italic">x</text><text x="510.0" y="272.0" text-anchor="middle" style="fill:var(--grn);font-size:16px;font-weight:700">F·(x + d) − F·x = F·d</text><line x1="330.0" y1="20.0" x2="330.0" y2="285.0" stroke="var(--line)" stroke-width="1.5"/></svg></div>
+  <p><b>סביב נקודת האמצע:</b> כל כוח נמצא במרחק <span class="m">d/2</span>, ושניהם מסובבים לאותו כיוון (נגד כיוון השעון, ⊙). נדמה שהשני יהיה במינוס, אבל כדאי לשים את האגודל ולבדוק: גם הוא פלוס. סך הכול <span class="m">F·d/2 + F·d/2 = F·d</span>.</p>
+  <p><b>סביב נקודה מחוץ לצמד, במרחק x:</b> הכוח הרחוק במרחק <span class="m">x + d</span> מסובב לכיוון אחד, והקרוב במרחק <span class="m">x</span> מסובב לכיוון ההפוך. <span class="m">F·(x + d) − F·x = F·d</span>. אותו דבר.</p>
+  <p>הערה מאותו לוח: <b>בבעיות מישוריות אין טעם לחשב וקטורית</b>, למרות שאפשר. המומנט תמיד ניצב לדף, ולכן הוא או פלוס או מינוס. מספיק כוח כפול מרחק ניצב ולקבוע סימן.</p>
+ </section>
+
+ <!-- ===================== pure ===================== -->
+ <section id="pure">
+  <h2>מומנט טהור</h2>
+  <p class="lead">צמד כוחות נותן מומנט, ורק מומנט. בלי כוח.</p>
+  <div class="story">
+   <p>חשבי על הגה: מסובבים אותו, והוא לא מתרומם. ההגה לא זז ממקומו, כי אין עליו כוח שקול. אם היה עליו כוח, הוא היה מאיץ בקו ישר. הוא רק מסתובב, כלומר פועל עליו <b>רק מומנט</b>.</p>
+   <p style="margin:0">ומכיוון שהמומנט של צמד לא תלוי בנקודה: אם מפעילים צמד כוחות כאן, גם בתל אביב ירגישו את אותו מומנט, כמובן אם החפץ גדול מספיק כדי להגיע עד תל אביב. וזו בדיוק ההוכחה למה שלמדנו בשיעור הראשון: מומנט זה לא כוח.</p>
+  </div>
+  <div class="rules">
+   <div class="box"><h3>הגודל</h3><p style="margin:0"><span class="m">M = F · d</span>, כאשר <span class="m">d</span> הוא המרחק הניצב בין שני קווי הפעולה.</p></div>
+   <div class="box"><h3>הכיוון</h3><p style="margin:0">ניצב למישור ששני הכוחות נמצאים בו, כמו ציר של הגה. לאיזה צד: לפי כלל יד ימין, בכיוון שהצמד מסובב.</p></div>
+   <div class="box"><h3>חיבור צמדים</h3><p style="margin:0">כמה צמדים על אותו גוף מחברים <b>כווקטורים</b>. בבעיה מישורית זה פשוט חיבור עם סימנים.</p></div>
+   <div class="box"><h3>הזזה</h3><p style="margin:0">צמד (מומנט טהור) אפשר להזיז לכל מקום בגוף, כל עוד שומרים על הכיוון שלו. זה לא נכון לכוח!</p></div>
+  </div>
+ </section>
+
+ <!-- ===================== rules ===================== -->
+ <section id="rules">
+  <h2>מתי אין מומנט: הכללים הקטנים</h2>
+  <p class="lead">כלל קטן ושימושי:</p>
+  <div class="eq"><span class="h">נקודה שנמצאת על קו הפעולה של כוח: &nbsp; המומנט של הכוח סביבה הוא <span class="ok">אפס</span></span></div>
+  <p>הסיבה: הזרוע לאורך הכוח, ולכן <span class="m">r × F = 0</span> (או: המרחק הניצב <span class="m">d = 0</span>).</p>
+  <p>ובמרחב, כששואלים על מומנט <b>סביב ציר</b> (כמו דלת או ספר שנפתח), יש שלושה מקרים. הדגמנו עם ספר ועם דלת:</p>
+  <div class="fig"><svg viewBox="0 0 690 270" role="img" aria-label="שלושה מקרים של כוח וציר: כוח מקביל לציר וכוח שחותך את הציר לא מסובבים, כוח מצטלב מסובב"><defs><marker id="axi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="axm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="axg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="axb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="axs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="110" y1="30" x2="110" y2="200" stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 5"/><text x="118.0" y="42.0" text-anchor="end" style="fill:var(--ink);font-size:13px;direction:rtl;unicode-bidi:embed">ציר</text><line x1="170.0" y1="170.0" x2="170.0" y2="70.0" stroke="var(--blu)" stroke-width="3.5" marker-end="url(#axb)"/><text x="120.0" y="232.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">מקביל לציר</text><text x="120.0" y="254.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">אין מומנט</text><line x1="335" y1="30" x2="335" y2="200" stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 5"/><text x="343.0" y="42.0" text-anchor="end" style="fill:var(--ink);font-size:13px;direction:rtl;unicode-bidi:embed">ציר</text><line x1="275.0" y1="160.0" x2="335.0" y2="115.0" stroke="var(--blu)" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="335.0" y1="115.0" x2="415.0" y2="55.0" stroke="var(--blu)" stroke-width="3.5" marker-end="url(#axb)"/><circle cx="335.0" cy="115.0" r="5" fill="var(--ink)"/><text x="345.0" y="232.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">חותך את הציר</text><text x="345.0" y="254.0" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">אין מומנט</text><line x1="560" y1="30" x2="560" y2="200" stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 5"/><text x="568.0" y="42.0" text-anchor="end" style="fill:var(--ink);font-size:13px;direction:rtl;unicode-bidi:embed">ציר</text><ellipse cx="560" cy="120" rx="70" ry="22" fill="none" stroke="var(--line)" stroke-width="1.5"/><line x1="590.0" y1="141.0" x2="665.0" y2="125.0" stroke="var(--blu)" stroke-width="3.5" marker-end="url(#axb)"/><line x1="560.0" y1="120.0" x2="590.0" y2="141.0" stroke="var(--grn)" stroke-width="1.6" stroke-dasharray="3 3"/><text x="568.0" y="148.0" text-anchor="end" style="fill:var(--grn);font-size:14px;font-weight:700;font-style:italic">d</text><text x="570.0" y="232.0" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">מצטלב: לא נחתך ולא מקביל</text><text x="570.0" y="254.0" text-anchor="middle" style="fill:var(--grn);font-size:14px;font-weight:700;direction:rtl;unicode-bidi:embed">יש מומנט</text><line x1="240.0" y1="25.0" x2="240.0" y2="260.0" stroke="var(--line)" stroke-width="1.5"/><line x1="465.0" y1="25.0" x2="465.0" y2="260.0" stroke="var(--line)" stroke-width="1.5"/></svg></div>
+  <table>
+   <tr><th>הכוח לעומת הציר</th><th>מומנט סביב הציר?</th><th>דוגמה</th></tr>
+   <tr><td><b>מקביל</b> לציר</td><td>אין</td><td>מושכים את הדלת כלפי מעלה, במקביל לצירים שלה</td></tr>
+   <tr><td><b>חותך</b> את הציר (נפגש איתו)</td><td>אין</td><td>דוחפים את הדלת ישר לתוך הצירים</td></tr>
+   <tr><td><b>מצטלב</b>: לא מקביל ולא נחתך</td><td>יש</td><td>דוחפים את הידית. הכוח עובר "מעל" הציר, במרחק ממנו</td></tr>
+  </table>
+  <p style="margin-top:12px">ראינו את זה עם שני עטים: שני דברים כאלה מצטלבים, יש מרחק ביניהם. שני דברים כאלה נחתכים. אין מומנט. הכללים האלה חוסכים המון עבודה: לפני שמחשבים מומנט סביב ציר, מוחקים את כל הכוחות שמקבילים לו או חותכים אותו.</p>
+ </section>
+
+ <!-- ===================== move ===================== -->
+ <section id="move">
+  <h2>העתקת כוח</h2>
+  <p class="lead">לפעמים יודעים איזה כוח צריך להפעיל, אבל לא אפשר להפעיל אותו במקום שבו הוא "אמור" לפעול.</p>
+  <div class="story"><p style="margin:0">הדוגמה: יש מבנה, ורוצים להפעיל עליו כוח בנקודה <span class="m">A</span>. אבל ב־<span class="m">A</span> אין במה לאחוז, או שהחלק שם לא יחזיק מעמד. בנקודה <span class="m">B</span> יש ידית, שנועדה בדיוק לזה. אז רוצים "להעביר" את הכוח ל־<span class="m">B</span>, בלי שהגוף ירגיש הבדל.</p></div>
+  <p><b>הניסיון הראשון:</b> פשוט להזיז את החץ ל־<span class="m">B</span>. הכוח אותו כוח, אבל המומנט השתנה: אם חושבים על ציר ב־<span class="m">B</span>, הכוח ב־<span class="m">A</span> סובב את המוט, והכוח ב־<span class="m">B</span> לא מסובב כלום (הוא עובר דרך הנקודה). האינטואיציה כאן מטעה. זה לא אותו דבר.</p>
+  <p><b>הטריק:</b> מוסיפים ב־<span class="m">B</span> שני כוחות, <span class="m">F</span> ו־<span class="m">−F</span>. הם מבטלים זה את זה, ולכן לא שינינו כלום. עכשיו מסתכלים על אותם כוחות אחרת: ה־<span class="m">F</span> המקורי ב־<span class="m">A</span> וה־<span class="m">−F</span> ב־<span class="m">B</span> הם <b>צמד כוחות</b>. מה שנשאר הוא <span class="m">F</span> לבד ב־<span class="m">B</span>.</p>
+  <div class="fig"><svg viewBox="0 0 690 265" role="img" aria-label="שלושה שלבים בהזזת כוח: הכוח המקורי ב־A, הוספת זוג כוחות מתקזזים ב־B, והתוצאה: כוח ב־B ועוד מומנט"><defs><marker id="mvi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="mvm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="mvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="mvb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="mvs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="30" y="110" width="180" height="40" rx="8" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><circle cx="185.0" cy="130.0" r="4.5" fill="var(--ink)"/><circle cx="60.0" cy="130.0" r="4.5" fill="var(--ink)"/><text x="185.0" y="168.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><text x="60.0" y="168.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><line x1="185.0" y1="130.0" x2="185.0" y2="55.0" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#mvm)"/><text x="195.0" y="70.0" text-anchor="start" style="fill:var(--mag);font-size:16px;font-weight:700;font-style:italic">F</text><text x="120.0" y="250.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">שלב 1: הכוח ב־A, רוצים אותו ב־B</text><rect x="255" y="110" width="180" height="40" rx="8" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><circle cx="410.0" cy="130.0" r="4.5" fill="var(--ink)"/><circle cx="285.0" cy="130.0" r="4.5" fill="var(--ink)"/><text x="410.0" y="168.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><text x="285.0" y="168.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><line x1="410.0" y1="130.0" x2="410.0" y2="55.0" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#mvm)"/><text x="420.0" y="70.0" text-anchor="start" style="fill:var(--mag);font-size:16px;font-weight:700;font-style:italic">F</text><line x1="285.0" y1="130.0" x2="285.0" y2="55.0" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#mvm)"/><text x="275.0" y="70.0" text-anchor="end" style="fill:var(--mag);font-size:16px;font-weight:700;font-style:italic">F</text><line x1="285.0" y1="130.0" x2="285.0" y2="205.0" stroke="var(--blu)" stroke-width="3" marker-end="url(#mvb)"/><text x="275.0" y="196.0" text-anchor="end" style="fill:var(--blu);font-size:16px;font-weight:700;font-style:italic">−F</text><ellipse cx="385.5" cy="150" rx="78" ry="70" fill="none" stroke="var(--grn)" stroke-width="1.6" stroke-dasharray="5 4" transform="rotate(0)"/><text x="345.0" y="250.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">שלב 2: מוסיפים F ו־F− ב־B</text><rect x="480" y="110" width="180" height="40" rx="8" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><circle cx="635.0" cy="130.0" r="4.5" fill="var(--ink)"/><circle cx="510.0" cy="130.0" r="4.5" fill="var(--ink)"/><text x="635.0" y="168.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">A</text><text x="510.0" y="168.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">B</text><line x1="510.0" y1="130.0" x2="510.0" y2="55.0" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#mvm)"/><text x="500.0" y="70.0" text-anchor="end" style="fill:var(--mag);font-size:16px;font-weight:700;font-style:italic">F</text><path d="M606.9 141.6 A34 34 0 1 0 558.0 159.4" fill="none" stroke="var(--grn)" stroke-width="3" marker-end="url(#mvg)"/><text x="610.0" y="92.0" text-anchor="start" style="fill:var(--grn);font-size:15px;font-weight:700">M = r × F</text><text x="570.0" y="250.0" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700;direction:rtl;unicode-bidi:embed">שלב 3: כוח ב־B ועוד צמד</text><line x1="232.0" y1="30.0" x2="232.0" y2="235.0" stroke="var(--line)" stroke-width="1.5"/><line x1="457.0" y1="30.0" x2="457.0" y2="235.0" stroke="var(--line)" stroke-width="1.5"/></svg></div>
+  <div class="eq"><span class="h"><b>העתקת כוח מ־A ל־B:</b> &nbsp; אותו כוח F בנקודה B, <b>ועוד</b> צמד שהמומנט שלו</span><br><span class="ok">M = r<sub>BA</sub> × F</span>, &nbsp;&nbsp; r<sub>BA</sub> = A − B &nbsp; <span class="h">(מהנקודה החדשה אל המקורית)</span></div>
+  <p>שימי לב לכיוון הזרוע: היא מתחילה ב־<span class="m">B</span>, הנקודה החדשה, ומסתיימת ב־<span class="m">A</span>, שעל קו הפעולה המקורי. זה בדיוק המומנט של הכוח המקורי סביב <span class="m">B</span>, ולכן אפשר לזכור את זה כך: <b>כשמזיזים כוח לנקודה, מוסיפים את המומנט שהוא עשה סביב הנקודה הזו</b>.</p>
+  <p>המטרה היא שהמערכת החדשה תתנהג אותו דבר. <b>מערכת שקולה</b> פירושה: אותו כוח כולל ואותו מומנט כולל. אם שני אלה זהים, הגוף לא יכול להבחין בין שתי המערכות.</p>
+ </section>
+
+ <!-- ===================== reduce ===================== -->
+ <section id="reduce">
+  <h2>כל המערכת: כוח אחד ומומנט אחד בנקודה</h2>
+  <p class="lead">אם אפשר להעתיק כוח אחד, אפשר להעתיק את כולם לאותה נקודה. זה מה שהמצגת מסיימת בו.</p>
+  <div class="eq"><span class="h">הכוח השקול:</span> &nbsp; R = F₁ + F₂ + … + F<sub>n</sub><br><span class="h">המומנט השקול בנקודה A:</span> &nbsp; M<sub>A</sub> = r₁ × F₁ + r₂ × F₂ + … + r<sub>n</sub> × F<sub>n</sub></div>
+  <p>כל <span class="m">r<sub>i</sub></span> הוא הזרוע מ־<span class="m">A</span> אל הכוח ה־<span class="m">i</span>. התוצאה נקראת "מערכת כוח־מומנט" בנקודה <span class="m">A</span>. זו בדיוק ההכנה לשיעור הבא: שיווי משקל הוא המקרה שבו <span class="m">R = 0</span> <b>וגם</b> <span class="m">M = 0</span>.</p>
+  <h3>דוגמה: מסגרת עם שני כוחות</h3>
+  <p>זו דוגמה אחות לדוגמה במצגת, עם מספרים אחרים. על מסגרת פועלים כוח אופקי <span class="m">F₁ = 150 N</span> ימינה בנקודה <span class="m">D</span>, שנמצאת <span class="m">0.8 m</span> מעל <span class="m">A</span>, וכוח <span class="m">F₂ = 400 N</span> כלפי מטה בנקודה <span class="m">C</span>, שנמצאת <span class="m">1.5 m</span> משמאל ל־<span class="m">A</span>. מצאי מערכת כוח־מומנט שקולה ב־<span class="m">A</span>.</p>
+  <div class="fig"><svg viewBox="0 0 650 280" role="img" aria-label="מסגרת עם שני כוחות: 150 ניוטון אופקי בגובה 0.8 מטר מעל A, ו־400 ניוטון כלפי מטה 1.5 מטר משמאל ל־A"><defs><marker id="fri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="frm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="frg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="frb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="frs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><rect x="80" y="228" width="470" height="14" fill="var(--line)"/><polyline points="470.0,220.0 428.0,108.0 260.0,150.0 106.0,220.0" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106.0" cy="220.0" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="470.0" cy="220.0" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><text x="106.0" y="204.0" text-anchor="middle" style="fill:var(--ink);font-size:17px;font-weight:700">O</text><text x="452.0" y="208.0" text-anchor="middle" style="fill:var(--ink);font-size:17px;font-weight:700">A</text><circle cx="260.0" cy="150.0" r="5" fill="var(--ink)"/><text x="248.0" y="142.0" text-anchor="end" style="fill:var(--ink);font-size:16px;font-weight:700">C</text><circle cx="428.0" cy="108.0" r="5" fill="var(--ink)"/><text x="422.0" y="96.0" text-anchor="end" style="fill:var(--ink);font-size:16px;font-weight:700">D</text><line x1="260.0" y1="150.0" x2="260.0" y2="220.0" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#frm)"/><text x="270.0" y="206.0" text-anchor="start" style="fill:var(--mag);font-size:15px;font-weight:700">F₂ = 400 N</text><line x1="428.0" y1="108.0" x2="518.0" y2="108.0" stroke="var(--blu)" stroke-width="3.5" marker-end="url(#frb)"/><text x="524.0" y="98.0" text-anchor="start" style="fill:var(--blu);font-size:15px;font-weight:700">F₁ = 150 N</text><line x1="458.0" y1="108.0" x2="575.0" y2="108.0" stroke="var(--soft)" stroke-width="1.1" stroke-dasharray="5 4"/><line x1="490.0" y1="220.0" x2="575.0" y2="220.0" stroke="var(--soft)" stroke-width="1.1" stroke-dasharray="5 4"/><line x1="568.0" y1="164.0" x2="568.0" y2="111.0" stroke="var(--soft)" stroke-width="1.4" marker-end="url(#frs)"/><line x1="568.0" y1="164.0" x2="568.0" y2="217.0" stroke="var(--soft)" stroke-width="1.4" marker-end="url(#frs)"/><text x="578.0" y="169.0" text-anchor="start" style="fill:var(--ink);font-size:14px">0.8 m</text><line x1="260.0" y1="225.0" x2="260.0" y2="270.0" stroke="var(--soft)" stroke-width="1.1" stroke-dasharray="5 4"/><line x1="365.0" y1="264.0" x2="263.0" y2="264.0" stroke="var(--soft)" stroke-width="1.4" marker-end="url(#frs)"/><line x1="365.0" y1="264.0" x2="467.0" y2="264.0" stroke="var(--soft)" stroke-width="1.4" marker-end="url(#frs)"/><text x="365.0" y="258.0" text-anchor="middle" style="fill:var(--ink);font-size:14px">1.5 m</text></svg></div>
+  <ol class="steps">
+   <li><b>המומנט של כל כוח סביב A.</b> בעיה מישורית, אז כוח × מרחק ניצב, וסימן לפי כיוון הסיבוב:
+    <div class="eq"><span class="h">F₁ ימינה, מעל A, ולכן מסובב עם כיוון השעון:</span> &nbsp; M₁ = −150 · 0.8 = −120 k̂ N·m<br><span class="h">F₂ מטה, משמאל ל־A, ולכן מסובב נגד כיוון השעון:</span> &nbsp; M₂ = +400 · 1.5 = +600 k̂ N·m</div></li>
+   <li><b>מעתיקים את שני הכוחות ל־A</b>, ולא שוכחים את המומנטים שלהם.</li>
+   <li><b>מחברים:</b>
+    <div class="eq">R = (150 , −400) N &nbsp;⟹&nbsp; |R| = √(150² + 400²) ≈ <span class="ok">427.2 N</span><br><span class="h">בזווית <span class="m">tan⁻¹(400/150) ≈ 69.4°</span> מתחת לאופק</span><br>M<sub>A</sub> = −120 + 600 = <span class="ok">480 k̂ N·m</span> <span class="h">(נגד כיוון השעון)</span></div></li>
+  </ol>
+  <div class="box good"><p style="margin:0"><b>בדיקה עם הנוסחה:</b> <span class="m">M<sub>z</sub> = r<sub>x</sub>F<sub>y</sub> − r<sub>y</sub>F<sub>x</sub></span>. ל־<span class="m">F₁</span>: <span class="m">r = (0 , 0.8)</span> (או כל נקודה בגובה 0.8 על הקו), ולכן <span class="m">0 − 0.8·150 = −120</span> ✓. ל־<span class="m">F₂</span>: <span class="m">r = (−1.5 , y)</span>, ולכן <span class="m">(−1.5)(−400) − y·0 = 600</span> ✓. הגובה של <span class="m">C</span> לא משנה, כי הכוח אנכי.</p></div>
+ </section>
+
+ <!-- ===================== play ===================== -->
+ <section id="play">
+  <h2>מעבדה: לצמד לא אכפת איפה את</h2>
+  <p>על המסך צמד כוחות: <span class="m">F</span> ו־<span class="m">−F</span>, במרחק <span class="m">d</span> זה מזה. הנקודה השחורה <span class="m">A</span> היא הנקודה שבה מחשבים את המומנט. הזיזי אותה לכל מקום: המומנט של כל כוח לחוד משתנה, אבל הסכום נשאר בדיוק <span class="m">F · d</span>. נסי גם לשים את <span class="m">A</span> על קו הפעולה של אחד הכוחות.</p>
+  <div class="pg">
+   <div>
+    <div class="fig"><svg id="clab" viewBox="0 0 480 400" role="img" aria-label="צמד כוחות ונקודה A שאפשר להזיז, עם המומנט של כל כוח והסכום"></svg></div>
+    <div class="legend"><span><i style="background:var(--mag)"></i>F</span><span><i style="background:var(--blu)"></i>−F</span><span><i style="background:var(--soft)"></i>הזרועות מ־A</span><span><i style="background:var(--grn)"></i>כיוון הסיבוב של הצמד</span></div>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="cax">A, ציר x</label><input type="range" id="cax" min="-5.5" max="5.5" step="0.5" value="-4"><output for="cax"></output>
+     <label for="cay">A, ציר y</label><input type="range" id="cay" min="-4.5" max="4.5" step="0.5" value="-3"><output for="cay"></output>
+     <label for="cF">גודל הכוח</label><input type="range" id="cF" min="0.5" max="4" step="0.5" value="2"><output for="cF"></output>
+     <label for="cd">המרחק d</label><input type="range" id="cd" min="0" max="5" step="0.5" value="3"><output for="cd"></output>
+     <label for="cang">כיוון (מעלות)</label><input type="range" id="cang" min="0" max="355" step="5" value="90"><output for="cang"></output>
+    </div>
+    <div class="read" id="cread"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ===================== box ===================== -->
+ <section id="box">
+  <h2>הכול ביחד: שני צמדים על תיבה במרחב</h2>
+  <p class="lead">זו דוגמה אחות לתרגיל שפתרנו בסוף ההרצאה, עם מידות וכוחות אחרים. פתרנו אותו בשלוש דרכים, וכך נעשה גם כאן.</p>
+  <div class="fig"><svg viewBox="0 0 560 380" role="img" aria-label="תיבה במידות 0.2 על 0.3 על 0.1 מטר עם שני צמדי כוחות: 50 ניוטון בכיוון y בפאה הקדמית, ו־40 ניוטון בזווית 60 מעלות בפאה האחורית"><defs><marker id="bxi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="bxm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mag)"/></marker><marker id="bxg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grn)"/></marker><marker id="bxb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blu)"/></marker><marker id="bxs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs><line x1="220.0" y1="245.0" x2="113.6" y2="317.1" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#bxs)"/><text x="101.6" y="331.1" text-anchor="middle" style="fill:var(--soft);font-size:16px;font-style:italic">x</text><line x1="220.0" y1="245.0" x2="459.2" y2="245.0" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#bxs)"/><text x="471.2" y="250.0" text-anchor="middle" style="fill:var(--soft);font-size:16px;font-style:italic">y</text><line x1="220.0" y1="245.0" x2="220.0" y2="120.2" stroke="var(--soft)" stroke-width="1.6" marker-end="url(#bxs)"/><text x="220.0" y="112.2" text-anchor="middle" style="fill:var(--soft);font-size:16px;font-style:italic">z</text><polygon points="155.5,288.7 311.5,288.7 311.5,236.7 155.5,236.7" fill="var(--tint)" fill-opacity=".55" stroke="var(--ink)" stroke-width="1.3"/><polygon points="220.0,193.0 155.5,236.7 311.5,236.7 376.0,193.0" fill="var(--tint)" fill-opacity=".55" stroke="var(--ink)" stroke-width="1.3"/><polygon points="376.0,245.0 311.5,288.7 311.5,236.7 376.0,193.0" fill="var(--tint)" fill-opacity=".55" stroke="var(--ink)" stroke-width="1.3"/><line x1="155.5" y1="236.7" x2="207.5" y2="236.7" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#bxm)"/><text x="184.1" y="225.2" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700">50 N</text><line x1="155.5" y1="288.7" x2="103.5" y2="288.7" stroke="var(--mag)" stroke-width="3.5" marker-end="url(#bxm)"/><text x="116.5" y="304.3" text-anchor="middle" style="fill:var(--mag);font-size:14px;font-weight:700">50 N</text><circle cx="155.5" cy="236.7" r="4" fill="var(--ink)"/><circle cx="155.5" cy="288.7" r="4" fill="var(--ink)"/><line x1="376.0" y1="245.0" x2="358.3" y2="207.5" stroke="var(--blu)" stroke-width="3.5" marker-end="url(#bxb)"/><text x="397.4" y="188.2" text-anchor="start" style="fill:var(--blu);font-size:14px;font-weight:700">40 N</text><line x1="311.5" y1="288.7" x2="329.3" y2="326.2" stroke="var(--blu)" stroke-width="3.5" marker-end="url(#bxb)"/><text x="320.7" y="332.0" text-anchor="start" style="fill:var(--blu);font-size:14px;font-weight:700">40 N</text><circle cx="376.0" cy="245.0" r="4" fill="var(--ink)"/><circle cx="311.5" cy="288.7" r="4" fill="var(--ink)"/><text x="368.3" y="225.1" text-anchor="end" style="fill:var(--blu);font-size:13px">60°</text><circle cx="220.0" cy="245.0" r="5" fill="var(--grn)"/><text x="206.0" y="261.0" text-anchor="middle" style="fill:var(--grn);font-size:16px;font-weight:700">A</text><circle cx="220.0" cy="193.0" r="5" fill="var(--grn)"/><text x="208.0" y="187.0" text-anchor="middle" style="fill:var(--grn);font-size:16px;font-weight:700">B</text></svg></div>
+  <p><b>הנתונים:</b> תיבה במידות <span class="m">0.2 m</span> (בכיוון <span class="m">x</span>) על <span class="m">0.3 m</span> (בכיוון <span class="m">y</span>) על <span class="m">0.1 m</span> (בכיוון <span class="m">z</span>), עם פינה בראשית <span class="m">A = (0 , 0 , 0)</span>. עליה פועלים:</p>
+  <ul>
+   <li><b>צמד ראשון</b> בפאה הקדמית <span class="m">x = 0.2</span>: כוח <span class="m">50 ĵ N</span> בנקודה <span class="m">(0.2 , 0 , 0.1)</span>, וכוח <span class="m">−50 ĵ N</span> בנקודה <span class="m">(0.2 , 0 , 0)</span>.</li>
+   <li><b>צמד שני</b> בפאה האחורית <span class="m">y = 0.3</span>: כוח של <span class="m">40 N</span> בזווית <span class="m">60°</span> מעל ציר <span class="m">x</span>, בנקודה <span class="m">(0 , 0.3 , 0)</span>, וכוח הפוך לו בנקודה <span class="m">(0.2 , 0.3 , 0)</span>.</li>
+  </ul>
+  <p><b>השאלות:</b> (א) מהם הכוח והמומנט השקולים? (ב) מצאי שני כוחות, אחד ב־<span class="m">A = (0 , 0 , 0)</span> ואחד ב־<span class="m">B = (0 , 0 , 0.1)</span>, שיוצרים מערכת שקולה.</p>
+
+  <h3>(א) הכוח השקול</h3>
+  <p>אפשר לפרק הכול לרכיבים ולחבר, כמו בשיעור, וזה יוצא אפס בכל ציר. אבל אפשר לראות את זה מיד: יש כאן <b>שני צמדים</b>, ולצמד אין כוח. לכן <span class="m">R = 0</span>.</p>
+
+  <h3>(א) המומנט: דרך 1, ציר אחרי ציר</h3>
+  <p>שואלים לגבי כל ציר בנפרד: אילו כוחות מסובבים סביבו? ומשתמשים בכללים: כוח מקביל לציר או חותך אותו לא נכנס.</p>
+  <ul>
+   <li><b>סביב x:</b> כוחות ה־50 ניצבים לציר <span class="m">x</span>, ובמרחק <span class="m">0.1</span> זה מזה בגובה. כוחות ה־40 נמצאים במישור שמכיל כיוון <span class="m">x</span>: רכיבי ה־<span class="m">x</span> שלהם מקבילים לציר, ורכיבי ה־<span class="m">z</span> שלהם (<span class="m">34.64 N</span>) פועלים בנקודות על הקו <span class="m">y = 0.3 , z = 0</span>, וסביב ציר <span class="m">x</span> הם במרחק זהה ובכיוונים הפוכים, ולכן מתבטלים. נשאר <span class="m">50 · 0.1 = 5 N·m</span>, ולפי יד ימין: <span class="m">M<sub>x</sub> = −5</span>.</li>
+   <li><b>סביב y:</b> כוחות ה־50 מקבילים ל־<span class="m">y</span>, לא נכנסים. מכוחות ה־40, רכיבי ה־<span class="m">x</span> (<span class="m">20 N</span>) נמצאים על אותו קו, ולכן לא יוצרים צמד. רכיבי ה־<span class="m">z</span> (<span class="m">34.64 N</span>) הם צמד במרחק <span class="m">0.2</span>: <span class="m">M<sub>y</sub> = +34.64 · 0.2 = +6.93 N·m</span>.</li>
+   <li><b>סביב z:</b> שום כוח לא יוצר סיבוב סביב <span class="m">z</span>: <span class="m">M<sub>z</sub> = 0</span>.</li>
+  </ul>
+
+  <h3>(א) דרך 2: r × F לכל צמד</h3>
+  <p>לפי ההוכחה, המומנט של צמד הוא (הווקטור מנקודת ה־<span class="m">−F</span> אל נקודת ה־<span class="m">F</span>) × <span class="m">F</span>:</p>
+  <div class="eq"><span class="h">צמד 1:</span> &nbsp; r = (0.2 , 0 , 0.1) − (0.2 , 0 , 0) = (0 , 0 , 0.1) , F = (0 , 50 , 0)<br>
+   &nbsp;&nbsp;M₁ = (0 , 0 , 0.1) × (0 , 50 , 0) = (0·0 − 0.1·50 , −(0·0 − 0.1·0) , 0) = (−5 , 0 , 0)<br>
+   <span class="h">צמד 2:</span> &nbsp; F = 40 · (cos 60° , 0 , sin 60°) = (20 , 0 , 34.64) , r = (0 , 0.3 , 0) − (0.2 , 0.3 , 0) = (−0.2 , 0 , 0)<br>
+   &nbsp;&nbsp;M₂ = (−0.2 , 0 , 0) × (20 , 0 , 34.64) = (0 , −(−0.2·34.64 − 0) , 0) = (0 , 6.93 , 0)<br>
+   <span class="ok">M = M₁ + M₂ = (−5 , 6.93 , 0) N·m</span> &nbsp;&nbsp; |M| = √(25 + 48) ≈ <span class="ok">8.54 N·m</span></div>
+
+  <h3>(א) דרך 3: הקיצור של הצמד</h3>
+  <p>צריך קצת להבין מה קורה, אבל זה הרבה יותר קל. לכל צמד: גודל <span class="m">F · d</span>, וכיוון ניצב למישור שלו.</p>
+  <ul>
+   <li><b>צמד 1</b> נמצא במישור <span class="m">x = 0.2</span>, ולכן המומנט שלו בכיוון <span class="m">±x</span>. גודל: <span class="m">50 · 0.1 = 5</span>. יד ימין: <span class="m">−x</span>.</li>
+   <li><b>צמד 2</b> נמצא במישור <span class="m">y = 0.3</span>, ולכן המומנט שלו בכיוון <span class="m">±y</span>. המרחק הניצב בין הקווים הוא <span class="m">0.2 · sin 60° = 0.173</span>, ולכן הגודל <span class="m">40 · 0.173 = 6.93</span>. יד ימין: <span class="m">+y</span>.</li>
+  </ul>
+  <p>שלוש דרכים, אותה תשובה: <span class="m">M = (−5 , 6.93 , 0) N·m</span>, וכוח שקול אפס.</p>
+
+  <h3>(ב) להחליף את הכול בשני כוחות ב־A וב־B</h3>
+  <p>רוצים כוח <span class="m">F<sub>B</sub></span> ב־<span class="m">B</span> וכוח <span class="m">F<sub>A</sub></span> ב־<span class="m">A</span> עם אותו כוח שקול ואותו מומנט.</p>
+  <ol class="steps">
+   <li><b>הכוח השקול צריך להיות אפס:</b> <span class="m">F<sub>A</sub> + F<sub>B</sub> = 0</span>, כלומר <span class="m">F<sub>A</sub> = −F<sub>B</sub></span>. כלומר הם צמד. מספיק למצוא כוח אחד, <span class="m">F = F<sub>B</sub></span>.</li>
+   <li><b>המומנט:</b> המומנט של הצמד לא תלוי בנקודה, אז "כדאי לי" לחשב סביב <span class="m">A</span>: הכוח שם עובר דרך הנקודה ונעלם מהחשבון.
+    <div class="eq">AB × F = M &nbsp;⟹&nbsp; (0 , 0 , 0.1) × (F<sub>x</sub> , F<sub>y</sub> , F<sub>z</sub>) = (−0.1F<sub>y</sub> , 0.1F<sub>x</sub> , 0) = (−5 , 6.93 , 0)<br>
+     <span class="ok">F<sub>y</sub> = 50 N , F<sub>x</sub> = 69.3 N</span> , F<sub>z</sub> = <span class="h">כל ערך</span></div></li>
+  </ol>
+  <p>למה <span class="m">F<sub>z</sub></span> חופשי? כי הוא <b>מקביל ל־AB</b>, ולכן לא מסובב סביב שום דבר. בהרצאה זה היה <span class="m">F<sub>x</sub></span>. כשמושכים מוט לאורכו, הוא לא מסתובב. אפשר לבחור <span class="m">F<sub>z</sub> = 0</span>, ואז <span class="m">F<sub>B</sub> = (69.3 , 50 , 0) N</span> ו־<span class="m">F<sub>A</sub> = (−69.3 , −50 , 0) N</span>.</p>
+  <div class="box key"><p style="margin:0"><b>תובנה שהמספרים מראים:</b> ל־<span class="m">AB × F</span> אין רכיב בכיוון <span class="m">AB</span> עצמו. לכן אפשר לבנות את המומנט מצמד ב־A וב־B <b>רק אם המומנט ניצב ל־AB</b>. כאן <span class="m">AB</span> בכיוון <span class="m">z</span> ו־<span class="m">M<sub>z</sub> = 0</span>, אז זה עובד.</p></div>
+ </section>
+
+ <!-- ===================== examples ===================== -->
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+  <p>כל דוגמה כאן היא "אחות" של סוג שאלה מההרצאה ומהמצגת, עם מספרים אחרים. נסי לפתור לבד לפני שאת פותחת את הפתרון.</p>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 1: אותו צמד, שתי נקודות</h3>
+   <p>כוח <span class="m">80 ĵ N</span> פועל בנקודה <span class="m">(0.4 , 0) m</span>, וכוח <span class="m">−80 ĵ N</span> בנקודה <span class="m">(0.15 , 0) m</span>. חשבי את המומנט של הצמד סביב הראשית, וסביב הנקודה <span class="m">(1 , 2) m</span>.</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq"><span class="h">סביב <span class="m">(0 , 0)</span>:</span> &nbsp; 0.4·80 + 0.15·(−80) = 32 − 12 = <span class="ok">20 N·m</span><br>
+     <span class="h">סביב <span class="m">(1 , 2)</span>:</span> &nbsp; r₁ = (−0.6 , −2) , r₂ = (−0.85 , −2)<br>
+     &nbsp;&nbsp;M = (−0.6)(80) − (−2)(0) + (−0.85)(−80) − (−2)(0) = −48 + 68 = <span class="ok">20 N·m</span><br>
+     <span class="h">בקיצור:</span> F · d = 80 · (0.4 − 0.15) = 80 · 0.25 = 20 N·m ✓</div>
+    <p style="margin:0">המומנטים של כל כוח לחוד שונים לגמרי (32 ו־12, או 48 ו־68), אבל הסכום תמיד 20, נגד כיוון השעון.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 2: חיבור צמדים במישור</h3>
+   <p>על לוח פועלים שלושה צמדים: אחד של <span class="m">30 N·m</span> נגד כיוון השעון, אחד של <span class="m">45 N·m</span> עם כיוון השעון, ושני כוחות של <span class="m">60 N</span> במרחק <span class="m">0.5 m</span> שמסובבים נגד כיוון השעון. (א) מה המומנט השקול? (ב) רוצים להחליף את הכול בשני כוחות שווים והפוכים במרחק <span class="m">0.3 m</span>. מה גודל כל כוח?</p>
+   <details><summary>פתרון מלא</summary>
+    <div class="eq"><span class="h">(א)</span> M = +30 − 45 + 60·0.5 = 30 − 45 + 30 = <span class="ok">+15 N·m</span> <span class="h">(נגד כיוון השעון)</span><br><span class="h">(ב)</span> F · 0.3 = 15 &nbsp;⟹&nbsp; <span class="ok">F = 50 N</span></div>
+    <p style="margin:0">ולגבי (ב): המיקום של הצמד החדש על הלוח לא משנה, רק הכיוון שלו (נגד כיוון השעון).</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 3: העתקת כוח <span class="tag">כמו המצגת</span></h3>
+   <p>(א) כוח של <span class="m">120 N</span> כלפי מטה פועל בקצה מפתח, בנקודה <span class="m">A = (0.5 , 0) m</span>. העתיקי אותו אל הבורג, ב־<span class="m">B = (0 , 0)</span>.<br>(ב) במרחב: כוח <span class="m">F = (30 , −40 , 60) N</span> פועל ב־<span class="m">A = (0.2 , 0.1 , 0.3) m</span>. העתיקי אותו אל <span class="m">B = (0 , 0.1 , 0) m</span>.</p>
+   <details><summary>פתרון מלא</summary>
+    <p><b>(א)</b> ב־<span class="m">B</span> שמים את אותו כוח, <span class="m">120 N</span> כלפי מטה, ומוסיפים צמד:</p>
+    <div class="eq">r<sub>BA</sub> = A − B = (0.5 , 0) &nbsp;⟹&nbsp; M = 0.5·(−120) − 0·0 = <span class="ok">−60 k̂ N·m</span> <span class="h">(עם כיוון השעון)</span></div>
+    <p>הגיוני: כוח כלפי מטה מימין לבורג מסובב אותו עם כיוון השעון, וזה בדיוק מה שהצמד צריך "לזכור".</p>
+    <p><b>(ב)</b></p>
+    <div class="eq">r<sub>BA</sub> = A − B = (0.2 , 0 , 0.3)<br>
+     M = (0.2 , 0 , 0.3) × (30 , −40 , 60)<br>
+     &nbsp;&nbsp;î: 0·60 − 0.3·(−40) = 12 &nbsp;·&nbsp; ĵ: −(0.2·60 − 0.3·30) = −3 &nbsp;·&nbsp; k̂: 0.2·(−40) − 0·30 = −8<br>
+     <span class="ok">F = (30 , −40 , 60) N</span> <span class="h">בנקודה B, ועוד צמד</span> <span class="ok">M = (12 , −3 , −8) N·m</span></div>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 4: להחליף מומנט בשני כוחות <span class="tag">כמו סוף ההרצאה</span></h3>
+   <p>על לוח פועל מומנט טהור <span class="m">M = 24 k̂ N·m</span>. מצאי שני כוחות, אחד ב־<span class="m">A = (0 , 0)</span> ואחד ב־<span class="m">B = (0 , 0.4) m</span>, שיוצרים מערכת שקולה.</p>
+   <details><summary>פתרון מלא</summary>
+    <p>סך הכוח צריך להיות אפס, ולכן הכוחות הם צמד: <span class="m">F</span> ב־<span class="m">B</span> ו־<span class="m">−F</span> ב־<span class="m">A</span>. מחשבים סביב <span class="m">A</span>:</p>
+    <div class="eq">AB × F = (0 , 0.4) × (F<sub>x</sub> , F<sub>y</sub>) &nbsp;⟹&nbsp; M<sub>z</sub> = 0·F<sub>y</sub> − 0.4·F<sub>x</sub> = 24 &nbsp;⟹&nbsp; <span class="ok">F<sub>x</sub> = −60 N</span>, F<sub>y</sub> = <span class="h">כל ערך</span></div>
+    <p style="margin:0">עם <span class="m">F<sub>y</sub> = 0</span>: ב־<span class="m">B</span> (למעלה) כוח של <span class="m">60 N</span> שמאלה, וב־<span class="m">A</span> (למטה) <span class="m">60 N</span> ימינה. בדיקה: למעלה שמאלה ולמטה ימינה מסובבים נגד כיוון השעון ✓. הרכיב <span class="m">F<sub>y</sub></span> חופשי כי הוא לאורך <span class="m">AB</span>.</p>
+   </details>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><h3 style="margin-top:0">דוגמה 5: דלת וכללי הציר</h3>
+   <p>צירי דלת נמצאים לאורך ציר <span class="m">z</span>, בקו <span class="m">x = 0 , y = 0</span>. הידית ב־<span class="m">(0.8 , 0 , 1) m</span>. לכל אחד מהכוחות הבאים בידית, האם הוא מסובב את הדלת? (א) <span class="m">20 k̂ N</span>; (ב) <span class="m">−20 î N</span>; (ג) <span class="m">20 ĵ N</span>.</p>
+   <details><summary>פתרון מלא</summary>
+    <p>המומנט סביב הציר הוא <span class="m">M<sub>z</sub> = r<sub>x</sub>F<sub>y</sub> − r<sub>y</sub>F<sub>x</sub></span>, עם <span class="m">r = (0.8 , 0 , 1)</span> (מנקודה על הציר אל הידית).</p>
+    <div class="eq"><span class="h">(א)</span> F = (0 , 0 , 20): &nbsp; M<sub>z</sub> = 0 &nbsp;&nbsp; <span class="h">מקביל לציר, לא מסובב</span><br>
+     <span class="h">(ב)</span> F = (−20 , 0 , 0): &nbsp; M<sub>z</sub> = 0.8·0 − 0·(−20) = 0 &nbsp;&nbsp; <span class="h">קו הפעולה חותך את הציר</span><br>
+     <span class="h">(ג)</span> F = (0 , 20 , 0): &nbsp; M<sub>z</sub> = 0.8·20 = <span class="ok">16 N·m</span> &nbsp;&nbsp; <span class="h">מצטלב, מסובב</span></div>
+    <p style="margin:0">שלושת המקרים בתרגיל אחד: מקביל, חותך, מצטלב.</p>
+   </details>
+  </div>
+ </section>
+
+ <!-- ===================== sheet ===================== -->
+ <section id="sheet">
+  <h2>מה כתוב בדף הנוסחאות, ומה זה אומר</h2>
+  <p>בפרק "מומנטים" של דף הנוסחאות הרשמי יש שורה אחת על צמדים:</p>
+  <table class="sheet">
+   <tr><th>בדף</th><th>מה זה</th><th>איפה בשיעור</th></tr>
+   <tr><td>צמד כוחות: שני כוחות שווים בגודלם והפוכים בכיוונם במרחק d מפעילים מומנט טהור</td><td>ההגדרה, ו"טהור" = בלי כוח שקול</td><td><a href="#couple">מה זה צמד</a>, <a href="#pure">מומנט טהור</a></td></tr>
+   <tr><td>M = r × F</td><td>r הוא הווקטור בין נקודות ההפעלה של שני הכוחות</td><td><a href="#proof">ההוכחה</a></td></tr>
+   <tr><td>שגודלו M = F d</td><td>d הוא המרחק הניצב בין קווי הפעולה</td><td><a href="#proof">בדיקה במישור</a></td></tr>
+   <tr><td>שכיוונו מאונך למישור</td><td>המישור ששני הכוחות נמצאים בו. הצד: לפי יד ימין</td><td><a href="#pure">מומנט טהור</a></td></tr>
+  </table>
+  <p style="margin-top:12px">מה <b>לא</b> כתוב בדף ושווה לזכור: המומנט של צמד זהה בכל נקודה; העתקת כוח = אותו כוח ועוד <span class="m">r<sub>BA</sub> × F</span>; והכללים של ציר: מקביל או חותך = אין מומנט.</p>
+ </section>
+
+ <!-- ===================== mistakes ===================== -->
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>"סך הכוחות אפס, אז אין מומנט".</b> בדיוק הפוך: צמד הוא המקרה שבו אין כוח ויש מומנט.</li>
+   <li><b>המרחק הלא נכון.</b> <span class="m">d</span> הוא המרחק <b>הניצב</b> בין קווי הפעולה, לא המרחק בין נקודות ההפעלה.</li>
+   <li><b>מרחק מנקודה במקום בין הכוחות.</b> במומנט של צמד לא משתמשים במרחק מהנקודה שבה מחשבים. רק במרחק בין שני הכוחות.</li>
+   <li><b>העתקת כוח בלי מומנט.</b> מזיזים את החץ למקום אחר ושוכחים להוסיף את הצמד <span class="m">r<sub>BA</sub> × F</span>.</li>
+   <li><b>זרוע הפוכה בהעתקה.</b> <span class="m">B − A</span> במקום <span class="m">A − B</span>. הזרוע מתחילה בנקודה <b>החדשה</b>. הסימן של המומנט מתהפך.</li>
+   <li><b>חיבור גדלים של צמדים במרחב.</b> צמדים בכיוונים שונים מחברים כווקטורים: <span class="m">5</span> ו־<span class="m">6.93</span> נותנים <span class="m">8.54</span>, לא <span class="m">11.93</span>.</li>
+   <li><b>סימנים לפי הציור ולא לפי הצירים.</b> כשהמערכת מצוירת מסובבת (למשל <span class="m">y</span> נכנס לדף), "נגד כיוון השעון" כבר לא אומר "חיובי". בודקים מול מערכת הצירים.</li>
+   <li><b>מערכת צירים של יד שמאל.</b> מציירים <span class="m">z</span> לכיוון הלא נכון, וכל המכפלות הווקטוריות יוצאות בסימן הפוך.</li>
+  </ul>
+ </section>
+
+ <!-- ===================== exam ===================== -->
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>המבחן הסופי אמריקאי: 12 שאלות, לכל אחת חמש תשובות. כמו במבחן, חלק מהתשובות השגויות בנויות בדיוק מהטעויות הנפוצות. בחרי תשובה וקבלי משוב והסבר מיד.</p>
+  <div id="quiz">
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 1</div>
+    <p class="qt">צמד כוחות של <span class="m">40 N</span>, וקווי הפעולה שלו במרחק <span class="m">0.3 m</span> זה מזה. מהו גודל המומנט שלו סביב נקודה שנמצאת <span class="m">2 m</span> מהצמד?</p>
+    <label><input type="radio" name="q1"><span class="m">12 N·m</span></label>
+    <label><input type="radio" name="q1"><span class="m">80 N·m</span></label>
+    <label><input type="radio" name="q1"><span class="m">92 N·m</span></label>
+    <label><input type="radio" name="q1"><span class="m">0</span>, כי סך הכוחות אפס</label>
+    <label><input type="radio" name="q1"><span class="m">24 N·m</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">המומנט של צמד לא תלוי בנקודה: <span class="m">F · d = 40 · 0.3 = 12 N·m</span>. המרחק 2 מטר לא רלוונטי. 80 ו־92 השתמשו במרחק מהנקודה; 0 מבלבל בין כוח שקול למומנט; 24 הכפיל ב־2.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 2 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">למה המומנט של צמד כוחות זהה סביב כל נקודה?</p>
+    <label><input type="radio" name="q2">כי הכוחות שווים בגודלם, ולכן גם הזרועות שוות</label>
+    <label><input type="radio" name="q2">כי סך הכוחות אפס, ולכן גם המומנט אפס בכל נקודה</label>
+    <label><input type="radio" name="q2">זה נכון רק לנקודה שבאמצע בין הכוחות</label>
+    <label><input type="radio" name="q2">כי <span class="m">r₁ × F + r₂ × (−F) = (r₁ − r₂) × F</span>, וההפרש <span class="m">r₁ − r₂</span> הוא הווקטור בין נקודות ההפעלה, שלא תלוי בנקודה</label>
+    <label><input type="radio" name="q2">כי מומנט הוא סקלר ולא וקטור</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">זו ההוכחה מהשיעור. הזרועות עצמן <b>משתנות</b> מנקודה לנקודה, אבל רק ההפרש ביניהן נכנס לחשבון. המומנט אינו אפס (זה צמד!), והוא נכון לכל נקודה, לא רק לאמצע.</div>
+   </div>
+
+   <div class="mcq" data-ans="1">
+    <div class="qn">שאלה 3</div>
+    <p class="qt">כוח של <span class="m">500 N</span> פועל בנקודה <span class="m">A</span>. רוצים להעתיק אותו לנקודה <span class="m">B</span>, שנמצאת במרחק ניצב של <span class="m">0.2 m</span> מקו הפעולה שלו. מה צריך לשים ב־<span class="m">B</span>?</p>
+    <label><input type="radio" name="q3">רק את הכוח של <span class="m">500 N</span>, כי וקטור אפשר להזיז</label>
+    <label><input type="radio" name="q3">את הכוח של <span class="m">500 N</span>, ועוד צמד של <span class="m">100 N·m</span></label>
+    <label><input type="radio" name="q3">את הכוח של <span class="m">500 N</span>, ועוד צמד של <span class="m">2500 N·m</span></label>
+    <label><input type="radio" name="q3">רק צמד של <span class="m">100 N·m</span>, בלי כוח</label>
+    <label><input type="radio" name="q3">כוח של <span class="m">100 N</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">העתקת כוח = אותו כוח בנקודה החדשה, ועוד צמד ששווה למומנט של הכוח המקורי סביב <span class="m">B</span>: <span class="m">500 · 0.2 = 100 N·m</span>. אפשר להזיז וקטור לאורך הקו שלו, לא לקו מקביל. 2500 חילק במקום להכפיל.</div>
+   </div>
+
+   <div class="mcq" data-ans="4">
+    <div class="qn">שאלה 4</div>
+    <p class="qt">בבעיה מישורית (<span class="m">x</span> ימינה, <span class="m">y</span> למעלה), כוח של <span class="m">100 N</span> ימינה פועל <span class="m">0.5 m</span> מעל <span class="m">A</span>, וכוח של <span class="m">200 N</span> כלפי מטה פועל <span class="m">0.4 m</span> מימין ל־<span class="m">A</span>. מהי מערכת הכוח־מומנט השקולה ב־<span class="m">A</span>?</p>
+    <label><input type="radio" name="q4"><span class="m">R = (100 , −200) N , M = −30 k̂ N·m</span></label>
+    <label><input type="radio" name="q4"><span class="m">R = 0 , M = −130 k̂ N·m</span></label>
+    <label><input type="radio" name="q4"><span class="m">R = (100 , −200) N , M = +130 k̂ N·m</span></label>
+    <label><input type="radio" name="q4"><span class="m">R = 300 N , M = −130 k̂ N·m</span></label>
+    <label><input type="radio" name="q4"><span class="m">R = (100 , −200) N , M = −130 k̂ N·m</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">שני הכוחות מסובבים עם כיוון השעון: <span class="m">−100·0.5 − 200·0.4 = −50 − 80 = −130</span>. הכוח השקול הוא סכום וקטורי: <span class="m">(100 , −200)</span>. התשובה עם <span class="m">−30</span> טעתה בסימן של אחד הכוחות; 300 חיבר גדלים; <span class="m">R = 0</span> שכח שזה לא צמד.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 5</div>
+    <p class="qt">דלת מסתובבת סביב צירים אנכיים. איזה מהכוחות הבאים, שפועלים על הדלת, <b>לא</b> יוצר מומנט סביב הצירים?</p>
+    <label><input type="radio" name="q5">כוח אופקי בידית, ניצב לדלת</label>
+    <label><input type="radio" name="q5">כוח אופקי באמצע הדלת, ניצב לה</label>
+    <label><input type="radio" name="q5">כוח אנכי כלפי מעלה בידית</label>
+    <label><input type="radio" name="q5">כוח אופקי בקצה הדלת, בזווית של <span class="m">45°</span> לדלת</label>
+    <label><input type="radio" name="q5">כל הכוחות האלה יוצרים מומנט</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">כוח <b>מקביל</b> לציר לא מסובב סביבו, לא משנה איפה הוא פועל. שלושת הכוחות האופקיים מצטלבים עם הציר (במרחק ממנו, לא מקבילים) ולכן מסובבים.</div>
+   </div>
+
+   <div class="mcq" data-ans="3">
+    <div class="qn">שאלה 6</div>
+    <p class="qt">על גוף פועלים שני צמדים: <span class="m">M₁ = 5 î N·m</span> ו־<span class="m">M₂ = 12 ĵ N·m</span>. מהו גודל המומנט השקול?</p>
+    <label><input type="radio" name="q6"><span class="m">17 N·m</span></label>
+    <label><input type="radio" name="q6"><span class="m">7 N·m</span></label>
+    <label><input type="radio" name="q6"><span class="m">60 N·m</span></label>
+    <label><input type="radio" name="q6"><span class="m">13 N·m</span></label>
+    <label><input type="radio" name="q6">אי אפשר לחבר, כי הצמדים פועלים במקומות שונים</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">צמדים מחברים כווקטורים: <span class="m">(5 , 12 , 0)</span>, והגודל <span class="m">√(25 + 144) = 13</span>. 17 חיבר גדלים; 7 חיסר; 60 הכפיל. ומיקום של צמד לא משנה, אז אפשר לחבר תמיד.</div>
+   </div>
+
+   <div class="mcq" data-ans="0">
+    <div class="qn">שאלה 7</div>
+    <p class="qt">רוצים להחליף מומנט טהור <span class="m">M = 30 k̂ N·m</span> בשני כוחות: אחד ב־<span class="m">A = (0 , 0)</span> ואחד ב־<span class="m">B = (0.5 , 0) m</span>. איזו בחירה נכונה?</p>
+    <label><input type="radio" name="q7"><span class="m">60 N</span> כלפי מעלה ב־<span class="m">B</span>, ו־<span class="m">60 N</span> כלפי מטה ב־<span class="m">A</span></label>
+    <label><input type="radio" name="q7"><span class="m">60 N</span> כלפי מטה ב־<span class="m">B</span>, ו־<span class="m">60 N</span> כלפי מעלה ב־<span class="m">A</span></label>
+    <label><input type="radio" name="q7"><span class="m">15 N</span> כלפי מעלה ב־<span class="m">B</span>, ו־<span class="m">15 N</span> כלפי מטה ב־<span class="m">A</span></label>
+    <label><input type="radio" name="q7"><span class="m">60 N</span> ימינה ב־<span class="m">B</span>, ו־<span class="m">60 N</span> שמאלה ב־<span class="m">A</span></label>
+    <label><input type="radio" name="q7"><span class="m">60 N</span> כלפי מעלה גם ב־<span class="m">A</span> וגם ב־<span class="m">B</span></label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">סך הכוחות חייב להיות אפס, ולכן צמד. סביב <span class="m">A</span>: <span class="m">M<sub>z</sub> = 0.5 · F<sub>y</sub> = 30</span>, כלומר <span class="m">F<sub>y</sub> = 60 N</span> כלפי מעלה ב־<span class="m">B</span>. כוחות אופקיים לאורך <span class="m">AB</span> לא יוצרים מומנט. התשובה השנייה מסובבת לכיוון ההפוך; 15 חילק במקום להכפיל; והאחרונה נותנת כוח שקול של 120 ניוטון.</div>
+   </div>
+
+   <div class="mcq" data-ans="2">
+    <div class="qn">שאלה 8 <span class="chip">שאלת הבנה</span></div>
+    <p class="qt">איזו מהטענות הבאות נכונה?</p>
+    <label><input type="radio" name="q8">אפשר להזיז כוח לקו מקביל בלי להוסיף שום דבר</label>
+    <label><input type="radio" name="q8">שני כוחות שווים והפוכים על אותו קו פעולה הם צמד כוחות</label>
+    <label><input type="radio" name="q8">אפשר להזיז צמד לכל מקום בגוף, כל עוד שומרים על הכיוון שלו</label>
+    <label><input type="radio" name="q8">המומנט של צמד נמצא במישור של שני הכוחות</label>
+    <label><input type="radio" name="q8">המומנט של צמד גדל כשמתרחקים ממנו</label>
+    <p class="fb" aria-live="polite"></p>
+    <div class="why">צמד הוא מומנט טהור, והמומנט שלו זהה בכל נקודה, ולכן אפשר להזיז אותו. כוח לעומת זאת דורש צמד נוסף כשמזיזים אותו לקו מקביל. כוחות על אותו קו מבטלים זה את זה לגמרי (<span class="m">d = 0</span>). המומנט <b>ניצב</b> למישור הצמד, ולא תלוי במרחק.</div>
+   </div>
+
+  </div>
+  <p class="score" id="score" aria-live="polite"></p>
+  <div class="box good" style="margin-top:16px"><p style="margin:0"><b>רוצה עוד תרגול?</b> במצגת "צמדי כוחות" (בתיקיית הקורס, תחת מומנטים) יש את דוגמת המסגרת המקורית, והיא מתאימה לחלק "כוח אחד ומומנט אחד". בתרגול 3, הדוגמה השלישית (ציר עם גלגלת) מחשבת מומנט של שני כוחות, וזה בדיוק המומנט השקול של המערכת.</p></div>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson02.html">→ שיעור 2: הגדרת המומנט</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; השיעור הבא: <a href="lesson04.html"><b>שיעור 4: סמכים ושיווי משקל</b> ←</a></p>
+ </footer>
+</div>
+<script>
+// ---------- couple lab ----------
+(function(){
+  const svg=document.getElementById('clab'); if(!svg) return;
+  const S=40, O=[240,200];
+  const ids=['cax','cay','cF','cd','cang'], el={}; ids.forEach(i=>el[i]=document.getElementById(i));
+  const P=(x,y)=>[O[0]+x*S,O[1]-y*S];
+  const f=v=>{const r=Math.round(v*100)/100;return (r<0?'−':'')+Math.abs(r)};
+  let base='<defs>';
+  for(const [n,c] of [['m','var(--mag)'],['b','var(--blu)'],['g','var(--grn)'],['s','var(--soft)']])
+    base+=`<marker id="cl${n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+  base+='</defs>';
+  for(let i=-6;i<=6;i++){const [x]=P(i,0);base+=`<line x1="${x}" y1="0" x2="${x}" y2="400" stroke="var(--grid)" stroke-width="1"/>`}
+  for(let j=-5;j<=5;j++){const [,y]=P(0,j);base+=`<line x1="0" y1="${y}" x2="480" y2="${y}" stroke="var(--grid)" stroke-width="1"/>`}
+  base+=`<line x1="0" y1="${O[1]}" x2="480" y2="${O[1]}" stroke="var(--soft)" stroke-width="1.4"/><line x1="${O[0]}" y1="0" x2="${O[0]}" y2="400" stroke="var(--soft)" stroke-width="1.4"/>`;
+  base+=`<text x="470" y="${O[1]-8}" style="fill:var(--soft);font-style:italic">x</text><text x="${O[0]+8}" y="14" style="fill:var(--soft);font-style:italic">y</text>`;
+  function arr(a,b,m,c,w,d){if(Math.hypot(b[0]-a[0],b[1]-a[1])<1)return '';return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} marker-end="url(#cl${m})"/>`}
+  const lbl=(p,s,c)=>`<text x="${p[0]}" y="${p[1]}" style="fill:${c};font-weight:700;font-style:italic;font-size:17px">${s}</text>`;
+  function draw(){
+    const ax=+el.cax.value,ay=+el.cay.value,F=+el.cF.value,d=+el.cd.value,ang=+el.cang.value;
+    ids.forEach(i=>{const o=document.querySelector(`output[for=${i}]`);o.textContent=f(+el[i].value)+(i==='cang'?'°':'')});
+    const ux=Math.cos(ang*Math.PI/180),uy=Math.sin(ang*Math.PI/180), nx=-uy,ny=ux;
+    // force F at B (tail), force −F at C (tail); the couple turns counterclockwise
+    const bx=-d/2*nx-F/2*ux, by=-d/2*ny-F/2*uy, cx=d/2*nx+F/2*ux, cy=d/2*ny+F/2*uy;
+    const Fx=F*ux,Fy=F*uy;
+    const r1x=bx-ax,r1y=by-ay,r2x=cx-ax,r2y=cy-ay;
+    const M1=r1x*Fy-r1y*Fx, M2=r2x*(-Fy)-r2y*(-Fx), M=M1+M2;
+    let h=base;
+    // lines of action
+    for(const [px,py,c] of [[bx,by,'var(--mag)'],[cx,cy,'var(--blu)']]){
+      const a=P(px-14*ux,py-14*uy),b=P(px+14*ux,py+14*uy);
+      h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="1.3" stroke-dasharray="7 5" opacity=".55"/>`;
+    }
+    // arms from A
+    h+=arr(P(ax,ay),P(bx,by),'s','var(--soft)',2.2,'5 4');
+    h+=arr(P(ax,ay),P(cx,cy),'s','var(--soft)',2.2,'5 4');
+    const m1=P((ax+bx)/2,(ay+by)/2), m2=P((ax+cx)/2,(ay+cy)/2);
+    h+=lbl([m1[0]+6,m1[1]-6],'r₁','var(--soft)')+lbl([m2[0]+6,m2[1]-6],'r₂','var(--soft)');
+    // forces
+    h+=arr(P(bx,by),P(bx+Fx,by+Fy),'m','var(--mag)',4,'');
+    h+=arr(P(cx,cy),P(cx-Fx,cy-Fy),'b','var(--blu)',4,'');
+    const pB=P(bx,by),pC=P(cx,cy);
+    h+=`<circle cx="${pB[0]}" cy="${pB[1]}" r="4" fill="var(--mag)"/><circle cx="${pC[0]}" cy="${pC[1]}" r="4" fill="var(--blu)"/>`;
+    const lf=P(bx+Fx*1.1-0.35*nx,by+Fy*1.1-0.35*ny), lg=P(cx-Fx*1.1+0.35*nx,cy-Fy*1.1+0.35*ny);
+    h+=`<text x="${lf[0]}" y="${lf[1]}" text-anchor="middle" dominant-baseline="middle" style="fill:var(--mag);font-weight:700;font-style:italic;font-size:17px">F</text>`;
+    h+=`<text x="${lg[0]}" y="${lg[1]}" text-anchor="middle" dominant-baseline="middle" style="fill:var(--blu);font-weight:700;font-style:italic;font-size:17px">−F</text>`;
+    // couple rotation arc at the middle
+    if(d>0.01){
+      const R=26, a0=200*Math.PI/180, a1=470*Math.PI/180;
+      const x0=O[0]+R*Math.cos(a0),y0=O[1]-R*Math.sin(a0),x1=O[0]+R*Math.cos(a1),y1=O[1]-R*Math.sin(a1);
+      h+=`<path d="M${x0} ${y0} A${R} ${R} 0 1 0 ${x1} ${y1}" fill="none" stroke="var(--grn)" stroke-width="3" marker-end="url(#clg)"/>`;
+    }
+    // point A
+    const pA=P(ax,ay);
+    h+=`<circle cx="${pA[0]}" cy="${pA[1]}" r="6.5" fill="var(--ink)"/>`;
+    h+=`<text x="${pA[0]-12}" y="${pA[1]+20}" style="fill:var(--ink);font-weight:700;font-style:italic;font-size:17px">A</text>`;
+    svg.innerHTML=h;
+    const Rr=(t,v)=>`<div><small>${t}</small><b class="m">${v}</b></div>`;
+    document.getElementById('cread').innerHTML=
+      Rr('המומנט של F סביב A: r₁ × F',f(M1))+
+      Rr('המומנט של −F סביב A: r₂ × (−F)',f(M2))+
+      Rr('הסכום',f(M))+
+      Rr('F · d',`${f(F)} · ${f(d)} = ${f(F*d)}`)+
+      Rr('הכוח השקול',`(${f(Fx-Fx)} , ${f(Fy-Fy)})`);
+  }
+  ids.forEach(i=>el[i].addEventListener('input',draw));
+  // click on the drawing to put A there
+  svg.addEventListener('click',e=>{
+    const b=svg.getBoundingClientRect(), sx=(e.clientX-b.left)*480/b.width, sy=(e.clientY-b.top)*400/b.height;
+    const snap=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(v*2)/2));
+    el.cax.value=snap((sx-O[0])/S,-5.5,5.5); el.cay.value=snap((O[1]-sy)/S,-4.5,4.5); draw();
+  });
+  svg.style.cursor='crosshair';
+  draw();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות.`;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

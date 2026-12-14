@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 10: ניתוח רגישות</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a><h1>שיעור 10: ניתוח רגישות</h1><p>הפתרון כבר ביד, ופתאום נתון אחד משתנה. ניתוח רגישות מוצא את התשובה החדשה בשורה או שתיים, בלי לפתור הכול מחדש. כל השיעור בנוי על חמש נוסחאות מדף הנוסחאות.</p></div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#why">למה זה חשוב</a><a href="#mul">כפל מטריצות</a><a href="#two">שתי טבלאות</a><a href="#five">חמש הנוסחאות</a><a href="#fill">השלמת טבלה</a><a href="#b">שינוי בצד ימין</a><a href="#lab">מעבדה</a><a href="#best">בחירה בין הצעות</a><a href="#c">שינוי ברווח</a><a href="#both">δ בשני מקומות</a><a href="#unknown">לא ניתן לדעת</a><a href="#sis">תרגיל אח</a><a href="#mist">טעויות נפוצות</a><a href="#rem">מה לזכור</a><a href="#check">בדקי את עצמך</a></nav>
+<p class="soonbar">עוד לא נלמד בכיתה (נכון ל־12.12). נבנה לפי דף הנוסחאות והפתרונות הרשמיים, ויעודכן אחרי ההרצאה.</p>
+<section id="why"><h2>למה זה חשוב</h2>
+<p class="lead">זה הלב של שאלה 2: בדרך כלל שלושה או ארבעה סעיפים מתוך חמישה, 8 נקודות כל אחד. בכל סעיף עושים כפל קצר של שורה בעמודה.</p>
+</section>
+<section id="mul"><h2>לפני הכול: איך כופלים טבלאות של מספרים</h2>
+<p><b>מטריצה</b> היא טבלת מספרים. כדי לכפול, לוקחים <b>שורה</b> מהשמאלית ו<b>עמודה</b> מהימנית, כופלים איבר באיבר ומסכמים.</p>
+<div class="eq">(2, −1) · (30, 40) = 2 · 30 + (−1) · 40 = 20</div>
+<p>זה כל מה שצריך. כל תא בתוצאה הוא שורה אחת כפול עמודה אחת.</p>
+</section>
+<section id="two"><h2>שתי טבלאות: הראשונה והאחרונה</h2>
+<p>זו הדוגמה שתלווה אותנו:</p>
+<div class="eq">max  z = 8x<sub>1</sub> + 9x<sub>2</sub> + 13x<sub>3</sub><br>x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> ≤ 30<br>4x<sub>1</sub> + x<sub>2</sub> + 2x<sub>3</sub> ≤ 40</div>
+<div class="scroll"><table class="lp"><tr><th></th><th></th><th><span class="m">z</span></th><th><span class="m">x<sub>1</sub></span></th><th><span class="m">x<sub>2</sub></span></th><th><span class="m">x<sub>3</sub></span></th><th><span class="m">s<sub>1</sub></span></th><th><span class="m">s<sub>2</sub></span></th><th>RHS</th></tr><tr class=ob><td class="rn"><span class="m">R<sub>0</sub></span></td><td class="bn"><span class="m">z</span></td><td>1</td><td>−8</td><td>−9</td><td>−13</td><td>0</td><td>0</td><td class=rh>0</td></tr><tr><td class="rn"><span class="m">R<sub>1</sub></span></td><td class="bn"><span class="m">s<sub>1</sub></span></td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class=rh>30</td></tr><tr><td class="rn"><span class="m">R<sub>2</sub></span></td><td class="bn"><span class="m">s<sub>2</sub></span></td><td>0</td><td>4</td><td>1</td><td>2</td><td>0</td><td>1</td><td class=rh>40</td></tr></table></div><p class="cap">הטבלה הראשונה</p>
+<div class="scroll"><table class="lp"><tr><th></th><th></th><th><span class="m">z</span></th><th><span class="m">x<sub>1</sub></span></th><th><span class="m">x<sub>2</sub></span></th><th><span class="m">x<sub>3</sub></span></th><th><span class="m">s<sub>1</sub></span></th><th><span class="m">s<sub>2</sub></span></th><th>RHS</th></tr><tr class=ob><td class="rn"><span class="m">R<sub>0</sub></span></td><td class="bn"><span class="m">z</span></td><td>1</td><td>13</td><td>0</td><td>0</td><td>5</td><td>4</td><td class=rh>310</td></tr><tr><td class="rn"><span class="m">R<sub>1</sub></span></td><td class="bn"><span class="m">x<sub>2</sub></span></td><td>0</td><td>−2</td><td>1</td><td>0</td><td>2</td><td>−1</td><td class=rh>20</td></tr><tr><td class="rn"><span class="m">R<sub>2</sub></span></td><td class="bn"><span class="m">x<sub>3</sub></span></td><td>0</td><td>3</td><td>0</td><td>1</td><td>−1</td><td>1</td><td class=rh>10</td></tr></table></div><p class="cap">הטבלה האופטימלית המלאה</p>
+<div class="box key"><p><b>הסוד:</b> בטבלה הראשונה, מתחת ל־<span class="m">s<sub>1</sub></span> ו־<span class="m">s<sub>2</sub></span> היו 1 ואפסים. כל מה שעשינו לשורות נרשם שם. לכן המספרים מתחת ל־<span class="m">s</span> בטבלה האחרונה הם <b>"יומן" של כל הפעולות</b>. קוראים להם <span class="m">S*</span> ו־<span class="m">y*</span>.</p></div>
+<div class="scroll"><table class="data wrap"><tr><th>הסימן</th><th>מה זה</th><th>איפה בטבלה</th></tr><tr><td><span class="m">A</span></td><td>המקדמים המקוריים של האילוצים</td><td>בטבלה הראשונה, מתחת ל־<span class="m">x</span></td></tr><tr><td><span class="m">b</span></td><td>צד ימין המקורי</td><td>בטבלה הראשונה</td></tr><tr><td><span class="m">c</span></td><td>הרווחים המקוריים</td><td>בבעיה עצמה</td></tr><tr><td><span class="m">S*</span></td><td>המספרים מתחת ל־<span class="m">s</span>, בלי שורת המטרה</td><td>בטבלה האחרונה</td></tr><tr><td><span class="m">y*</span></td><td>מחירי הצל: שורת המטרה מתחת ל־<span class="m">s</span></td><td>בטבלה האחרונה</td></tr><tr><td><span class="m">c<sub>B</sub></span></td><td>הרווחים של המשתנים הבסיסיים, <b>לפי סדר השורות</b></td><td>בבעיה עצמה</td></tr></table></div>
+</section>
+<section id="five"><h2>חמש הנוסחאות</h2>
+<div class="scroll"><table class="data wrap"><tr><th>מה מחשבים</th><th>הנוסחה</th></tr><tr><td>צד ימין החדש</td><td><span class="m">b* = S*·b</span></td></tr><tr><td>עמודה של משתנה <span class="m">j</span></td><td><span class="m">A<sub>j</sub>* = S*·A<sub>j</sub></span></td></tr><tr><td>מחירי הצל</td><td><span class="m">y* = c<sub>B</sub>·S*</span></td></tr><tr><td>ערך המטרה</td><td><span class="m">z* = y*·b</span></td></tr><tr><td>שורת המטרה של <span class="m">x<sub>j</sub></span></td><td><span class="m">−c<sub>j</sub>* = y*·A<sub>j</sub> − c<sub>j</sub></span></td></tr></table></div>
+<p>נבדוק כל אחת על הטבלה שלנו:</p>
+<div class="eq mxq"><div><span class="mm"><span class="m">b* = S*·b =</span></span> <span class="mx"><span><i>2</i><i>−1</i></span><span><i>−1</i><i>1</i></span></span> <span class="mx"><span><i>30</i></span><span><i>40</i></span></span> <span class="mm"><span class="m">=</span></span> <span class="mx"><span><i>20</i></span><span><i>10</i></span></span></div></div>
+<div class="eq mxq"><div><span class="mm"><span class="m">A<sub>1</sub>* = S*·A<sub>1</sub> =</span></span> <span class="mx"><span><i>2</i><i>−1</i></span><span><i>−1</i><i>1</i></span></span> <span class="mx"><span><i>1</i></span><span><i>4</i></span></span> <span class="mm"><span class="m">=</span></span> <span class="mx"><span><i>−2</i></span><span><i>3</i></span></span></div></div>
+<div class="eq mxq"><div><span class="mm"><span class="m">y* = c<sub>B</sub>·S* =</span></span> <span class="mx"><span><i>9</i><i>13</i></span></span> <span class="mx"><span><i>2</i><i>−1</i></span><span><i>−1</i><i>1</i></span></span> <span class="mm"><span class="m">=</span></span> <span class="mx"><span><i>5</i><i>4</i></span></span></div></div>
+<div class="eq mxq"><div><span class="mm"><span class="m">z* = y*·b =</span></span> <span class="mx"><span><i>5</i><i>4</i></span></span> <span class="mx"><span><i>30</i></span><span><i>40</i></span></span> <span class="mm"><span class="m">=</span></span> <span class="mm"><span class="m">310</span></span></div></div>
+<div class="eq mxq"><div><span class="mm"><span class="m">−c<sub>1</sub>* = y*·A<sub>1</sub> − c<sub>1</sub> =</span></span> <span class="mx"><span><i>5</i><i>4</i></span></span> <span class="mx"><span><i>1</i></span><span><i>4</i></span></span> <span class="mm"><span class="m">− 8 =</span></span> <span class="mm"><span class="m">13</span></span></div></div>
+<p>הכול תואם לטבלה האחרונה. כך פותרים את הסעיף "<b>השלימי את הטבלה</b>".</p>
+<div class="warn"><p><b>הסדר ב־<span class="m">c<sub>B</sub></span> חשוב.</b> השורה הראשונה בטבלה היא של <span class="m">x<sub>2</sub></span> והשנייה של <span class="m">x<sub>3</sub></span>, לכן <span class="m">c<sub>B</sub> = (9, 13)</span>. לא לפי גודל ולא לפי הסדר בבעיה.</p></div>
+</section>
+<section id="fill"><h2>סעיף קלאסי: השלימי את הטבלה</h2>
+<p>נתונים רק הבעיה ו־<span class="m">S*</span>. צריך להשלים את כל החורים:</p>
+<div class="scroll"><table class="lp"><tr><th></th><th></th><th><span class="m">z</span></th><th><span class="m">x<sub>1</sub></span></th><th><span class="m">x<sub>2</sub></span></th><th><span class="m">x<sub>3</sub></span></th><th><span class="m">s<sub>1</sub></span></th><th><span class="m">s<sub>2</sub></span></th><th>RHS</th></tr><tr class=ob><td class="rn"><span class="m">R<sub>0</sub></span></td><td class="bn"><span class="m">z</span></td><td>1</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td><td class=rh>?</td></tr><tr><td class="rn"><span class="m">R<sub>1</sub></span></td><td class="bn"><span class="m">?</span></td><td>0</td><td>?</td><td>1</td><td>0</td><td>2</td><td>−1</td><td class=rh>?</td></tr><tr><td class="rn"><span class="m">R<sub>2</sub></span></td><td class="bn"><span class="m">?</span></td><td>0</td><td>?</td><td>0</td><td>1</td><td>−1</td><td>1</td><td class=rh>?</td></tr></table></div><p class="cap">הטבלה האופטימלית, עם חורים</p>
+<details><summary>הסדר הנוח</summary>
+<ol class="steps"><li><b>מי בסיסי?</b> העמודות של <span class="m">x<sub>2</sub></span> ו־<span class="m">x<sub>3</sub></span> הן עמודות יחידה: <span class="m">x<sub>2</sub></span> בשורה 1, <span class="m">x<sub>3</sub></span> בשורה 2.</li><li><b><span class="m">y*</span></b> מ־<span class="m">c<sub>B</sub> = (9, 13)</span>: מקבלים <span class="m">(5, 4)</span>.</li><li><b><span class="m">b*</span></b> מ־<span class="m">S*·b</span>: מקבלים <span class="m">20</span> ו־<span class="m">10</span>.</li><li><b>העמודה של <span class="m">x<sub>1</sub></span></b> מ־<span class="m">S*·A<sub>1</sub></span>: מקבלים <span class="m">−2</span> ו־<span class="m">3</span>.</li><li><b>שורת המטרה של <span class="m">x<sub>1</sub></span></b>: <span class="m">5 · 1 + 4 · 4 − 8 = 13</span>. של הבסיסיים: 0.</li><li><b><span class="m">z*</span></b>: <span class="m">5 · 30 + 4 · 40 = 310</span>. בדיקה: <span class="m">9 · 20 + 13 · 10 = 310</span>.</li></ol>
+</details>
+</section>
+<section id="b"><h2>שינוי בצד ימין</h2>
+<p><b>מה יכול להשתנות?</b> רק העמודה של צד ימין. שורת המטרה לא תלויה ב־<span class="m">b</span>, ולכן אין סכנה לאופטימליות. הסכנה: שערך של משתנה ירד מתחת לאפס.</p>
+<div class="box key"><p><b>הבדיקה:</b> מחשבים <span class="m">b* = S*·b</span> עם הקיבולת החדשה. אם הכול <span class="m">≥ 0</span>, הבסיס נשאר והתשובה מוכנה.</p></div>
+<h3>באיזה תחום מותר לקיבולת הראשונה לזוז?</h3>
+<p>במקום 30 כותבים <span class="m">30 + δ</span>:</p>
+<div class="eq">x<sub>2</sub> = 2(30 + δ) − 40 = 20 + 2δ ≥ 0   ⟶   δ ≥ −10<br>x<sub>3</sub> = −(30 + δ) + 40 = 10 − δ ≥ 0   ⟶   δ ≤ 10</div>
+<p>לכן <span class="m">−10 ≤ δ ≤ 10</span>, כלומר הקיבולת יכולה להיות בין 20 ל־40.</p>
+<h3>מה יקרה אם תגדל ל־34?</h3>
+<p><span class="m">δ = 4</span>: <span class="m">x<sub>2</sub> = 28</span>, <span class="m">x<sub>3</sub> = 6</span>, <span class="m">z = 310 + 5 · 4 = 330</span>.</p>
+</section>
+<section id="lab"><h2>מעבדה: משנים את שתי הקיבולות יחד</h2>
+<div class="lab"><div class="ctl"><label for="m1">קיבולת 1</label><input type="range" id="m1" min="10" max="50" step="1" value="30"><label for="m2">קיבולת 2</label><input type="range" id="m2" min="20" max="70" step="1" value="40"></div><svg class="mini" id="ms" viewBox="0 0 560 170" role="img" aria-label="הערכים של שני המשתנים הבסיסיים"></svg><div class="read"><div><small>x₂ / x₃</small><b id="mx" dir="ltr"></b></div><div><small>z</small><b id="mz" dir="ltr"></b></div><div><small>הבסיס</small><b id="mo"></b></div></div><p class="cap" id="mc" aria-live="polite"></p></div>
+</section>
+<section id="best"><h2>בחירה בין כמה הצעות</h2>
+<p><b>שאלה נפוצה:</b> אפשר לבחור רק אחת מההצעות, והן באותו מחיר. מה עדיף?</p>
+<div class="eq"><span class="h">א</span>:  6 <span class="h">יחידות נוספות למשאב</span> 1<br><span class="h">ב</span>:  9 <span class="h">יחידות נוספות למשאב</span> 2<br><span class="h">ג</span>:  2 <span class="h">פחות במשאב</span> 1, <span class="h">ו־</span>10 <span class="h">יותר במשאב</span> 2</div>
+<div class="scroll"><table class="data wrap"><tr><th>ההצעה</th><th><span class="m">b*</span> (בדיקה שהבסיס נשאר)</th><th>השינוי ב־z</th></tr><tr><td>א</td><td>32, 4</td><td><span class="m">6 · 5 = 30</span></td></tr><tr><td>ב</td><td>11, 19</td><td><span class="m">9 · 4 = 36</span></td></tr><tr><td>ג</td><td>6, 22</td><td><span class="m">−2 · 5 + 10 · 4 = 30</span></td></tr></table></div>
+<p><b>בוחרים ב.</b> שימי לב שקודם בדקנו שהבסיס נשאר, ורק אז השתמשנו במחירי הצל.</p>
+<div class="tip"><p><b>הלוואה או קנייה של משאב:</b> משווים את העלות ליחידה למחיר הצל. משאב 1 ב־4.5 ₪ ליחידה כדאי, כי הוא שווה 5. אבל רק עד 10 יחידות.</p></div>
+</section>
+<section id="c"><h2>שינוי ברווח</h2>
+<p><b>מה יכול להשתנות?</b> רק שורת המטרה. הכמויות לא תלויות ב־<span class="m">c</span>. הסכנה: שמקדם בשורת המטרה יהפוך שלילי, ואז הפתרון כבר לא אופטימלי.</p>
+<div class="two"><div class="box "><h3>משתנה לא בסיסי</h3><p>משתנה רק המקדם <b>שלו</b>. ל־<span class="m">x<sub>1</sub></span> יש 13 בשורת המטרה, אז אפשר להגדיל את הרווח שלו עד <span class="m">8 + 13 = 21</span> והפתרון לא ישתנה. אפשר להקטין בלי הגבלה.</p></div><div class="box key"><h3>משתנה בסיסי</h3><p>משתנה <span class="m">c<sub>B</sub></span>, ולכן <span class="m">y*</span>, ולכן <b>כל</b> שורת המטרה. מחשבים הכול מחדש עם <span class="m">δ</span>.</p></div></div>
+<h3>דוגמה: הרווח מ־<span class="m">x<sub>2</sub></span> הוא <span class="m">9 + δ</span></h3>
+<div class="eq">y<sub>1</sub> = 2(9 + δ) − 13 = 5 + 2δ ≥ 0   ⟶   δ ≥ −2.5<br>y<sub>2</sub> = −(9 + δ) + 13 = 4 − δ ≥ 0   ⟶   δ ≤ 4<br>x<sub>1</sub>:  (5 + 2δ) · 1 + (4 − δ) · 4 − 8 = 13 − 2δ ≥ 0   ⟶   δ ≤ 6.5</div>
+<p><b>לוקחים את התחום המשותף:</b> <span class="m">−2.5 ≤ δ ≤ 4</span>. הרווח יכול להיות בין 6.5 ל־13. בתוך התחום <span class="m">z = 310 + 20δ</span>.</p>
+<div class="warn"><p><b>לא לשכוח את המשתנים הלא בסיסיים האחרים.</b> קל לעצור אחרי <span class="m">y<sub>1</sub></span> ו־<span class="m">y<sub>2</sub></span> ולפספס את התנאי של <span class="m">x<sub>1</sub></span>. כאן הוא לא שינה את התחום, אבל במבחן הוא יכול.</p></div>
+</section>
+<section id="both"><h2>δ גם ברווח וגם בקיבולת</h2>
+<div class="exam-note"><p>סעיף אופייני: אותו <span class="m">δ</span> מופיע בשני נתונים, ומבקשים את התחום שבו הבסיס נשאר. אין כאן שום דבר חדש: <b>כותבים את כל התנאים משני הסוגים, ולוקחים את התחום המשותף</b>.</p></div>
+<p>הרווח מ־<span class="m">x<sub>3</sub></span> הוא <span class="m">13 + δ</span>, והקיבולת הראשונה היא <span class="m">30 + δ</span>.</p>
+<details><summary>הפתרון המלא</summary>
+<p><b>מהרווח</b> (שורת המטרה לא שלילית), <span class="m">c<sub>B</sub> = (9, 13 + δ)</span>:</p>
+<div class="eq">y<sub>1</sub> = 18 − (13 + δ) = 5 − δ ≥ 0   ⟶   δ ≤ 5<br>y<sub>2</sub> = −9 + (13 + δ) = 4 + δ ≥ 0   ⟶   δ ≥ −4<br>x<sub>1</sub>:  (5 − δ) + 4(4 + δ) − 8 = 13 + 3δ ≥ 0   ⟶   δ ≥ −4.33</div>
+<p><b>מהקיבולת</b> (צד ימין לא שלילי):</p>
+<div class="eq">x<sub>2</sub> = 2(30 + δ) − 40 = 20 + 2δ ≥ 0   ⟶   δ ≥ −10<br>x<sub>3</sub> = −(30 + δ) + 40 = 10 − δ ≥ 0   ⟶   δ ≤ 10</div>
+<p><b>המשותף לכולם:</b> <span class="m">−4 ≤ δ ≤ 5</span>.</p>
+</details>
+</section>
+<section id="unknown"><h2>מתי התשובה היא "לא ניתן לדעת"</h2>
+<ul class="mist"><li><b>השינוי יוצא מהתחום.</b> מחירי הצל כבר לא תקפים. צריך לפתור מחדש (בשיעור 11 נלמד איך בקיצור).</li><li><b>חסר נתון.</b> למשל מוצר חדש, בלי לומר כמה משאבים הוא צורך.</li></ul>
+<div class="exam-note"><p>כותבים <b>למה</b> לא ניתן לדעת: איזה נתון חסר, או איזה תנאי נשבר. בלי הסבר אין נקודות.</p></div>
+</section>
+<section id="sis"><h2>תרגיל אח עם פתרון</h2>
+<p>זו הבעיה משיעור 9, עם <span class="m">S*</span>:</p>
+<div class="eq">max  z = 8x<sub>1</sub> + 14x<sub>2</sub> + 11x<sub>3</sub><br>4x<sub>1</sub> + 2x<sub>2</sub> + x<sub>3</sub> ≤ 55<br>5x<sub>1</sub> + 2x<sub>2</sub> + 2x<sub>3</sub> ≤ 70</div>
+<div class="scroll"><table class="lp"><tr><th></th><th></th><th><span class="m">z</span></th><th><span class="m">x<sub>1</sub></span></th><th><span class="m">x<sub>2</sub></span></th><th><span class="m">x<sub>3</sub></span></th><th><span class="m">s<sub>1</sub></span></th><th><span class="m">s<sub>2</sub></span></th><th>RHS</th></tr><tr class=ob><td class="rn"><span class="m">R<sub>0</sub></span></td><td class="bn"><span class="m">z</span></td><td>1</td><td>24</td><td>0</td><td>0</td><td>3</td><td>4</td><td class=rh>445</td></tr><tr><td class="rn"><span class="m">R<sub>1</sub></span></td><td class="bn"><span class="m">x<sub>2</sub></span></td><td>0</td><td>1.5</td><td>1</td><td>0</td><td>1</td><td>−0.5</td><td class=rh>20</td></tr><tr><td class="rn"><span class="m">R<sub>2</sub></span></td><td class="bn"><span class="m">x<sub>3</sub></span></td><td>0</td><td>1</td><td>0</td><td>1</td><td>−1</td><td>1</td><td class=rh>15</td></tr></table></div><p class="cap">הטבלה האופטימלית של הדוגמה</p>
+<p>(א) ודאי שהעמודה של <span class="m">x<sub>1</sub></span> נכונה. (ב) עד איזה רווח לא כדאי לייצר את <span class="m">x<sub>1</sub></span>? (ג) באיזה תחום הקיבולת השנייה שומרת על הבסיס? (ד) מה הפתרון כשהיא 80?</p>
+<details><summary>פתרון</summary>
+<p><b>(א)</b> שורה 1: <span class="m">1 · 4 − 0.5 · 5 = 1.5</span>. שורה 2: <span class="m">−1 · 4 + 1 · 5 = 1</span>. שורת המטרה: <span class="m">3 · 4 + 4 · 5 − 8 = 24</span>.</p>
+<p><b>(ב)</b> עד <span class="m">8 + 24 = 32</span>.</p>
+<p><b>(ג)</b> <span class="m long">x<sub>2</sub> = 55 − 0.5(70 + δ) = 20 − 0.5δ ≥ 0</span>, לכן <span class="m">δ ≤ 40</span>. <span class="m">x<sub>3</sub> = −55 + 70 + δ = 15 + δ ≥ 0</span>, לכן <span class="m">δ ≥ −15</span>. הקיבולת בין 55 ל־110.</p>
+<p><b>(ד)</b> <span class="m">δ = 10</span>: <span class="m">x<sub>2</sub> = 15</span>, <span class="m">x<sub>3</sub> = 25</span>, <span class="m">z = 445 + 4 · 10 = 485</span>. בדיקה: <span class="m">14 · 15 + 11 · 25 = 485</span>.</p>
+</details>
+</section>
+<section id="mist"><h2>טעויות נפוצות</h2>
+<ul class="mist"><li><b>לקחת את <span class="m">S*</span> מהטבלה הראשונה</b>, או לקחת עמודות של <span class="m">x</span>.</li><li><b>סדר לא נכון ב־<span class="m">c<sub>B</sub></span>.</b></li><li><b>להכפיל עמודה בשורה</b> במקום שורה בעמודה.</li><li><b>לבדוק שורת מטרה כשמשתנה <span class="m">b</span></b>, או צד ימין כשמשתנה <span class="m">c</span>. כל שינוי פוגע רק במקום אחד.</li><li><b>להשתמש במחיר צל לפני בדיקת התחום.</b></li><li><b>לכתוב <span class="m">c<sub>j</sub> − y*·A<sub>j</sub></span>.</b> הסדר בדף הנוסחאות הוא <span class="m">y*·A<sub>j</sub> − c<sub>j</sub></span>.</li></ul>
+</section>
+<section id="rem"><h2>מה לזכור</h2>
+<div class="scroll"><table class="data wrap"><tr><th>מה השתנה</th><th>מה מחשבים</th><th>התנאי שהבסיס נשאר</th></tr><tr><td>צד ימין <span class="m">b</span></td><td><span class="m">b* = S*·b</span></td><td>הכול <span class="m">≥ 0</span></td></tr><tr><td>רווח של לא בסיסי</td><td><span class="m">y*·A<sub>j</sub> − c<sub>j</sub></span></td><td><span class="m">≥ 0</span></td></tr><tr><td>רווח של בסיסי</td><td><span class="m">y* = c<sub>B</sub>·S*</span>, ואז כל <span class="m">y*·A<sub>j</sub> − c<sub>j</sub></span></td><td>הכול <span class="m">≥ 0</span></td></tr><tr><td>גם וגם</td><td>שני הסוגים</td><td>התחום המשותף</td></tr></table></div>
+</section>
+<section id="check"><h2>בדקי את עצמך</h2>
+<div class="mcq" data-ans="2"><div class="qn">שאלה 1</div><p class="qt">איפה נמצאת <span class="m">S*</span>?</p><label><input type="radio" name="q1"><span><b class="ol">א.</b> בטבלה הראשונה, מתחת למשתני החוסר</span></label><label><input type="radio" name="q1"><span><b class="ol">ב.</b> בטבלה האופטימלית, מתחת ל־<span class="m">x</span></span></label><label><input type="radio" name="q1"><span><b class="ol">ג.</b> בטבלה האופטימלית, מתחת למשתני החוסר, בלי שורת המטרה</span></label><label><input type="radio" name="q1"><span><b class="ol">ד.</b> בשורת המטרה האופטימלית</span></label><label><input type="radio" name="q1"><span><b class="ol">ה.</b> בצד ימין</span></label><p class="fb" aria-live="polite"></p><div class="why">העמודות של <span class="m">s</span> מתעדות את כל פעולות השורה.<ul><li><b>א.</b> שם יש רק 1 ואפסים.</li><li><b>ב.</b> אלה <span class="m">A*</span>.</li><li><b>ד.</b> אלה <span class="m">y*</span> ו־<span class="m">−c*</span>.</li><li><b>ה.</b> זה <span class="m">b*</span>.</li></ul></div></div>
+<div class="mcq" data-ans="1"><div class="qn">שאלה 2</div><p class="qt"><span class="m">S*</span> היא <span class="m">(1, −1)</span> בשורה הראשונה ו־<span class="m">(0, 2)</span> בשנייה. <span class="m">b = (10, 4)</span>. מה <span class="m">b*</span>?</p><label><input type="radio" name="q2"><span><b class="ol">א.</b> <span class="m">(10, 12)</span></span></label><label><input type="radio" name="q2"><span><b class="ol">ב.</b> <span class="m">(6, 8)</span></span></label><label><input type="radio" name="q2"><span><b class="ol">ג.</b> <span class="m">(14, 8)</span></span></label><label><input type="radio" name="q2"><span><b class="ol">ד.</b> <span class="m">(6, 4)</span></span></label><label><input type="radio" name="q2"><span><b class="ol">ה.</b> <span class="m">(10, 8)</span></span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">10 − 4 = 6</span>, <span class="m">0 + 2 · 4 = 8</span>.<ul><li><b>א.</b> כפלת עמודות במקום שורות: שורה ראשונה היא <span class="m">1 · 10 − 1 · 4</span>.</li><li><b>ג.</b> שכחת את המינוס.</li><li><b>ד.</b> בשורה השנייה כופלים ב־2.</li><li><b>ה.</b> השורה הראשונה כוללת גם את 4.</li></ul></div></div>
+<div class="mcq" data-ans="3"><div class="qn">שאלה 3</div><p class="qt">הקיבולת השתנתה. מה עלול להתקלקל?</p><label><input type="radio" name="q3"><span><b class="ol">א.</b> שורת המטרה תהיה שלילית</span></label><label><input type="radio" name="q3"><span><b class="ol">ב.</b> <span class="m">S*</span> תשתנה</span></label><label><input type="radio" name="q3"><span><b class="ol">ג.</b> מחירי הצל ישתנו בתוך התחום</span></label><label><input type="radio" name="q3"><span><b class="ol">ד.</b> ערך של משתנה בסיסי עלול להיות שלילי</span></label><label><input type="radio" name="q3"><span><b class="ol">ה.</b> העמודה של <span class="m">x<sub>1</sub></span></span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">b</span> משפיע רק על <span class="m">b*</span> ועל <span class="m">z</span>.<ul><li><b>א.</b> היא לא תלויה ב־<span class="m">b</span>.</li><li><b>ב.</b> היא נשארת כל עוד הבסיס נשאר.</li><li><b>ג.</b> בתוך התחום הם קבועים.</li><li><b>ה.</b> היא תלויה ב־<span class="m">S*</span> וב־<span class="m">A</span> בלבד.</li></ul></div></div>
+<div class="mcq" data-ans="4"><div class="qn">שאלה 4</div><p class="qt"><span class="m">y* = (2, 5)</span>, למוצר לא בסיסי עמודה <span class="m">(3, 1)</span> ורווח 7. מה המקדם שלו בשורת המטרה?</p><label><input type="radio" name="q4"><span><b class="ol">א.</b> <span class="m">−4</span></span></label><label><input type="radio" name="q4"><span><b class="ol">ב.</b> 11</span></label><label><input type="radio" name="q4"><span><b class="ol">ג.</b> 18</span></label><label><input type="radio" name="q4"><span><b class="ol">ד.</b> 10</span></label><label><input type="radio" name="q4"><span><b class="ol">ה.</b> 4</span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">2 · 3 + 5 · 1 − 7 = 4</span>.<ul><li><b>א.</b> הסדר הוא <span class="m">y*·A − c</span>.</li><li><b>ב.</b> שכחת להחסיר את הרווח.</li><li><b>ג.</b> חיברת את הרווח.</li><li><b>ד.</b> התחלפו המקדמים: <span class="m">2 · 3 + 5 · 1</span>.</li></ul></div></div>
+<div class="mcq" data-ans="0"><div class="qn">שאלה 5</div><p class="qt">במוצר מהשאלה הקודמת, מאיזה רווח כדאי לייצר אותו?</p><label><input type="radio" name="q5"><span><b class="ol">א.</b> יותר מ־11</span></label><label><input type="radio" name="q5"><span><b class="ol">ב.</b> יותר מ־4</span></label><label><input type="radio" name="q5"><span><b class="ol">ג.</b> יותר מ־7</span></label><label><input type="radio" name="q5"><span><b class="ol">ד.</b> פחות מ־3</span></label><label><input type="radio" name="q5"><span><b class="ol">ה.</b> אף פעם</span></label><p class="fb" aria-live="polite"></p><div class="why">הוא צורך משאבים ששווים <span class="m">6 + 5 = 11</span>.<ul><li><b>ב.</b> 4 הוא התוספת שחסרה.</li><li><b>ג.</b> זה הרווח היום, והוא לא מספיק.</li><li><b>ד.</b> רווח קטן יותר רק מרחיק.</li><li><b>ה.</b> ברווח גדול מספיק זה כדאי.</li></ul></div></div>
+<div class="mcq" data-ans="1"><div class="qn">שאלה 6</div><p class="qt">התנאים שיצאו: <span class="m">δ ≥ −6</span>, <span class="m">δ ≤ 9</span>, <span class="m">δ ≤ 3</span>, <span class="m">δ ≥ −2</span>. מה התחום?</p><label><input type="radio" name="q6"><span><b class="ol">א.</b> <span class="m">−6 ≤ δ ≤ 9</span></span></label><label><input type="radio" name="q6"><span><b class="ol">ב.</b> <span class="m">−2 ≤ δ ≤ 3</span></span></label><label><input type="radio" name="q6"><span><b class="ol">ג.</b> <span class="m">−6 ≤ δ ≤ 3</span></span></label><label><input type="radio" name="q6"><span><b class="ol">ד.</b> <span class="m">−2 ≤ δ ≤ 9</span></span></label><label><input type="radio" name="q6"><span><b class="ol">ה.</b> אין תחום</span></label><p class="fb" aria-live="polite"></p><div class="why">לוקחים את החסם התחתון הגדול ואת העליון הקטן.<ul><li><b>א.</b> אלה התנאים החלשים. צריך שכולם יתקיימו.</li><li><b>ג.</b> שכחת את <span class="m">δ ≥ −2</span>.</li><li><b>ד.</b> שכחת את <span class="m">δ ≤ 3</span>.</li><li><b>ה.</b> יש, למשל <span class="m">δ = 0</span>.</li></ul></div></div>
+<div class="mcq" data-ans="3"><div class="qn">שאלה 7</div><p class="qt">הטבלה האופטימלית: שורה 1 היא <span class="m">x<sub>3</sub></span>, שורה 2 היא <span class="m">x<sub>1</sub></span>. הרווחים <span class="m">c = (6, 2, 9)</span>. מה <span class="m">c<sub>B</sub></span>?</p><label><input type="radio" name="q7"><span><b class="ol">א.</b> <span class="m">(6, 9)</span></span></label><label><input type="radio" name="q7"><span><b class="ol">ב.</b> <span class="m">(6, 2)</span></span></label><label><input type="radio" name="q7"><span><b class="ol">ג.</b> <span class="m">(9, 2)</span></span></label><label><input type="radio" name="q7"><span><b class="ol">ד.</b> <span class="m">(9, 6)</span></span></label><label><input type="radio" name="q7"><span><b class="ol">ה.</b> <span class="m">(6, 2, 9)</span></span></label><p class="fb" aria-live="polite"></p><div class="why">קודם <span class="m">x<sub>3</sub></span> עם 9, ואז <span class="m">x<sub>1</sub></span> עם 6.<ul><li><b>א.</b> הסדר לפי השורות, לא לפי המספר של המשתנה.</li><li><b>ב.</b> אלה שני הראשונים בבעיה.</li><li><b>ג.</b> <span class="m">x<sub>2</sub></span> לא בסיסי.</li><li><b>ה.</b> רק הבסיסיים.</li></ul></div></div>
+<div class="mcq" data-ans="4"><div class="qn">שאלה 8</div><p class="qt">מחירי הצל הם 6 ו־2. איזו תוספת עדיפה, אם בכולן הבסיס נשאר?</p><label><input type="radio" name="q8"><span><b class="ol">א.</b> 12 יחידות למשאב 2</span></label><label><input type="radio" name="q8"><span><b class="ol">ב.</b> 2 למשאב 1 ו־8 למשאב 2</span></label><label><input type="radio" name="q8"><span><b class="ol">ג.</b> 4 למשאב 1 ו־2 למשאב 2</span></label><label><input type="radio" name="q8"><span><b class="ol">ד.</b> 14 למשאב 2</span></label><label><input type="radio" name="q8"><span><b class="ol">ה.</b> 5 יחידות למשאב 1</span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">5 · 6 = 30</span>, הגדול ביותר.<ul><li><b>א.</b> שווה 24.</li><li><b>ב.</b> שווה <span class="m">12 + 16 = 28</span>.</li><li><b>ג.</b> שווה <span class="m">24 + 4 = 28</span>.</li><li><b>ד.</b> שווה 28.</li></ul></div></div>
+<div class="mcq" data-ans="0"><div class="qn">שאלה 9</div><p class="qt">הרווח של מוצר <b>בסיסי</b> השתנה. מה צריך לבדוק?</p><label><input type="radio" name="q9"><span><b class="ol">א.</b> את כל שורת המטרה, דרך <span class="m">y*</span> החדש</span></label><label><input type="radio" name="q9"><span><b class="ol">ב.</b> רק את המקדם שלו</span></label><label><input type="radio" name="q9"><span><b class="ol">ג.</b> את צד ימין</span></label><label><input type="radio" name="q9"><span><b class="ol">ד.</b> את <span class="m">S*</span></span></label><label><input type="radio" name="q9"><span><b class="ol">ה.</b> כלום, הוא ממילא מיוצר</span></label><p class="fb" aria-live="polite"></p><div class="why"><span class="m">c<sub>B</sub></span> השתנה, לכן <span class="m">y*</span>, ולכן כל מקדם בשורה.<ul><li><b>ב.</b> המקדם של בסיסי הוא תמיד 0.</li><li><b>ג.</b> הוא לא תלוי ב־<span class="m">c</span>.</li><li><b>ד.</b> היא לא תלויה ב־<span class="m">c</span>.</li><li><b>ה.</b> אולי כדאי עכשיו לייצר משהו אחר.</li></ul></div></div>
+<div class="mcq" data-ans="2"><div class="qn">שאלה 10</div><p class="qt">מגדילים קיבולת אל מחוץ לתחום המותר. מה כותבים במבחן על הרווח החדש?</p><label><input type="radio" name="q10"><span><b class="ol">א.</b> מחיר הצל כפול השינוי</span></label><label><input type="radio" name="q10"><span><b class="ol">ב.</b> הרווח לא ישתנה</span></label><label><input type="radio" name="q10"><span><b class="ol">ג.</b> לא ניתן לחשב ממחיר הצל, כי הבסיס משתנה</span></label><label><input type="radio" name="q10"><span><b class="ol">ד.</b> הרווח ירד</span></label><label><input type="radio" name="q10"><span><b class="ol">ה.</b> אין פתרון לבעיה</span></label><p class="fb" aria-live="polite"></p><div class="why">כותבים איזה משתנה נהיה שלילי, ולכן הבסיס הזה לא אפשרי.<ul><li><b>א.</b> תקף רק בתוך התחום.</li><li><b>ב.</b> לא ידוע.</li><li><b>ד.</b> הגדלת קיבולת אף פעם לא מורידה את הרווח האופטימלי.</li><li><b>ה.</b> יש, פשוט צריך לחשב אותו.</li></ul></div></div>
+<p class="score" id="score" aria-live="polite"></p></section>
+<footer><p><a href="lesson09.html">→ שיעור 9: הבעיה הדואלית</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="lesson11.html">שיעור 11: עמודה חדשה, אילוץ חדש וסימפלקס דואלי ←</a></p></footer>
+</div>
+
+<script>
+document.querySelectorAll('ul.sort[data-opts]').forEach(ul => {
+  const opts = ul.dataset.opts.split('|');
+  ul.querySelectorAll('li').forEach(li => {
+    const say = li.querySelector('.say'), box = document.createElement('span'); box.className = 'opts';
+    opts.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; b.onclick = () => { const ok = i === +li.dataset.a; li.className = ok ? 'ok' : 'no'; }; box.appendChild(b); });
+    li.insertBefore(box, say);
+  });
+});
+const $ = id => document.getElementById(id);
+(function () {
+  function upd() {
+    const p = +$('m1').value, q = +$('m2').value, a = 2 * p - q, b = q - p, ok = a >= 0 && b >= 0, z = 5 * p + 4 * q, O = 200, K = 4;
+    $('ms').innerHTML = [['x₂', a], ['x₃', b]].map(([n, v], i) => { const y = 20 + i * 66, w = Math.abs(v) * K; return `<text x="20" y="${y + 26}" style="font-size:18px;font-weight:700">${n}</text><rect x="${v < 0 ? O - w : O}" y="${y}" width="${Math.max(w, 2)}" height="38" rx="5" fill="${v < 0 ? 'var(--mag)' : 'var(--grn)'}" fill-opacity=".75"/><text x="${v < 0 ? O + 12 : O + w + 10}" y="${y + 25}" style="font-size:17px;font-weight:700">${v}</text>`; }).join('') + `<line x1="${O}" y1="10" x2="${O}" y2="134" stroke="var(--ink)" stroke-width="2.5"/><text x="${O}" y="155" text-anchor="middle" style="font-size:16px">0</text>`;
+    $('mx').textContent = a + ' / ' + b; $('mz').textContent = ok ? z : '–'; $('mo').textContent = ok ? 'נשאר' : 'לא תקף';
+    $('mc').textContent = `קיבולות ${p} ו־${q}: ` + (ok ? `שני הערכים לא שליליים, לכן הבסיס נשאר. \u2066z = 5·${p} + 4·${q} = ${z}\u2069` : `${a < 0 ? 'x₂' : 'x₃'} יצא שלילי. הבסיס הזה כבר לא אפשרי, ואי אפשר להשתמש במחירי הצל.`);
+  }
+  ['m1', 'm2'].forEach(i => $(i).addEventListener('input', upd)); upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq[data-ans]')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

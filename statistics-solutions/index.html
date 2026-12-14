@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות קובץ התרגילים בסטטיסטיקה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=STIX+Two+Text&display=swap">
+<style>
+/* VOICE everyday study: a tidy solutions notebook, exact and calm
+   IDEA the TA's solution sheet made clean: steps on the right, a bell sketch beside, the final answer in a blue pill
+   PICTURE a small Gauss bell (or Poisson bars) per question showing K, the rejection region and the statistic
+   COLOUR white / night ink, carmine for rejection, prussian blue for statistic and answers
+   TYPE Frank Ruhl Libre titles, Assistant text, STIX Two math
+   LAYOUT title band, conventions strip, question chips, then one card per question: steps (wide) + sticky figure */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mut:light-dark(#596070,#9ca5b4);--rule:light-dark(#e2e5eb,#272c36);--panel:light-dark(#f3f5f8,#161b23);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#72b4ff);--band:light-dark(#0b4f8a,#0d2338);--pill:light-dark(#d9e7f5,#17324d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:118px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px;margin-top:16px}
+p{margin:0 0 .7em;max-width:70ch}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--band);color:#fff}.top p{color:#dce8f5;font-size:18px}
+.m{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;font-size:1.05em;white-space:nowrap}
+.mb{display:block;font-family:"STIX Two Text",Cambria,serif;font-size:19px;margin:.4em 0 .6em;overflow-x:auto;white-space:nowrap;text-align:center}
+.r{color:var(--red)}.b{color:var(--blue)}.mut{color:var(--mut)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:15px}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:99px;border:1px solid var(--rule);min-height:36px;display:flex;align-items:center}
+nav.scroll a:hover{border-color:var(--blue);color:var(--blue)}
+.conv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.conv{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--rule);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.tint{background:var(--panel)}
+.qs{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;border-top:1px solid var(--rule);padding-top:28px;margin-top:28px}
+.qs:first-of-type{border-top:0;margin-top:0;padding-top:0}
+@media(max-width:860px){.qs{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.qs .side{position:sticky;top:120px}}
+.given{background:var(--panel);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+ol.st{margin:0;padding-inline-start:1.3em}ol.st>li{margin-bottom:10px;padding-inline-start:4px}ol.st>li::marker{font-weight:700;color:var(--blue)}
+.ans{display:inline-block;background:var(--pill);color:var(--ink);border-radius:99px;padding:2px 14px;font-weight:700;margin:2px 0}
+.part{font-family:"Frank Ruhl Libre",serif;font-weight:700;color:var(--blue);margin-inline-end:6px}
+.note{border-inline-start:4px solid var(--red);padding:8px 14px;background:color-mix(in srgb,var(--red) 7%,var(--bg));border-radius:10px 0 0 10px;margin:12px 0;font-size:16px;max-width:72ch}
+.fig{position:relative;min-height:250px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Assistant,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{font-size:14px;color:var(--mut);margin-top:6px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:200px;direction:ltr;border-bottom:1px solid var(--ink);padding-top:10px}
+.bars div{flex:1;background:color-mix(in srgb,var(--mut) 35%,transparent);border-radius:3px 3px 0 0;position:relative}
+.bars div.on{background:var(--blue)}
+.bars div span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--rule);padding:8px;text-align:start}th{background:var(--panel)}
+footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+.navbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.tabs{display:flex;gap:4px;padding:6px max(5vw,16px) 0;overflow-x:auto;border-bottom:1px solid var(--rule)}
+.tabs a{flex:none;padding:8px 16px;text-decoration:none;color:var(--mut);font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;min-height:40px}
+.tabs a:hover{color:var(--ink)}.tabs a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
+.navbar nav.scroll{border-bottom:0;padding-block:8px}
+.tt{font-size:clamp(28px,3.6vw,38px);margin:0}
+.thead{padding-bottom:0}
+[hidden]{display:none!important}
+</style>
+<body>
+<style>@media(max-width:600px){li .m,p .m,td .m{white-space:normal}}</style>
+<header class="band top"><div class="wrap">
+<p style="margin:0 0 10px"><a style="color:#fff;font-weight:600" href="../statistics/index.html">→ לקורס סטטיסטיקה</a> · <a style="color:#fff;font-weight:600" href="../index.html">לכל הקורסים</a></p>
+<h1>פתרונות מלאים לקובץ התרגילים בסטטיסטיקה</h1>
+</div></header>
+<div class="navbar">
+<nav class="tabs" aria-label="נושאים"><a href="#t1" data-t="t1">1 מושגי יסוד</a><a href="#t2" data-t="t2">2 הסתברות</a><a href="#t3" data-t="t3">3 אומד חסר הטיה</a><a href="#t4" data-t="t4">4 נראות מקסימלית</a><a href="#t5" data-t="t5">5 רווח סמך</a><a href="#t6" data-t="t6">6 רווח סמך להפרשים</a><a href="#t7" data-t="t7">7 שונות וסבולת</a><a href="#t8" data-t="t8">8 בדיקת השערות</a><a href="#t9" data-t="t9">9 סוגי טעויות</a><a href="#t10" data-t="t10">10 שתי אוכלוסיות</a><a href="#t11" data-t="t11">11 חי בריבוע</a><a href="#t12" data-t="t12">12 רגרסיה</a></nav>
+<nav class="scroll qnav" data-t="t1" aria-label="שאלות בנושא 1"><a href="#t1-conv">כללי עבודה</a><a href="#t1-q1">שאלה 1</a><a href="#t1-q2">שאלה 2</a><a href="#t1-q3">שאלה 3</a><a href="#t1-q4">שאלה 4</a><a href="#t1-q5">שאלה 5</a><a href="#t1-q6">שאלה 6</a><a href="#t1-q7">שאלה 7</a><a href="#t1-q8">שאלה 8</a><a href="#t1-q9">שאלה 9</a><a href="#t1-q10">שאלה 10</a><a href="#t1-q11">שאלה 11</a><a href="#t1-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t2" aria-label="שאלות בנושא 2"><a href="#t2-conv">כללי עבודה</a><a href="#t2-q1">שאלה 1</a><a href="#t2-q2">שאלה 2</a><a href="#t2-q3">שאלה 3</a><a href="#t2-q4">שאלה 4</a><a href="#t2-q5">שאלה 5</a><a href="#t2-q6">שאלה 6</a><a href="#t2-q7">שאלה 7</a><a href="#t2-q8">שאלה 8</a><a href="#t2-q9">שאלה 9</a><a href="#t2-q10">שאלה 10</a><a href="#t2-q11">שאלה 11</a><a href="#t2-q12">שאלה 12</a><a href="#t2-q13">שאלה 13</a><a href="#t2-q14">שאלה 14</a><a href="#t2-q15">שאלה 15</a><a href="#t2-q16">שאלה 16</a><a href="#t2-q17">שאלה 17</a><a href="#t2-q18">שאלה 18</a><a href="#t2-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t3" aria-label="שאלות בנושא 3"><a href="#t3-conv">כללי עבודה</a><a href="#t3-q1">שאלה 1</a><a href="#t3-q2">שאלה 2</a><a href="#t3-q3">שאלה 3</a><a href="#t3-q4">שאלה 4</a><a href="#t3-q5">שאלה 5</a><a href="#t3-q6">שאלה 6</a><a href="#t3-q7">שאלה 7</a><a href="#t3-q8">שאלה 8</a><a href="#t3-q9">שאלה 9</a><a href="#t3-q10">שאלה 10</a><a href="#t3-q11">שאלה 11</a><a href="#t3-q12">שאלה 12</a><a href="#t3-q13">שאלה 13</a><a href="#t3-q14">שאלה 14</a><a href="#t3-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t4" aria-label="שאלות בנושא 4"><a href="#t4-conv">כללי עבודה</a><a href="#t4-q1">שאלה 1</a><a href="#t4-q2">שאלה 2</a><a href="#t4-q3">שאלה 3</a><a href="#t4-q4">שאלה 4</a><a href="#t4-q5">שאלה 5</a><a href="#t4-q6">שאלה 6</a><a href="#t4-q7">שאלה 7</a><a href="#t4-q8">שאלה 8</a><a href="#t4-q9">שאלה 9</a><a href="#t4-q10">שאלה 10</a><a href="#t4-q11">שאלה 11</a><a href="#t4-q12">שאלה 12</a><a href="#t4-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t5" aria-label="שאלות בנושא 5"><a href="#t5-conv">כללי עבודה</a><a href="#t5-q1">שאלה 1</a><a href="#t5-q2">שאלה 2</a><a href="#t5-q3">שאלה 3</a><a href="#t5-q4">שאלה 4</a><a href="#t5-q5">שאלה 5</a><a href="#t5-q6">שאלה 6</a><a href="#t5-q7">שאלה 7</a><a href="#t5-q8">שאלה 8</a><a href="#t5-q9">שאלה 9</a><a href="#t5-q10">שאלה 10</a><a href="#t5-q11">שאלה 11</a><a href="#t5-q12">שאלה 12</a><a href="#t5-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t6" aria-label="שאלות בנושא 6"><a href="#t6-conv">כללי עבודה</a><a href="#t6-q1">שאלה 1</a><a href="#t6-q2">שאלה 2</a><a href="#t6-q3">שאלה 3</a><a href="#t6-q4">שאלה 4</a><a href="#t6-q5">שאלה 5</a><a href="#t6-q6">שאלה 6</a><a href="#t6-q7">שאלה 7</a><a href="#t6-q8">שאלה 8</a><a href="#t6-q9">שאלה 9</a><a href="#t6-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t7" aria-label="שאלות בנושא 7"><a href="#t7-conv">כללי עבודה</a><a href="#t7-q1">שאלה 1</a><a href="#t7-q2">שאלה 2</a><a href="#t7-q3">שאלה 3</a><a href="#t7-q4">שאלה 4</a><a href="#t7-q5">שאלה 5</a><a href="#t7-q6">שאלה 6</a><a href="#t7-q7">שאלה 7</a><a href="#t7-q8">שאלה 8</a><a href="#t7-q9">שאלה 9</a><a href="#t7-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t8" aria-label="שאלות בנושא 8"><a href="#t8-conv">כללי עבודה</a><a href="#t8-q1">שאלה 1</a><a href="#t8-q2">שאלה 2</a><a href="#t8-q3">שאלה 3</a><a href="#t8-q4">שאלה 4</a><a href="#t8-q5">שאלה 5</a><a href="#t8-q6">שאלה 6</a><a href="#t8-q7">שאלה 7</a><a href="#t8-q8">שאלה 8</a><a href="#t8-q9">שאלה 9</a><a href="#t8-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t9" aria-label="שאלות בנושא 9"><a href="#t9-conv">כללי עבודה</a><a href="#t9-q1">שאלה 1</a><a href="#t9-q2">שאלה 2</a><a href="#t9-q3">שאלה 3</a><a href="#t9-q4">שאלה 4</a><a href="#t9-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t10" aria-label="שאלות בנושא 10"><a href="#t10-conv">כללי עבודה</a><a href="#t10-q1">שאלה 1</a><a href="#t10-q2">שאלה 2</a><a href="#t10-q3">שאלה 3</a><a href="#t10-q4">שאלה 4</a><a href="#t10-q5">שאלה 5</a><a href="#t10-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t11" aria-label="שאלות בנושא 11"><a href="#t11-conv">כללי עבודה</a><a href="#t11-q1">שאלה 1</a><a href="#t11-q2">שאלה 2</a><a href="#t11-q3">שאלה 3</a><a href="#t11-q4">שאלה 4</a><a href="#t11-tbl">טבלאות</a></nav>
+<nav class="scroll qnav" data-t="t12" aria-label="שאלות בנושא 12"><a href="#t12-conv">כללי עבודה</a><a href="#t12-q1">שאלה 1</a><a href="#t12-q2">שאלה 2</a><a href="#t12-tbl">טבלאות</a></nav>
+</div>
+<main>
+<section class="topic" id="t1" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 1: מושגי יסוד</h2><p class="mut">11 שאלות, עמודים 3–6 בקובץ.</p></div></div>
+<section class="band tint" id="t1-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">מדדי מרכז</h3><p><b>ממוצע</b>: <span class="m" dir="ltr">x̄ = Σxᵢ/n</span>. <b>חציון</b>: הערך האמצעי אחרי מיון (במספר זוגי של תצפיות, ממוצע שני האמצעיים). <b>שכיח</b>: הערך שמופיע הכי הרבה פעמים.</p><p>סימטרי: ממוצע = חציון = שכיח. מוטה חיובית (זנב ימני): שכיח &lt; חציון &lt; ממוצע. מוטה שלילית: ההפך.</p></div>
+<div class="card"><h3 style="margin-top:0">מדדי פיזור</h3><p><b>טווח</b> = מקסימום − מינימום. <b>תחום בין־רבעוני</b>: <span class="m" dir="ltr">Q₃ − Q₁</span> (כאן: חציון החצי התחתון וחציון החצי העליון).</p><p><b>שונות</b>: <span class="m" dir="ltr">S² = Σ(xᵢ − x̄)²/(n − 1)</span>, כמו בדף הנוסחאות. בחלק מהתשובות בקובץ חולקים ב־<span class="m">n</span>. מסומן בכל שאלה.</p></div>
+<div class="card"><h3 style="margin-top:0">טרנספורמציה ליניארית</h3><p>הוספת קבוע: <span class="m" dir="ltr">E(X + c) = E(X) + c</span>, <span class="m" dir="ltr">SD(X + c) = SD(X)</span>.</p><p>הכפלה בקבוע: <span class="m" dir="ltr">E(aX) = a·E(X)</span>, <span class="m" dir="ltr">SD(aX) = |a|·SD(X)</span>.</p><p>סולמות: שמי ⊂ סדר ⊂ רווח ⊂ יחס.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t1-q1"><div>
+<h2>שאלה 1: ציוני בחינות כניסה</h2>
+<div class="given">10 ציונים: 360, 630, 520, 440, 500, 850, 600, 760, 840, 800. (א) חשבו ממוצע, חציון, סטיית תקן, טווח ותחום בין־רבעוני. (ב) בדקו את השפעת כל שינוי: (1) נוספו שני ציונים של 630. (2) נוספו שני אנשים עם הציון המינימלי והמקסימלי. (3) כל העשרה עולים חדשים וקיבלו תוספת של 20 נקודות. (4) הציונים הועלו ב־10%. (ג) הכלילו: מה התוחלת וסטיית התקן של <span class="m">aX</span> ו־<span class="m">X + c</span>?</div>
+<p><span class="part">א.</span>ממוינים: <span class="m" dir="ltr">360, 440, 500, 520, 600, 630, 760, 800, 840, 850</span>.</p>
+<ol class="st">
+<li><b>ממוצע:</b> <span class="m" dir="ltr">6300/10 = 630</span></li>
+<li><b>חציון:</b> <span class="m" dir="ltr">(600 + 630)/2 = 615</span></li>
+<li><b>סטיית תקן:</b> <span class="m" dir="ltr">Σ(xᵢ − 630)² = 277,200</span>. חלוקה ב־n: <span class="m" dir="ltr">√27,720 = 166.5</span> (כמו בתשובון). חלוקה ב־n − 1: <span class="m" dir="ltr">√30,800 = 175.5</span>.</li>
+<li><b>טווח:</b> <span class="m" dir="ltr">850 − 360 = 490</span></li>
+<li><b>תחום בין־רבעוני:</b> <span class="m" dir="ltr">Q₁ = 500</span> (חציון של 5 התחתונים), <span class="m" dir="ltr">Q₃ = 800</span> ⟸ <span class="m">300</span></li>
+</ol>
+<p><span class="ans">א. ממוצע 630, חציון 615, ס״ת 166.5, טווח 490, בין־רבעוני 300</span></p>
+<p><span class="part">ב.</span></p>
+<div class="scroll"><table><thead><tr><th>שינוי</th><th>ממוצע</th><th>חציון</th><th>ס״ת (n)</th><th>טווח</th><th>בין־רבעוני</th></tr></thead><tbody>
+<tr><td>מקורי</td><td class="m">630</td><td class="m">615</td><td class="m">166.5</td><td class="m">490</td><td class="m">300</td></tr>
+<tr><td>1. עוד שני 630</td><td class="m">630</td><td class="m">630</td><td class="m">152.0</td><td class="m">490</td><td class="m">270</td></tr>
+<tr><td>2. עוד 360 ו־850</td><td class="m">625.8</td><td class="m">615</td><td class="m">182.2</td><td class="m">490</td><td class="m">350</td></tr>
+<tr><td>3. ‎+20 לכולם</td><td class="m">650</td><td class="m">635</td><td class="m">166.5</td><td class="m">490</td><td class="m">300</td></tr>
+<tr><td>4. ‎×1.1 לכולם</td><td class="m">693</td><td class="m">676.5</td><td class="m">183.2</td><td class="m">539</td><td class="m">330</td></tr>
+</tbody></table></div>
+<p>ההסברים: (1) ערכים בדיוק בממוצע לא מזיזים אותו, אבל מקטינים את הפיזור. (2) ערכים בקצוות מגדילים את הפיזור, והטווח לא משתנה כי הם שווים למינימום ולמקסימום. (3) הזזה מזיזה את מדדי המרכז ולא משנה את מדדי הפיזור. (4) הכפלה משנה את כולם פי 1.1.</p>
+<p class="note">בתשובון שבסוף הקובץ כתוב בשורה 3 חציון 625 וס״ת 152, ובשורה 4 בין־רבעוני 297. נראה שאלו טעויות העתקה מהשורה הראשונה: הוספת קבוע לא משנה את סטיית התקן (נשאר 166.5), החציון עולה ב־20 (מ־615 ל־635), והבין־רבעוני גדל פי 1.1 (מ־300 ל־330).</p>
+<p><span class="part">ג.</span></p>
+<p><span class="ans" dir="ltr">E(X + c) = E(X) + c, SD(X + c) = SD(X); E(aX) = a·E(X), SD(aX) = |a|·SD(X)</span></p>
+</div><div class="side"><div class="card tint"><p style="margin:0"><b>כלל אצבע:</b> הוספת קבוע מזיזה את כל הנתונים ימינה, כך שהמרחקים ביניהם, כלומר הפיזור, לא משתנים. הכפלה מותחת את הציר, ולכן גם המרחקים נמתחים.</p></div></div></article>
+
+<article class="qs" id="t1-q2"><div>
+<h2>שאלה 2: שתי כיתות מקבילות</h2>
+<div class="given">כיתה 1: ממוצע 78, חציון 65, סטיית תקן 16. כיתה 2: ממוצע 71, חציון 70, סטיית תקן 6. (א) באיזו כיתה המורה יצטרך לנקוט יותר הוראה אינדיבידואלית? (ב) באיזו כיתה סביר יותר למצוא תלמידים מצטיינים במיוחד?</div>
+<p><span class="part">א.</span>בכיתה 1 סטיית התקן גדולה בהרבה (16 לעומת 6), כלומר הכיתה הטרוגנית: יש פערים גדולים בין התלמידים.</p>
+<p><span class="ans">א. כיתה 1</span></p>
+<p><span class="part">ב.</span>בכיתה 1 הממוצע (78) גדול בהרבה מהחציון (65), כלומר ההתפלגות מוטה חיובית: יש זנב ימני של ציונים גבוהים מאוד שמושך את הממוצע למעלה. בנוסף, סטיית התקן גדולה.</p>
+<p><span class="ans">ב. כיתה 1</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t1-q3"><div>
+<h2>שאלה 3: נכון או לא נכון</h2>
+<div class="given">(א) אם סטיית התקן היא אפס, גם התחום הבין־רבעוני הוא אפס. (ב) אם נוסיף נתון שמקטין את הממוצע, בהכרח גם סטיית התקן תקטן. (ג) אם הממוצע של סדרה א׳ גדול מזה של סדרה ב׳, בהכרח גם סטיית התקן שלה גדולה יותר. (ד) אם יוצאות מסדרה 2 תצפיות שערכן שווה לממוצע, הממוצע יקטן.</div>
+<p><span class="part">א.</span>סטיית תקן אפס פירושה שכל הערכים שווים, ולכן גם <span class="m">Q₁ = Q₃</span>.</p>
+<p><span class="ans">א. נכון</span></p>
+<p><span class="part">ב.</span>דוגמה נגדית: לסדרה 5, 5 יש ממוצע 5 וסטיית תקן 0. נוסיף 1: הממוצע יורד ל־3.67, וסטיית התקן <b>עולה</b>.</p>
+<p><span class="ans">ב. לא נכון</span></p>
+<p><span class="part">ג.</span>הממוצע (מיקום) וסטיית התקן (פיזור) לא קשורים. דוגמה: א׳ = 10, 10 (ממוצע 10, ס״ת 0), ב׳ = 1, 3 (ממוצע 2, ס״ת 1).</p>
+<p><span class="ans">ג. לא נכון</span></p>
+<p><span class="part">ד.</span>הסרת ערכים ששווים לממוצע לא משנה אותו: <span class="m" dir="ltr">(n·x̄ − 2x̄)/(n − 2) = x̄</span>.</p>
+<p><span class="ans">ד. לא נכון: הממוצע לא משתנה</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t1-q4"><div>
+<h2>שאלה 4: סולמות וסוגי משתנים</h2>
+<div class="given">מהו סולם המדידה, והאם המשתנה איכותי, כמותי־רציף או כמותי־בדיד?</div>
+<div class="scroll"><table><thead><tr><th>משתנה</th><th>סולם</th><th>סוג</th></tr></thead><tbody>
+<tr><td>א. מספרי פלאפון</td><td>שמי</td><td>איכותי</td></tr>
+<tr><td>ב. מרחק ריצה ב־10 דקות</td><td>מנה (יחס)</td><td>כמותי־רציף</td></tr>
+<tr><td>ג. טמפרטורה באנטרקטיקה</td><td>רווח</td><td>כמותי־רציף</td></tr>
+<tr><td>ד. שאלון ביטחון עצמי, 1 עד 5</td><td>סדר משופר</td><td>כמותי־בדיד</td></tr>
+<tr><td>ה. מספר שטרות בארנק</td><td>מנה (יחס)</td><td>כמותי־בדיד</td></tr>
+<tr><td>ו. מספר שכונה בהרצליה</td><td>שמי</td><td>איכותי</td></tr>
+<tr><td>ז. אחוז הנשים באקדמיה</td><td>מנה (יחס)</td><td>כמותי־רציף</td></tr>
+</tbody></table></div>
+<p class="mut">מספרי פלאפון ומספרי שכונות הם רק שמות: אין משמעות לחיבור או לסדר שלהם. בטמפרטורה (צלזיוס) יש משמעות להפרשים, אבל 0 הוא לא "אין טמפרטורה", ולכן זה סולם רווח ולא מנה.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t1-q5"><div>
+<h2>שאלה 5: ממוצע 60, שכיח 72, חציון 66</h2>
+<div class="given">איזו קביעה יכולה להיות נכונה? (א) נורמלית. (ב) א־סימטרית חיובית. (ג) א־סימטרית שלילית. (ד) התוצאות שגויות.</div>
+<p><span class="m" dir="ltr">ממוצע 60 &lt; חציון 66 &lt; שכיח 72</span>. הממוצע נמשך שמאלה על ידי ערכים נמוכים, כלומר יש זנב שמאלי.</p>
+<p><span class="ans">ג. התפלגות א־סימטרית שלילית</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t1-q6"><div>
+<h2>שאלה 6: הממוצע והחציון מתלכדים</h2>
+<div class="given">(א) סימטרית בהכרח. (ב) נורמלית בהכרח. (ג) יתכן שמדובר בהתפלגות דו־שכיחות. (ד) אם השכיח קטן מהממוצע, יתכן שמדובר באסימטרית חיובית. (ה) ב׳ ו־ד׳ נכונות. (ו) א׳ ו־ג׳ נכונות.</div>
+<p>(א) לפי התשובון נכון: כשהממוצע והחציון שווים, ההתפלגות סימטרית. (ב) לא בהכרח: יש התפלגויות סימטריות שאינן נורמליות, כמו אחידה. (ג) נכון: התפלגות סימטרית עם שתי פסגות, משני צידי המרכז. (ד) לא נכון: באסימטרית חיובית הממוצע גדול מהחציון, ולא שווה לו.</p>
+<p><span class="ans">ו. תשובות א׳ ו־ג׳ נכונות</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t1-q7"><div>
+<h2>שאלה 7: עולים חדשים בתוכנית ״תגלית״</h2>
+<div class="given">30 ערכים: 9, 11, 10, 12, 9, 16, 17, 15, 13, 8, 12, 17, 15, 16, 10, 16, 17, 12, 9, 12, 15, 8, 14, 16, 10, 8, 21, 9, 13, 14. (א) הציגו בטבלת שכיחויות וחשבו שכיחות מצטברת. (ב) חשבו את שלושת מדדי המרכז. מה אפשר לומר על צורת ההתפלגות?</div>
+<p><span class="part">א.</span></p>
+<div class="scroll"><table><thead><tr><th>x</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>21</th></tr></thead><tbody>
+<tr><td>שכיחות</td><td class="m">3</td><td class="m">4</td><td class="m">3</td><td class="m">1</td><td class="m">4</td><td class="m">2</td><td class="m">2</td><td class="m">3</td><td class="m">4</td><td class="m">3</td><td class="m">1</td></tr>
+<tr><td>מצטברת</td><td class="m">3</td><td class="m">7</td><td class="m">10</td><td class="m">11</td><td class="m">15</td><td class="m">17</td><td class="m">19</td><td class="m">22</td><td class="m">26</td><td class="m">29</td><td class="m">30</td></tr>
+</tbody></table></div>
+<p><span class="part">ב.</span></p>
+<ol class="st">
+<li><b>ממוצע:</b> <span class="m" dir="ltr">Σxᵢfᵢ/30 = 384/30 = 12.8</span></li>
+<li><b>חציון:</b> התצפיות ה־15 וה־16. לפי המצטברת, ה־15 היא 12 וה־16 היא 13 ⟸ <span class="m" dir="ltr">(12 + 13)/2 = 12.5</span></li>
+<li><b>שכיח:</b> 9, 12 ו־16 מופיעים 4 פעמים כל אחד ⟸ <b>שלושה שכיחים</b>.</li>
+</ol>
+<p><span class="ans">ב. ממוצע 12.8, חציון 12.5, שכיחים 9, 12, 16</span></p>
+<p>הממוצע והחציון קרובים, ולכן ההתפלגות כמעט סימטרית, עם הטיה חיובית קלה (הממוצע גבוה מעט מהחציון, בגלל הערך 21). יש כמה שכיחים, ולכן ההתפלגות רב־שכיחית ולא פעמון חלק.</p>
+</div><div class="side"><div class="bars" aria-label="שכיחויות שאלה 7"><div style="height:75%"><span>8</span></div><div style="height:100%"><span>9</span></div><div style="height:75%"><span>10</span></div><div style="height:25%"><span>11</span></div><div style="height:100%"><span>12</span></div><div style="height:50%"><span>13</span></div><div style="height:50%"><span>14</span></div><div style="height:75%"><span>15</span></div><div style="height:100%"><span>16</span></div><div style="height:75%"><span>17</span></div><div style="height:0%"><span>18</span></div><div style="height:0%"><span>19</span></div><div style="height:0%"><span>20</span></div><div style="height:25%"><span>21</span></div></div><p class="cap" style="margin-top:28px">דיאגרמת שכיחויות. שלוש עמודות בגובה 4: 9, 12 ו־16.</p></div></article>
+
+<article class="qs" id="t1-q8"><div>
+<h2>שאלה 8: באיזה סולם נמדד כל משתנה?</h2>
+<div class="scroll"><table><thead><tr><th>משתנה</th><th>סולם</th></tr></thead><tbody>
+<tr><td>א. טמפרטורה מקסימלית בגבע, 28 בפברואר</td><td>רווח</td></tr>
+<tr><td>ב. מספר רכבים למשפחה</td><td>יחס</td></tr>
+<tr><td>ג. רמת מודעות עצמית, 1 עד 30</td><td>סדר</td></tr>
+<tr><td>ד. זמן המתנה למונית</td><td>יחס</td></tr>
+<tr><td>ה. אחוז האבטלה</td><td>יחס</td></tr>
+<tr><td>ו. תחומי מקצועות מוגברים</td><td>שמי</td></tr>
+<tr><td>ז. מספר שיחות במוקד 101</td><td>יחס</td></tr>
+<tr><td>ח. יכולת מוזיקלית, 1 עד 10</td><td>סדר</td></tr>
+<tr><td>ט. צבע שיער</td><td>שמי</td></tr>
+<tr><td>י. דרגה צבאית</td><td>סדר</td></tr>
+<tr><td>יא. היקף עץ רימון</td><td>יחס</td></tr>
+<tr><td>יב. גובה חשבון החשמל</td><td>יחס</td></tr>
+</tbody></table></div>
+<p class="note">בתשובון שבסוף הקובץ כתוב בסעיף א׳ "סולם סדר" ובסעיף י׳ "סולם יחס". לפי ההגדרות המקובלות, טמפרטורה בצלזיוס היא סולם רווח (אין אפס מוחלט) ודרגה צבאית היא סולם סדר (יש סדר, אבל אין משמעות להפרשים). כדאי לוודא בכיתה.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t1-q9"><div>
+<h2>שאלה 9: אורך המילים בהארי פוטר</h2>
+<div class="given">מספר האותיות בכל מילה בפסקה הפותחת של ״הארי פוטר ואבן החכמים״. (א) צרו לוח שכיחויות: שכיחות, יחסית, מצטברת ויחסית מצטברת. (ב) חשבו ממוצע, חציון, שכיח, שונות וסטיית תקן. (ג) ציירו דיאגרמת עמודות.</div>
+<p><span class="part">א.</span>ספרתי את הרשימה הלא ממוינת: 56 מילים.</p>
+<div class="scroll"><table><thead><tr><th>אותיות</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody>
+<tr><td>שכיחות</td><td class="m">0</td><td class="m">4</td><td class="m">11</td><td class="m">14</td><td class="m">18</td><td class="m">3</td><td class="m">5</td><td class="m">0</td><td class="m">1</td></tr>
+<tr><td>יחסית</td><td class="m">0</td><td class="m">0.071</td><td class="m">0.196</td><td class="m">0.250</td><td class="m">0.321</td><td class="m">0.054</td><td class="m">0.089</td><td class="m">0</td><td class="m">0.018</td></tr>
+<tr><td>מצטברת</td><td class="m">0</td><td class="m">4</td><td class="m">15</td><td class="m">29</td><td class="m">47</td><td class="m">50</td><td class="m">55</td><td class="m">55</td><td class="m">56</td></tr>
+<tr><td>יחסית מצטברת</td><td class="m">0</td><td class="m">0.071</td><td class="m">0.268</td><td class="m">0.518</td><td class="m">0.839</td><td class="m">0.893</td><td class="m">0.982</td><td class="m">0.982</td><td class="m">1</td></tr>
+</tbody></table></div>
+<p class="mut">בתשובון מופיעות 15 מילים בנות 4 אותיות ו־57 בסך הכול. ברשימה הלא ממוינת ספרתי 14, אבל הממוצע בתשובון (4.45) מתאים ל־56 מילים.</p>
+<p><span class="part">ב.</span></p>
+<ol class="st">
+<li><b>ממוצע:</b> <span class="m" dir="ltr">Σxf/n = 249/56 = 4.45</span></li>
+<li><b>חציון:</b> התצפיות ה־28 וה־29. לפי המצטברת, שתיהן 4 ⟸ <span class="m">4</span></li>
+<li><b>שכיח:</b> <span class="m">5</span> (18 פעמים)</li>
+<li><b>שונות:</b> <span class="m" dir="ltr">S² = (Σx²f − n·x̄²)/(n − 1) = (1223 − 56·4.446²)/55 = 2.11</span></li>
+<li><b>סטיית תקן:</b> <span class="m" dir="ltr">√2.11 = 1.45</span></li>
+</ol>
+<p><span class="ans">ב. ממוצע 4.45, חציון 4, שכיח 5, שונות 2.11, ס״ת 1.45</span></p>
+<p><span class="part">ג.</span>הדיאגרמה בצד (או למעלה בטלפון).</p>
+</div><div class="side"><div class="bars" aria-label="דיאגרמת עמודות שאלה 9"><div style="height:0%"><span>1</span></div><div style="height:22%"><span>2</span></div><div style="height:61%"><span>3</span></div><div style="height:78%"><span>4</span></div><div class="on" style="height:100%"><span>5</span></div><div style="height:17%"><span>6</span></div><div style="height:28%"><span>7</span></div><div style="height:0%"><span>8</span></div><div style="height:6%"><span>9</span></div></div><p class="cap" style="margin-top:28px">מספר האותיות במילה. בכחול: השכיח, 5.</p></div></article>
+
+<article class="qs" id="t1-q10"><div>
+<h2>שאלה 10: איזה גרף מתאים?</h2>
+<div class="given">לכל משתנה, איזו התפלגות מתארת אותו הכי טוב: מוטה חיובית, סימטרית או מוטה שלילית?</div>
+<div class="scroll"><table><thead><tr><th>משתנה</th><th>צורה</th><th>למה</th></tr></thead><tbody>
+<tr><td>א. כמות הגשם היומית באריאל</td><td>מוטה חיובית</td><td>רוב הימים 0 או מעט, ומעט ימים עם הרבה גשם</td></tr>
+<tr><td>ב. ציוני מועד א׳ בסטטיסטיקה</td><td>סימטרית</td><td>רוב הציונים סביב הממוצע</td></tr>
+<tr><td>ג. משך טיפול של בנקאי</td><td>מוטה חיובית</td><td>זמן לא יכול לרדת מאפס, ויש טיפולים ארוכים מאוד</td></tr>
+<tr><td>ד. גרגירי חומוס בחבילה של 400 גרם</td><td>סימטרית</td><td>סטייה קטנה לשני הכיוונים סביב ערך קבוע</td></tr>
+<tr><td>ה. ממוצע יומי של זמן הטיפול</td><td>סימטרית</td><td>ממוצעים מתפלגים בקירוב נורמלית (משפט הגבול המרכזי)</td></tr>
+</tbody></table></div>
+<p class="mut">ההבדל בין ג׳ ל־ה׳: לזמן של טיפול בודד יש זנב ימני, אבל ממוצע של הרבה טיפולים מתפלג בצורה סימטרית.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t1-q11"><div>
+<h2>שאלה 11: משך התורים בקופת חולים</h2>
+<div class="given">10 תורים: 8.52, 10.66, 3.61, 3.96, 15.3, 35.13, 12.42, 9.7, 17.62, 16.4. (א) חשבו ממוצע, חציון, שונות וסטיית תקן. (ב) מוסיפים חצי דקה לכל תור. (ג) מאריכים כל תור ב־10%. (ד) החיוב בבנק הוא מינוס משך הטיפול.</div>
+<p><span class="part">א.</span>ממוינים: <span class="m" dir="ltr">3.61, 3.96, 8.52, 9.7, 10.66, 12.42, 15.3, 16.4, 17.62, 35.13</span>.</p>
+<div class="mb" dir="ltr">x̄ = 133.32/10 = 13.332, &nbsp; חציון = (10.66 + 12.42)/2 = 11.54</div>
+<div class="mb" dir="ltr">S² = Σ(xᵢ − 13.332)²/9 = 733.50/9 = 81.45, &nbsp; S = 9.03</div>
+<p><span class="ans">א. ממוצע 13.332, חציון 11.54, שונות 81.45, ס״ת 9.03</span></p>
+<p><span class="part">ב.</span>הוספת קבוע: <span class="m" dir="ltr">13.332 + 0.5</span>, השונות לא משתנה.</p>
+<p><span class="ans">ב. ממוצע 13.832, חציון 12.04, שונות 81.45, ס״ת 9.03</span></p>
+<p><span class="part">ג.</span>הכפלה ב־1.1: הממוצע וסטיית התקן גדלים פי 1.1, והשונות גדלה פי <span class="m" dir="ltr">1.1² = 1.21</span>.</p>
+<p><span class="ans">ג. ממוצע 14.665, חציון 12.694, שונות 98.55, ס״ת 9.93</span></p>
+<p><span class="part">ד.</span>הכפלה ב־(−1): הממוצע מחליף סימן, וסטיית התקן לא משתנה, כי <span class="m" dir="ltr">|−1| = 1</span>.</p>
+<p><span class="ans">ד. ממוצע −13.332, חציון −11.54, שונות 81.45, ס״ת 9.03</span></p>
+</div><div class="side"></div></article>
+
+</div></section>
+
+<section class="band tint" id="t1-tbl"><div class="wrap">
+<h2>נוסחאות שהשתמשנו בהן</h2>
+<div class="scroll"><table>
+<thead><tr><th>נוסחה</th><th>שאלות</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">S² = Σ(xᵢ − x̄)²/(n − 1) = (Σxᵢ²fᵢ − n·x̄²)/(n − 1)</td><td>9, 11</td></tr>
+<tr><td class="m" dir="ltr">σ² = Σ(xᵢ − x̄)²/n</td><td>1 (כמו בתשובון)</td></tr>
+<tr><td class="m" dir="ltr">E(aX + c) = a·E(X) + c, &nbsp; SD(aX + c) = |a|·SD(X)</td><td>1, 11</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: התשובות הסופיות הושוו לתשובון שבעמוד 40 בקובץ, וההבדלים מוסברים בכל שאלה.</p>
+</div></section>
+</section>
+<section class="topic" id="t2" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 2: רענון הסתברות</h2><p class="mut">18 שאלות, עמודים 7–10 בקובץ.</p></div></div>
+<section class="band tint" id="t2-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">בינומית</h3><p><span class="m" dir="ltr">X ~ B(n, p)</span>: מספר ההצלחות ב־n ניסויים בלתי תלויים.</p><p><span class="m" dir="ltr">P(X = k) = C(n,k)·pᵏ·(1 − p)ⁿ⁻ᵏ</span><br><span class="m" dir="ltr">E = np, &nbsp; V = np(1 − p)</span></p><p><b>גאומטרית</b>: מספר הניסויים עד ההצלחה הראשונה. <span class="m" dir="ltr">P(X = k) = (1 − p)ᵏ⁻¹p</span>, <span class="m" dir="ltr">V = (1 − p)/p²</span>.</p></div>
+<div class="card"><h3 style="margin-top:0">פואסון ומעריכית</h3><p><span class="m" dir="ltr">X ~ P(λ)</span>: מספר אירועים ביחידת זמן.</p><p><span class="m" dir="ltr">P(X = k) = e<sup>−λ</sup>λᵏ/k!</span>, <span class="m" dir="ltr">E = V = λ</span>. כשמשנים את יחידת הזמן, משנים את λ באותו יחס.</p><p>הזמן עד האירוע הבא: <span class="m" dir="ltr">P(T ≤ t) = 1 − e<sup>−λt</sup></span>.</p></div>
+<div class="card"><h3 style="margin-top:0">נורמלית</h3><p><span class="m" dir="ltr">Z = (X − μ)/σ ~ N(0, 1)</span>, <span class="m" dir="ltr">Φ(a) = P(Z ≤ a)</span>, <span class="m" dir="ltr">Φ(−a) = 1 − Φ(a)</span>.</p><p>ממוצע של n תצפיות: <span class="m" dir="ltr">X̄ ~ N(μ, σ²/n)</span>.</p><p>במשתנה רציף, ההסתברות לערך מדויק היא 0.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t2-q1"><div>
+<h2>שאלה 1: עצי פרי בחצרות</h2>
+<div class="given">מספר עצים: 0, 1, 2, 3. שכיחות: 44, 56, 15, 5. (א) חצר אקראית: (1) אין עצים, (2) לפחות 2, (3) 4 עצים, (4) לכל היותר 1. (ב) ממוצע. (ג) שונות.</div>
+<p>סך הכול <span class="m" dir="ltr">44 + 56 + 15 + 5 = 120</span> חצרות.</p>
+<p><span class="part">א.</span> (1) <span class="m" dir="ltr">44/120 = 11/30</span>. (2) <span class="m" dir="ltr">(15 + 5)/120 = 1/6</span>. (3) אין חצר כזו ⟸ <span class="m">0</span>. (4) <span class="m" dir="ltr">(44 + 56)/120 = 5/6</span>.</p>
+<p><span class="ans">א. 11/30, 1/6, 0, 5/6</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">x̄ = (0·44 + 1·56 + 2·15 + 3·5)/120 = 101/120 = 0.84</span></p>
+<p><span class="ans">ב. 0.84 עצים</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">Σx²f = 56 + 60 + 45 = 161</span></p>
+<div class="mb" dir="ltr">S² = (161 − 120·0.8417²)/119 = 0.6386</div>
+<p><span class="ans">ג. 0.6386</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q2"><div>
+<h2>שאלה 2: שתי מכונות בידוק</h2>
+<div class="given">מכונה א׳ תקינה בהסתברות 0.97, ומכונה ב׳ בהסתברות 0.89. (א) מה ההסתברות ששתיהן לא תקינות? (ב) על כל שעה שבה אף מכונה לא עובדת הקבלן משלם 100 ₪. המפעל פועל 200 שעות בחודש. מה תוחלת הקנס?</div>
+<p><span class="part">א.</span>בהנחת אי־תלות: <span class="m" dir="ltr">0.03·0.11 = 0.0033</span>.</p>
+<p><span class="ans">א. 0.0033</span></p>
+<p><span class="part">ב.</span>תוחלת השעות בלי אף מכונה: <span class="m" dir="ltr">200·0.0033 = 0.66</span>. קנס: <span class="m" dir="ltr">0.66·100</span>.</p>
+<p><span class="ans">ב. 66 ₪ בחודש</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q3"><div>
+<h2>שאלה 3: טנק מרכבה</h2>
+<div class="given">ירי ראשון פוגע ב־0.85. מאותה עמדה הירי השני פוגע ב־0.93, והשלישי ב־0.97. (א) נדרשות 2 פגיעות. מה ההסתברות להשמיד את המטרה בשלושה ניסיונות מאותה עמדה? (ב) אם אי אפשר לירות מאותה עמדה יותר מפעם אחת, מה ההסתברות להשמיד בשלושה ניסיונות?</div>
+<p><span class="part">א.</span>מונים את המסלולים שבהם יש 2 פגיעות (פ = פגיעה, ח = החטאה):</p>
+<div class="mb" dir="ltr">פפ: 0.85·0.93 = 0.7905</div>
+<div class="mb" dir="ltr">פחפ: 0.85·0.07·0.97 = 0.0577</div>
+<div class="mb" dir="ltr">חפפ: 0.15·0.93·0.97 = 0.1353</div>
+<p><span class="ans">א. 0.9835</span></p>
+<p><span class="part">ב.</span>כל ירי הוא "ראשון" מעמדה חדשה, ולכן <span class="m" dir="ltr">X ~ B(3, 0.85)</span>:</p>
+<div class="mb" dir="ltr">P(X ≥ 2) = 3·0.85²·0.15 + 0.85³ = 0.3251 + 0.6141</div>
+<p><span class="ans">ב. 0.93925</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q4"><div>
+<h2>שאלה 4: כישלון בסטטיסטיקה</h2>
+<div class="given">הסתברות לכישלון 0.12. (א) 6 סטודנטים: (1) כולם נכשלו, (2) לכל היותר 2 נכשלו, (3) לפחות 2 נכשלו, (4) לפחות אחד נכשל ולפחות אחד עבר. (ב) 65 סטודנטים: מה הסיכוי שלפחות 35 עברו?</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">X ~ B(6, 0.12)</span>, מספר הנכשלים.</p>
+<ol class="st">
+<li><span class="m" dir="ltr">0.12⁶ = 2.986·10⁻⁶</span></li>
+<li><span class="m" dir="ltr">P(0) + P(1) + P(2) = 0.4644 + 0.3800 + 0.1295 = 0.9739</span></li>
+<li><span class="m" dir="ltr">1 − P(0) − P(1) = 1 − 0.4644 − 0.3800 = 0.1556</span></li>
+<li>לא כולם עברו ולא כולם נכשלו: <span class="m" dir="ltr">1 − 0.88⁶ − 0.12⁶ = 0.5356</span></li>
+</ol>
+<p><span class="ans">א. <span dir="ltr">2.986·10⁻⁶</span>, 0.9739, 0.1556, 0.5356</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">Y ~ B(65, 0.88)</span>, מספר העוברים. התוחלת <span class="m">57.2</span> וסטיית התקן <span class="m">2.62</span>. 35 רחוק יותר מ־8 סטיות תקן מתחת לתוחלת.</p>
+<p><span class="ans">ב. בערך 1</span></p>
+<p class="note">בתשובון כתוב 0.9994. החישוב המדויק (וגם קירוב נורמלי) נותן כמעט בדיוק 1. ייתכן שבגרסה אחרת של השאלה היה מספר אחר במקום 35. כדאי לבדוק בכיתה.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q5"><div>
+<h2>שאלה 5: סופגניות בלי ריבה</h2>
+<div class="given">בוחרים 4 סופגניות. הסיכוי שכל 4 יהיו בלי ריבה הוא 0.0016. (א) לכל היותר בשתיים תהיה ריבה. (ב) רוב הסופגניות יהיו בלי ריבה.</div>
+<p><span class="m" dir="ltr">q⁴ = 0.0016 ⟹ q = 0.2</span>: הסתברות של 0.2 לסופגנייה בלי ריבה, ו־0.8 לסופגנייה עם ריבה.</p>
+<p><span class="part">א.</span><span class="m" dir="ltr">X ~ B(4, 0.8)</span>, מספר הסופגניות עם ריבה:</p>
+<div class="mb" dir="ltr">P(X ≤ 2) = 1 − P(3) − P(4) = 1 − 4·0.8³·0.2 − 0.8⁴ = 1 − 0.4096 − 0.4096</div>
+<p><span class="ans">א. 0.1808</span></p>
+<p><span class="part">ב.</span>"רוב" מתוך 4 פירושו לפחות 3 בלי ריבה:</p>
+<div class="mb" dir="ltr">4·0.2³·0.8 + 0.2⁴ = 0.0256 + 0.0016</div>
+<p><span class="ans">ב. 0.0272</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q6"><div>
+<h2>שאלה 6: קובייה, 17 הטלות</h2>
+<div class="given">X הוא מספר הפעמים שהתקבלה תוצאה קטנה מ־3. מה ערכו של <span class="m">Var(X)</span>?</div>
+<p>"קטנה מ־3" = 1 או 2 ⟸ <span class="m" dir="ltr">p = 1/3</span>. <span class="m" dir="ltr">X ~ B(17, 1/3)</span>:</p>
+<div class="mb" dir="ltr">Var(X) = 17·(1/3)·(2/3) = 34/9</div>
+<p><span class="ans">3.7778</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q7"><div>
+<h2>שאלה 7: תורם דם O־</h2>
+<div class="given">3% מהאוכלוסייה בעלי סוג הדם. בודקים את 30 חברי הכיתה אחד אחד ועוצרים כשמוצאים מתאים. (א) הראשון מתאים? (ב) התשיעי הוא הראשון שמתאים? (ג) אף אחד בכיתה לא מתאים? (ד) מה השונות של מספר הנבדקים?</div>
+<p>מספר הנבדקים עד המתאים הראשון מתפלג גאומטרית עם <span class="m">p = 0.03</span>.</p>
+<p><span class="part">א.</span><span class="ans">0.03</span></p>
+<p><span class="part">ב.</span>8 לא מתאימים ואז מתאים: <span class="m" dir="ltr">0.97⁸·0.03</span>.</p>
+<p><span class="ans">ב. 0.0235</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">0.97³⁰</span>.</p>
+<p><span class="ans">ג. 0.4010</span></p>
+<p><span class="part">ד.</span><span class="m" dir="ltr">Var = (1 − p)/p² = 0.97/0.0009</span>.</p>
+<p><span class="ans">ד. 1077.78</span></p>
+<p class="mut">זו השונות של ההתפלגות הגאומטרית, בלי להתחשב בכך שבכיתה יש רק 30 תלמידים. כך גם בתשובון.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q8"><div>
+<h2>שאלה 8: עיוורון צבעים</h2>
+<div class="given">8% מהגברים עיוורי צבעים. מדגם של 10 גברים: (א) כולם עיוורי צבעים. (ב) בדיוק שניים. (ג) לפחות שניים. (ד) ציירו את פונקציית ההסתברות. (ה) ציירו את פונקציית ההסתברות המצטברת. (ו) מה השונות?</div>
+<p><span class="m" dir="ltr">X ~ B(10, 0.08)</span>.</p>
+<p><span class="part">א.</span><span class="m" dir="ltr">0.08¹⁰ = 1.07·10⁻¹¹</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">C(10,2)·0.08²·0.92⁸ = 45·0.0064·0.5132 = 0.1478</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">1 − 0.92¹⁰ − 10·0.08·0.92⁹ = 1 − 0.4344 − 0.3777 = 0.1879</span></p>
+<p><span class="ans">א. <span dir="ltr">1.07·10⁻¹¹</span> &nbsp; ב. 0.1478 &nbsp; ג. 0.1879</span></p>
+<p><span class="part">ד–ה.</span></p>
+<div class="scroll"><table><thead><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5+</th></tr></thead><tbody>
+<tr><td>P(X = k)</td><td class="m">0.4344</td><td class="m">0.3777</td><td class="m">0.1478</td><td class="m">0.0343</td><td class="m">0.0052</td><td class="m">0.0006</td></tr>
+<tr><td>P(X ≤ k)</td><td class="m">0.4344</td><td class="m">0.8121</td><td class="m">0.9599</td><td class="m">0.9942</td><td class="m">0.9994</td><td class="m">1</td></tr>
+</tbody></table></div>
+<p><span class="part">ו.</span><span class="m" dir="ltr">10·0.08·0.92</span>.</p>
+<p><span class="ans">ו. 0.736</span></p>
+</div><div class="side"><div class="bars" aria-label="פונקציית ההסתברות"><div class="on" style="height:100%"><span>0</span></div><div class="on" style="height:87%"><span>1</span></div><div class="on" style="height:34%"><span>2</span></div><div class="on" style="height:8%"><span>3</span></div><div class="on" style="height:1.2%"><span>4</span></div><div class="on" style="height:0.2%"><span>5</span></div><div style="height:0%"><span>6</span></div></div><p class="cap" style="margin-top:28px">פונקציית ההסתברות (ד). המצטברת (ה) היא מדרגות שעולות לפי השורה השנייה בטבלה.</p></div></article>
+
+<article class="qs" id="t2-q9"><div>
+<h2>שאלה 9: תרגילי בית</h2>
+<div class="given">20% מהסטודנטים פותרים את תרגילי הבית. בקבוצה 30 סטודנטים. (א) בדיוק 10 פתרו? (ב) לפחות 9?</div>
+<p><span class="m" dir="ltr">X ~ B(30, 0.2)</span>.</p>
+<p><span class="part">א.</span><span class="m" dir="ltr">C(30,10)·0.2¹⁰·0.8²⁰</span></p>
+<p><span class="ans">א. 0.0355</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">1 − P(X ≤ 8)</span></p>
+<p><span class="ans">ב. 0.1287</span></p>
+<p class="mut">בתשובון כתוב 0.1271. החישוב המדויק נותן 0.1287. ההפרש קטן ונובע כנראה מעיגול.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q10"><div>
+<h2>שאלה 10: קליקים באתר יינות</h2>
+<div class="given">מספר הקליקים מתפלג פואסונית עם תוחלת 12 ביממה. (א) בדיוק 10 קליקים ביממה. (ב) לפחות 10 ביממה. (ג) יותר מקליק אחד בשעה מסוימת.</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">e<sup>−12</sup>·12¹⁰/10!</span></p>
+<p><span class="ans">א. 0.1048</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">1 − P(X ≤ 9)</span></p>
+<p><span class="ans">ב. 0.7576</span></p>
+<p><span class="part">ג.</span>בשעה: <span class="m" dir="ltr">λ = 12/24 = 0.5</span>. <span class="m" dir="ltr">1 − e<sup>−0.5</sup>(1 + 0.5)</span>.</p>
+<p><span class="ans">ג. 0.0902</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q11"><div>
+<h2>שאלה 11: סביבון 1, 2, 3, 4</h2>
+<div class="given">מהן התוחלת והשונות של התוצאה?</div>
+<div class="mb" dir="ltr">E = (1 + 2 + 3 + 4)/4 = 2.5, &nbsp; E(X²) = 30/4 = 7.5</div>
+<div class="mb" dir="ltr">V = 7.5 − 2.5² = 1.25</div>
+<p><span class="ans">תוחלת 2.5, שונות 1.25</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q12"><div>
+<h2>שאלה 12: RAND() באקסל</h2>
+<div class="given">מספרים מהתפלגות אחידה רציפה בין 0 ל־1. (א) תוחלת ושונות. (ב) בדיוק 0.5. (ג) פחות מ־0.3. (ד) בין 0.25 ל־0.75.</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">E = (0 + 1)/2 = 0.5</span>, <span class="m" dir="ltr">V = (1 − 0)²/12 = 0.0833</span>.</p>
+<p><span class="part">ב.</span>משתנה רציף ⟸ 0. <span class="part">ג.</span>אורך הקטע: 0.3. <span class="part">ד.</span>אורך הקטע: 0.5.</p>
+<p><span class="ans">א. 0.5 ו־1/12 &nbsp; ב. 0 &nbsp; ג. 0.3 &nbsp; ד. 0.5</span></p>
+<p class="mut">50 המספרים בטבלה הם רק דוגמה: ממוצע שלהם יוצא קרוב ל־0.5.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q13"><div>
+<h2>שאלה 13: חנות שרוולים בתחנה המרכזית</h2>
+<div class="given">נכנסים בממוצע 3 לקוחות בשעה. (א) לקוח ייכנס תוך 10 דקות? (ב) בשלושים הדקות הקרובות לא ייכנס לקוח? (ג) בעוד 15 דקות בדיוק ייכנס לקוח?</div>
+<p><span class="part">א.</span>ב־10 דקות: <span class="m" dir="ltr">λ = 3/6 = 0.5</span>. <span class="m" dir="ltr">P(לפחות אחד) = 1 − e<sup>−0.5</sup></span>.</p>
+<p><span class="ans">א. 0.3935</span></p>
+<p><span class="part">ב.</span>ב־30 דקות: <span class="m" dir="ltr">λ = 1.5</span>. <span class="m" dir="ltr">e<sup>−1.5</sup></span>.</p>
+<p><span class="ans">ב. 0.2231</span></p>
+<p><span class="part">ג.</span>הזמן רציף, ולכן ההסתברות לנקודת זמן מדויקת היא 0.</p>
+<p><span class="ans">ג. 0</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q14"><div>
+<h2>שאלה 14: מרכזיית טלפון</h2>
+<div class="given">מנוי A מקבל בממוצע 10 שיחות ברבע שעה. מנוי B מקבל 8 ב־10 דקות. מנוי C מקבל 2 ב־6 דקות. (א) מה מספר השיחות הממוצע בשעה? (ב) מה ההסתברות שבדקה יגיעו 4 שיחות?</div>
+<p><span class="part">א.</span>ממירים לשעה: <span class="m" dir="ltr">A: 40, B: 48, C: 20</span>. סכום של פואסונים בלתי תלויים הוא פואסוני.</p>
+<p><span class="ans">א. 108 שיחות בשעה</span></p>
+<p><span class="part">ב.</span>בדקה: <span class="m" dir="ltr">λ = 108/60 = 1.8</span>. <span class="m" dir="ltr">e<sup>−1.8</sup>·1.8⁴/4!</span></p>
+<p><span class="ans">ב. 0.0723</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q15"><div>
+<h2>שאלה 15: טבלת Φ</h2>
+<div class="given"><span class="m" dir="ltr">Z ~ N(0, 1)</span>. (א) Φ(0.5). (ב) Φ(−0.5). (ג) Φ(3) − Φ(−3). (ד) Φ(a) = 0.95. (ה) Φ(a) = 0.05.</div>
+<p><span class="part">א.</span><span class="m">0.6915</span>. <span class="part">ב.</span><span class="m" dir="ltr">1 − 0.6915 = 0.3085</span>. <span class="part">ג.</span><span class="m" dir="ltr">2·0.9987 − 1 = 0.9974</span>. <span class="part">ד.</span><span class="m" dir="ltr">a = 1.645</span>. <span class="part">ה.</span>לפי סימטריה, <span class="m" dir="ltr">a = −1.645</span>.</p>
+<p><span class="ans">0.6915, 0.3085, 0.9974, 1.645, −1.645</span></p>
+<p class="mut">בתשובון: 0.9977 בסעיף ג ו־1.65 בסעיף ד. ההפרשים נובעים מעיגול הטבלה.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q16"><div>
+<h2>שאלה 16: גביע קוטג׳</h2>
+<div class="given"><span class="m" dir="ltr">X ~ N(250, 12²)</span>. (א) מתחת ל־256. (ב) לפחות 268. (ג) לכל היותר 246. (ד) לפחות 240. (ה) בין 240 ל־260. (ו) גביע שמנת: <span class="m" dir="ltr">N(200, 144)</span>. יותר מ־206? בין 190 ל־210? בלי חישוב, בעזרת א׳ ו־ה׳.</div>
+<ol class="st">
+<li>א. <span class="m" dir="ltr">Φ((256 − 250)/12) = Φ(0.5) = 0.6915</span></li>
+<li>ב. <span class="m" dir="ltr">1 − Φ(1.5) = 1 − 0.9332 = 0.0668</span></li>
+<li>ג. <span class="m" dir="ltr">Φ(−0.33) = 0.3707</span></li>
+<li>ד. <span class="m" dir="ltr">1 − Φ(−0.83) = Φ(0.83) = 0.7967</span></li>
+<li>ה. <span class="m" dir="ltr">Φ(0.83) − Φ(−0.83) = 2·0.7967 − 1 = 0.5934</span></li>
+</ol>
+<p><span class="part">ו.</span>הציונים התקניים זהים: <span class="m" dir="ltr">(206 − 200)/12 = 0.5</span>, כמו בסעיף א, ו־<span class="m" dir="ltr">(190 − 200)/12 = −0.83</span>, <span class="m" dir="ltr">(210 − 200)/12 = 0.83</span>, כמו בסעיף ה.</p>
+<p><span class="ans">ו. P(&gt;206) = 1 − 0.6915 = 0.3085, P(190–210) = 0.5934</span></p>
+<p><b>המסקנה:</b> ההסתברות תלויה רק במרחק מהממוצע ביחידות של סטיות תקן (ציון z), ולא בערכים עצמם.</p>
+<p class="note">בתשובון כתוב 0.6915 עבור "יותר מ־206". זו ההסתברות ל"פחות מ־206". "יותר מ־206" היא המשלים: 0.3085.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q17"><div>
+<h2>שאלה 17: ימי היריון</h2>
+<div class="given">מספר ימי ההיריון בקירוב <span class="m" dir="ltr">N(274, 10²)</span>. (א) לידת פג: 259 ימים או פחות. (ב) לידה אחרי 290 ימים. (ג) מספר הימים ש־70% מההריונות נמוכים ממנו. (ד) איך מתפלג ממוצע ימי ההיריון של 100 נשים? (ה) מה הסיכוי שהממוצע הזה גדול מ־290?</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">Φ((259 − 274)/10) = Φ(−1.5) = 0.0668</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">1 − Φ(1.6) = 1 − 0.9452 = 0.0548</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">Φ(z) = 0.70 ⟹ z = 0.524</span>, <span class="m" dir="ltr">x = 274 + 0.524·10 = 279.2</span></p>
+<p><span class="ans">א. 0.0668 &nbsp; ב. 0.0548 &nbsp; ג. 279.2 ימים</span></p>
+<p class="note">בתשובון כתוב בסעיף ג 271.2. נראה שזו טעות הקלדה (7 במקום 9): 70% מתחת פירושו ערך <b>מעל</b> הממוצע 274.</p>
+<p><span class="part">ד.</span><span class="m" dir="ltr">X̄ ~ N(274, 10²/100) = N(274, 1)</span></p>
+<p><span class="part">ה.</span><span class="m" dir="ltr">P(X̄ &gt; 290) = 1 − Φ(16) ≈ 0</span>. ממוצע של 100 נשים כמעט לא סוטה מ־274, כי סטיית התקן שלו רק 1. לעומת זאת, אישה <b>בודדת</b> (סעיף ב) יכולה ללדת אחרי 290 ימים בסיכוי של כ־5.5%.</p>
+<p><span class="ans">ד. N(274, 1) &nbsp; ה. בערך 0</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t2-q18"><div>
+<h2>שאלה 18: ציוני פסיכומטרי</h2>
+<div class="given">ציוני הפסיכומטרי מתפלגים בקירוב נורמלית. 83% מקבלים מתחת ל־650, ו־94% מתחת ל־700. מצאו את התוחלת ואת השונות.</div>
+<p>מהטבלה: <span class="m" dir="ltr">Φ(0.95) = 0.83</span>, <span class="m" dir="ltr">Φ(1.56) = 0.94</span>. לכן:</p>
+<div class="mb" dir="ltr">μ + 0.95σ = 650, &nbsp; μ + 1.56σ = 700</div>
+<div class="mb" dir="ltr">0.61σ = 50 ⟹ σ = 81.97, &nbsp; μ = 650 − 0.95·81.97 = 572.13</div>
+<p><span class="ans">תוחלת 572.13, שונות 81.97² ≈ 6719</span></p>
+</div><div class="side"></div></article>
+
+</div></section>
+
+<section class="band tint" id="t2-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>שאלות</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">Φ(0.5) = 0.6915, Φ(1.5) = 0.9332, Φ(1.6) = 0.9452, Φ(0.33) = 0.6293, Φ(0.83) = 0.7967, Φ(3) = 0.9987</td><td>15–17</td></tr>
+<tr><td class="m" dir="ltr">Z<sub>0.95</sub> = 1.645, Z<sub>0.70</sub> = 0.524, Z<sub>0.83</sub> = 0.95, Z<sub>0.94</sub> = 1.56</td><td>15, 17, 18</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: התשובות הושוו לתשובון שבעמוד 40 בקובץ. בכמה מקומות התשובון נראה שגוי, וזה מסומן בכל שאלה (4ב, 16ו, 17ג).</p>
+</div></section>
+</section>
+<section class="topic" id="t3" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 3: אומד חסר הטיה</h2><p class="mut">14 שאלות, עמודים 11–14 בקובץ.</p></div></div>
+<section class="band tint" id="t3-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">חסר הטיה</h3><p>אומד <span class="m">θ̂</span> הוא חסר הטיה אם <span class="m" dir="ltr">E(θ̂) = θ</span>. ההטיה היא <span class="m" dir="ltr">E(θ̂) − θ</span>.</p><p>הכלי המרכזי: <span class="m" dir="ltr">E(aX + bY) = aE(X) + bE(Y)</span>.</p></div>
+<div class="card"><h3 style="margin-top:0">שונות של אומד</h3><p>לתצפיות בלתי תלויות: <span class="m" dir="ltr">Var(Σaᵢxᵢ) = Σaᵢ²·Var(xᵢ)</span>.</p><p>בין שני אומדים חסרי הטיה מעדיפים את זה עם השונות הקטנה יותר.</p><p>שימושי: <span class="m" dir="ltr">E(X²) = Var(X) + (E(X))²</span>.</p></div>
+<div class="card"><h3 style="margin-top:0">עקיבות</h3><p>אומד חסר הטיה הוא <b>עקיב</b> אם השונות שלו שואפת ל־0 כש־<span class="m" dir="ltr">n → ∞</span>.</p><p>דוגמאות: <span class="m" dir="ltr">Var(X̄) = σ²/n</span>, <span class="m" dir="ltr">Var(P̂) = p(1 − p)/n</span>. שתיהן שואפות ל־0.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t3-q1"><div>
+<h2>שאלה 1: פקעות כחולות</h2>
+<div class="given">שמעון קנה 5 פקעות. כל פקעת פורחת בכחול או באדום. <span class="m">X₁, X₂</span> הן משתנים בינאריים (1 = כחול). <span class="m" dir="ltr">T₁ = 5X₁</span>, <span class="m" dir="ltr">T₂ = 5(X₁ + X₂)/2</span>. (א) האם אלה אומדים חסרי הטיה (נניח שאחוז הכחולות הוא 40%)? איזה עדיף?</div>
+<p class="mut">בקובץ השאלה הזו מסומנת כמחוקה. פתרתי אותה בכל זאת.</p>
+<p>הפרמטר הוא המספר הצפוי של פקעות כחולות: <span class="m" dir="ltr">5p = 5·0.4 = 2</span>. <span class="m" dir="ltr">E(Xᵢ) = p</span>, <span class="m" dir="ltr">Var(Xᵢ) = p(1 − p) = 0.24</span>.</p>
+<div class="mb" dir="ltr">E(T₁) = 5p, &nbsp; E(T₂) = 5·(p + p)/2 = 5p</div>
+<div class="mb" dir="ltr">Var(T₁) = 25·0.24 = 6, &nbsp; Var(T₂) = 25·(0.24 + 0.24)/4 = 3</div>
+<p><span class="ans">שניהם חסרי הטיה. T₂ עדיף, כי השונות שלו קטנה פי 2</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q2"><div>
+<h2>שאלה 2: ממוצע משוקלל</h2>
+<div class="given">הראו ש־<span class="m" dir="ltr">μ̂ = Σpᵢxᵢ</span> הוא אומד חסר הטיה ל־μ כאשר <span class="m" dir="ltr">Σpᵢ = 1</span>.</div>
+<div class="mb" dir="ltr">E(μ̂) = Σpᵢ·E(xᵢ) = Σpᵢ·μ = μ·Σpᵢ = μ·1 = μ</div>
+<p><span class="ans">מש״ל: כל ממוצע משוקלל שסכום המשקלים שלו 1 הוא חסר הטיה</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q3"><div>
+<h2>שאלה 3: רווח סניף ארומה</h2>
+<div class="given"><span class="m" dir="ltr">σ = 10</span>. מדגם של 6 חודשים. <span class="m" dir="ltr">μ̂₁ = ΣX/6</span>, <span class="m" dir="ltr">μ̂₂ = (3X₁ + X₂ − 2X₃)/2</span>, <span class="m" dir="ltr">μ̂₃ = (3X₁ + 2X₂ − 4X₃)/2</span>. (א) חשבו את ההטיה. (ב) חשבו את השונות של חסרי ההטיה. איזה עדיף? (ג) התוצאות: 50, 45, 60, 47, 67, 42. אמדו את התוחלת.</div>
+<p><span class="part">א.</span></p>
+<div class="mb" dir="ltr">E(μ̂₁) = 6μ/6 = μ</div>
+<div class="mb" dir="ltr">E(μ̂₂) = (3 + 1 − 2)μ/2 = μ</div>
+<div class="mb" dir="ltr">E(μ̂₃) = (3 + 2 − 4)μ/2 = μ/2</div>
+<p><span class="ans">א. μ̂₁ ו־μ̂₂ חסרי הטיה. ההטיה של μ̂₃ היא −μ/2</span></p>
+<p><span class="part">ב.</span></p>
+<div class="mb" dir="ltr">Var(μ̂₁) = 6·100/36 = 16.67</div>
+<div class="mb" dir="ltr">Var(μ̂₂) = (9 + 1 + 4)·100/4 = 350</div>
+<p><span class="ans">ב. μ̂₁ עדיף: השונות שלו קטנה בהרבה</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">μ̂₁ = 311/6</span></p>
+<p><span class="ans">ג. 51.83 אלפי ₪</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q4"><div>
+<h2>שאלה 4: אורך ברגים</h2>
+<div class="given">תוחלת 72 מ״מ, שונות 25. מדגם של 75 ברגים, ממוצע 74. מה ההסתברות שטעות האמידה <span class="m" dir="ltr">|X̄ − μ|</span> לא תעלה על 1.5 מ״מ?</div>
+<p><span class="m" dir="ltr">X̄ ~ N(72, 25/75)</span>, <span class="m" dir="ltr">SE = 5/√75 = 0.577</span>. הממוצע שהתקבל בפועל (74) לא נחוץ: השאלה היא על מדגם כלשהו בגודל הזה.</p>
+<div class="mb" dir="ltr">P(|X̄ − μ| ≤ 1.5) = 2Φ(1.5/0.577) − 1 = 2Φ(2.6) − 1 = 2·0.9953 − 1</div>
+<p><span class="ans">0.9906</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q5"><div>
+<h2>שאלה 5: אומד עם משקל כפול</h2>
+<div class="given">n = 5. <span class="m" dir="ltr">μ̂ = (2X₁ + X₂ + X₄ + X₅)/5</span>. (א) הראו שהוא חסר הטיה. (ב) מה עדיף, הוא או <span class="m">X̄</span>?</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">E(μ̂) = (2 + 1 + 1 + 1)μ/5 = μ</span></p>
+<p><span class="part">ב.</span></p>
+<div class="mb" dir="ltr">Var(μ̂) = (4 + 1 + 1 + 1)σ²/25 = 0.28σ², &nbsp; Var(X̄) = σ²/5 = 0.2σ²</div>
+<p><span class="ans">שניהם חסרי הטיה. X̄ עדיף, כי השונות שלו נמוכה יותר</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q6"><div>
+<h2>שאלה 6: שטח מגרש ריבועי</h2>
+<div class="given"><span class="m" dir="ltr">S = μ²</span>. כל מדידה: <span class="m" dir="ltr">E(Xᵢ) = μ, Var(Xᵢ) = σ²</span>, בלתי תלויות. אבנר: <span class="m" dir="ltr">Ŝ₁ = ((X₁ + X₂)/2)²</span>. יאיר: <span class="m" dir="ltr">Ŝ₂ = (X₁² + X₂²)/2</span>. (א) האם הם חסרי הטיה? (ב) שרה מציעה <span class="m">X₁·X₂</span>. מה דעתכם? מה השונות? (ג) המדידות היו 15.7 ו־15.3.</div>
+<p><span class="part">א.</span>בעזרת <span class="m" dir="ltr">E(Y²) = Var(Y) + (EY)²</span>:</p>
+<div class="mb" dir="ltr">E(Ŝ₁) = Var(X̄) + μ² = σ²/2 + μ²</div>
+<div class="mb" dir="ltr">E(Ŝ₂) = (σ² + μ² + σ² + μ²)/2 = σ² + μ²</div>
+<p><span class="ans">א. שניהם מוטים. ההטיה של אבנר σ²/2, וההטיה של יאיר σ²</span></p>
+<p><span class="part">ב.</span>בגלל אי־התלות, <span class="m" dir="ltr">E(X₁X₂) = E(X₁)E(X₂) = μ²</span>, כלומר האומד חסר הטיה.</p>
+<div class="mb" dir="ltr">Var(X₁X₂) = E(X₁²)E(X₂²) − μ⁴ = (σ² + μ²)² − μ⁴ = σ⁴ + 2μ²σ²</div>
+<p><span class="ans">ב. אומד חסר הטיה, עם שונות σ⁴ + 2μ²σ²</span></p>
+<p><span class="part">ג.</span></p>
+<div class="mb" dir="ltr">Ŝ₁ = 15.5² = 240.25, &nbsp; Ŝ₂ = (15.7² + 15.3²)/2 = 240.29, &nbsp; שרה: 15.7·15.3 = 240.21</div>
+<p class="mut">הסדר תואם את ההטיות: יאיר (הטיה σ²) גבוה ביותר, אבנר (σ²/2) באמצע, ושרה (ללא הטיה) הנמוכה ביותר.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q7"><div>
+<h2>שאלה 7: לוחות מחברות A ו־B</h2>
+<div class="given">דוגמים 10 לוחות מכל חברה. X ו־Y הם מספר הפגומים. (א) הציעו אומדים חסרי הטיה ל־<span class="m">p₁</span> ו־<span class="m">p₂</span>. (ב) להפרש <span class="m" dir="ltr">p₁ − p₂</span>. (ג) ב־A היו 2 פגומים, וב־B אף אחד.</div>
+<p><span class="m" dir="ltr">X ~ B(10, p₁)</span> ⟸ <span class="m" dir="ltr">E(X/10) = p₁</span>. אותו דבר ל־Y.</p>
+<p><span class="ans" dir="ltr">p̂₁ = X/10, &nbsp; p̂₂ = Y/10, &nbsp; p̂₁ − p̂₂ = (X − Y)/10</span></p>
+<p><span class="part">ג.</span><span class="ans" dir="ltr">p̂₁ = 0.2, &nbsp; p̂₂ = 0, &nbsp; p̂₁ − p̂₂ = 0.2</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q8"><div>
+<h2>שאלה 8: זמן תגובה לבלימה</h2>
+<div class="given"><span class="m" dir="ltr">X ~ exp(θ)</span>. הציעו אומד ל־<span class="m">1/θ</span> (מה מבטא הפרמטר?). האם הוא חסר הטיה?</div>
+<p>בהתפלגות מעריכית עם קצב θ, <span class="m" dir="ltr">E(X) = 1/θ</span>. כלומר <span class="m">1/θ</span> הוא <b>זמן התגובה הממוצע</b>. האומד הטבעי הוא ממוצע המדגם:</p>
+<div class="mb" dir="ltr">E(X̄) = E(X) = 1/θ</div>
+<p><span class="ans">X̄, אומד חסר הטיה לזמן התגובה הממוצע</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q9"><div>
+<h2>שאלה 9: מנת משכל</h2>
+<div class="given">12 תלמידים: 105, 122, 156, 140, 143, 128, 130, 147, 118, 110, 132, 127. (א) תנו אומדן חסר הטיה לתוחלת ולשונות. (ב) מחונן: מעל 145. אמדו את פרופורציית המחוננים. האם האומד חסר הטיה? (ג) מה השונות של האומד מסעיף ב? האם הוא עקיב?</div>
+<p><span class="part">א.</span></p>
+<div class="mb" dir="ltr">X̄ = 1558/12 = 129.83, &nbsp; S² = Σ(xᵢ − X̄)²/11 = 225.79</div>
+<p><span class="ans">א. תוחלת 129.83, שונות 225.79</span></p>
+<p class="mut">חלוקה ב־n − 1 (ולא ב־n) היא מה שהופך את S² לחסר הטיה.</p>
+<p><span class="part">ב.</span>מעל 145: 147 ו־156 ⟸ <span class="m" dir="ltr">P̂ = 2/12</span>. <span class="m" dir="ltr">E(P̂) = E(X)/n = np/n = p</span>.</p>
+<p><span class="ans">ב. 0.167, אומד חסר הטיה</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">Var(P̂) = p(1 − p)/n</span>. אומדן: <span class="m" dir="ltr">0.167·0.833/12 = 0.0116</span>. השונות שואפת ל־0 כש־n גדל.</p>
+<p><span class="ans">ג. p(1 − p)/n ≈ 0.0116. כן, האומד עקיב</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q10"><div>
+<h2>שאלה 10: נטיפי שוקולד צ׳יפס</h2>
+<div class="given">ב־5 עוגיות היו בסך הכול 20 נטיפים. <span class="m" dir="ltr">X ~ Pois(θ)</span> לעוגייה. (א) אמדו את θ. האם האומד חסר הטיה? (ב) מה שונות האומד? האם הוא עקיב?</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">E(X) = θ</span> ⟸ <span class="m" dir="ltr">θ̂ = X̄ = 20/5 = 4</span>, ו־<span class="m" dir="ltr">E(X̄) = θ</span>.</p>
+<p><span class="ans">א. 4 נטיפים לעוגייה, אומד חסר הטיה</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">Var(X̄) = θ/n</span>. אומדן: <span class="m" dir="ltr">4/5 = 0.8</span>. שואף ל־0.</p>
+<p><span class="ans">ב. θ/n ≈ 0.8. כן, עקיב</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q11"><div>
+<h2>שאלה 11: כמה מכוניות במרוץ?</h2>
+<div class="given">המכוניות ממוספרות 1 עד N. דיאנה ראתה רק שלוש: <span class="m">x₁, x₂, x₃</span>. (א) איך מתפלג X? (ב) איזה פרמטר היא מנסה להעריך? (ג) <span class="m" dir="ltr">N̂₁ = 2x̄</span>. האם הוא חסר הטיה? (ד) אם לא, תקנו אותו.</div>
+<p><span class="part">א.</span>מספר מכונית אקראי: כל מספר מ־1 עד N באותה הסתברות.</p>
+<p><span class="ans">א. התפלגות אחידה בדידה על 1, 2, …, N</span></p>
+<p><span class="part">ב.</span><span class="ans">ב. N, מספר המכוניות</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">E(X) = (1 + N)/2</span>, ולכן:</p>
+<div class="mb" dir="ltr">E(2x̄) = 2·(N + 1)/2 = N + 1</div>
+<p><span class="ans">ג. מוטה: ההטיה היא +1</span></p>
+<p><span class="part">ד.</span><span class="m" dir="ltr">N̂₂ = 2x̄ − 1</span> ⟸ <span class="m" dir="ltr">E(N̂₂) = N + 1 − 1 = N</span>.</p>
+<p><span class="ans" dir="ltr">N̂₂ = 2x̄ − 1</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q12"><div>
+<h2>שאלה 12: צפיפות על [−1, 1]</h2>
+<div class="given"><span class="m" dir="ltr">f(x) = (1 + θx)/2</span>, <span class="m" dir="ltr">−1 ≤ x ≤ 1</span>. (א) הראו ש־<span class="m" dir="ltr">θ̂₁ = 2x̄</span> מוטה. (ב) תקנו כך שיתקבל אומד חסר הטיה.</div>
+<p><span class="part">א.</span></p>
+<div class="mb" dir="ltr">E(X) = ∫<sub>−1</sub><sup>1</sup> x·(1 + θx)/2 dx = ½∫x dx + (θ/2)∫x² dx = 0 + (θ/2)·(2/3) = θ/3</div>
+<div class="mb" dir="ltr">E(2x̄) = 2θ/3 ≠ θ</div>
+<p><span class="ans">א. מוטה: ההטיה היא −θ/3</span></p>
+<p><span class="part">ב.</span><span class="ans" dir="ltr">θ̂₂ = 3x̄, &nbsp; E(θ̂₂) = 3·θ/3 = θ</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q13"><div>
+<h2>שאלה 13: שתי מדידות לכל פריט</h2>
+<div class="given">כל פריט נמדד פעמיים: <span class="m">Xᵢ, Yᵢ</span>, בלתי תלויים, עם תוחלת <span class="m">μᵢ</span> ושונות <span class="m">σ²</span>. הוכיחו ש־<span class="m" dir="ltr">σ̂² = (1/2n)·Σ(Xᵢ − Yᵢ)²</span> חסר הטיה.</div>
+<div class="mb" dir="ltr">E(Xᵢ − Yᵢ) = μᵢ − μᵢ = 0, &nbsp; Var(Xᵢ − Yᵢ) = σ² + σ² = 2σ²</div>
+<div class="mb" dir="ltr">E((Xᵢ − Yᵢ)²) = Var + (E)² = 2σ² + 0 = 2σ²</div>
+<div class="mb" dir="ltr">E(σ̂²) = (1/2n)·n·2σ² = σ²</div>
+<p><span class="ans">מש״ל. הרעיון: ההפרש מבטל את μᵢ, שונה בכל פריט</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t3-q14"><div>
+<h2>שאלה 14: מי לא הגיש תרגילים</h2>
+<div class="given">בקורס N סטודנטים (N &gt; 30). במדגם בגודל n, x לא הגישו. (א) אומד חסר הטיה לאחוז שלא הגישו. (ב) אומד חסר הטיה למספר שלא הגישו.</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">E(x/n) = np/n = p</span></p>
+<p><span class="ans" dir="ltr">p̂ = x/n</span></p>
+<p><span class="part">ב.</span>המספר הוא <span class="m" dir="ltr">N·p</span>, ו־<span class="m" dir="ltr">E(N·x/n) = N·p</span>.</p>
+<p><span class="ans" dir="ltr">N·x/n</span></p>
+</div><div class="side"></div></article>
+
+</div></section>
+
+<section class="band tint" id="t3-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>שאלה</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">Φ(2.6) = 0.9953</td><td>4</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: לנושא הזה אין תשובון בקובץ. בשאלה 8 הנחתי ש־θ הוא פרמטר הקצב, כך ש־<span class="m" dir="ltr">E(X) = 1/θ</span>.</p>
+</div></section>
+</section>
+<section class="topic" id="t4" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 4: אומד נראות מקסימלית</h2><p class="mut">12 שאלות, עמודים 15–18 בקובץ.</p></div></div>
+<section class="band tint" id="t4-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">המתכון</h3><ol class="st"><li>כותבים את פונקציית הנראות <span class="m" dir="ltr">L(θ) = Π f(xᵢ; θ)</span>.</li><li>לוקחים <span class="m">ln</span> (המכפלה הופכת לסכום).</li><li>גוזרים לפי θ ומשווים ל־0.</li><li>פותרים: זה <span class="m">θ̂</span>.</li></ol></div>
+<div class="card"><h3 style="margin-top:0">כשהנגזרת לא עוזרת</h3><p>אם L מונוטונית ב־θ (למשל <span class="m" dir="ltr">1/bⁿ</span>), המקסימום נמצא בקצה התחום המותר, שנקבע לפי התצפיות: לרוב המקסימום או המינימום של המדגם.</p><p>אם לפרמטר יש רק כמה ערכים אפשריים, משווים את L בכל אחד מהם.</p></div>
+<div class="card"><h3 style="margin-top:0">אינווריאנטיות</h3><p>אם <span class="m">θ̂</span> הוא אנ״מ ל־θ, אז <span class="m">g(θ̂)</span> הוא אנ״מ ל־<span class="m">g(θ)</span>.</p><p>אנ״מ לא חייב להיות חסר הטיה. בודקים את זה בנפרד עם <span class="m" dir="ltr">E(θ̂)</span>.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t4-q1"><div>
+<h2>שאלה 1: תחרות שלשות</h2>
+<div class="given">4 תחרויות, 25 זריקות בכל אחת. קלע: 14, 12, 14, 13. (א) אנ״מ לאחוז הקליעה. (ב) האם הוא חסר הטיה? (ג) אנ״מ לתוחלת מספר הקליעות בתחרות. (ד) האם צריך את ההנחה שיכולת הקליעה לא משתנה?</div>
+<p><span class="part">א.</span>כל זריקה היא ברנולי(p), ויש 100 זריקות. <span class="m" dir="ltr">L(p) = C·p⁵³(1 − p)⁴⁷</span>.</p>
+<div class="mb" dir="ltr">ln L = 53 ln p + 47 ln(1 − p) + c &nbsp; ⟹ &nbsp; 53/p − 47/(1 − p) = 0</div>
+<p><span class="ans">א. p̂ = 53/100 = 0.53</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">E(X/100) = 100p/100 = p</span>. <span class="ans">כן, חסר הטיה</span></p>
+<p><span class="part">ג.</span>תוחלת הקליעות בתחרות היא <span class="m">25p</span>. לפי אינווריאנטיות: <span class="m" dir="ltr">25·0.53</span>.</p>
+<p><span class="ans">ג. 13.25 קליעות</span></p>
+<p><span class="part">ד.</span>כן. בלי ההנחה, לכל שנה יש p משלה, והתצפיות לא באות מאותה התפלגות. אז אי אפשר לכתוב נראות אחת עם פרמטר אחד ולאחד את 100 הזריקות.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q2"><div>
+<h2>שאלה 2: פגמים בבד</h2>
+<div class="given">מספר הפגמים מתפלג פואסונית. נרשמו המרחקים (במטרים) בין פגמים: 12, 37, 3, 14, 9. אמדו כמה פגמים יש ב־100 מטר בשיטת הנראות המקסימלית.</div>
+<p>בתהליך פואסון עם קצב λ למטר, המרחק בין פגמים מתפלג מעריכית עם אותו קצב: <span class="m" dir="ltr">f(x) = λe<sup>−λx</sup></span>.</p>
+<div class="mb" dir="ltr">ln L = n ln λ − λΣxᵢ &nbsp; ⟹ &nbsp; n/λ − Σxᵢ = 0 &nbsp; ⟹ &nbsp; λ̂ = n/Σxᵢ = 5/75</div>
+<p>לפי אינווריאנטיות, ל־100 מטר: <span class="m" dir="ltr">100·λ̂ = 100/15</span>.</p>
+<p><span class="ans">6.67 פגמים ל־100 מטר</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q3"><div>
+<h2>שאלה 3: גרגמל והמטבע האבוד</h2>
+<div class="given">מטבע ימין: "עץ" בהסתברות 0.75. מטבע שמאל: "פלי" בהסתברות 0.75. אחד אבד. גרגמל מטיל 3 פעמים. בנו אנ״מ והחליטו איזה מטבע נשאר.</div>
+<p>הפרמטר <span class="m" dir="ltr">p = P(עץ)</span> יכול לקבל רק שני ערכים: 0.75 או 0.25. X = מספר ה"עץ" ב־3 הטלות.</p>
+<div class="scroll"><table><thead><tr><th>X</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><td dir="ltr">L(0.75)</td><td class="m">0.0156</td><td class="m">0.1406</td><td class="m">0.4219</td><td class="m">0.4219</td></tr>
+<tr><td dir="ltr">L(0.25)</td><td class="m">0.4219</td><td class="m">0.4219</td><td class="m">0.1406</td><td class="m">0.0156</td></tr>
+</tbody></table></div>
+<p class="mut">L(p) = C(3, x)·pˣ(1 − p)³⁻ˣ</p>
+<p><span class="ans">2 או 3 "עץ" ⟸ p̂ = 0.75 (נשאר מטבע ימין). 0 או 1 "עץ" ⟸ p̂ = 0.25 (נשאר מטבע שמאל)</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q4"><div>
+<h2>שאלה 4: אנג׳ילה מחפשת חניה</h2>
+<div class="given">בכל מגרש יש מקום פנוי בהסתברות p. X הוא המגרש שבו מצאה חניה. (א) איזו התפלגות? (ב) פונקציית ההתפלגות של מדגם בגודל n. (ג) פונקציית הנראות ואנ״מ לפי תצפית אחת, X = 6. (ד) שלושה ימים: 6, 4, 6.</div>
+<p><span class="part">א.</span><span class="ans">גאומטרית: P(X = x) = (1 − p)ˣ⁻¹p</span></p>
+<p><span class="part">ב.</span></p>
+<div class="mb" dir="ltr">L(p) = Π(1 − p)<sup>xᵢ − 1</sup>p = pⁿ(1 − p)<sup>Σxᵢ − n</sup></div>
+<p><span class="part">ג.</span><span class="m" dir="ltr">L(p) = p(1 − p)⁵</span>. גוזרים את <span class="m" dir="ltr">ln p + 5 ln(1 − p)</span>: <span class="m" dir="ltr">1/p − 5/(1 − p) = 0</span>.</p>
+<p><span class="ans">ג. p̂ = 1/6</span></p>
+<p><span class="part">ד.</span>באופן כללי <span class="m" dir="ltr">n/p − (Σx − n)/(1 − p) = 0 ⟹ p̂ = n/Σxᵢ</span>.</p>
+<p><span class="ans">ד. p̂ = 3/16 = 0.1875</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q5"><div>
+<h2>שאלה 5: אנ״מ לתוחלת נורמלית</h2>
+<div class="given">(א) הוכיחו ש־<span class="m">x̄</span> הוא אנ״מ ל־μ. (ב) האם הוא תלוי בשונות?</div>
+<div class="mb" dir="ltr">ln L = −n ln(σ√(2π)) − Σ(xᵢ − μ)²/(2σ²)</div>
+<div class="mb" dir="ltr">∂/∂μ: Σ(xᵢ − μ)/σ² = 0 ⟹ Σxᵢ = nμ ⟹ μ̂ = x̄</div>
+<p><span class="ans">ב. לא: σ² מתבטל כשמשווים ל־0, ולכן μ̂ = x̄ בכל מקרה</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q6"><div>
+<h2>שאלה 6: אחידה בדידה עד b</h2>
+<div class="given"><span class="m" dir="ltr">P(X = x) = 1/b</span>, ו־<span class="m" dir="ltr">L = 1/bⁿ</span>. מדגם n = 2: 42, 3. (א) אנ״מ באופן כללי. (ב) אומדן. (ג) האם הוא חסר הטיה?</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">1/bⁿ</span> יורדת ב־b, ולכן רוצים b קטן ככל האפשר. אבל b לא יכול להיות קטן מתצפית שראינו (אחרת הנראות 0).</p>
+<p><span class="ans">א. b̂ = max(x₁, …, xₙ)</span></p>
+<p><span class="part">ב.</span><span class="ans">ב. 42</span></p>
+<p><span class="part">ג.</span>תמיד <span class="m" dir="ltr">max ≤ b</span>, ובהסתברות חיובית קטן ממש. לכן <span class="m" dir="ltr">E(b̂) &lt; b</span>.</p>
+<p><span class="ans">ג. מוטה כלפי מטה</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q7"><div>
+<h2>שאלה 7: סטודנטים במזכירות</h2>
+<div class="given">קצב פואסוני λ לשעה. בין 10:00 ל־11:00 נכנסו X. בין 11:00 ל־13:00 נכנסו Y. (א) נראות ואנ״מ ל־λ. (ב) X = 7, Y = 11. (ג) האם הוא חסר הטיה? (ד) למי שונות נמוכה יותר: לו או לאומד לפי X בלבד? (ה) θ = מספר המגיעים בשעתיים. אנ״מ ל־θ.</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">X ~ Pois(λ)</span>, <span class="m" dir="ltr">Y ~ Pois(2λ)</span>, בלתי תלויים.</p>
+<div class="mb" dir="ltr">L(λ) = e<sup>−λ</sup>λˣ/X! · e<sup>−2λ</sup>(2λ)ʸ/Y!</div>
+<div class="mb" dir="ltr">ln L = −3λ + (X + Y) ln λ + c &nbsp; ⟹ &nbsp; −3 + (X + Y)/λ = 0</div>
+<p><span class="ans" dir="ltr">λ̂ = (X + Y)/3</span></p>
+<p><span class="part">ב.</span><span class="ans">ב. 18/3 = 6 סטודנטים לשעה</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">E(λ̂) = (λ + 2λ)/3 = λ</span>. <span class="ans">חסר הטיה</span></p>
+<p><span class="part">ד.</span><span class="m" dir="ltr">Var(λ̂) = (λ + 2λ)/9 = λ/3</span>, לעומת <span class="m" dir="ltr">Var(X) = λ</span>.</p>
+<p><span class="ans">ד. ל־λ̂: השונות שלו קטנה פי 3</span></p>
+<p><span class="part">ה.</span><span class="m" dir="ltr">θ = 2λ</span>, ולפי אינווריאנטיות <span class="m" dir="ltr">θ̂ = 2(X + Y)/3</span>.</p>
+<p><span class="ans">ה. 12 סטודנטים בשעתיים</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q8"><div>
+<h2>שאלה 8: התפלגות מעריכית</h2>
+<div class="given">הראו ש־<span class="m" dir="ltr">n/Σxᵢ</span> הוא אנ״מ "עבור תוחלת" התפלגות מעריכית.</div>
+<div class="mb" dir="ltr">f(x) = λe<sup>−λx</sup> &nbsp; ⟹ &nbsp; ln L = n ln λ − λΣxᵢ</div>
+<div class="mb" dir="ltr">n/λ − Σxᵢ = 0 &nbsp; ⟹ &nbsp; λ̂ = n/Σxᵢ = 1/x̄</div>
+<p><span class="ans">n/Σxᵢ הוא אנ״מ ל־λ</span></p>
+<p class="note">בניסוח השאלה כתוב "עבור תוחלת". n/Σxᵢ הוא האנ״מ ל<b>קצב</b> λ. התוחלת היא 1/λ, והאנ״מ שלה (לפי אינווריאנטיות) הוא x̄. כנראה הכוונה הייתה לפרמטר של ההתפלגות.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q9"><div>
+<h2>שאלה 9: דלק במיכל</h2>
+<div class="given"><span class="m" dir="ltr">f(x) = θx<sup>θ − 1</sup></span>, <span class="m" dir="ltr">0 ≤ x ≤ 1</span>, <span class="m" dir="ltr">E(X) = θ/(θ + 1)</span>. תצפיות: 0.65, 0.73, 0.82, 0.55, 0.79, 0.85. (א) אנ״מ ל־θ באופן כללי. (ב) אומדן. (ג) אומד חסר הטיה לתוחלת. (ד) אנ״מ לתוחלת. (ה) חשבו את שניהם. האם הם זהים?</div>
+<p><span class="part">א.</span></p>
+<div class="mb" dir="ltr">ln L = n ln θ + (θ − 1)Σln xᵢ &nbsp; ⟹ &nbsp; n/θ + Σln xᵢ = 0</div>
+<p><span class="ans" dir="ltr">θ̂ = −n / Σln xᵢ</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">Σln xᵢ = −1.940</span> ⟹ <span class="m" dir="ltr">θ̂ = 6/1.940</span>.</p>
+<p><span class="ans">ב. 3.093</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">E(x̄) = E(X)</span>. <span class="ans">ג. x̄</span></p>
+<p><span class="part">ד.</span>אינווריאנטיות: <span class="ans" dir="ltr">θ̂/(θ̂ + 1)</span></p>
+<p><span class="part">ה.</span><span class="m" dir="ltr">x̄ = 4.39/6 = 0.7317</span>, <span class="m" dir="ltr">3.093/4.093 = 0.7557</span>.</p>
+<p><span class="ans">ה. 0.7317 לעומת 0.7557. לא זהים</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q10"><div>
+<h2>שאלה 10: הכנסות במשק</h2>
+<div class="given"><span class="m" dir="ltr">f(x) = 3θ³x⁻⁴</span>, <span class="m" dir="ltr">x ≥ θ</span>. (א) אנ״מ ל־θ על סמך n תצפיות. (ב) הכנסות: 1000, 2000, 3000.</div>
+<div class="mb" dir="ltr">L(θ) = 3ⁿθ³ⁿ·Πxᵢ⁻⁴, &nbsp; θ ≤ min xᵢ</div>
+<p>L עולה ב־θ, ולכן לוקחים את θ הגדול ביותר שמותר. כל תצפית חייבת להיות לפחות θ.</p>
+<p><span class="ans">א. θ̂ = min(x₁, …, xₙ) &nbsp; ב. 1000</span></p>
+<p class="mut">בקובץ המעריך כתוב <span class="m" dir="ltr">−4θ</span>. רק עם <span class="m" dir="ltr">x⁻⁴</span> הפונקציה היא צפיפות (האינטגרל שלה הוא 1), ולכן פתרתי כך.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q11"><div>
+<h2>שאלה 11: מתי משתמשים באומד?</h2>
+<div class="given">(1) השונות לא ידועה. (2) הפרמטר לא ידוע. (3) גודל המדגם לא ידוע. (4) ההתפלגות לא ידועה.</div>
+<p><span class="ans">2. כשהפרמטר לא ידוע</span></p>
+<p>אומד הוא כלל שמחשב מהמדגם הערכה לפרמטר של האוכלוסייה. השונות היא רק מקרה פרטי של פרמטר. גודל המדגם תמיד ידוע. את צורת ההתפלגות מניחים מראש.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t4-q12"><div>
+<h2>שאלה 12: ברגים באיכות מעולה</h2>
+<div class="given"><span class="m" dir="ltr">f(x) = θ·x<sup>θ²</sup></span>, <span class="m" dir="ltr">0 ≤ x ≤ 1</span>. (א) אנ״מ ל־θ על סמך n תצפיות. (ב) מפעל אחד ייצר 52 מיליון מעולים לעומת 107 מיליון טובים.</div>
+<p><span class="part">א.</span></p>
+<div class="mb" dir="ltr">ln L = n ln θ + θ²Σln xᵢ &nbsp; ⟹ &nbsp; n/θ + 2θΣln xᵢ = 0</div>
+<p><span class="ans" dir="ltr">θ̂ = √( −n / (2Σln xᵢ) )</span></p>
+<p><span class="part">ב.</span>תצפית אחת: <span class="m" dir="ltr">x = 52/159 = 0.327</span>, <span class="m" dir="ltr">ln x = −1.118</span>.</p>
+<div class="mb" dir="ltr">θ̂ = √(1 / (2·1.118)) = √0.447</div>
+<p><span class="ans">ב. 0.669</span></p>
+<p class="note">הפונקציה כפי שהיא כתובה בקובץ אינה צפיפות: <span class="m" dir="ltr">∫θx<sup>θ²</sup>dx = θ/(θ² + 1)</span>, וזה לא שווה 1 לאף θ. הפתרון כאן הוא החישוב הפורמלי לפי הנוסחה שבקובץ. כדאי לבדוק בכיתה מה הייתה הכוונה. גם ב־(ב) הנחתי ש־X הוא חלק המעולים מכלל הייצור (52 מתוך 159).</p>
+</div><div class="side"></div></article>
+
+</div></section>
+
+<section class="band tint" id="t4-tbl"><div class="wrap">
+<h2>סיכום האומדים</h2>
+<div class="scroll"><table>
+<thead><tr><th>מודל</th><th>אנ״מ</th><th>שאלות</th></tr></thead>
+<tbody>
+<tr><td>בינומי / ברנולי</td><td class="m" dir="ltr">p̂ = הצלחות / ניסויים</td><td>1</td></tr>
+<tr><td>מעריכי / פואסון</td><td class="m" dir="ltr">λ̂ = n/Σxᵢ, &nbsp; λ̂ = (X + Y)/3</td><td>2, 7, 8</td></tr>
+<tr><td>גאומטרי</td><td class="m" dir="ltr">p̂ = n/Σxᵢ</td><td>4</td></tr>
+<tr><td>נורמלי</td><td class="m" dir="ltr">μ̂ = x̄</td><td>5</td></tr>
+<tr><td>תחום תלוי בפרמטר</td><td class="m" dir="ltr">max או min של המדגם</td><td>6, 10</td></tr>
+<tr><td dir="ltr">θx<sup>θ−1</sup></td><td class="m" dir="ltr">θ̂ = −n/Σln xᵢ</td><td>9</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: לנושא הזה אין תשובון בקובץ. בשאלות 8, 10 ו־12 יש ניסוחים בעייתיים בקובץ, וזה מסומן בכל שאלה.</p>
+</div></section>
+</section>
+<section class="topic" id="t5" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 5: רווח סמך לפרופורציה ותוחלת</h2><p class="mut">12 שאלות, עמודים 19–22 בקובץ.</p></div></div>
+<section class="band tint" id="t5-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">רווח סמך לתוחלת</h3><p>σ ידועה: <span class="m" dir="ltr">X̄ ± Z<sub>1−α/2</sub>·σ/√n</span></p><p>σ לא ידועה: <span class="m" dir="ltr">X̄ ± t<sub>n−1, 1−α/2</sub>·S/√n</span></p><p>Z: 90% ⟸ 1.645, 95% ⟸ 1.96, 98% ⟸ 2.326, 99% ⟸ 2.576.</p></div>
+<div class="card"><h3 style="margin-top:0">רווח סמך לפרופורציה</h3><p><span class="m" dir="ltr">P̂ ± Z<sub>1−α/2</sub>·√(P̂(1 − P̂)/n)</span></p><p>חצי הרווח נקרא <b>טעות האמידה</b>. אורך הרווח הוא פעמיים טעות האמידה.</p></div>
+<div class="card"><h3 style="margin-top:0">גודל מדגם</h3><p>לטעות אמידה d:</p><p><span class="m" dir="ltr">n ≥ (Z·σ/d)²</span>, &nbsp; <span class="m" dir="ltr">n ≥ Z²·p(1 − p)/d²</span></p><p>כש־p לא ידוע לוקחים <span class="m" dir="ltr">p(1 − p) = 0.25</span> (המקסימום). תמיד מעגלים <b>למעלה</b>.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t5-q1"><div>
+<h2>שאלה 1: גביע קוטג׳</h2>
+<div class="given"><span class="m" dir="ltr">X ~ N(250, 25)</span>, כלומר σ = 5. (א) פחות מ־259.8. (ב) בין 245 ל־255. (ג) בין 240.2 ל־259.8. (ד) טווח שכולל 95% מהגביעים. (ה) ממוצע של 100 גביעים בין 249.02 ל־250.98. (ו) ממוצע של 50 גביעים בין 248.836 ל־251.163.</div>
+<ol class="st">
+<li>א. <span class="m" dir="ltr">Φ((259.8 − 250)/5) = Φ(1.96) = 0.975</span></li>
+<li>ב. <span class="m" dir="ltr">Φ(1) − Φ(−1) = 0.8413 − 0.1587 = 0.6826</span></li>
+<li>ג. <span class="m" dir="ltr">Φ(1.96) − Φ(−1.96) = 0.95</span></li>
+<li>ד. <span class="m" dir="ltr">250 ± 1.96·5 = (240.2, 259.8)</span></li>
+</ol>
+<p><span class="part">ה.</span><span class="m" dir="ltr">SE = 5/√100 = 0.5</span>. <span class="m" dir="ltr">0.98/0.5 = 1.96</span> ⟸ <span class="ans">0.95</span></p>
+<p><span class="part">ו.</span><span class="m" dir="ltr">SE = 5/√50 = 0.707</span>. <span class="m" dir="ltr">1.1635/0.707 = 1.645</span> ⟸ <span class="ans">0.90</span></p>
+<p>המסקנה: ככל שהמדגם גדול יותר, הממוצע מרוכז יותר סביב 250. טווח צר יותר נותן את אותה הסתברות.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q2"><div>
+<h2>שאלה 2: מכלית לחומר X</h2>
+<div class="given">הכמות היומית מתפלגת <span class="m" dir="ltr">N(3000, 50²)</span> ליטר. ב־2.5% מהימים המכלית לא יכולה לקחת את כל החומר. ב־2.5% מהימים היא לא יכולה לנסוע כי היא ריקה מדי. מהן הקיבולת המינימלית והמקסימלית?</div>
+<p>הקיבולת המקסימלית היא האחוזון ה־97.5, והמינימלית היא האחוזון ה־2.5:</p>
+<div class="mb" dir="ltr">3000 ± 1.96·50 = 3000 ± 98</div>
+<p><span class="ans">מינימום 2902 ליטר, מקסימום 3098 ליטר</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q3"><div>
+<h2>שאלה 3: שרוכי נעליים</h2>
+<div class="given">תקין: לפחות 68 ס״מ. מדגם של 100: באורך 69–70 יש 49, ב־68–69 יש 36, וב־67–68 יש 15. (א) רווח סמך 95% לפרופורציית התקינים. (ב) 98%. (ג) 98% עם 400 שרוכים. (ד) גודל מדגם לרווח באורך עד 10% ברמת מובהקות 10%. (ה) גודל מדגם לטעות אמידה עד 5% ברמת ביטחון 98%.</div>
+<p><span class="m" dir="ltr">P̂ = (49 + 36)/100 = 0.85</span>, <span class="m" dir="ltr">SE = √(0.85·0.15/100) = 0.0357</span>.</p>
+<p><span class="part">א.</span><span class="m" dir="ltr">0.85 ± 1.96·0.0357 = 0.85 ± 0.070</span></p>
+<p><span class="ans">א. (0.780, 0.920)</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">0.85 ± 2.326·0.0357 = 0.85 ± 0.083</span></p>
+<p><span class="ans">ב. (0.767, 0.933)</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">SE = √(0.1275/400) = 0.0179</span>, <span class="m" dir="ltr">0.85 ± 0.042</span></p>
+<p><span class="ans">ג. (0.808, 0.892). פי 4 מדגם ⟸ חצי רוחב</span></p>
+<p><span class="part">ד.</span>אורך 0.1 ⟸ טעות אמידה 0.05. Z = 1.645:</p>
+<div class="mb" dir="ltr">n ≥ (1.645/0.05)²·0.85·0.15 = 138.01</div>
+<p><span class="ans">ד. 139 שרוכים</span></p>
+<p><span class="part">ה.</span>Z = 2.326:</p>
+<div class="mb" dir="ltr">n ≥ (2.326/0.05)²·0.1275 = 275.9</div>
+<p><span class="ans">ה. 276 שרוכים</span></p>
+<p class="mut">בסעיפים ד–ה השתמשנו ב־P̂ = 0.85 מהמדגם. בלי מידע מוקדם (p(1 − p) = 0.25) יוצא 271 ו־541.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q4"><div>
+<h2>שאלה 4: זיהוי רמת הביטחון</h2>
+<div class="given">(א) עם 1.96. (ב) עם 1.645. (ג) עם 2.58.</div>
+<p><span class="ans">א. 95% &nbsp; ב. 90% &nbsp; ג. 99%</span></p>
+<p class="mut">Z<sub>1−α/2</sub>: 0.975 ⟸ 1.96, 0.95 ⟸ 1.645, 0.995 ⟸ 2.58.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q5"><div>
+<h2>שאלה 5: טמפרטורות בבריטניה</h2>
+<div class="given">11 מדידות: 15.2, 11.8, 13.5, 14.2, 14.3, 12.5, 14.4, 12.2, 14.0, 14.2, 15.2. (א) σ² = 1.322: רווח סמך 95%. (ב) מובהקות 0.05: כמה תצפיות כדי שטעות האמידה לא תעלה על 2 מעלות? (ג) כמה כדי שאורך הרווח לא יעלה על 1.5? (ד) השונות לא ידועה: רווח 95%. (ה) איזה רווח רחב יותר, א או ד? מדוע?</div>
+<p><span class="m" dir="ltr">X̄ = 151.5/11 = 13.773</span></p>
+<p><span class="part">א.</span><span class="m" dir="ltr">13.773 ± 1.96·√(1.322/11) = 13.773 ± 0.679</span></p>
+<p><span class="ans">א. (13.09, 14.45)</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">n ≥ (1.96·1.15/2)² = 1.27</span> ⟸ <span class="ans">2 תצפיות</span></p>
+<p><span class="part">ג.</span>טעות אמידה 0.75: <span class="m" dir="ltr">n ≥ (1.96·1.15/0.75)² = 9.03</span> ⟸ <span class="ans">10 תצפיות</span></p>
+<p><span class="part">ד.</span><span class="m" dir="ltr">S = 1.150</span>, <span class="m" dir="ltr">t<sub>10, 0.975</sub> = 2.228</span>:</p>
+<div class="mb" dir="ltr">13.773 ± 2.228·1.150/√11 = 13.773 ± 0.772</div>
+<p><span class="ans">ד. (13.00, 14.55)</span></p>
+<p><span class="part">ה.</span>הרווח בסעיף ד רחב יותר. כשהשונות לא ידועה משתמשים בהתפלגות t, שהזנבות שלה עבים יותר (2.228 במקום 1.96). כאן S² יצא בדיוק 1.322, כך שכל ההבדל נובע מ־t.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q6"><div>
+<h2>שאלה 6: חוזק בטון</h2>
+<div class="given"><span class="m" dir="ltr">σ² = 1000</span>, n = 12, <span class="m" dir="ltr">x̄ = 3250</span>. (א) רווח 95%. (ב) רווח 90%. (ג) איזה רחב יותר? מדוע?</div>
+<p><span class="m" dir="ltr">SE = √(1000/12) = 9.129</span></p>
+<p><span class="part">א.</span><span class="m" dir="ltr">3250 ± 1.96·9.129 = 3250 ± 17.89</span> ⟸ <span class="ans">(3232.1, 3267.9)</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">3250 ± 1.645·9.129 = 3250 ± 15.02</span> ⟸ <span class="ans">(3235.0, 3265.0)</span></p>
+<p><span class="part">ג.</span>רווח 95% רחב יותר: כדי להיות בטוחים יותר שהרווח מכיל את μ, צריך רווח גדול יותר.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q7"><div>
+<h2>שאלה 7: מכונות שתייה</h2>
+<div class="given">לפני הפטור: ממוצע 10,600 ₪, σ = 740. אחרי: 100 מכונות, ממוצע 18,200. (א) רווח 95% (σ לא השתנתה). (ב) האם התוחלת השתנתה?</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">18200 ± 1.96·740/10 = 18200 ± 145.04</span></p>
+<p><span class="ans">א. (18,055, 18,345)</span></p>
+<p><span class="part">ב.</span>10,600 רחוק מאוד מחוץ לרווח. <span class="ans">כן, התוחלת עלתה</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q8"><div>
+<h2>שאלה 8: שאלות הבנה</h2>
+<ol class="st">
+<li><b>7.53 בתוך הרווח של א׳ ולא של ב׳.</b> אותם נתונים ⟸ אותו מרכז. הרווח של א׳ רחב יותר ⟸ <span class="ans">חוקר א׳ השתמש ברמת ביטחון גבוהה יותר</span></li>
+<li><b>0.95 לעומת 0.99.</b> <span class="ans">הרווח של 0.99 רחב יותר</span></li>
+<li><b>חצי מהאורך עם n = 30.</b> האורך פרופורציונלי ל־<span class="m" dir="ltr">1/√n</span>. כדי לחצות אותו מכפילים את n פי 4. <span class="ans">120 דגימות</span></li>
+<li><b>שני מדגמים באותו גודל עם S².</b> <span class="ans">לא בהכרח</span>. האורך תלוי גם ב־S, שמשתנה ממדגם למדגם. ייתכן שלמי שקיבל רווח רחב יותר פשוט יצא S גדול יותר.</li>
+</ol>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q9"><div>
+<h2>שאלה 9: רווח 98% מסכומים</h2>
+<div class="given">n = 25, <span class="m" dir="ltr">Σx = 45</span>, <span class="m" dir="ltr">Σx² = 112.8</span>.</div>
+<div class="mb" dir="ltr">X̄ = 1.8, &nbsp; S² = (112.8 − 25·1.8²)/24 = 31.8/24 = 1.325, &nbsp; S = 1.151</div>
+<div class="mb" dir="ltr">t<sub>24, 0.99</sub> = 2.492: &nbsp; 1.8 ± 2.492·1.151/5 = 1.8 ± 0.574</div>
+<p><span class="ans">(1.226, 2.374)</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q10"><div>
+<h2>שאלה 10: השלמת טבלה</h2>
+<div class="scroll"><table><thead><tr><th>#</th><th>התפלגות</th><th>n</th><th>df</th><th>הסתברות מצטברת</th><th>האחוזון</th></tr></thead><tbody>
+<tr><td>1</td><td>Z</td><td>–</td><td>–</td><td class="m"><b>0.975</b></td><td class="m">1.96</td></tr>
+<tr><td>2</td><td>Z</td><td>–</td><td>–</td><td class="m">0.9</td><td class="m"><b>1.282</b></td></tr>
+<tr><td>3</td><td>Z</td><td>–</td><td>–</td><td class="m">0.33</td><td class="m" dir="ltr"><b>−0.44</b></td></tr>
+<tr><td>4</td><td>t</td><td class="m">8</td><td class="m"><b>7</b></td><td class="m">0.5</td><td class="m"><b>0</b></td></tr>
+<tr><td>5</td><td>t</td><td class="m"><b>15</b></td><td class="m">14</td><td class="m">0.95</td><td class="m"><b>1.761</b></td></tr>
+<tr><td>6</td><td>t</td><td class="m">31</td><td class="m"><b>30</b></td><td class="m">0.975</td><td class="m"><b>2.042</b></td></tr>
+<tr><td>7</td><td>t</td><td class="m">5</td><td class="m"><b>4</b></td><td class="m"><b>0.95</b></td><td class="m">2.132</td></tr>
+<tr><td>8</td><td>t</td><td class="m"><b>5</b></td><td class="m">4</td><td class="m">0.99</td><td class="m"><b>3.747</b></td></tr>
+<tr><td>9</td><td>t</td><td class="m"><b>11</b></td><td class="m"><b>10</b></td><td class="m">0.999</td><td class="m">4.144</td></tr>
+<tr><td>10</td><td>t</td><td class="m">16</td><td class="m"><b>15</b></td><td class="m"><b>0.05</b></td><td class="m" dir="ltr">−1.753</td></tr>
+</tbody></table></div>
+<p class="mut">הערכים המודגשים הם אלה שהיה צריך להשלים. df = n − 1. בשורה 10 הערך שלילי, ולכן ההסתברות המצטברת היא 1 − 0.95.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q11"><div>
+<h2>שאלה 11: מוצר לעיוורי צבעים</h2>
+<div class="given">(א) גודל מדגם לטעות של עד 2% ברמת ביטחון 95%. (ב) איך הנתון ש־7% מהאוכלוסייה עיוורי צבעים עוזר להקטין את המדגם? (ג) במדגם מסעיף ב נמצא 0.045 מתעניינים. רווח 95%. (ד) רווח לתוחלת מספר המתעניינים בישראל (9 מיליון).</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">n ≥ 1.96²·0.25/0.02² = 2401</span></p>
+<p><span class="ans">א. 2401</span></p>
+<p><span class="part">ב.</span>0.25 הוא המקסימום של <span class="m" dir="ltr">p(1 − p)</span>, כש־p = 0.5. אם סביר שהמתעניינים הם בעיקר עיוורי צבעים, אז <span class="m" dir="ltr">p ≤ 0.07</span>, ו־<span class="m" dir="ltr">p(1 − p) ≤ 0.07·0.93 = 0.0651</span>:</p>
+<div class="mb" dir="ltr">n ≥ 1.96²·0.0651/0.0004 = 625.2</div>
+<p><span class="ans">ב. 626</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">0.045 ± 1.96·√(0.045·0.955/626) = 0.045 ± 0.0162</span></p>
+<p><span class="ans">ג. (0.0288, 0.0612)</span></p>
+<p><span class="part">ד.</span>כופלים את הקצוות ב־9,000,000:</p>
+<p><span class="ans">ד. בערך 258,800 עד 551,200 איש</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t5-q12"><div>
+<h2>שאלה 12: גודל מדגם לפרופורציה</h2>
+<div class="given">(א) רווח 95% שאורכו לא יעלה על 0.1. (ב) ידוע ש־p לא עולה על 0.1. מה גודל המדגם? (ג) במדגם מסעיף ב יצאה פרופורציה 0.015. מה הרווח?</div>
+<p><span class="part">א.</span>אורך 0.1 ⟸ טעות 0.05: <span class="m" dir="ltr">n ≥ 1.96²·0.25/0.05² = 384.16</span></p>
+<p><span class="ans">א. 385</span></p>
+<p><span class="part">ב.</span>כש־<span class="m" dir="ltr">p ≤ 0.1</span>, המקסימום של <span class="m" dir="ltr">p(1 − p)</span> הוא <span class="m" dir="ltr">0.1·0.9 = 0.09</span>:</p>
+<div class="mb" dir="ltr">n ≥ 1.96²·0.09/0.0025 = 138.3</div>
+<p><span class="ans">ב. 139</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">0.015 ± 1.96·√(0.015·0.985/139) = 0.015 ± 0.0202</span></p>
+<p><span class="ans">ג. (0, 0.035)</span></p>
+<p class="mut">הגבול התחתון יוצא −0.005, ופרופורציה לא יכולה להיות שלילית, ולכן חותכים ב־0. עם <span class="m" dir="ltr">np̂ ≈ 2</span> קירוב נורמלי לא באמת מתאים כאן.</p>
+</div><div class="side"></div></article>
+
+</div></section>
+
+<section class="band tint" id="t5-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>שאלות</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">Z<sub>0.95</sub> = 1.645, Z<sub>0.975</sub> = 1.96, Z<sub>0.99</sub> = 2.326, Z<sub>0.995</sub> = 2.576</td><td>1–7, 11, 12</td></tr>
+<tr><td class="m" dir="ltr">Z<sub>0.9</sub> = 1.282, Z<sub>0.33</sub> = −0.44, Φ(1) = 0.8413</td><td>1, 10</td></tr>
+<tr><td class="m" dir="ltr">t<sub>10, 0.975</sub> = 2.228, t<sub>24, 0.99</sub> = 2.492</td><td>5, 9</td></tr>
+<tr><td class="m" dir="ltr">t<sub>14, 0.95</sub> = 1.761, t<sub>30, 0.975</sub> = 2.042, t<sub>4, 0.95</sub> = 2.132, t<sub>4, 0.99</sub> = 3.747, t<sub>10, 0.999</sub> = 4.144, t<sub>15, 0.95</sub> = 1.753</td><td>10</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: לנושא הזה אין תשובון בקובץ. בשאלה 2 פירשתי "קיבולת מינימלית" כרמת המילוי שמתחתיה המכלית לא יכולה לנסוע.</p>
+</div></section>
+</section>
+<section class="topic" id="t6" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 6: רווח סמך להפרשי פרופורציות, תוחלות ומדגמים מזווגים</h2><p class="mut">9 שאלות, עמודים 23–25 בקובץ.</p></div></div>
+<section class="band tint" id="t6-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">שני מדגמים בלתי תלויים</h3><p>שונויות ידועות: <span class="m" dir="ltr">(X̄₁ − X̄₂) ± Z·√(σ₁²/n₁ + σ₂²/n₂)</span></p><p>לא ידועות ושוות:</p><p><span class="m" dir="ltr">Sp² = ((n₁ − 1)S₁² + (n₂ − 1)S₂²)/(n₁ + n₂ − 2)</span></p><p><span class="m" dir="ltr">(X̄₁ − X̄₂) ± t<sub>n₁+n₂−2</sub>·Sp·√(1/n₁ + 1/n₂)</span></p></div>
+<div class="card"><h3 style="margin-top:0">הפרש פרופורציות</h3><p><span class="m" dir="ltr">(P̂₁ − P̂₂) ± Z·√(P̂₁(1 − P̂₁)/n₁ + P̂₂(1 − P̂₂)/n₂)</span></p><p>אם הרווח לא מכיל 0, יש הבדל מובהק. הסימן של הרווח אומר בכיוון של מי.</p></div>
+<div class="card"><h3 style="margin-top:0">מדגמים מזווגים</h3><p>כשכל תצפית בקבוצה אחת קשורה לתצפית בשנייה (אותו שדה, אותו גיל): מחשבים הפרשים <span class="m" dir="ltr">Dᵢ</span> ועובדים כמו במדגם אחד:</p><p><span class="m" dir="ltr">D̄ ± t<sub>n−1</sub>·S<sub>D</sub>/√n</span></p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t6-q1"><div>
+<h2>שאלה 1: משקל פיתות</h2>
+<div class="given">101 פיתות, ממוצע 118 גרם, S = 7. (א) אומד חסר הטיה לתוחלת ואומדן. (ב) רווח 95%. (ג) אם המשקל פחות מ־120 גרם יש קנס של 5,000 ₪. האם לדרוש קנס? (ד) בעל המאפייה טוען שצריך להוכיח ברמת 99%. האם עדיין יגיע קנס?</div>
+<p><span class="part">א.</span><span class="ans">X̄, האומדן הוא 118 גרם</span></p>
+<p><span class="part">ב.</span>σ לא ידועה, <span class="m" dir="ltr">t<sub>100, 0.975</sub> = 1.984</span>:</p>
+<div class="mb" dir="ltr">118 ± 1.984·7/√101 = 118 ± 1.38</div>
+<p><span class="ans">ב. (116.62, 119.38)</span></p>
+<p><span class="part">ג.</span>כל הרווח מתחת ל־120. <span class="ans">כן, יש לדרוש קנס</span></p>
+<p><span class="part">ד.</span><span class="m" dir="ltr">t<sub>100, 0.995</sub> = 2.626</span>: <span class="m" dir="ltr">118 ± 1.83 = (116.17, 119.83)</span>.</p>
+<p><span class="ans">ד. גם ברווח של 99% כל הערכים מתחת ל־120, ולכן הקנס עדיין מגיע</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t6-q2"><div>
+<h2>שאלה 2: פגמים בשתי מכונות</h2>
+<div class="given">מכונה A: 8 פגומים מתוך 100. מכונה B: 25 מתוך 150. (א) אומד חסר הטיה להפרש. (ב) השונות שלו. (ג) רווח 95%. (ד) האם אחת המכונות טובה יותר?</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">P̂A − P̂B = 0.08 − 0.1667</span></p>
+<p><span class="ans">א. −0.0867</span></p>
+<p><span class="part">ב.</span></p>
+<div class="mb" dir="ltr">Var = pA(1 − pA)/100 + pB(1 − pB)/150 ≈ 0.08·0.92/100 + 0.1667·0.8333/150 = 0.00166</div>
+<p><span class="part">ג.</span><span class="m" dir="ltr">−0.0867 ± 1.96·0.0408 = −0.0867 ± 0.0799</span></p>
+<p><span class="ans">ג. (−0.167, −0.007)</span></p>
+<p><span class="part">ד.</span>כל הרווח שלילי ⟸ <span class="ans">אחוז הפגומים ב־A נמוך יותר: מכונה A טובה יותר</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t6-q3"><div>
+<h2>שאלה 3: ריאל מול ברצלונה</h2>
+<div class="given">ריאל: 3, 0, 2, 1. ברצלונה: 4, 4, 1, 1. (א) האם המדגמים בלתי תלויים? (ב) נניח שהשונויות שוות. אמדו את השונות. (ג) רווח 90% להפרש. (ד) האם אפשר לומר מי מבקיעה יותר?</div>
+<p><span class="part">א.</span><span class="ans">כן</span>: משחקים שונים של קבוצות שונות, בלי התאמה בין התצפיות.</p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">X̄R = 1.5, ΣR(x − x̄)² = 5</span>. <span class="m" dir="ltr">X̄B = 2.5, ΣB(x − x̄)² = 9</span>.</p>
+<div class="mb" dir="ltr">Sp² = (5 + 9)/(4 + 4 − 2) = 2.333</div>
+<p><span class="ans">ב. 2.333</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">t<sub>6, 0.95</sub> = 1.943</span>:</p>
+<div class="mb" dir="ltr">(1.5 − 2.5) ± 1.943·√(2.333·(1/4 + 1/4)) = −1 ± 2.10</div>
+<p><span class="ans">ג. (−3.10, 1.10)</span></p>
+<p><span class="part">ד.</span>הרווח מכיל 0. <span class="ans">לא, אי אפשר לקבוע מי מבקיעה יותר</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t6-q4"><div>
+<h2>שאלה 4: עצי ברוש</h2>
+<div class="given">σ² בשרון 7.2, בשפלה 8.1. 17 עצים בשרון (ממוצע 6.2), 23 בשפלה (ממוצע 5.9). (א) מה השונות של הפרש התוחלות? (ב) רווח ברמת מובהקות 0.1.</div>
+<p><span class="part">א.</span></p>
+<div class="mb" dir="ltr">Var(X̄₁ − X̄₂) = 7.2/17 + 8.1/23 = 0.4235 + 0.3522 = 0.7757</div>
+<p><span class="ans">א. 0.7757</span></p>
+<p><span class="part">ב.</span>שונויות ידועות ⟸ Z:</p>
+<div class="mb" dir="ltr">0.3 ± 1.645·√0.7757 = 0.3 ± 1.449</div>
+<p><span class="ans">ב. (−1.15, 1.75)</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t6-q5"><div>
+<h2>שאלה 5: שכר לפי צבע שיער</h2>
+<div class="given">בהירים: n = 11, <span class="m" dir="ltr">x̄ = 24,531</span>, S = 3,827. כהים: n = 17, <span class="m" dir="ltr">x̄ = 21,974</span>, S = 4,126. שונויות שוות. (א) רווח 95%. (ב) האם ההנחה המקובלת (פער של 1,200 ₪) סבירה? (ג) חוקר דיווח על (1285.43, 3828.56). באיזו רמת ביטחון?</div>
+<p><span class="part">א.</span></p>
+<div class="mb" dir="ltr">Sp² = (10·3827² + 16·4126²)/26 &nbsp; ⟹ &nbsp; Sp = 4013.6</div>
+<div class="mb" dir="ltr">SE = 4013.6·√(1/11 + 1/17) = 1553.1</div>
+<div class="mb" dir="ltr">2557 ± 2.056·1553.1 = 2557 ± 3193</div>
+<p><span class="ans">א. (−636, 5750)</span></p>
+<p><span class="part">ב.</span><span class="ans">כן</span>: 1,200 נמצא בתוך הרווח, כך שהנתונים לא סותרים את ההנחה. (הרווח מכיל גם 0, כלומר אין כאן אפילו הוכחה שיש פער.)</p>
+<p><span class="part">ג.</span>המרכז 2557 (אותו הפרש). חצי הרוחב 1271.57:</p>
+<div class="mb" dir="ltr">t = 1271.57/1553.1 = 0.819, &nbsp; P(|t<sub>26</sub>| ≤ 0.819) ≈ 0.58</div>
+<p><span class="ans">ג. בערך 58%</span></p>
+<p class="mut">רמת ביטחון נמוכה מאוד. זו הסיבה שהרווח שלו צר כל כך.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t6-q6"><div>
+<h2>שאלה 6: קלפי סופרגול</h2>
+<div class="given">באלבום יש 418 מקומות. צהלולים: 170 תלמידים, בממוצע 101 קלפים. ציחקוקים: 160 תלמידים, בממוצע 149. (א) רווח 95% להפרש הפרופורציות. (ב) האם בבית ספר אחד יש יותר קלפים? (ג) כל תלמיד בצהלולים קיבל עוד 12 קלפים. האם המאזן השתנה?</div>
+<p><span class="m" dir="ltr">P̂₁ = 101/418 = 0.2416</span>, <span class="m" dir="ltr">P̂₂ = 149/418 = 0.3565</span>.</p>
+<p><span class="part">א.</span></p>
+<div class="mb" dir="ltr">SE = √(0.2416·0.7584/170 + 0.3565·0.6435/160) = 0.0501</div>
+<div class="mb" dir="ltr">−0.1148 ± 1.96·0.0501 = −0.1148 ± 0.0982</div>
+<p><span class="ans">א. (−0.213, −0.017)</span></p>
+<p><span class="part">ב.</span>הרווח כולו שלילי ⟸ <span class="ans">כן, בציחקוקים יש יותר קלפים</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">P̂₁ = 113/418 = 0.2703</span>:</p>
+<div class="mb" dir="ltr">−0.0861 ± 1.96·0.0509 = −0.0861 ± 0.0998</div>
+<p><span class="ans">ג. (−0.186, 0.014). הרווח מכיל עכשיו 0, ולכן כבר אי אפשר לקבוע שיש הבדל</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t6-q7"><div>
+<h2>שאלה 7: דיאטת "חוזרים לגזרה"</h2>
+<div class="given">קבוצה בהתחלה: 95.4, 82.6, 93.1, 102.0, 93.6, 76.3, 89.4, 113.1. קבוצה <b>אחרת</b> בסיום: 90.5, 77.1, 70.5, 106.3, 91.2, 81.6, 81.2, 96.4. (א) איזה רווח סמך מתאים? (ב) רווח 99%.</div>
+<p><span class="part">א.</span>אלה <b>אנשים שונים</b>, ולכן אין זיווג. <span class="ans">רווח להפרש תוחלות של מדגמים בלתי תלויים, עם שונות לא ידועה (Sp)</span></p>
+<p><span class="part">ב.</span></p>
+<div class="mb" dir="ltr">X̄₁ = 93.19 (S = 11.28), &nbsp; X̄₂ = 86.85 (S = 11.49)</div>
+<div class="mb" dir="ltr">Sp² = 129.61, &nbsp; SE = √(129.61·(1/8 + 1/8)) = 5.69</div>
+<div class="mb" dir="ltr">t<sub>14, 0.995</sub> = 2.977: &nbsp; 6.34 ± 2.977·5.69 = 6.34 ± 16.95</div>
+<p><span class="ans">ב. (−10.61, 23.28) ק״ג</span></p>
+<p class="mut">הרווח מכיל 0, ולכן לא הוכחה ירידה במשקל.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t6-q8"><div>
+<h2>שאלה 8: דשן ויבול</h2>
+<div class="given">7 שדות. לפני: 198, 236, 362, 497, 203, 530, 429. אחרי: 271, 239, 412, 592, 310, 488, 512. (א) איזה רווח מתאים? (ב) כמה דרגות חופש? (ג) רווח 95%. (ד) החברה פרסמה (13.03, 92.39). באיזו רמת ביטחון?</div>
+<p><span class="part">א.</span>אותם שדות לפני ואחרי ⟸ <span class="ans">מדגמים מזווגים</span></p>
+<p><span class="part">ב.</span><span class="ans">n − 1 = 6</span></p>
+<p><span class="part">ג.</span>D = אחרי פחות לפני: 73, 3, 50, 95, 107, −42, 83.</p>
+<div class="mb" dir="ltr">D̄ = 52.71, &nbsp; S<sub>D</sub> = 54.03</div>
+<div class="mb" dir="ltr">52.71 ± 2.447·54.03/√7 = 52.71 ± 49.97</div>
+<p><span class="ans">ג. (2.75, 102.68) ק״ג לדונם</span></p>
+<p><span class="part">ד.</span>המרכז זהה (52.71). חצי הרוחב 39.68:</p>
+<div class="mb" dir="ltr">t = 39.68/(54.03/√7) = 1.943 = t<sub>6, 0.95</sub></div>
+<p><span class="ans">ד. 90%</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t6-q9"><div>
+<h2>שאלה 9: זיהום אוויר וגדילה</h2>
+<div class="given">10 גילים. חיפה: 44, 87, 101, 115, 148, 135, 170, 168, 166, 174. רמת הגולן: 54, 94, 110, 133, 145, 151, 168, 182, 173, 179. (א) רווח 95% להפרש. (ב) האם אפשר לומר בוודאות של 0.95 שהזיהום משפיע?</div>
+<p>כל זוג הוא מאותו גיל ⟸ מדגמים מזווגים. D = רמת הגולן פחות חיפה:</p>
+<p class="m" dir="ltr">10, 7, 9, 18, −3, 16, −2, 14, 7, 5</p>
+<p><span class="part">א.</span></p>
+<div class="mb" dir="ltr">D̄ = 8.1, &nbsp; S<sub>D</sub> = 6.97</div>
+<div class="mb" dir="ltr">8.1 ± 2.262·6.97/√10 = 8.1 ± 4.98</div>
+<p><span class="ans">א. (3.12, 13.08) ס״מ</span></p>
+<p><span class="part">ב.</span>הרווח כולו חיובי ⟸ <span class="ans">כן: הילדים ברמת הגולן גבוהים יותר באופן מובהק</span></p>
+<p class="mut">בזהירות: הרווח מראה הבדל בגובה, אבל לא שהזיהום הוא הסיבה. יכולים להיות הבדלים אחרים בין האזורים.</p>
+</div><div class="side"></div></article>
+
+</div></section>
+
+<section class="band tint" id="t6-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>שאלות</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">Z<sub>0.95</sub> = 1.645, Z<sub>0.975</sub> = 1.96</td><td>2, 4, 6</td></tr>
+<tr><td class="m" dir="ltr">t<sub>100, 0.975</sub> = 1.984, t<sub>100, 0.995</sub> = 2.626</td><td>1</td></tr>
+<tr><td class="m" dir="ltr">t<sub>6, 0.95</sub> = 1.943, t<sub>6, 0.975</sub> = 2.447</td><td>3, 8</td></tr>
+<tr><td class="m" dir="ltr">t<sub>26, 0.975</sub> = 2.056, t<sub>14, 0.995</sub> = 2.977, t<sub>9, 0.975</sub> = 2.262</td><td>5, 7, 9</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: לנושא הזה אין תשובון בקובץ. בשאלה 6 התייחסתי למספר הקלפים הממוצע חלקי 418 כפרופורציה, כמו שהשאלה מבקשת. בשאלה 5ג יוצאת רמת ביטחון חריגה (כ־58%), ייתכן שזו הכוונה.</p>
+</div></section>
+</section>
+<section class="topic" id="t7" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 7: רווח סמך לשונות ורווחי סמך נוספים</h2><p class="mut">9 שאלות, עמודים 26–28 בקובץ.</p></div></div>
+<section class="band tint" id="t7-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">רווח סמך לשונות</h3><p><span class="m" dir="ltr">(n − 1)S²/σ² ~ χ²<sub>n−1</sub></span></p><p><span class="m" dir="ltr">( (n − 1)S²/χ²<sub>1−α/2</sub> , (n − 1)S²/χ²<sub>α/2</sub> )</span></p><p>לסטיית תקן: שורש של שני הקצוות. שוויון שונויות: <span class="m" dir="ltr">F = S₁²/S₂² ~ F(n₁ − 1, n₂ − 1)</span>.</p></div>
+<div class="card"><h3 style="margin-top:0">רווח ניבוי</h3><p>לתצפית <b>בודדת</b> הבאה (לא לתוחלת):</p><p><span class="m" dir="ltr">X̄ ± t<sub>n−1, 1−α/2</sub>·S·√(1 + 1/n)</span></p><p>תמיד רחב יותר מרווח הסמך לתוחלת.</p></div>
+<div class="card"><h3 style="margin-top:0">רווח סבולת</h3><p>טווח שמכסה חלק P מהאוכלוסייה, ברמת ביטחון γ:</p><p><span class="m" dir="ltr">X̄ ± Z<sub>(1+P)/2</sub>·S·√((n − 1)(1 + 1/n)/χ²<sub>n−1, 1−γ</sub>)</span></p><p class="mut">את הנוסחה הזו אימתתי מול המספרים שבשאלה 5ב.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t7-q1"><div>
+<h2>שאלה 1: התפלגות סטיית התקן במדגם</h2>
+<div class="given">n = 41, σ² = 12.25: (א) <span class="m" dir="ltr">P(S &gt; 4)</span>. (ב) <span class="m" dir="ltr">P(S &lt; 2.849)</span>. n = 16, σ = 432: (ג) <span class="m" dir="ltr">P(S &gt; 557.665)</span>. (ד) <span class="m" dir="ltr">P(S &gt; 255.063)</span>.</div>
+<p>בכל סעיף מעבירים ל־<span class="m" dir="ltr">χ² = (n − 1)S²/σ²</span>:</p>
+<ol class="st">
+<li>א. <span class="m" dir="ltr">40·16/12.25 = 52.24</span>. <span class="m" dir="ltr">P(χ²<sub>40</sub> &gt; 52.24) ≈ 0.093</span></li>
+<li>ב. <span class="m" dir="ltr">40·2.849²/12.25 = 26.51 = χ²<sub>40, 0.05</sub></span>. ההסתברות 0.05</li>
+<li>ג. <span class="m" dir="ltr">15·(557.665/432)² = 25.00 = χ²<sub>15, 0.95</sub></span>. ההסתברות 0.05</li>
+<li>ד. <span class="m" dir="ltr">15·(255.063/432)² = 5.229 = χ²<sub>15, 0.01</sub></span>. ההסתברות 0.99</li>
+</ol>
+<p><span class="ans">א. 0.093 (בין 0.05 ל־0.1 בטבלה) &nbsp; ב. 0.05 &nbsp; ג. 0.05 &nbsp; ד. 0.99</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t7-q2"><div>
+<h2>שאלה 2: חיתוך פלטות עץ</h2>
+<div class="given">10 פלטות (מטר): 7.301, 7.309, 7.303, 7.280, 7.299, 7.303, 7.303, 7.312, 7.294, 7.288. (א) אומד חסר הטיה לשונות. (ב) אנ״מ לשונות. (ג) רווח 95% לשונות. (ד) עוצרים את החיתוך אם σ גדולה מ־1 ס״מ בוודאות 95%. האם לעצור?</div>
+<p><span class="m" dir="ltr">X̄ = 7.2992</span> מ׳, <span class="m" dir="ltr">Σ(x − x̄)² = 8.276·10⁻⁴ מ״ר = 8.276 ס״מ²</span>.</p>
+<p><span class="part">א.</span><span class="m" dir="ltr">S² = Σ(x − x̄)²/9 = 9.196·10⁻⁵ מ״ר</span> (כלומר 0.92 ס״מ², S = 0.96 ס״מ)</p>
+<p><span class="part">ב.</span>אנ״מ מחלק ב־n: <span class="m" dir="ltr">σ̂² = Σ(x − x̄)²/10 = 8.276·10⁻⁵ מ״ר</span> (0.83 ס״מ²)</p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">χ²<sub>9, 0.025</sub> = 2.700</span>, <span class="m" dir="ltr">χ²<sub>9, 0.975</sub> = 19.023</span>:</p>
+<div class="mb" dir="ltr">(9·0.9196/19.023 , 9·0.9196/2.700) = (0.435, 3.065) cm²</div>
+<p><span class="ans">ג. (0.435, 3.065) ס״מ², כלומר σ בין 0.66 ל־1.75 ס״מ</span></p>
+<p><span class="part">ד.</span>הרווח ל־σ כולל ערכים מתחת ל־1 ס״מ. אין ודאות של 95% ש־σ &gt; 1. <span class="ans">לא לעצור</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t7-q3"><div>
+<h2>שאלה 3: האם השונויות שוות?</h2>
+<div class="given">x: n = 13, <span class="m" dir="ltr">S² = 41²</span>. y: n = 9, <span class="m" dir="ltr">S² = 19²</span>. (א) ב־95%, האם לשלול שוויון שונויות? (ב) ואם מ־y לקחו רק 5 תצפיות? (ג) מה גורם להבדל?</div>
+<div class="mb" dir="ltr">F = 41²/19² = 4.657</div>
+<p><span class="part">א.</span><span class="m" dir="ltr">F<sub>0.975</sub>(12, 8) = 4.20</span>. <span class="m" dir="ltr">4.657 &gt; 4.20</span> ⟸ <span class="ans">כן, שוללים שוויון שונויות</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">F<sub>0.975</sub>(12, 4) = 8.75</span>. <span class="m" dir="ltr">4.657 &lt; 8.75</span> ⟸ <span class="ans">לא שוללים</span></p>
+<p><span class="part">ג.</span>היחס זהה, אבל עם 5 תצפיות האומדן ל־σ²<sub>y</sub> פחות מדויק. לכן התפלגות F עם פחות דרגות חופש רחבה יותר, והערך הקריטי גבוה יותר. צריך הבדל גדול יותר כדי להשתכנע.</p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t7-q4"><div>
+<h2>שאלה 4: שונות של מניות</h2>
+<div class="given">סוזי רוצה רק מניות שהשונות שלהן בין 3 ל־6. FGLK (9 מחירים), EPHL (10), WART (8). (א) באילו מניות לא תשקיע? (ב) האם ייתכן שהשונויות של EPHL ו־WART שוות?</div>
+<div class="scroll"><table><thead><tr><th>מניה</th><th>n</th><th>S²</th><th>רווח 95% ל־σ²</th></tr></thead><tbody>
+<tr><td>FGLK</td><td class="m">9</td><td class="m">2.37</td><td class="m">(1.08, 8.71)</td></tr>
+<tr><td>EPHL</td><td class="m">10</td><td class="m">9.56</td><td class="m">(4.52, 31.86)</td></tr>
+<tr><td>WART</td><td class="m">8</td><td class="m">4.00</td><td class="m">(1.75, 16.58)</td></tr>
+</tbody></table></div>
+<p><span class="part">א.</span>לפי האומדנים: <span class="ans">לא תשקיע ב־FGLK (2.37, "קפואה") וב־EPHL (9.56, מסוכנת). WART (4.00) בטווח</span></p>
+<p class="mut">בזהירות: עם מדגמים כל כך קטנים, רווחי הסמך רחבים, וכולם חופפים לטווח 3–6. אף מניה לא נפסלת "בוודאות" של 95%.</p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">F = 9.56/4.00 = 2.39</span>, <span class="m" dir="ltr">F<sub>0.975</sub>(9, 7) = 4.82</span>.</p>
+<p><span class="ans">ב. כן, ייתכן: 2.39 &lt; 4.82. הסיכוי ליחס כזה לא קטן מ־0.05</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t7-q5"><div>
+<h2>שאלה 5: מושב לנהגים הולנדים</h2>
+<div class="given">9 הולנדים: 94.8, 109.7, 118.3, 105.3, 105.6, 104, 99.9, 114.7, 108. (א) טווח שיתאים ל־90% מהאוכלוסייה ברמת ביטחון 95%. (ב) רוי טוען (74.22, 139.17). באיזו רמת ביטחון ואיזה כיסוי? (ג) האם ברמת ביטחון 0.95 הרווח של רוי מכסה 95% מהאוכלוסייה?</div>
+<p><span class="m" dir="ltr">X̄ = 106.7</span>, <span class="m" dir="ltr">S = 7.138</span>, n = 9.</p>
+<p><span class="part">א.</span>רווח סבולת עם P = 0.90 ו־γ = 0.95. <span class="m" dir="ltr">χ²<sub>8, 0.05</sub> = 2.733</span>:</p>
+<div class="mb" dir="ltr">k = 1.645·√(8·(10/9)/2.733) = 2.967</div>
+<div class="mb" dir="ltr">106.7 ± 2.967·7.138 = 106.7 ± 21.18</div>
+<p><span class="ans">א. מ־85.5 עד 127.9 ס״מ</span></p>
+<p><span class="part">ב.</span>המרכז 106.7, כמו אצלנו. חצי הרוחב 32.48 ⟸ <span class="m" dir="ltr">k = 32.48/7.138 = 4.55</span>. זה בדיוק הערך עבור P = 0.95 ו־γ = 0.99:</p>
+<div class="mb" dir="ltr">1.96·√(8·(10/9)/χ²<sub>8, 0.01</sub>) = 1.96·√(8.889/1.646) = 4.55</div>
+<p><span class="ans">ב. רמת ביטחון 99%, כיסוי של 95% מהאוכלוסייה</span></p>
+<p><span class="part">ג.</span>עבור P = 0.95 ו־γ = 0.95 צריך <span class="m" dir="ltr">k = 3.53</span>. לרוי יש 4.55 &gt; 3.53. <span class="ans">כן, הרווח שלו רחב מספיק</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t7-q6"><div>
+<h2>שאלה 6: טמפרטורות בפיניקס</h2>
+<div class="given">8 אתרים: 23.3, 21.7, 21.6, 21.7, 21.3, 20.7, 20.9, 20.1. רווח 95% לסטיית התקן.</div>
+<div class="mb" dir="ltr">S² = 0.8955, &nbsp; (n − 1)S² = 6.269</div>
+<div class="mb" dir="ltr">χ²<sub>7, 0.025</sub> = 1.690, &nbsp; χ²<sub>7, 0.975</sub> = 16.013</div>
+<div class="mb" dir="ltr">σ ∈ ( √(6.269/16.013) , √(6.269/1.690) )</div>
+<p><span class="ans">(0.63, 1.93) מעלות</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t7-q7"><div>
+<h2>שאלה 7: שקיות לפיתות</h2>
+<div class="given">קוטר 11 פיתות: 18.8, 18.3, 16.5, 16.1, 18.3, 17.4, 18.6, 16.6, 17.2, 17, 16.5. ברמת ביטחון 95%: בין אילו ערכים צריך להיות רוחב השקיות כדי שיתאים ל־99% מהפיתות?</div>
+<p><span class="m" dir="ltr">X̄ = 17.39</span>, <span class="m" dir="ltr">S = 0.958</span>. רווח סבולת עם P = 0.99 ו־γ = 0.95. <span class="m" dir="ltr">χ²<sub>10, 0.05</sub> = 3.940</span>:</p>
+<div class="mb" dir="ltr">k = 2.576·√(10·(12/11)/3.940) = 4.286</div>
+<div class="mb" dir="ltr">17.39 ± 4.286·0.958 = 17.39 ± 4.10</div>
+<p><span class="ans">בין 13.3 ל־21.5 ס״מ</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t7-q8"><div>
+<h2>שאלה 8: מקרר בנישה (מבחן תשפ״א)</h2>
+<div class="given">גובה הנישה 2.03 מ׳. 30 חוות דעת: ממוצע 2.02 מ׳, שונות 0.5 ס״מ². (א) ברמת ביטחון 99%, האם יש סיכוי של לפחות 95% שהמקרר ייכנס? (ב) לפי ISO, השונות היא 0.25 ס״מ². רווח 95% לשונות: האם זה סביר?</div>
+<p><span class="part">א.</span>בס״מ: <span class="m" dir="ltr">X̄ = 202</span>, <span class="m" dir="ltr">S = 0.707</span>. רווח סבולת עם P = 0.95 ו־γ = 0.99. <span class="m" dir="ltr">χ²<sub>29, 0.01</sub> = 14.256</span>:</p>
+<div class="mb" dir="ltr">k = 1.96·√(29·(31/30)/14.256) = 2.842</div>
+<div class="mb" dir="ltr">202 ± 2.842·0.707 = (199.99, 204.01)</div>
+<p>הגבול העליון (204.01) גבוה מ־203. <span class="ans">לא: אי אפשר להבטיח זאת</span></p>
+<p class="mut">גם בגרסה חד־צדדית (Z = 1.645) הגבול העליון יוצא 203.69, אז המסקנה זהה.</p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">χ²<sub>29, 0.025</sub> = 16.047</span>, <span class="m" dir="ltr">χ²<sub>29, 0.975</sub> = 45.722</span>:</p>
+<div class="mb" dir="ltr">(29·0.5/45.722 , 29·0.5/16.047) = (0.317, 0.904)</div>
+<p><span class="ans">ב. 0.25 מחוץ לרווח. הטענה של ISO לא סבירה לפי הנתונים</span></p>
+</div><div class="side"></div></article>
+
+<article class="qs" id="t7-q9"><div>
+<h2>שאלה 9: סירופ במשקאות</h2>
+<div class="given">n = 25, ממוצע 1.1 אונקיות, S = 0.015. (א) רווח 95% לתוחלת. (ב) רווח 0.95 למשקה הבא. (ג) טווח שיכסה 95% מהמשקאות, ברמת ביטחון 95%.</div>
+<p><span class="m" dir="ltr">t<sub>24, 0.975</sub> = 2.064</span></p>
+<p><span class="part">א.</span><span class="m" dir="ltr">1.1 ± 2.064·0.015/5 = 1.1 ± 0.0062</span></p>
+<p><span class="ans">א. (1.0938, 1.1062)</span></p>
+<p><span class="part">ב.</span>רווח ניבוי: <span class="m" dir="ltr">1.1 ± 2.064·0.015·√(1 + 1/25) = 1.1 ± 0.0316</span></p>
+<p><span class="ans">ב. (1.0684, 1.1316)</span></p>
+<p><span class="part">ג.</span>רווח סבולת, <span class="m" dir="ltr">χ²<sub>24, 0.05</sub> = 13.848</span>:</p>
+<div class="mb" dir="ltr">k = 1.96·√(24·1.04/13.848) = 2.631, &nbsp; 1.1 ± 2.631·0.015 = 1.1 ± 0.0395</div>
+<p><span class="ans">ג. (1.0605, 1.1395)</span></p>
+<p class="mut">הסדר מראה את ההבדלים: רווח לתוחלת הוא הצר ביותר, רווח ניבוי רחב יותר, ורווח סבולת הוא הרחב ביותר.</p>
+</div><div class="side"></div></article>
+
+</div></section>
+
+<section class="band tint" id="t7-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>שאלות</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">χ²<sub>40, 0.05</sub> = 26.51, χ²<sub>15, 0.95</sub> = 25.00, χ²<sub>15, 0.01</sub> = 5.229</td><td>1</td></tr>
+<tr><td class="m" dir="ltr">χ²<sub>9, 0.025</sub> = 2.700, χ²<sub>9, 0.975</sub> = 19.023, χ²<sub>7, 0.025</sub> = 1.690, χ²<sub>7, 0.975</sub> = 16.013</td><td>2, 4, 6</td></tr>
+<tr><td class="m" dir="ltr">χ²<sub>8, 0.05</sub> = 2.733, χ²<sub>8, 0.01</sub> = 1.646, χ²<sub>10, 0.05</sub> = 3.940</td><td>5, 7</td></tr>
+<tr><td class="m" dir="ltr">χ²<sub>29, 0.01</sub> = 14.256, χ²<sub>29, 0.025</sub> = 16.047, χ²<sub>29, 0.975</sub> = 45.722, χ²<sub>24, 0.05</sub> = 13.848</td><td>8, 9</td></tr>
+<tr><td class="m" dir="ltr">F<sub>0.975</sub>(12, 8) = 4.20, F<sub>0.975</sub>(12, 4) = 8.75, F<sub>0.975</sub>(9, 7) = 4.82</td><td>3, 4</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: לנושא הזה אין תשובון בקובץ. את נוסחת רווח הסבולת לא ראיתי בדף הנוסחאות. השתמשנו בנוסחה שמשחזרת בדיוק את המספרים בשאלה 5ב, אבל כדאי לוודא מול הדף.</p>
+</div></section>
+</section>
+<section class="topic" id="t8"><div class="band thead"><div class="wrap"><h2 class="tt">נושא 8: בדיקת השערות</h2><p class="mut">9 שאלות, עמודים 29–31 בקובץ.</p></div></div>
+<section class="band tint" id="t8-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">חמשת השלבים</h3><p>1. זיהוי הפרמטרים. 2. ניסוח <span class="m">H₀</span> ו־<span class="m">H₁</span>. 3. רישום נתונים. 4. ההתפלגות תחת <span class="m">H₀</span>. 5. החלטה לפי ערך קריטי <span class="m">K</span> או לפי p-value.</p><p>כשלא נתונה רמת מובהקות, מניחים <span class="m">α = 5%</span>.</p></div>
+<div class="card"><h3 style="margin-top:0">מבחן Z או מבחן t</h3><p><span class="m">σ</span> ידועה ⟸ <span class="m">Z</span> עם <span class="m" dir="ltr">SE = σ/√n</span>. <span class="m">σ</span> לא ידועה ⟸ <span class="m">t</span> עם <span class="m">n − 1</span> דרגות חופש ו־<span class="m" dir="ltr">SE ≈ S/√n</span>. מדגם קטן (<span class="m">n &lt; 30</span>): מניחים שהאוכלוסייה נורמלית.</p></div>
+<div class="card"><h3 style="margin-top:0">מבחן דו־צדדי</h3><p><span class="m" dir="ltr">K₁,₂ = θ₀ ∓ Z<sub>1−α/2</sub>·SE</span>. את ה־p-value מחשבים בצד שבו נפל הסטטיסטי ומשווים ל־<span class="m">α/2</span>. זה שקול ל־<span class="m" dir="ltr">2·p-value &lt; α</span>, כמו בדף הנוסחאות.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t8-q1"><div>
+<h2>שאלה 1: ההתנגדות לרפורמה בקרב המורים</h2>
+<div class="given">55% מההורים תומכים ברפורמה ו־45% מתנגדים. ארגון המורים טוען שבקרב המורים ההתנגדות גבוהה יותר. בסקר של 400 מורים, 210 מתנגדים. האם טענת ארגון המורים נכונה?</div>
+<ol class="st">
+<li><b>פרמטר:</b> <span class="m">p</span>, פרופורציית המתנגדים בקרב המורים.</li>
+<li><b>השערות</b> (טוענים ל"גבוהה יותר", ולכן מבחן ימני): <span class="m" dir="ltr">H₀: p = 0.45 &nbsp; H₁: p &gt; 0.45</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 400, P̂ = 210/400 = 0.525</span>. רמת מובהקות לא נתונה, ולכן <span class="m">α = 0.05</span>.</li>
+<li><b>תחת H₀:</b> <span class="m" dir="ltr">400·0.45 = 180 ≥ 5</span>, <span class="m" dir="ltr">400·0.55 = 220 ≥ 5</span> ⟸ <span class="m" dir="ltr">P̂ ~ N(0.45, SE²)</span>, <span class="m" dir="ltr">SE = √(0.45·0.55/400) = 0.02487</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 0.45 + Z<sub>0.95</sub>·0.02487 = 0.45 + 1.645·0.02487 = 0.4909</span>.<br><span class="m">0.525 &gt; 0.4909</span>, כלומר הסטטיסטי באזור הדחייה.</li>
+</ol>
+<p><b>לפי p-value:</b> <span class="m" dir="ltr">1 − Φ((0.525 − 0.45)/0.02487) = 1 − Φ(3.02) = 1 − 0.9987 = 0.0013 &lt; 0.05</span></p>
+<p><span class="ans">דוחים את H₀: טענת ארגון המורים נכונה</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":0.45,"se":0.02487,"t":"R","a":0.05,"s":0.525,"sl":"P̂ = 0.525","kl":["K = 0.491"]}'><svg></svg></div><p class="cap">זו תמונת המראה של תרגיל הנשק מההרצאה.</p></div></article>
+
+<article class="qs" id="t8-q2"><div>
+<h2>שאלה 2: התמיכה בבית״ר</h2>
+<div class="given">באופן מסורתי 85% מהירושלמים אוהדים את בית״ר. טוענים שיש ירידה באהדה. במדגם של 2000, 1670 אוהדי בית״ר. (א) האם יש ירידה, ברמת ביטחון 0.95? לפי ערך קריטי ולפי p-value. (ב) האם התשובה משתנה ב־2%? לפי p-value.</div>
+<ol class="st">
+<li><b>פרמטר:</b> <span class="m">p</span>, פרופורציית אוהדי בית״ר בירושלים.</li>
+<li><b>השערות</b> ("ירידה", ולכן מבחן שמאלי): <span class="m" dir="ltr">H₀: p = 0.85 &nbsp; H₁: p &lt; 0.85</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 2000, P̂ = 1670/2000 = 0.835</span>. רמת ביטחון 0.95, ולכן <span class="m">α = 0.05</span>.</li>
+<li><b>תחת H₀:</b> <span class="m" dir="ltr">2000·0.85 = 1700 ≥ 5</span>, <span class="m" dir="ltr">2000·0.15 = 300 ≥ 5</span> ⟸ <span class="m" dir="ltr">SE = √(0.85·0.15/2000) = 0.007984</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 0.85 − 1.645·0.007984 = 0.8369</span>. <span class="m">0.835 &lt; 0.8369</span> ⟸ באזור הדחייה.</li>
+</ol>
+<p><span class="part">א.</span><b>p-value:</b> <span class="m" dir="ltr">Φ((0.835 − 0.85)/0.007984) = Φ(−1.88) = 1 − 0.9699 = 0.0301 &lt; 0.05</span></p>
+<p><span class="ans">א. דוחים את H₀: יש ירידה בתמיכה בבית״ר</span></p>
+<p><span class="part">ב.</span>ה־p-value לא משתנה. משווים: <span class="m">0.0301 &gt; 0.02</span>.</p>
+<p><span class="ans">ב. כן, התשובה משתנה: ב־2% לא דוחים את H₀</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":0.85,"se":0.007984,"t":"L","a":0.05,"s":0.835,"sl":"P̂ = 0.835","kl":["K = 0.837"]}'><svg></svg></div><p class="cap">אותם מספרים כמו בתרגיל הימניים מההרצאה, רק בכיוון ההפוך.</p></div></article>
+
+<article class="qs" id="t8-q3"><div>
+<h2>שאלה 3: אחוז הפגומים במכונה החדשה</h2>
+<div class="given">במכונה הקודמת אחוז הפגומים היה 13.2%. במדגם של 194 חלקים מהמכונה החדשה, 16 פגומים. (א) האם יש שינוי באחוז הפגומים? ב־5%, לפי ערך קריטי. (ב) האם התשובה תשתנה ב־10%? בלי חישוב. (ג) ב־2%? לפי p-value.</div>
+<ol class="st">
+<li><b>פרמטר:</b> <span class="m">p</span>, פרופורציית הפגומים במכונה החדשה.</li>
+<li><b>השערות</b> (שואלים על "שינוי", ולכן מבחן דו־צדדי): <span class="m" dir="ltr">H₀: p = 0.132 &nbsp; H₁: p ≠ 0.132</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 194, P̂ = 16/194 = 0.0825, α = 0.05</span></li>
+<li><b>תחת H₀:</b> <span class="m" dir="ltr">194·0.132 = 25.6 ≥ 5</span>, <span class="m" dir="ltr">194·0.868 = 168.4 ≥ 5</span> ⟸ <span class="m" dir="ltr">SE = √(0.132·0.868/194) = 0.0243</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K₁ = 0.132 − 1.96·0.0243 = 0.0844</span>, <span class="m" dir="ltr">K₂ = 0.132 + 1.96·0.0243 = 0.1796</span>.<br><span class="m">0.0825 &lt; 0.0844 = K₁</span> ⟸ באזור הדחייה השמאלי.</li>
+</ol>
+<p><span class="ans">א. דוחים את H₀: יש שינוי באחוז הפגומים</span></p>
+<p><span class="part">ב.</span>רמת מובהקות גדולה יותר יוצרת אזור דחייה גדול יותר. כבר עכשיו אנחנו בתוכו, ולכן בוודאי נישאר בו.</p>
+<p><span class="ans">ב. לא משתנה: דוחים גם ב־10%</span></p>
+<p><span class="part">ג.</span>הסטטיסטי נפל משמאל למרכז, ולכן מחשבים את השטח משמאל:</p>
+<div class="mb" dir="ltr">p-value = Φ((0.0825 − 0.132)/0.0243) = Φ(−2.04) = 1 − 0.9793 = 0.0207</div>
+<p>משווים ל־<span class="m" dir="ltr">α/2 = 0.01</span>: <span class="m">0.0207 &gt; 0.01</span>.</p>
+<p><span class="ans">ג. כן, משתנה: ב־2% לא דוחים את H₀</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":0.132,"se":0.0243,"t":"T","a":0.05,"s":0.0825,"sl":"P̂ = 0.0825","kl":["K₁ = 0.084","K₂ = 0.180"]}'><svg></svg></div><p class="cap">זה בדיוק המבנה של תרגיל האננסים מההרצאה.</p></div></article>
+
+<article class="qs" id="t8-q4"><div>
+<h2>שאלה 4: מדגם של 16 עם שונות ידועה</h2>
+<div class="given">מדגם בגודל 16 מהתפלגות נורמלית: 13, 15, 9, 8.92, 16.21, 9.39, 14.48, 18.28, 5.82, 13.77, 18.87, 14.72, 15.14, 12, 9, 13.24. <span class="m" dir="ltr">H₀: μ = 10</span> מול <span class="m" dir="ltr">H₁: μ &gt; 10</span>, ו־<span class="m" dir="ltr">σ² = 16</span>. (א) דוחים ב־0.05? (ב) ב־0.01? (ג) מה הייתה המסקנה אילו השונות לא הייתה ידועה? ב־0.01.</div>
+<ol class="st">
+<li><b>פרמטר:</b> התוחלת <span class="m">μ</span>. ההשערות נתונות, והמבחן ימני.</li>
+<li><b>ממוצע המדגם:</b> <span class="m" dir="ltr">ΣX = 206.84 ⟹ X̄ = 206.84/16 = 12.93</span></li>
+<li><b>תחת H₀:</b> האוכלוסייה נורמלית ו־<span class="m">σ = 4</span> ידועה ⟸ <span class="m" dir="ltr">X̄ ~ N(10, SE²)</span>, <span class="m" dir="ltr">SE = 4/√16 = 1</span></li>
+</ol>
+<p><span class="part">א.</span><span class="m" dir="ltr">K = 10 + 1.645·1 = 11.645</span>. <span class="m">12.93 &gt; 11.645</span>. ב־p-value: <span class="m" dir="ltr">1 − Φ(2.93) = 1 − 0.9983 = 0.0017 &lt; 0.05</span>.</p>
+<p><span class="ans">א. דוחים את H₀</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">K = 10 + Z<sub>0.99</sub>·1 = 10 + 2.326 = 12.326</span>. <span class="m">12.93 &gt; 12.33</span>. או לפי p-value: <span class="m">0.0017 &lt; 0.01</span>.</p>
+<p><span class="ans">ב. דוחים את H₀ גם ב־1%</span></p>
+<p><span class="part">ג.</span>בלי <span class="m">σ</span> מחשבים <span class="m">S</span> מהנתונים ועוברים ל־<span class="m">t</span> עם 15 דרגות חופש:</p>
+<div class="mb" dir="ltr">S² = Σ(xᵢ − X̄)²/(n − 1) = 13.41 ⟹ S = 3.662, &nbsp; SE ≈ 3.662/4 = 0.9155</div>
+<div class="mb" dir="ltr">K = 10 + t<sub>0.99</sub><sup>15</sup>·0.9155 = 10 + 2.602·0.9155 = 12.38</div>
+<p><span class="m">12.93 &gt; 12.38</span>. במונחי t: <span class="m" dir="ltr">t = 2.93/0.9155 = 3.20 &gt; 2.602</span>.</p>
+<p><span class="ans">ג. המסקנה לא משתנה: דוחים את H₀ גם ב־t</span></p>
+<p class="mut">ההבדל: עם <span class="m">t</span> הערך הקריטי רחוק יותר (12.38 במקום 12.33), כי יש לנו פחות מידע. כאן הממוצע מספיק רחוק בשני המקרים.</p>
+</div><div class="side"><div class="fig" data-o='{"c":10,"se":1,"t":"R","a":0.05,"s":12.93,"sl":"X̄ = 12.93","kl":["K = 11.65"]}'><svg></svg></div><p class="cap">סעיף א: <span class="m">α = 5%</span>.</p></div></article>
+
+<article class="qs" id="t8-q5"><div>
+<h2>שאלה 5: אוטובוס או טרמפים</h2>
+<div class="given">באוטובוס שלומית מגיעה בממוצע ב־25 דקות. היא תעבור לטרמפים רק אם בוודאות של 95% יתברר שהם מהירים יותר. ב־8 ימים אקראיים זמני הנסיעה בטרמפים היו: 20, 23, 22, 24, 19, 31, 21, 20. (א) רשמו את ההשערות. (ב) האם שלומית תחליף? (ג) בעלה טוען שכדאי לעבור רק אם הממוצע קטן מ־20.95. האם הוא שמרן יותר או פחות? (ד) באיזו רמת ביטחון ביצע הבעל את המבחן?</div>
+<p><span class="part">א.</span><span class="m">μ</span> היא תוחלת זמן הנסיעה בטרמפים. "מהיר יותר" פירושו זמן קצר יותר, ולכן מבחן שמאלי:</p>
+<p><span class="ans" dir="ltr">H₀: μ = 25 &nbsp; H₁: μ &lt; 25</span></p>
+<p><span class="part">ב.</span></p>
+<ol class="st">
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 8, X̄ = 180/8 = 22.5, α = 0.05</span></li>
+<li><b>סטיית תקן מדגמית:</b> <span class="m" dir="ltr">Σ(xᵢ − 22.5)² = 102 ⟹ S² = 102/7 = 14.57, S = 3.817</span></li>
+<li><b>תחת H₀:</b> המדגם קטן ו־<span class="m">σ</span> לא ידועה ⟸ מניחים שהאוכלוסייה נורמלית ועובדים עם <span class="m">t</span> עם 7 דרגות חופש. <span class="m" dir="ltr">SE ≈ 3.817/√8 = 1.3496</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 25 − t<sub>0.95</sub><sup>7</sup>·1.3496 = 25 − 1.895·1.3496 = 22.44</span></li>
+</ol>
+<p><span class="m">22.5 &gt; 22.44</span> ⟸ הממוצע באזור הקבלה, אבל ממש על הגבול. במונחי t: <span class="m" dir="ltr">t = (22.5 − 25)/1.3496 = −1.85 &gt; −1.895</span>.</p>
+<p><span class="ans">ב. לא דוחים את H₀: שלומית לא תחליף לטרמפים</span></p>
+<p><span class="part">ג.</span>הערך הקריטי של הבעל הוא 20.95, רחוק יותר מ־25 מאשר 22.44. אזור הדחייה שלו קטן יותר, והוא דורש תוצאה קיצונית יותר כדי לעבור.</p>
+<p><span class="ans">ג. הבעל שמרן יותר משלומית</span></p>
+<p><span class="part">ד.</span>מוצאים איזה ערך t מתאים ל־20.95:</p>
+<div class="mb" dir="ltr">(20.95 − 25)/1.3496 = −3.00 &nbsp; ⟹ &nbsp; t<sub>0.99</sub><sup>7</sup> = 2.998 ≈ 3.00</div>
+<p>זה אחוזון 99 בטבלת t עם 7 דרגות חופש, כלומר <span class="m">α = 1%</span>.</p>
+<p><span class="ans">ד. רמת ביטחון של 99%</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":25,"se":1.3496,"t":"L","a":0.05,"zc":1.895,"s":22.5,"sl":"X̄ = 22.5","kl":["K = 22.44"]}'><svg></svg></div><p class="cap">הממוצע נפל טיפה מימין ל־K, ולכן לא דוחים.</p></div></article>
+
+<article class="qs" id="t8-q6"><div>
+<h2>שאלה 6: מחברות שורה במבחן</h2>
+<div class="given">ממוצע הציונים לאורך השנים הוא 73.6. חוקר טוען שמחברות שורה ישפיעו על הציונים. אצל 30 סטודנטים עם מחברות שורה: ממוצע 76.2, סטיית תקן 7.5. (א) השערות. (ב) מבחן ב־5%. (ג) חבר דגם 11 סטודנטים וקיבל אותו ממוצע ואותה סטיית תקן: מה מסקנתו, בלי חישוב? (ד) האם אחרי שני הניסויים (בלתי תלויים) אפשר להסיק מסקנה שונה? (ה) ב־0.01, האם המחברות משפיעות? לטובה או לרעה?</div>
+<p><span class="part">א.</span>הטענה היא "משפיעות", בלי כיוון (יש טענות לשני הצדדים), ולכן מבחן דו־צדדי:</p>
+<p><span class="ans" dir="ltr">H₀: μ = 73.6 &nbsp; H₁: μ ≠ 73.6</span></p>
+<p><span class="part">ב.</span><span class="m">σ</span> לא ידועה ⟸ <span class="m">t</span> עם 29 דרגות חופש. <span class="m" dir="ltr">SE ≈ 7.5/√30 = 1.369</span>.</p>
+<div class="mb" dir="ltr">K₁,₂ = 73.6 ∓ t<sub>0.975</sub><sup>29</sup>·1.369 = 73.6 ∓ 2.045·1.369 = 70.80 , 76.40</div>
+<p><span class="m">76.2</span> בין 70.80 ל־76.40 ⟸ באזור הקבלה.</p>
+<p><span class="ans">ב. לא דוחים את H₀: אין ראיה שהמחברות משפיעות</span></p>
+<p><span class="part">ג.</span>מדגם קטן יותר ⟸ <span class="m">SE</span> גדול יותר וגם ערך t גדול יותר (10 דרגות חופש). אזור הקבלה רק מתרחב (בחישוב: <span class="m">K₂ = 78.64</span>), והממוצע 76.2 נשאר בתוכו.</p>
+<p><span class="ans">ג. גם החבר לא ידחה את H₀</span></p>
+<p><span class="part">ד.</span>אם מאחדים את שני המדגמים הבלתי תלויים, מקבלים <span class="m">n = 41</span> עם אותו ממוצע 76.2. סטיית התקן המשותפת: <span class="m" dir="ltr">S ≈ √((29·7.5² + 10·7.5²)/40) = 7.41</span>, ולכן <span class="m" dir="ltr">SE ≈ 7.41/√41 = 1.157</span>.</p>
+<div class="mb" dir="ltr">K₂ = 73.6 + t<sub>0.975</sub><sup>40</sup>·1.157 = 73.6 + 2.021·1.157 = 75.94</div>
+<p><span class="m">76.2 &gt; 75.94</span> ⟸ עכשיו באזור הדחייה. מדגם גדול יותר מקרב את <span class="m">K</span> למרכז, כמו בשקפים 41–42 בהרצאה.</p>
+<p><span class="ans">ד. כן: עם 41 תצפיות דוחים את H₀ ב־5%</span></p>
+<p><span class="part">ה.</span>ב־1%: <span class="m" dir="ltr">K₂ = 73.6 + t<sub>0.995</sub><sup>40</sup>·1.157 = 73.6 + 2.704·1.157 = 76.73</span>. <span class="m">76.2 &lt; 76.73</span> ⟸ לא דוחים. גם במבחן ימני ("לטובה") ב־1%: <span class="m" dir="ltr">K = 73.6 + 2.423·1.157 = 76.40 &gt; 76.2</span> ⟸ לא דוחים.</p>
+<p><span class="ans">ה. לא: ב־1% אי אפשר לומר שהמחברות משפיעות, לא לטובה ולא לרעה</span></p>
+<p class="mut">אם בכלל יש השפעה, הנתונים מצביעים על כיוון חיובי (76.2 &gt; 73.6), אבל ההפרש לא מובהק ברמה של 1%.</p>
+</div><div class="side"><div class="fig" data-o='{"c":73.6,"se":1.369,"t":"T","a":0.05,"zc":2.045,"s":76.2,"sl":"X̄ = 76.2","kl":["70.80","76.40"]}'><svg></svg></div><p class="cap">סעיף ב: 30 סטודנטים, ו־76.2 בתוך אזור הקבלה.</p><div class="fig" style="margin-top:14px" data-o='{"c":73.6,"se":1.157,"t":"T","a":0.05,"zc":2.021,"s":76.2,"sl":"X̄ = 76.2","kl":["71.26","75.94"]}'><svg></svg></div><p class="cap">סעיף ד: 41 סטודנטים. הפעמון צר יותר, ו־76.2 כבר באזור הדחייה.</p></div></article>
+
+<article class="qs" id="t8-q7"><div>
+<h2>שאלה 7: גודל קבוצות המבקרים</h2>
+<div class="given">גודל קבוצה ממוצע הוא 80 חברים. אחרי קמפיין נבדקו 16 קבוצות: <span class="m" dir="ltr">Σxᵢ = 1,299</span>, <span class="m" dir="ltr">Σxᵢ² = 107,225</span>. (א) השערות. (ב) האם הקמפיין מגדיל? תנו את מובהקות התוצאה ובדקו ב־0.05. (ג) רווח סמך 95% לתוחלת. (ד) האם אפשר להסיק מהרווח על ההשערות? איזו רמת ביטחון מתאימה?</div>
+<p><span class="part">א.</span>החברה רוצה להגדיל, ולכן מבחן ימני:</p>
+<p><span class="ans" dir="ltr">H₀: μ = 80 &nbsp; H₁: μ &gt; 80</span></p>
+<p><span class="part">ב.</span></p>
+<ol class="st">
+<li><b>ממוצע:</b> <span class="m" dir="ltr">X̄ = 1299/16 = 81.19</span></li>
+<li><b>שונות מדגמית</b> (הנוסחה מדף הנוסחאות): <span class="m" dir="ltr">S² = (Σxᵢ² − n·X̄²)/(n − 1) = (107,225 − 105,462.56)/15 = 117.5 ⟹ S = 10.84</span></li>
+<li><b>תחת H₀:</b> <span class="m">σ</span> לא ידועה ו־<span class="m">n = 16</span> ⟸ מניחים נורמליות, <span class="m">t</span> עם 15 דרגות חופש. <span class="m" dir="ltr">SE ≈ 10.84/4 = 2.71</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 80 + t<sub>0.95</sub><sup>15</sup>·2.71 = 80 + 1.753·2.71 = 84.75</span>. <span class="m">81.19 &lt; 84.75</span> ⟸ אזור קבלה.</li>
+</ol>
+<p><b>מובהקות התוצאה (p-value):</b> <span class="m" dir="ltr">t = (81.19 − 80)/2.71 = 0.44</span>. בטבלת t עם 15 דרגות חופש הערך הקטן ביותר הוא 0.691 (אחוזון 75), ולכן <span class="m" dir="ltr">p-value &gt; 0.25</span>. במחשבון יוצא בערך 0.33.</p>
+<p><span class="ans">ב. p-value &gt; 0.25 (כ־0.33): לא דוחים את H₀, הקמפיין לא הוכיח הגדלה</span></p>
+<p><span class="part">ג.</span></p>
+<div class="mb" dir="ltr">81.19 − 2.131·2.71 ≤ μ ≤ 81.19 + 2.131·2.71</div>
+<p><span class="ans" dir="ltr">75.41 ≤ μ ≤ 86.96</span></p>
+<p><span class="part">ד.</span>80 בתוך הרווח, וזה מתיישב עם התוצאה שלא דוחים. אבל רווח דו־צדדי של 95% מתאים למבחן <b>דו־צדדי</b> ב־5%, ואילו המבחן שלנו חד־צדדי. למבחן ימני ב־5% מתאים <b>חסם תחתון</b> חד־צדדי של 95%, <span class="m" dir="ltr">81.19 − 1.753·2.71 = 76.44</span>. זה אותו גבול כמו בקצה התחתון של רווח דו־צדדי ברמת ביטחון 90%. 80 בתוך <span class="m" dir="ltr">(76.44, ∞)</span>, ולכן לא דוחים, כמו בסעיף ב.</p>
+<p><span class="ans">ד. כן, אבל צריך רווח של 90% (או חסם תחתון של 95%) כדי להתאים למבחן ימני ב־5%</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":80,"se":2.71,"t":"R","a":0.05,"zc":1.753,"s":81.19,"sl":"X̄ = 81.19","kl":["K = 84.75"]}'><svg></svg></div><p class="cap">הממוצע קרוב מאוד למרכז, ולכן ה־p-value גדול.</p></div></article>
+
+<article class="qs" id="t8-q8"><div>
+<h2>שאלה 8: מחיר חבילת שוקולד</h2>
+<div class="given">המחיר מתפלג נורמלית עם תוחלת 50 ₪ וסטיית תקן 6 ₪. במדגם של 36 חבילות התקבל ממוצע 52 ₪. (א) האם התוחלת עלתה? ב־0.025. מהי רמת המובהקות הנצפית? (ב) רווח סמך 95%. מה הקשר לסעיף א? (ג) אם המחיר אכן עלה ל־53, מה ההסתברות לזהות זאת ב־0.025?</div>
+<ol class="st">
+<li><b>השערות</b> (מבחן ימני): <span class="m" dir="ltr">H₀: μ = 50 &nbsp; H₁: μ &gt; 50</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 36, X̄ = 52, σ = 6, α = 0.025</span></li>
+<li><b>תחת H₀:</b> <span class="m" dir="ltr">X̄ ~ N(50, SE²)</span>, <span class="m" dir="ltr">SE = 6/√36 = 1</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 50 + Z<sub>0.975</sub>·1 = 51.96</span>. <span class="m">52 &gt; 51.96</span> ⟸ אזור הדחייה, ממש על הגבול.</li>
+</ol>
+<p><b>רמת המובהקות הנצפית</b> היא ה־p-value: <span class="m" dir="ltr">1 − Φ((52 − 50)/1) = 1 − Φ(2) = 1 − 0.9772 = 0.0228 &lt; 0.025</span>.</p>
+<p><span class="ans">א. דוחים את H₀: המחיר עלה. p-value = 0.0228</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">52 ∓ 1.96·1</span>:</p>
+<p><span class="ans" dir="ltr">50.04 ≤ μ ≤ 53.96</span></p>
+<p>הערך 50 מחוץ לרווח, וזה מתאים לדחייה בסעיף א. ההתאמה מדויקת: ברווח דו־צדדי של 95% יש 2.5% בכל צד, בדיוק כמו במבחן חד־צדדי ב־<span class="m">α = 0.025</span>. הקצה התחתון, <span class="m" dir="ltr">52 − 1.96 = 50.04</span>, הוא אותו מרחק כמו <span class="m" dir="ltr">K − 50 = 1.96</span>.</p>
+<p><span class="part">ג.</span>זו <b>עוצמת המבחן</b> (נושא 9 בקובץ). מזהים עלייה כשדוחים את <span class="m">H₀</span>, כלומר כש־<span class="m" dir="ltr">X̄ &gt; 51.96</span>, אבל עכשיו הפעמון מרוכז סביב 53:</p>
+<div class="mb" dir="ltr">P(X̄ &gt; 51.96 | μ = 53) = 1 − Φ((51.96 − 53)/1) = 1 − Φ(−1.04) = Φ(1.04) = 0.8508</div>
+<p class="mut">אותה תוצאה לפי הנוסחה בדף הנוסחאות: <span class="m" dir="ltr">π(53) = Φ[√36·(53 − 50)/6 − Z<sub>0.975</sub>] = Φ(3 − 1.96) = Φ(1.04)</span>.</p>
+<p><span class="ans">ג. כ־85%</span></p>
+</div><div class="side"><div class="fig" id="pow"><svg></svg></div><p class="cap">בשחור: הפעמון תחת <span class="m">H₀</span> (μ = 50), עם אזור הדחייה של 2.5%. באדום: הפעמון כשבאמת μ = 53. השטח האדום מימין ל־K הוא העוצמה, 0.85.</p></div></article>
+
+<article class="qs" id="t8-q9"><div>
+<h2>שאלה 9: תאונות דרכים ופואסון</h2>
+<div class="given">מספר התאונות ביום מתפלג <span class="m" dir="ltr">P(λ = 2)</span>. אחרי פרסום נבדקו 4 ימים, והיו בהם בסך הכול 5 תאונות. (א) השערות. (ב) מובהקות התוצאה, בלי קירוב נורמלי. (ג) מה ההחלטה ברמות ביטחון 95%, 90% ו־80%? (ד) האם תמליצו על 80%?</div>
+<p><span class="part">א.</span>בודקים אם הממוצע ירד, ולכן מבחן שמאלי:</p>
+<p><span class="ans" dir="ltr">H₀: λ = 2 &nbsp; H₁: λ &lt; 2</span></p>
+<p><span class="part">ב.</span>כמו ב"מבחני השערות כלליים" בדף הנוסחאות: עובדים עם ההתפלגות הנתונה. סכום של 4 ימים בלתי תלויים, כל אחד <span class="m" dir="ltr">P(2)</span>, מתפלג <span class="m" dir="ltr">Y ~ P(4·2 = 8)</span> תחת <span class="m">H₀</span>. תוצאה "קיצונית לכיוון H₁" היא מעט תאונות, ולכן:</p>
+<div class="mb" dir="ltr">p-value = P(Y ≤ 5 | λ = 8)</div>
+<div class="mb" dir="ltr">= e<sup>−8</sup>·(1 + 8 + 8²/2! + 8³/3! + 8⁴/4! + 8⁵/5!)</div>
+<div class="mb" dir="ltr">= e<sup>−8</sup>·(1 + 8 + 32 + 85.33 + 170.67 + 273.07)</div>
+<div class="mb" dir="ltr">= 0.000335·570.07 = 0.1912</div>
+<p><span class="ans">ב. p-value ≈ 0.191</span></p>
+<p><span class="part">ג.</span>משווים את ה־p-value ל־<span class="m">α</span> בכל רמה:</p>
+<div class="scroll"><table><thead><tr><th>רמת ביטחון</th><th>α</th><th>השוואה</th><th>החלטה</th></tr></thead><tbody>
+<tr><td>95%</td><td class="m">0.05</td><td class="m">0.191 &gt; 0.05</td><td>לא דוחים</td></tr>
+<tr><td>90%</td><td class="m">0.10</td><td class="m">0.191 &gt; 0.10</td><td>לא דוחים</td></tr>
+<tr><td>80%</td><td class="m">0.20</td><td class="m">0.191 &lt; 0.20</td><td class="r"><b>דוחים</b></td></tr>
+</tbody></table></div>
+<p><span class="ans">ג. רק ברמת ביטחון 80% מסיקים שממוצע התאונות ירד</span></p>
+<p><span class="part">ד.</span>לא כדאי. רמת ביטחון של 80% פירושה <span class="m">α = 20%</span>: סיכוי של אחד לחמישה לטעות מסוג ראשון, כלומר להכריז שהפרסום עבד כשבפועל לא השתנה כלום. בנוסף, המדגם קטן מאוד (4 ימים). עדיף לאסוף עוד ימים ולבדוק ברמת ביטחון מקובלת.</p>
+<p><span class="ans">ד. לא: הסיכון לטעות מסוג ראשון גבוה מדי</span></p>
+</div><div class="side"><div class="bars" id="pois" aria-label="התפלגות פואסון עם למדא 8"></div><p class="cap" style="margin-top:28px">ההתפלגות של סך התאונות ב־4 ימים תחת <span class="m">H₀</span>, <span class="m" dir="ltr">P(8)</span>. העמודות הכחולות (0 עד 5) הן ה־p-value: 0.191.</p></div></article>
+
+</div></section>
+
+<section class="band tint" id="t8-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>מאיפה</th><th>שאלה</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">Z<sub>0.95</sub> = 1.645, Z<sub>0.975</sub> = 1.96, Z<sub>0.99</sub> = 2.326</td><td>טבלת Z</td><td>1, 2, 3, 4, 8</td></tr>
+<tr><td class="m" dir="ltr">Φ(3.02)=0.9987, Φ(1.88)=0.9699, Φ(2.04)=0.9793, Φ(2.93)=0.9983, Φ(2)=0.9772, Φ(1.04)=0.8508</td><td>טבלת Z</td><td>1–4, 8</td></tr>
+<tr><td class="m" dir="ltr">t<sub>0.99</sub><sup>15</sup> = 2.602, t<sub>0.95</sub><sup>15</sup> = 1.753, t<sub>0.975</sub><sup>15</sup> = 2.131</td><td>טבלת t</td><td>4, 7</td></tr>
+<tr><td class="m" dir="ltr">t<sub>0.95</sub><sup>7</sup> = 1.895, t<sub>0.99</sub><sup>7</sup> = 2.998</td><td>טבלת t</td><td>5</td></tr>
+<tr><td class="m" dir="ltr">t<sub>0.975</sub><sup>29</sup> = 2.045, t<sub>0.975</sub><sup>10</sup> = 2.228, t<sub>0.975</sub><sup>40</sup> = 2.021, t<sub>0.99</sub><sup>40</sup> = 2.423, t<sub>0.995</sub><sup>40</sup> = 2.704</td><td>טבלת t</td><td>6</td></tr>
+</tbody></table></div>
+</div></section>
+<div class="band" style="padding-top:0"><div class="wrap"><p class="mut">הפתרונות כתובים לפי Lec8, דף הנוסחאות של הקורס ודף התרגול "שקילות רווח סמך ומבחני השערות". במודל עדיין אין פתרון רשמי לנושא 8, ולכן אלה לא הפתרונות הרשמיים. ייתכנו הבדלים קטנים בעיגול (למשל 1.64 במקום 1.645). בשלוש שאלות יש פרשנות שכדאי לוודא: בשאלה 6 בחרנו מבחן דו־צדדי ואיחדנו את שני המדגמים בסעיף ד, בשאלה 7 ה־p-value המדויק (כ־0.33) חושב במחשבון, ומהטבלה אפשר רק לומר שהוא גדול מ־0.25, ובשאלה 9 חיברנו את 4 הימים להתפלגות <span class="m" dir="ltr">P(8)</span>.</p></div></div></section>
+<section class="topic" id="t9" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 9: סוגי טעויות בהשערות</h2><p class="mut">4 שאלות, עמודים 32–33 בקובץ.</p></div></div>
+<section class="band tint" id="t9-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">שתי הטעויות</h3><p><b class="r">טעות מסוג ראשון</b>: דוחים את <span class="m">H₀</span> כשהיא נכונה. <span class="m" dir="ltr">α = P(דחיית H₀ | H₀ נכונה)</span>.</p><p><b class="b">טעות מסוג שני</b>: לא דוחים את <span class="m">H₀</span> כש־<span class="m">H₁</span> נכונה. <span class="m" dir="ltr">β = P(קבלת H₀ | H₁ נכונה)</span>.</p><p>רמת ביטחון <span class="m">1 − α</span>, עוצמה <span class="m">1 − β</span>.</p></div>
+<div class="card"><h3 style="margin-top:0">איך מחשבים β</h3><p>1. מוצאים את <span class="m">K</span> תחת <span class="m">H₀</span>, כמו בנושא 8.<br>2. מזיזים את הפעמון למרכז של <span class="m">H₁</span> ומחשבים את השטח בצד של <b>אזור הקבלה</b> של <span class="m">K</span>.</p><p>בשאלות על <span class="m">H₁</span> עובדים עם הערך הקריטי, לא עם p-value. בפרופורציה, <span class="m">SE</span> תחת <span class="m">H₁</span> מחושב עם <span class="m">p₁</span>.</p></div>
+<div class="card"><h3 style="margin-top:0">גודל מדגם מינימלי</h3><p>תוחלת: <span class="m" dir="ltr">n ≥ ((Z<sub>1−α</sub>·σ + Z<sub>1−β</sub>·σ)/(μ₀ − μ₁))²</span></p><p>פרופורציה: <span class="m" dir="ltr">n ≥ ((Z<sub>1−α</sub>√(p₀q₀) + Z<sub>1−β</sub>√(p₁q₁))/(p₀ − p₁))²</span></p><p>תמיד מעגלים <b>למעלה</b>.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t9-q1"><div>
+<h2>שאלה 1: בעלי תואר בקרב השמאליים</h2>
+<div class="given">40% מבני ה־30 הם בעלי תואר אקדמי. בוגרת טוענת שבקרב השמאליים האחוז גבוה יותר. כדי להוכיח את טענתה ברמת מובהקות 5% היא דגמה 30 שמאליים בני 30, ו־18 מהם בעלי תואר. (א) מה הסיכוי לטעות מסוג ראשון? (ב) נניח שבאמת 65% מהשמאליים בני 30 בעלי תואר. מה הסיכוי שהבוגרת ביצעה טעות מסוג שני?</div>
+<ol class="st">
+<li><b>השערות</b> (גבוה יותר, ולכן מבחן ימני): <span class="m" dir="ltr">H₀: p = 0.4 &nbsp; H₁: p &gt; 0.4</span></li>
+<li><b>תחת H₀:</b> <span class="m" dir="ltr">30·0.4 = 12 ≥ 5</span>, <span class="m" dir="ltr">30·0.6 = 18 ≥ 5</span>, <span class="m" dir="ltr">SE = √(0.4·0.6/30) = 0.0894</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 0.4 + 1.645·0.0894 = 0.547</span>. <span class="m" dir="ltr">P̂ = 18/30 = 0.6 &gt; 0.547</span> ⟸ הבוגרת דוחה את <span class="m">H₀</span>.</li>
+</ol>
+<p><span class="part">א.</span>טעות מסוג ראשון היא דחיית <span class="m">H₀</span> כשהיא נכונה. ההסתברות שלה היא בדיוק רמת המובהקות שהבוגרת בחרה.</p>
+<p><span class="ans">א. α = 0.05</span></p>
+<p><span class="part">ב.</span>טעות מסוג שני: <span class="m">P̂</span> נופל באזור הקבלה (<span class="m" dir="ltr">P̂ &lt; 0.547</span>), אבל בפועל <span class="m">p = 0.65</span>. מחשבים <span class="m">SE</span> חדש עם <span class="m">p₁</span>:</p>
+<div class="mb" dir="ltr">SE₁ = √(0.65·0.35/30) = 0.0871</div>
+<div class="mb" dir="ltr">β = P(P̂ &lt; 0.547 | p = 0.65)</div>
+<div class="mb" dir="ltr">= Φ((0.547 − 0.65)/0.0871) = Φ(−1.18) = 1 − 0.881 = 0.119</div>
+<p class="mut">בדיקה לפי נוסחת העוצמה בדף הנוסחאות: <span class="m" dir="ltr">π(0.65) = Φ[√30·0.25/√0.2275 − 1.645·√(0.24/0.2275)] = Φ(2.87 − 1.69) = Φ(1.18) = 0.881</span>, ולכן <span class="m" dir="ltr">β = 0.119</span>.</p>
+<p><span class="ans">ב. β ≈ 0.119</span></p>
+<p class="note">שימו לב: במדגם הספציפי הזה הבוגרת <b>דחתה</b> את <span class="m">H₀</span>, ולכן בפועל היא לא יכולה הייתה לטעות טעות מסוג שני. טעות מסוג שני קורית רק כשלא דוחים. 0.119 הוא הסיכוי לטעות כזו <b>לפני</b> שרואים את התוצאה, כלומר תכונה של המבחן.</p>
+</div><div class="side"><div class="fig" data-o='{"dom":[0.1,0.95],"multi":[{"c":0.4,"se":0.0894,"t":"R","a":0.05,"kl":["K = 0.547"],"cl":"0.40","lab":"H₀"},{"c":0.65,"se":0.0871,"t":"L","zc":1.181,"noK":1,"stroke":"var(--blue)","fill":"var(--blue)","ro":0.3,"cl":"0.65","lab":"H₁"}]}'><svg></svg></div><p class="cap">בשחור: הפעמון תחת <span class="m">H₀</span>, והאדום הוא α. בכחול: הפעמון כש־p = 0.65. השטח הכחול משמאל ל־K הוא β = 0.119.</p></div></article>
+
+<article class="qs" id="t9-q2"><div>
+<h2>שאלה 2: החלפת מכונות המילוי</h2>
+<div class="given">זמן המילוי הממוצע של חבית הוא 40 שניות. החברה תחליף את המכונות רק אם הניסוי יוכיח ירידה משמעותית בזמן המילוי. החליפו מכונה אחת ובדקו 36 חביות. זמן המילוי נורמלי עם סטיית תקן ידועה של 3 שניות. (א) מהנדס קבע <span class="m" dir="ltr">K = 38.56</span>. מה המבחן ומה רמת המובהקות? (ב) איך תשנו את המבחן לרמת מובהקות 0.01? (ג) היצרנית טוענת שהזמן הממוצע הוא 38 שניות. הנציג שלה שומע שלפי המבחן של סעיף א החלטתם לא להחליף. מה הוא יטען? (ד) המשך: הציעו ניסוי חדש ברמת מובהקות 0.01 עם עוצמה 95%.</div>
+<p><span class="part">א.</span>מחליפים רק כשמוכח שהזמן ירד, ולכן מבחן שמאלי: <span class="m" dir="ltr">H₀: μ = 40 &nbsp; H₁: μ &lt; 40</span>. <span class="m" dir="ltr">SE = 3/√36 = 0.5</span>.</p>
+<p>המבחן: דוחים את <span class="m">H₀</span> (מחליפים מכונות) אם <span class="m" dir="ltr">X̄ &lt; 38.56</span>. רמת המובהקות היא השטח משמאל ל־K תחת <span class="m">H₀</span>:</p>
+<div class="mb" dir="ltr">α = P(X̄ &lt; 38.56 | μ = 40)</div>
+<div class="mb" dir="ltr">= Φ((38.56 − 40)/0.5) = Φ(−2.88) = 1 − 0.998 = 0.002</div>
+<p><span class="ans">א. מחליפים אם <span dir="ltr">X̄ &lt; 38.56</span>, ו־<span dir="ltr">α = 0.002</span></span></p>
+<p><span class="part">ב.</span>מגדילים את אזור הדחייה: <span class="m" dir="ltr">K = 40 − Z<sub>0.99</sub>·0.5 = 40 − 2.326·0.5 = 38.84</span>.</p>
+<p><span class="ans">ב. מחליפים אם <span dir="ltr">X̄ &lt; 38.84</span></span></p>
+<p><span class="part">ג.</span>"לא להחליף" זו קבלת <span class="m">H₀</span>. אם היצרנית צודקת (<span class="m">μ = 38</span>), זו טעות מסוג שני. הנציג יחשב כמה המבחן של המהנדס מועד לטעות כזו:</p>
+<div class="mb" dir="ltr">β = P(X̄ &gt; 38.56 | μ = 38)</div>
+<div class="mb" dir="ltr">= 1 − Φ((38.56 − 38)/0.5) = 1 − Φ(1.12) = 1 − 0.8686 = 0.131</div>
+<p><span class="ans">ג. הוא יטען שהמבחן שמרני מדי: <span dir="ltr">α = 0.2%</span> בלבד, ולכן <span dir="ltr">β ≈ 13%</span></span></p>
+<p class="mut">המהנדס הקטין מאוד את הסיכון לטעות מסוג ראשון, ושילם על זה בסיכון של כמעט 1 ל־8 לפספס מכונה טובה יותר. זו הקטנת טעות אחת על חשבון השנייה, כמו בדף הנוסחאות.</p>
+<p><span class="part">ד.</span>גודל המדגם המינימלי לתוחלת, עם <span class="m">α = 0.01</span>, <span class="m">β = 0.05</span>, <span class="m">μ₁ = 38</span>:</p>
+<div class="mb" dir="ltr">n ≥ ((Z<sub>0.99</sub>·σ + Z<sub>0.95</sub>·σ)/(μ₀ − μ₁))²</div>
+<div class="mb" dir="ltr">= ((2.326 + 1.645)·3/2)² = 5.957² = 35.48</div>
+<p>מעגלים למעלה: <span class="m">n = 36</span>. עם 36 חביות: <span class="m" dir="ltr">K = 38.84</span> (מסעיף ב), ועוצמה <span class="m" dir="ltr">Φ((38.84 − 38)/0.5) = Φ(1.67) = 0.953 ≥ 0.95</span>.</p>
+<p><span class="ans">ד. לדגום 36 חביות ולהחליף אם <span dir="ltr">X̄ &lt; 38.84</span></span></p>
+<p class="mut">יוצא שמספיק אותו גודל מדגם: הבעיה בסעיף א הייתה הערך הקריטי, לא גודל המדגם.</p>
+</div><div class="side"><div class="fig" data-o='{"dom":[36.2,41.8],"multi":[{"c":40,"se":0.5,"t":"L","zc":2.88,"kl":["K = 38.56"],"cl":"40","lab":"H₀"},{"c":38,"se":0.5,"t":"R","zc":1.12,"noK":1,"stroke":"var(--blue)","fill":"var(--blue)","ro":0.3,"cl":"38","lab":"H₁"}]}'><svg></svg></div><p class="cap">סעיפים א וג: α = 0.002 (אדום, כמעט בלתי נראה). β = 0.131 (כחול, מימין ל־K).</p><div class="fig" style="margin-top:14px" data-o='{"dom":[36.2,41.8],"multi":[{"c":40,"se":0.5,"t":"L","zc":2.326,"kl":["K = 38.84"],"cl":"40","lab":"H₀"},{"c":38,"se":0.5,"t":"R","zc":1.674,"noK":1,"stroke":"var(--blue)","fill":"var(--blue)","ro":0.3,"cl":"38","lab":"H₁"}]}'><svg></svg></div><p class="cap">סעיף ד: עם K = 38.84 האדום גדל ל־1%, והכחול קטן ל־5%.</p></div></article>
+
+<article class="qs" id="t9-q3"><div>
+<h2>שאלה 3: ההתנגדות לרפורמה, הפעם עם 160 מורים</h2>
+<div class="given">55% מההורים תומכים ברפורמה ו־45% מתנגדים. ארגון המורים טוען שבקרב המורים ההתנגדות גבוהה יותר. בסקר של 160 מורים, 82 מתנגדים. (א) האם אפשר לקבוע שהטענה נכונה? להערכת ארגוני המורים אחוז המתנגדים הוא 53%: (ב) מה הטעות מסוג ראשון, הטעות מסוג שני, רמת הביטחון והעוצמה? (ג) ארגון המורים דורש עוצמה של 90% לפחות. מה המדגם המינימלי?</div>
+<p><span class="part">א.</span></p>
+<ol class="st">
+<li><b>השערות:</b> <span class="m" dir="ltr">H₀: p = 0.45 &nbsp; H₁: p &gt; 0.45</span>. רמת מובהקות לא נתונה ⟸ <span class="m">α = 0.05</span>.</li>
+<li><b>תחת H₀:</b> <span class="m" dir="ltr">160·0.45 = 72 ≥ 5</span>, <span class="m" dir="ltr">160·0.55 = 88 ≥ 5</span>, <span class="m" dir="ltr">SE = √(0.45·0.55/160) = 0.0393</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 0.45 + 1.645·0.0393 = 0.5147</span>. <span class="m" dir="ltr">P̂ = 82/160 = 0.5125 &lt; 0.5147</span> ⟸ אזור הקבלה, ממש על הגבול.</li>
+<li><b>p-value:</b> <span class="m" dir="ltr">1 − Φ((0.5125 − 0.45)/0.0393) = 1 − Φ(1.59) = 1 − 0.9441 = 0.0559 &gt; 0.05</span></li>
+</ol>
+<p><span class="ans">א. לא דוחים את H₀: אי אפשר לקבוע שהטענה נכונה</span></p>
+<p class="mut">השוו לשאלה 1 בנושא 8: שם, עם 400 מורים ו־52.5% מתנגדים, דחינו. כאן האחוז דומה, אבל המדגם קטן מדי.</p>
+<p><span class="part">ב.</span>טעות מסוג ראשון ורמת ביטחון נקבעות לפי α:</p>
+<p><span class="ans">טעות מסוג ראשון <span dir="ltr">α = 0.05</span>, רמת ביטחון 0.95</span></p>
+<p>טעות מסוג שני כש־<span class="m">p = 0.53</span>, עם <span class="m">SE</span> חדש:</p>
+<div class="mb" dir="ltr">SE₁ = √(0.53·0.47/160) = 0.0395</div>
+<div class="mb" dir="ltr">β = P(P̂ &lt; 0.5147 | p = 0.53)</div>
+<div class="mb" dir="ltr">= Φ((0.5147 − 0.53)/0.0395) = Φ(−0.39) = 1 − 0.6517 = 0.348</div>
+<p><span class="ans">טעות מסוג שני <span dir="ltr">β ≈ 0.348</span>, עוצמה 0.652</span></p>
+<p class="mut">גם אם ארגון המורים צודק, יש סיכוי של כשליש שהסקר לא יראה את זה. זה בדיוק מה שקרה בסעיף א.</p>
+<p><span class="part">ג.</span>גודל מדגם מינימלי לפרופורציה, עם <span class="m">Z<sub>0.95</sub> = 1.645</span> ו־<span class="m">Z<sub>0.90</sub> = 1.282</span>:</p>
+<div class="mb" dir="ltr">n ≥ ((1.645·√(0.45·0.55) + 1.282·√(0.53·0.47))/(0.53 − 0.45))²</div>
+<div class="mb" dir="ltr">= ((0.8184 + 0.6398)/0.08)² = 18.23² = 332.25</div>
+<p>מעגלים למעלה. בדיקה: עם 332 העוצמה יוצאת 0.8999, ועם 333 היא 0.9007.</p>
+<p><span class="ans">ג. לפחות 333 מורים</span></p>
+</div><div class="side"><div class="fig" data-o='{"dom":[0.32,0.66],"multi":[{"c":0.45,"se":0.0393,"t":"R","a":0.05,"kl":["K = 0.515"],"cl":"0.45","lab":"H₀"},{"c":0.53,"se":0.0395,"t":"L","zc":0.388,"noK":1,"stroke":"var(--blue)","fill":"var(--blue)","ro":0.3,"cl":"0.53","lab":"H₁"}]}'><svg></svg></div><p class="cap">שני הפעמונים חופפים הרבה, ולכן β גדול: 0.348 (כחול, משמאל ל־K).</p></div></article>
+
+<article class="qs" id="t9-q4"><div>
+<h2>שאלה 4: מחיר השוקולד, עם 25 חבילות</h2>
+<div class="given">המחיר הסיטונאי מתפלג נורמלית עם תוחלת 50 ₪ וסטיית תקן 6 ₪. השנה עלתה סברה שהמחיר עלה. במדגם של 25 חבילות התקבל ממוצע 52 ₪. (א) בחנו ב־0.025. בהנחה שהמחיר עלה ל־53 ₪: (ב) מה הטעות מסוג ראשון, הטעות מסוג שני, רמת הביטחון והעוצמה? (ג) ארגון הצרכנים דורש עוצמה של 90%. מה גודל המדגם?</div>
+<p><span class="part">א.</span></p>
+<ol class="st">
+<li><b>השערות:</b> <span class="m" dir="ltr">H₀: μ = 50 &nbsp; H₁: μ &gt; 50</span></li>
+<li><b>תחת H₀:</b> <span class="m">σ</span> ידועה ⟸ <span class="m" dir="ltr">SE = 6/√25 = 1.2</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 50 + 1.96·1.2 = 52.35</span>. <span class="m" dir="ltr">52 &lt; 52.35</span> ⟸ אזור הקבלה.</li>
+<li><b>p-value:</b> <span class="m" dir="ltr">1 − Φ(2/1.2) = 1 − Φ(1.67) = 1 − 0.9525 = 0.0475 &gt; 0.025</span></li>
+</ol>
+<p><span class="ans">א. לא דוחים את H₀: אין הוכחה שהמחיר עלה</span></p>
+<p class="mut">בשאלה 8 בנושא 8 אותו ממוצע (52) עם 36 חבילות כן הוביל לדחייה. כאן <span class="m">SE</span> גדול יותר, ו־K התרחק ל־52.35.</p>
+<p><span class="part">ב.</span></p>
+<p><span class="ans">טעות מסוג ראשון <span dir="ltr">α = 0.025</span>, רמת ביטחון 0.975</span></p>
+<div class="mb" dir="ltr">β = P(X̄ &lt; 52.35 | μ = 53)</div>
+<div class="mb" dir="ltr">= Φ((52.35 − 53)/1.2) = Φ(−0.54) = 1 − 0.7054 = 0.2946</div>
+<p class="mut">לפי הנוסחה: <span class="m" dir="ltr">π(53) = Φ[√25·(53 − 50)/6 − 1.96] = Φ(2.5 − 1.96) = Φ(0.54) = 0.7054</span>.</p>
+<p><span class="ans">טעות מסוג שני <span dir="ltr">β ≈ 0.295</span>, עוצמה 0.705</span></p>
+<p><span class="part">ג.</span></p>
+<div class="mb" dir="ltr">n ≥ ((Z<sub>0.975</sub> + Z<sub>0.90</sub>)·σ/(μ₁ − μ₀))²</div>
+<div class="mb" dir="ltr">= ((1.96 + 1.282)·6/3)² = 6.484² = 42.04</div>
+<p>מעגלים למעלה ל־43. בדיקה: עם 42 העוצמה 0.8998, קצת מתחת ל־90%. עם 43 היא 0.906.</p>
+<p><span class="ans">ג. לפחות 43 חבילות</span></p>
+<p class="mut">אם מעגלים את <span class="m">Z<sub>0.90</sub></span> ל־1.28 יוצא 41.99, וזה מעוגל ל־42. ההפרש נובע מהעיגול בטבלה, ו־43 הוא הערך הבטוח.</p>
+</div><div class="side"><div class="fig" data-o='{"dom":[45.5,57.5],"multi":[{"c":50,"se":1.2,"t":"R","zc":1.96,"kl":["K = 52.35"],"cl":"50","lab":"H₀"},{"c":53,"se":1.2,"t":"L","zc":0.54,"noK":1,"stroke":"var(--blue)","fill":"var(--blue)","ro":0.3,"cl":"53","lab":"H₁"}]}'><svg></svg></div><p class="cap">α = 0.025 באדום, β = 0.295 בכחול. שאר הפעמון הכחול, מימין ל־K, הוא העוצמה.</p></div></article>
+
+</div></section>
+
+<section class="band tint" id="t9-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>שאלה</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">Z<sub>0.90</sub> = 1.282, Z<sub>0.95</sub> = 1.645, Z<sub>0.975</sub> = 1.96, Z<sub>0.99</sub> = 2.326</td><td>כולן</td></tr>
+<tr><td class="m" dir="ltr">Φ(1.18) = 0.881, Φ(2.88) = 0.998, Φ(1.12) = 0.8686, Φ(1.67) = 0.9525</td><td>1, 2, 4</td></tr>
+<tr><td class="m" dir="ltr">Φ(1.59) = 0.9441, Φ(0.39) = 0.6517, Φ(0.54) = 0.7054</td><td>3, 4</td></tr>
+</tbody></table></div>
+</div></section>
+<div class="band" style="padding-top:0"><div class="wrap"><p class="mut">הפתרונות כתובים לפי דף הנוסחאות של הקורס (טעויות, עוצמה וגודל מדגם מינימלי) ולפי השיטה של Lec8. במודל עדיין אין פתרון רשמי לנושא 9, ולכן אלה לא הפתרונות הרשמיים. ייתכנו הבדלים קטנים בעיגול (למשל 1.28 במקום 1.282). בשאלה 1ב כדאי לוודא בכיתה אם התשובה המצופה היא β = 0.119 או ההערה שבמדגם הזה לא הייתה טעות מסוג שני.</p></div></div></section>
+<section class="topic" id="t10" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 10: בדיקת השערות של פרמטרים משתי אוכלוסיות</h2><p class="mut">5 שאלות, עמודים 34–35 בקובץ.</p></div></div>
+<section class="band tint" id="t10-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">הפרש פרופורציות</h3><p><span class="m" dir="ltr">H₀: pₓ − p<sub>y</sub> = 0</span>. מכיוון שתחת <span class="m">H₀</span> הפרופורציות שוות, משתמשים בפרופורציה המשותפת:</p><p><span class="m" dir="ltr">P̂<sub>c</sub> = (nₓP̂ₓ + n<sub>y</sub>P̂<sub>y</sub>)/(nₓ + n<sub>y</sub>)</span><br><span class="m" dir="ltr">SE = √(P̂<sub>c</sub>(1 − P̂<sub>c</sub>)(1/nₓ + 1/n<sub>y</sub>))</span></p></div>
+<div class="card"><h3 style="margin-top:0">הפרש תוחלות</h3><p>שונויות לא ידועות אבל שוות ⟸ שונות משותפת ו־<span class="m">t</span> עם <span class="m">n + m − 2</span> דרגות חופש:</p><p><span class="m" dir="ltr">S<sub>p</sub>² = ((n−1)Sₓ² + (m−1)S<sub>y</sub>²)/(n + m − 2)</span><br><span class="m" dir="ltr">SE = S<sub>p</sub>·√(1/n + 1/m)</span></p><p>שוות או לא? בודקים קודם במבחן <span class="m">F</span>: <span class="m" dir="ltr">F = Sₓ²/S<sub>y</sub>²</span> עם <span class="m" dir="ltr">(n−1, m−1)</span> דרגות חופש.</p></div>
+<div class="card"><h3 style="margin-top:0">מדגמים מזווגים</h3><p>כשאותן יחידות נמדדות פעמיים (לפני ואחרי, עם ובלי), מחשבים לכל זוג הפרש <span class="m" dir="ltr">D = X − Y</span> ועושים מבחן על אוכלוסייה אחת:</p><p><span class="m" dir="ltr">SE ≈ S<sub>D</sub>/√n</span>, <span class="m">t</span> עם <span class="m">n − 1</span> דרגות חופש.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t10-q1"><div>
+<h2>שאלה 1: מכונה חדשה או קיימת</h2>
+<div class="given">מפעל בוחן מכונה חדשה. מ־400 מוצרים של המכונה החדשה 8 פגומים, ומ־500 מוצרים של המכונה הקיימת 17 פגומים. המנהל יחליף את המכונה רק אם פרופורציית הפגומים בחדשה קטנה מזו של הקיימת, ברמת מובהקות 5%. (א) נסחו את ההשערה. האם תמליצו להחליף? (ב) חשבו את מובהקות התוצאה.</div>
+<ol class="st">
+<li><b>פרמטרים:</b> <span class="m">pₓ</span>, פרופורציית הפגומים במכונה החדשה. <span class="m">p<sub>y</sub></span>, פרופורציית הפגומים במכונה הקיימת.</li>
+<li><b>השערות</b> (מחליפים רק אם בחדשה פחות פגומים, ולכן מבחן שמאלי): <span class="m" dir="ltr">H₀: pₓ − p<sub>y</sub> = 0 &nbsp; H₁: pₓ − p<sub>y</sub> &lt; 0</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">P̂ₓ = 8/400 = 0.02</span>, <span class="m" dir="ltr">P̂<sub>y</sub> = 17/500 = 0.034</span>, הפרש <span class="m" dir="ltr">−0.014</span>. <span class="m">α = 0.05</span>.</li>
+<li><b>תחת H₀:</b> <span class="m" dir="ltr">P̂<sub>c</sub> = (8 + 17)/(400 + 500) = 0.0278</span><br><span class="m" dir="ltr">SE = √(0.0278·0.9722·(1/400 + 1/500)) = 0.01102</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 0 − 1.645·0.01102 = −0.0181</span>. <span class="m" dir="ltr">−0.014 &gt; −0.0181</span> ⟸ אזור הקבלה.</li>
+</ol>
+<p><span class="ans">א. לא דוחים את H₀: לא ממליצים להחליף את המכונה</span></p>
+<p><span class="part">ב.</span></p>
+<div class="mb" dir="ltr">p-value = Φ(−0.014/0.01102) = Φ(−1.27) = 1 − 0.8980 = 0.102</div>
+<p><span class="ans">ב. p-value ≈ 0.102 &gt; 0.05</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":0,"se":0.01102,"t":"L","a":0.05,"s":-0.014,"sl":"P̂ₓ − P̂y = −0.014","kl":["K = −0.018"],"cl":"0"}'><svg></svg></div><p class="cap">במכונה החדשה יש פחות פגומים, אבל ההפרש לא מספיק גדול כדי להגיע לאזור הדחייה.</p></div></article>
+
+<article class="qs" id="t10-q2"><div>
+<h2>שאלה 2: קפה ושינה</h2>
+<div class="given">10 אנשים ששותים 4 כוסות קפה ביום: זמן עד הירדמות ממוצע 45 דקות, שונות 706. 14 אנשים שלא שותים קפה: ממוצע 36 דקות, שונות 654. המדגמים בלתי תלויים, מאוכלוסיות נורמליות שוות שונות. (א) נסחו השערות ובדקו ב־5%. (ב) איזו טעות עלולה להתבצע?</div>
+<ol class="st">
+<li><b>פרמטרים:</b> <span class="m">μₓ</span>, זמן ההירדמות הממוצע של שותי הקפה. <span class="m">μ<sub>y</sub></span>, של מי שלא שותה.</li>
+<li><b>השערות</b> ("נרדמים לאט יותר", ולכן מבחן ימני): <span class="m" dir="ltr">H₀: μₓ − μ<sub>y</sub> = 0 &nbsp; H₁: μₓ − μ<sub>y</sub> &gt; 0</span></li>
+<li><b>נתונים:</b> <span class="m" dir="ltr">n = 10, X̄ = 45, Sₓ² = 706</span>; <span class="m" dir="ltr">m = 14, Ȳ = 36, S<sub>y</sub>² = 654</span>. הפרש הממוצעים: 9.</li>
+<li><b>תחת H₀:</b> השונויות לא ידועות אבל שוות ⟸ שונות משותפת ו־<span class="m">t</span> עם <span class="m" dir="ltr">10 + 14 − 2 = 22</span> דרגות חופש.
+<div class="mb" dir="ltr">S<sub>p</sub>² = (9·706 + 13·654)/22 = 675.27 ⟹ S<sub>p</sub> = 25.99</div>
+<div class="mb" dir="ltr">SE = 25.99·√(1/10 + 1/14) = 10.76</div></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 0 + t<sub>0.95</sub><sup>22</sup>·10.76 = 1.717·10.76 = 18.47</span>. <span class="m" dir="ltr">9 &lt; 18.47</span> ⟸ אזור הקבלה. במונחי t: <span class="m" dir="ltr">t = 9/10.76 = 0.84 &lt; 1.717</span>.</li>
+</ol>
+<p><span class="ans">א. לא דוחים את H₀: אין ראיה ששותי קפה נרדמים לאט יותר</span></p>
+<p class="mut">אפשר גם לוודא שהנחת השונויות השוות סבירה: <span class="m" dir="ltr">F = 706/654 = 1.08 &lt; F<sub>0.975</sub>(9,13) = 3.31</span>.</p>
+<p><span class="part">ב.</span>לא דחינו את <span class="m">H₀</span>. הטעות האפשרית היחידה כשלא דוחים היא לקבל את <span class="m">H₀</span> כשבעצם <span class="m">H₁</span> נכונה.</p>
+<p><span class="ans">ב. טעות מסוג שני</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":0,"se":10.76,"t":"R","a":0.05,"zc":1.717,"s":9,"sl":"X̄ − Ȳ = 9","kl":["K = 18.47"],"cl":"0"}'><svg></svg></div><p class="cap">השונויות גדולות מאוד ביחס להפרש, ולכן הפעמון רחב וההפרש 9 קרוב למרכז.</p></div></article>
+
+<article class="qs" id="t10-q3"><div>
+<h2>שאלה 3: תוסף לזיהוי תקיפות</h2>
+<div class="given">ב־7 ניסיונות תקיפה נמדד הזמן עד הזיהוי פעם בלי התוסף (X) ופעם עם התוסף (Y), בשניות. בלי: 15, 16, 13, 19, 16, 17, 20. עם: 13, 13, 15, 16, 14, 14, 16. (א) ב־0.05, האם התוסף מקצר את הזמן? (ב) מהי מובהקות התוצאה? (ג) האם נדחה ב־0.01? (ד) וב־0.1? (בלי חישוב חדש.)</div>
+<p class="note">אותם 7 ניסיונות נמדדו פעמיים, ולכן המדגמים <b>מזווגים</b>, לא בלתי תלויים. עובדים עם ההפרש בכל ניסיון.</p>
+<ol class="st">
+<li><b>פרמטר:</b> <span class="m">μ<sub>D</sub></span>, תוחלת ההפרש <span class="m" dir="ltr">D = X − Y</span> (בלי פחות עם).</li>
+<li><b>השערות</b> (התוסף מקצר ⟸ X גדול מ־Y ⟸ <span class="m">D</span> חיובי, מבחן ימני): <span class="m" dir="ltr">H₀: μ<sub>D</sub> = 0 &nbsp; H₁: μ<sub>D</sub> &gt; 0</span></li>
+<li><b>נתונים:</b> ההפרשים: <span class="m" dir="ltr">2, 3, −2, 3, 2, 3, 4</span>.
+<div class="mb" dir="ltr">D̄ = 15/7 = 2.143</div>
+<div class="mb" dir="ltr">S<sub>D</sub>² = Σ(Dᵢ − D̄)²/6 = 22.86/6 = 3.81 ⟹ S<sub>D</sub> = 1.952</div></li>
+<li><b>תחת H₀:</b> מדגם קטן ו־<span class="m">σ</span> לא ידועה ⟸ <span class="m">t</span> עם 6 דרגות חופש. <span class="m" dir="ltr">SE ≈ 1.952/√7 = 0.738</span></li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">K = 0 + t<sub>0.95</sub><sup>6</sup>·0.738 = 1.943·0.738 = 1.43</span>. <span class="m" dir="ltr">2.143 &gt; 1.43</span> ⟸ אזור הדחייה.</li>
+</ol>
+<p><span class="ans">א. דוחים את H₀: התוסף מקצר את זמן הזיהוי</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">t = 2.143/0.738 = 2.90</span>. בטבלת t עם 6 דרגות חופש: <span class="m" dir="ltr">t<sub>0.975</sub> = 2.447 &lt; 2.90 &lt; t<sub>0.99</sub> = 3.143</span>, ולכן:</p>
+<p><span class="ans">ב. 0.01 &lt; p-value &lt; 0.025 (במחשבון: 0.0136)</span></p>
+<p><span class="part">ג.</span>ה־p-value גדול מ־0.01.</p>
+<p><span class="ans">ג. ב־0.01 לא דוחים את H₀</span></p>
+<p><span class="part">ד.</span>ה־p-value קטן מ־0.025, ובוודאי קטן מ־0.1.</p>
+<p><span class="ans">ד. ב־0.1 דוחים את H₀</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":0,"se":0.738,"t":"R","a":0.05,"zc":1.943,"s":2.143,"sl":"D̄ = 2.14","kl":["K = 1.43"],"cl":"0"}'><svg></svg></div><p class="cap">ממוצע ההפרשים נפל מימין ל־K.</p></div></article>
+
+<article class="qs" id="t10-q4"><div>
+<h2>שאלה 4: זמן שימוש בטלפון</h2>
+<div class="given">חברת סלולר בודקת את הטענה שאין הבדל משמעותי בזמן השימוש בטלפון בין נשים לגברים. 21 נשים: ממוצע 10 דקות, סטיית תקן 10. 31 גברים: ממוצע 7 דקות, סטיית תקן 14. (א) נסחו השערות ובדקו ב־0.05. (ב) חשבו את מובהקות התוצאה. (ג) האם ואיך התשובה תשתנה ב־0.2?</div>
+<p><span class="part">א.</span></p>
+<ol class="st">
+<li><b>פרמטרים:</b> <span class="m">μₓ</span>, זמן השימוש הממוצע של נשים. <span class="m">μ<sub>y</sub></span>, של גברים.</li>
+<li><b>השערות</b> ("אין הבדל" היא <span class="m">H₀</span>, ומבחן דו־צדדי): <span class="m" dir="ltr">H₀: μₓ − μ<sub>y</sub> = 0 &nbsp; H₁: μₓ − μ<sub>y</sub> ≠ 0</span></li>
+<li><b>בדיקת שוויון שונויות</b> (השונויות לא נתונות כשוות): <span class="m" dir="ltr">F = 14²/10² = 1.96</span> עם <span class="m" dir="ltr">(30, 20)</span> דרגות חופש. <span class="m" dir="ltr">F<sub>0.975</sub>(30,20) = 2.35</span>, ו־<span class="m" dir="ltr">1.96 &lt; 2.35</span> ⟸ לא דוחים שוויון. עובדים עם שונות משותפת.</li>
+<li><b>תחת H₀:</b> <span class="m">t</span> עם <span class="m" dir="ltr">21 + 31 − 2 = 50</span> דרגות חופש.
+<div class="mb" dir="ltr">S<sub>p</sub>² = (20·10² + 30·14²)/50 = 157.6 ⟹ S<sub>p</sub> = 12.55</div>
+<div class="mb" dir="ltr">SE = 12.55·√(1/21 + 1/31) = 3.548</div></li>
+<li><b>ערכים קריטיים:</b> <span class="m" dir="ltr">K₁,₂ = 0 ∓ t<sub>0.975</sub><sup>50</sup>·3.548 = ∓2.009·3.548 = ∓7.13</span>. הפרש הממוצעים, 3, בין −7.13 ל־7.13 ⟸ אזור הקבלה.</li>
+</ol>
+<p><span class="ans">א. לא דוחים את H₀: אין ראיה להבדל בין נשים לגברים</span></p>
+<p><span class="part">ב.</span><span class="m" dir="ltr">t = 3/3.548 = 0.85</span>. בטבלה עם 50 דרגות חופש, <span class="m" dir="ltr">t<sub>0.80</sub> = 0.849</span>, ולכן השטח מימין לסטטיסטי הוא בערך 0.20 (במחשבון: 0.201). משווים ל־<span class="m" dir="ltr">α/2 = 0.025</span>.</p>
+<p><span class="ans">ב. p-value ≈ 0.20 בצד אחד (0.40 דו־צדדי)</span></p>
+<p><span class="part">ג.</span>ב־0.2 משווים את 0.20 ל־<span class="m" dir="ltr">α/2 = 0.1</span>: עדיין גדול יותר. בערכים קריטיים: <span class="m" dir="ltr">∓t<sub>0.90</sub><sup>50</sup>·3.548 = ∓1.299·3.548 = ∓4.61</span>, ו־3 עדיין בפנים.</p>
+<p><span class="ans">ג. התשובה לא משתנה: גם ב־0.2 לא דוחים את H₀</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":0,"se":3.548,"t":"T","a":0.05,"zc":2.009,"s":3,"sl":"X̄ − Ȳ = 3","kl":["−7.13","7.13"],"cl":"0"}'><svg></svg></div><p class="cap">סעיף א: ההפרש 3 נמצא באמצע אזור הקבלה.</p></div></article>
+
+<article class="qs" id="t10-q5"><div>
+<h2>שאלה 5: שתי שיטות מכירה</h2>
+<div class="given">7 אנשי מכירות בשיטה א מכרו: 5, 5, 11, 2, 4, 6, 7. 6 אנשי מכירות בשיטה ב מכרו: 5, 8, 3, 2, 3, 9. מספר היחידות מתפלג נורמלית בכל שיטה. (א) מה הבדיקה שיש לבצע לפני בדיקת ההשערה? רשמו השערות, רמת מובהקות, מובהקות התוצאה ומסקנה. (ב) בהנחה שהשונויות שוות, בדקו אם שיטה א עדיפה על ב.</div>
+<p><span class="part">א.</span>לפני שבוחרים איך לחשב את <span class="m">SE</span> צריך לדעת אם השונויות שוות. זה <b>מבחן F</b>:</p>
+<ol class="st">
+<li><b>השערות:</b> <span class="m" dir="ltr">H₀: σ<sub>A</sub>² = σ<sub>B</sub>² &nbsp; H₁: σ<sub>A</sub>² ≠ σ<sub>B</sub>²</span>, ברמת מובהקות <span class="m">α = 0.05</span>.</li>
+<li><b>נתונים:</b>
+<div class="mb" dir="ltr">X̄<sub>A</sub> = 40/7 = 5.71, &nbsp; S<sub>A</sub>² = 47.43/6 = 7.90</div>
+<div class="mb" dir="ltr">X̄<sub>B</sub> = 30/6 = 5, &nbsp; S<sub>B</sub>² = 42/5 = 8.40</div></li>
+<li><b>סטטיסטי:</b> <span class="m" dir="ltr">F = S<sub>A</sub>²/S<sub>B</sub>² = 7.90/8.40 = 0.94</span>, עם <span class="m" dir="ltr">(6, 5)</span> דרגות חופש.</li>
+<li><b>ערכים קריטיים:</b> <span class="m" dir="ltr">F<sub>0.975</sub>(6,5) = 6.98</span>, <span class="m" dir="ltr">F<sub>0.025</sub>(6,5) = 1/F<sub>0.975</sub>(5,6) = 1/5.99 = 0.167</span>. <span class="m" dir="ltr">0.167 &lt; 0.94 &lt; 6.98</span> ⟸ אזור הקבלה.</li>
+<li><b>מובהקות התוצאה:</b> F קרוב מאוד ל־1. השטח משמאל ל־0.94 הוא בערך 0.46 (במחשבון), הרבה מעל <span class="m" dir="ltr">α/2 = 0.025</span>.</li>
+</ol>
+<p><span class="ans">א. לא דוחים: אפשר להניח שהשונויות שוות</span></p>
+<p><span class="part">ב.</span></p>
+<ol class="st">
+<li><b>השערות</b> (שיטה א עדיפה, ולכן מבחן ימני): <span class="m" dir="ltr">H₀: μ<sub>A</sub> − μ<sub>B</sub> = 0 &nbsp; H₁: μ<sub>A</sub> − μ<sub>B</sub> &gt; 0</span>, <span class="m">α = 0.05</span>.</li>
+<li><b>שונות משותפת:</b>
+<div class="mb" dir="ltr">S<sub>p</sub>² = (6·7.90 + 5·8.40)/11 = 8.13</div>
+<div class="mb" dir="ltr">SE = √8.13·√(1/7 + 1/6) = 1.586</div></li>
+<li><b>סטטיסטי המבחן:</b> <span class="m" dir="ltr">t = (5.71 − 5)/1.586 = 0.45</span>, עם 11 דרגות חופש.</li>
+<li><b>ערך קריטי:</b> <span class="m" dir="ltr">t<sub>0.95</sub><sup>11</sup> = 1.796</span>, כלומר <span class="m" dir="ltr">K = 1.796·1.586 = 2.85</span>. <span class="m" dir="ltr">0.71 &lt; 2.85</span> ⟸ אזור הקבלה.</li>
+<li><b>מובהקות התוצאה:</b> <span class="m" dir="ltr">t = 0.45 &lt; t<sub>0.75</sub><sup>11</sup> = 0.697</span> ⟸ <span class="m" dir="ltr">p-value &gt; 0.25</span> (במחשבון: 0.33).</li>
+</ol>
+<p><span class="ans">ב. לא דוחים את H₀: אין ראיה ששיטה א עדיפה</span></p>
+</div><div class="side"><div class="fig" data-o='{"c":0,"se":1.586,"t":"R","a":0.05,"zc":1.796,"s":0.714,"sl":"X̄A − X̄B = 0.71","kl":["K = 2.85"],"cl":"0"}'><svg></svg></div><p class="cap">סעיף ב: ההפרש קטן מאוד ביחס לפיזור.</p></div></article>
+
+</div></section>
+
+<section class="band tint" id="t10-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>שאלה</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">Z<sub>0.95</sub> = 1.645, Φ(1.27) = 0.8980</td><td>1</td></tr>
+<tr><td class="m" dir="ltr">t<sub>0.95</sub><sup>22</sup> = 1.717, F<sub>0.975</sub>(9,13) = 3.31</td><td>2</td></tr>
+<tr><td class="m" dir="ltr">t<sub>0.95</sub><sup>6</sup> = 1.943, t<sub>0.975</sub><sup>6</sup> = 2.447, t<sub>0.99</sub><sup>6</sup> = 3.143</td><td>3</td></tr>
+<tr><td class="m" dir="ltr">F<sub>0.975</sub>(30,20) = 2.35, t<sub>0.975</sub><sup>50</sup> = 2.009, t<sub>0.90</sub><sup>50</sup> = 1.299, t<sub>0.80</sub><sup>50</sup> = 0.849</td><td>4</td></tr>
+<tr><td class="m" dir="ltr">F<sub>0.975</sub>(6,5) = 6.98, F<sub>0.975</sub>(5,6) = 5.99, t<sub>0.95</sub><sup>11</sup> = 1.796, t<sub>0.75</sub><sup>11</sup> = 0.697</td><td>5</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: במודל עדיין אין פתרון רשמי לנושא 10. בשאלה 3 התייחסנו למדגמים כמזווגים, כי אותם 7 ניסיונות נמדדו פעמיים. בשאלה 4 בדקנו קודם שוויון שונויות במבחן F, כי השאלה לא אומרת שהן שוות.</p>
+</div></section>
+</section>
+<section class="topic" id="t11" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 11: מבחני חי בריבוע לטיב התאמה ולאי־תלות</h2><p class="mut">4 שאלות, עמודים 36–37 בקובץ.</p></div></div>
+<section class="band tint" id="t11-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">הסטטיסטי</h3><p>משווים בין מה שנצפה (<span class="m">O</span>) לבין מה שהיינו מצפים לראות אילו <span class="m">H₀</span> הייתה נכונה (<span class="m">E</span>):</p><p class="mb" dir="ltr">χ² = Σ (Oᵢ − Eᵢ)²/Eᵢ</p><p>ככל שהסטיות גדולות יותר, χ² גדול יותר. לכן דוחים רק בצד ימין: <span class="m" dir="ltr">χ² &gt; χ²<sub>1−α</sub></span>.</p></div>
+<div class="card"><h3 style="margin-top:0">טיב התאמה</h3><p><span class="m">H₀</span>: ההתפלגות היא ההתפלגות הנטענת. <span class="m" dir="ltr">Eᵢ = n·pᵢ</span>.</p><p>דרגות חופש: מספר הקטגוריות פחות 1, <span class="m">k − 1</span>.</p></div>
+<div class="card"><h3 style="margin-top:0">אי־תלות</h3><p><span class="m">H₀</span>: שני המשתנים בלתי תלויים. <span class="m" dir="ltr">E = (סכום שורה · סכום עמודה)/n</span>.</p><p>דרגות חופש: <span class="m" dir="ltr">(r − 1)(c − 1)</span>.</p><p><b>תנאי:</b> כל שכיחות צפויה צריכה להיות לפחות 5. אם לא, מאחדים קטגוריות.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t11-q1"><div>
+<h2>שאלה 1: שולחן הרולטה</h2>
+<div class="given">בגלגל 37 תאים: 0 ו־1 עד 36. הימור אפשרי: על אחת משלוש קבוצות של 12 מספרים. הגלגל סובב 151 פעמים: 0 יצא 5 פעמים, 1–12 יצא 42, 13–24 יצא 55, ו־25–36 יצא 49. (א) מה המספר המינימלי של ניסויים שמאפשר בדיקת התאמה של חי בריבוע? (ב) הגדירו את המבחן ב־5%. (ג) האם השולחן בלתי מוטה? (ד) מהו ה־p-value?</div>
+<p><span class="part">א.</span>בשולחן הוגן ההסתברויות הן <span class="m" dir="ltr">P(0) = 1/37</span> ו־<span class="m" dir="ltr">12/37</span> לכל קבוצה. התנאי הוא <span class="m" dir="ltr">Eᵢ = n·pᵢ ≥ 5</span> לכל קטגוריה. הקטגוריה הקטנה ביותר היא 0:</p>
+<div class="mb" dir="ltr">n·(1/37) ≥ 5 ⟹ n ≥ 185</div>
+<p><span class="ans">א. לפחות 185 סיבובים</span></p>
+<p><span class="part">ב.</span>היו רק 151 סיבובים, ולכן <span class="m" dir="ltr">E(0) = 151/37 = 4.08 &lt; 5</span>. כדי לעמוד בתנאי מאחדים את 0 עם הקבוצה 1–12 לקטגוריה אחת, <span class="m">0–12</span>, עם הסתברות <span class="m" dir="ltr">13/37</span>.</p>
+<p><span class="m" dir="ltr">H₀</span>: השולחן הוגן, כלומר <span class="m" dir="ltr">p(0–12) = 13/37, p(13–24) = p(25–36) = 12/37</span>. <span class="m">H₁</span>: השולחן מוטה. 3 קטגוריות ⟸ 2 דרגות חופש:</p>
+<div class="mb" dir="ltr">דוחים את H₀ אם χ² &gt; χ²<sub>0.95</sub>(2) = 5.991</div>
+<div class="scroll"><table><thead><tr><th>קטגוריה</th><th>O</th><th>E = 151·p</th><th dir="ltr">(O − E)²/E</th></tr></thead><tbody>
+<tr><td>0–12</td><td class="m">47</td><td class="m">53.05</td><td class="m">0.691</td></tr>
+<tr><td>13–24</td><td class="m">55</td><td class="m">48.97</td><td class="m">0.742</td></tr>
+<tr><td>25–36</td><td class="m">49</td><td class="m">48.97</td><td class="m">0.000</td></tr>
+<tr><th>סה״כ</th><th class="m">151</th><th class="m">151</th><th class="m">χ² = 1.433</th></tr>
+</tbody></table></div>
+<p><span class="ans">ב. מבחן טיב התאמה עם 2 דרגות חופש: דוחים אם χ² &gt; 5.991</span></p>
+<p><span class="part">ג.</span><span class="m" dir="ltr">1.433 &lt; 5.991</span> ⟸ לא דוחים את <span class="m">H₀</span>.</p>
+<p><span class="ans">ג. אין ראיה שהשולחן מוטה</span></p>
+<p><span class="part">ד.</span>בטבלת חי בריבוע עם 2 דרגות חופש, <span class="m" dir="ltr">χ²<sub>0.50</sub> = 1.386</span> ו־<span class="m" dir="ltr">χ²<sub>0.75</sub> = 2.773</span>. הסטטיסטי ביניהם, ולכן:</p>
+<p><span class="ans">ד. 0.25 &lt; p-value &lt; 0.5 (במחשבון: 0.489)</span></p>
+<p class="mut">בלי איחוד (4 קטגוריות, 3 דרגות חופש) יוצא <span class="m" dir="ltr">χ² = 1.94 &lt; 7.815</span>, ו־p-value בערך 0.58. המסקנה זהה.</p>
+</div><div class="side"><div class="fig" data-chi='{"df":2,"crit":5.991,"s":1.433,"sl":"χ² = 1.43","kl":"5.991"}'><svg></svg></div><p class="cap">התפלגות חי בריבוע עם 2 דרגות חופש. הסטטיסטי רחוק מאזור הדחייה.</p></div></article>
+
+<article class="qs" id="t11-q2"><div>
+<h2>שאלה 2: חוק החד־פעמי ורמת ההשכלה</h2>
+<div class="given">סקר עמדות כלפי חוק על כלי אוכל חד־פעמיים, לפי רמת השכלה. גבוהה: 10 מתנגדים, 5 אדישים, 25 מצדדים. תיכונית: 20, 20, 20. יסודית: 50, 20, 30. (א) הציעו מבחן לבדיקת תלות בין המשתנים ב־5%. (ב) מה המסקנה? מהו ה־p-value?</div>
+<p><span class="part">א.</span>מבחן אי־תלות. <span class="m">H₀</span>: העמדה כלפי החוק בלתי תלויה ברמת ההשכלה. <span class="m">H₁</span>: יש תלות.</p>
+<p>דרגות חופש: <span class="m" dir="ltr">(3 − 1)(3 − 1) = 4</span>. דוחים אם <span class="m" dir="ltr">χ² &gt; χ²<sub>0.95</sub>(4) = 9.488</span>.</p>
+<p><b>שכיחויות צפויות</b>, <span class="m" dir="ltr">E = שורה·עמודה/200</span> (בסוגריים):</p>
+<div class="scroll"><table><thead><tr><th>השכלה</th><th>מתנגד</th><th>אדיש</th><th>מצדד</th><th>סה״כ</th></tr></thead><tbody>
+<tr><td>גבוהה</td><td class="m"><span dir="ltr">10 (16)</span></td><td class="m"><span dir="ltr">5 (9)</span></td><td class="m"><span dir="ltr">25 (15)</span></td><td class="m">40</td></tr>
+<tr><td>תיכונית</td><td class="m"><span dir="ltr">20 (24)</span></td><td class="m"><span dir="ltr">20 (13.5)</span></td><td class="m"><span dir="ltr">20 (22.5)</span></td><td class="m">60</td></tr>
+<tr><td>יסודית</td><td class="m"><span dir="ltr">50 (40)</span></td><td class="m"><span dir="ltr">20 (22.5)</span></td><td class="m"><span dir="ltr">30 (37.5)</span></td><td class="m">100</td></tr>
+<tr><th>סה״כ</th><th class="m">80</th><th class="m">45</th><th class="m">75</th><th class="m">200</th></tr>
+</tbody></table></div>
+<p>כל השכיחויות הצפויות לפחות 5, ולכן אפשר לבצע את המבחן.</p>
+<p><span class="ans">א. מבחן אי־תלות עם 4 דרגות חופש: דוחים אם χ² &gt; 9.488</span></p>
+<p><span class="part">ב.</span></p>
+<div class="mb" dir="ltr">χ² = 2.25 + 1.78 + 6.67 + 0.67 + 3.13 + 0.28 + 2.5 + 0.28 + 1.5 = 19.05</div>
+<p><span class="m" dir="ltr">19.05 &gt; 9.488</span> ⟸ דוחים את <span class="m">H₀</span>. רוב הסטייה מגיעה מבעלי השכלה גבוהה, שמצדדים בחוק הרבה יותר מהצפוי (25 לעומת 15).</p>
+<p>p-value: בטבלה עם 4 דרגות חופש, <span class="m" dir="ltr">χ²<sub>0.995</sub> = 14.86 &lt; 19.05</span>.</p>
+<p><span class="ans">ב. יש תלות בין רמת ההשכלה לעמדה. p-value &lt; 0.005 (במחשבון: 0.0008)</span></p>
+</div><div class="side"><div class="fig" data-chi='{"df":4,"crit":9.488,"s":19.05,"sl":"χ² = 19.05","kl":"9.488"}'><svg></svg></div><p class="cap">4 דרגות חופש. הסטטיסטי רחוק מאוד בתוך אזור הדחייה.</p></div></article>
+
+<article class="qs" id="t11-q3"><div>
+<h2>שאלה 3: איפה גרים בנים ובנות</h2>
+<div class="given">סטודנטים נשאלו איפה הם גרים בתקופת הלימודים. בנים: 5 במעונות, 8 בדירה שכורה, 7 אחר. בנות: 7, 9, 10. (א) בדקו ב־5% אם יש הבדל בין המינים בהעדפה. (ב) מצאו את התחום של ה־p-value. באיזו רמת מובהקות נקבל או נדחה את ההשערה?</div>
+<p><span class="part">א.</span>מבחן אי־תלות. <span class="m">H₀</span>: אופן המגורים לא תלוי במין. <span class="m">H₁</span>: יש תלות.</p>
+<div class="scroll"><table><thead><tr><th></th><th>מעונות</th><th>דירה שכורה</th><th>אחר</th><th>סה״כ</th></tr></thead><tbody>
+<tr><td>בנים</td><td class="m"><span dir="ltr">5 (5.22)</span></td><td class="m"><span dir="ltr">8 (7.39)</span></td><td class="m"><span dir="ltr">7 (7.39)</span></td><td class="m">20</td></tr>
+<tr><td>בנות</td><td class="m"><span dir="ltr">7 (6.78)</span></td><td class="m"><span dir="ltr">9 (9.61)</span></td><td class="m"><span dir="ltr">10 (9.61)</span></td><td class="m">26</td></tr>
+<tr><th>סה״כ</th><th class="m">12</th><th class="m">17</th><th class="m">17</th><th class="m">46</th></tr>
+</tbody></table></div>
+<p>השכיחות הצפויה הקטנה ביותר היא <span class="m" dir="ltr">20·12/46 = 5.22 ≥ 5</span>, ולכן התנאי מתקיים. דרגות חופש: <span class="m" dir="ltr">(2 − 1)(3 − 1) = 2</span>, וערך קריטי <span class="m" dir="ltr">χ²<sub>0.95</sub>(2) = 5.991</span>.</p>
+<div class="mb" dir="ltr">χ² = 0.009 + 0.050 + 0.021 + 0.007 + 0.039 + 0.016 = 0.141</div>
+<p><span class="m" dir="ltr">0.141 &lt; 5.991</span> ⟸ לא דוחים את <span class="m">H₀</span>.</p>
+<p><span class="ans">א. אין הבדל מובהק בין בנים לבנות באופן המגורים</span></p>
+<p><span class="part">ב.</span>בטבלה עם 2 דרגות חופש, <span class="m" dir="ltr">χ²<sub>0.10</sub> = 0.211</span>. הסטטיסטי קטן ממנו, כלומר השטח מימינו גדול מ־0.90.</p>
+<p><span class="ans">ב. p-value &gt; 0.90 (במחשבון: 0.93): לא דוחים בשום רמת מובהקות מקובלת</span></p>
+<p class="mut">רק ברמת מובהקות גדולה מה־p-value (מעל 0.93 בערך) הייתה דחייה, וזו רמה שאף אחד לא משתמש בה. הנתונים כמעט זהים לצפוי.</p>
+</div><div class="side"><div class="fig" data-chi='{"df":2,"crit":5.991,"s":0.141,"sl":"χ² = 0.14","kl":"5.991"}'><svg></svg></div><p class="cap">הסטטיסטי כמעט באפס: מה שנצפה כמעט זהה למה שצפוי.</p></div></article>
+
+<article class="qs" id="t11-q4"><div>
+<h2>שאלה 4: הסקר מול תוצאות הבחירות</h2>
+<div class="given">תוצאות הבחירות בקרב מצביעים ביישובים יהודיים: ליכוד 26.3%, יש עתיד 20.0%, אחרים 48.8%, לא עברו 4.9%. בסקר של 400 משיבים לפני הבחירות: 107, 102, 170, 21. (א) בצעו את בחינת ההשערה ב־2.5%. מה המסקנה? (ב) מצאו את התחום של ה־p-value. באיזו רמת מובהקות נקבל או נדחה?</div>
+<p><span class="part">א.</span>מבחן טיב התאמה. <span class="m">H₀</span>: התפלגות ההצבעה בתיכון זהה לתוצאות הבחירות. <span class="m">H₁</span>: ההתפלגות שונה.</p>
+<div class="scroll"><table><thead><tr><th>מפלגה</th><th>O</th><th>E = 400·p</th><th dir="ltr">(O − E)²/E</th></tr></thead><tbody>
+<tr><td>ליכוד</td><td class="m">107</td><td class="m">105.2</td><td class="m">0.031</td></tr>
+<tr><td>יש עתיד</td><td class="m">102</td><td class="m">80.0</td><td class="m">6.050</td></tr>
+<tr><td>אחרים</td><td class="m">170</td><td class="m">195.2</td><td class="m">3.253</td></tr>
+<tr><td>לא עברו</td><td class="m">21</td><td class="m">19.6</td><td class="m">0.100</td></tr>
+<tr><th>סה״כ</th><th class="m">400</th><th class="m">400</th><th class="m">χ² = 9.434</th></tr>
+</tbody></table></div>
+<p>כל השכיחויות הצפויות מעל 5. 4 קטגוריות ⟸ 3 דרגות חופש. <span class="m" dir="ltr">χ²<sub>0.975</sub>(3) = 9.348</span>.</p>
+<p><span class="m" dir="ltr">9.434 &gt; 9.348</span> ⟸ דוחים את <span class="m">H₀</span>, ממש על הגבול. הסטייה העיקרית: יש עתיד קיבלה בסקר הרבה יותר מבבחירות (102 לעומת 80).</p>
+<p><span class="ans">א. דוחים את H₀: ההצבעה בתיכון לא משקפת נאמנה את תוצאות הבחירות</span></p>
+<p><span class="part">ב.</span>בטבלה עם 3 דרגות חופש, <span class="m" dir="ltr">χ²<sub>0.975</sub> = 9.348 &lt; 9.434 &lt; χ²<sub>0.99</sub> = 11.345</span>.</p>
+<p><span class="ans">ב. 0.01 &lt; p-value &lt; 0.025 (במחשבון: 0.024)</span></p>
+<p>לכן דוחים בכל רמת מובהקות של 2.5% ומעלה (למשל 5%, 10%), ולא דוחים ב־1% ומטה.</p>
+</div><div class="side"><div class="fig" data-chi='{"df":3,"crit":9.348,"s":9.434,"sl":"χ² = 9.43","kl":"9.348"}'><svg></svg></div><p class="cap">3 דרגות חופש, α = 2.5%. הסטטיסטי נפל ממש מימין לערך הקריטי.</p></div></article>
+
+</div></section>
+
+<section class="band tint" id="t11-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>שאלה</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">χ²<sub>0.10</sub>(2) = 0.211, χ²<sub>0.50</sub>(2) = 1.386, χ²<sub>0.75</sub>(2) = 2.773, χ²<sub>0.95</sub>(2) = 5.991</td><td>1, 3</td></tr>
+<tr><td class="m" dir="ltr">χ²<sub>0.95</sub>(3) = 7.815, χ²<sub>0.975</sub>(3) = 9.348, χ²<sub>0.99</sub>(3) = 11.345</td><td>1, 4</td></tr>
+<tr><td class="m" dir="ltr">χ²<sub>0.95</sub>(4) = 9.488, χ²<sub>0.995</sub>(4) = 14.86</td><td>2</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: במודל עדיין אין פתרון רשמי לנושא 11, ולא ראיתי את עמוד החי בריבוע בדף הנוסחאות. התנאי של שכיחות צפויה של 5 לפחות הוא הכלל המקובל. בשאלה 1 איחדנו את 0 עם 1–12, וזו בחירה שכדאי לוודא בכיתה. בכל מקרה המסקנה לא משתנה.</p>
+</div></section>
+</section>
+<section class="topic" id="t12" hidden><div class="band thead"><div class="wrap"><h2 class="tt">נושא 12: רגרסיה ליניארית</h2><p class="mut">2 שאלות, עמוד 38 בקובץ.</p></div></div>
+<section class="band tint" id="t12-conv"><div class="wrap conv">
+<div class="card"><h3 style="margin-top:0">הסכומים הבסיסיים</h3><p><span class="m" dir="ltr">Sₓₓ = Σ(xᵢ − x̄)²</span>, <span class="m" dir="ltr">S<sub>yy</sub> = Σ(yᵢ − ȳ)²</span>, <span class="m" dir="ltr">Sₓ<sub>y</sub> = Σ(xᵢ − x̄)(yᵢ − ȳ)</span>.</p><p>מקדם המתאם של פירסון: <span class="m" dir="ltr">r = Sₓ<sub>y</sub>/√(Sₓₓ·S<sub>yy</sub>)</span>, תמיד בין −1 ל־1.</p></div>
+<div class="card"><h3 style="margin-top:0">קו הרגרסיה</h3><p><span class="m" dir="ltr">ŷ = a + b·x</span>, כאשר <span class="m" dir="ltr">b = Sₓ<sub>y</sub>/Sₓₓ</span> ו־<span class="m" dir="ltr">a = ȳ − b·x̄</span>.</p><p>אחוז השונות המוסבר: <span class="m">r²</span>. טעות הניבוי (סטיית התקן של השאריות): <span class="m" dir="ltr">Sₑ = √(SSE/(n − 2))</span>, עם <span class="m" dir="ltr">SSE = S<sub>yy</sub> − b·Sₓ<sub>y</sub></span>.</p></div>
+<div class="card"><h3 style="margin-top:0">רווחי סמך</h3><p>לשיפוע: <span class="m" dir="ltr">b ∓ t<sub>1−α/2</sub><sup>n−2</sup>·Sₑ/√Sₓₓ</span></p><p>לתצפית בודדת ב־<span class="m">x₀</span>: <span class="m" dir="ltr">ŷ₀ ∓ t<sub>1−α/2</sub><sup>n−2</sup>·Sₑ·√(1 + 1/n + (x₀ − x̄)²/Sₓₓ)</span></p><p>לממוצע ב־<span class="m">x₀</span>: אותו דבר בלי ה־1 שמתחת לשורש.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<article class="qs" id="t12-q1"><div>
+<h2>שאלה 1: טוהר החמצן והידרוקרבונים</h2>
+<div class="given">10 תצפיות: x הוא אחוז ההידרוקרבונים בתהליך, ו־y הוא אחוז הטוהר של החמצן. x: 0.99, 1.02, 1.15, 1.29, 1.46, 1.36, 0.87, 1.23, 1.55, 1.4. y: 90.51, 89.05, 91.43, 93.74, 96.74, 94.85, 87.59, 91.77, 96.11, 93.65. (א) חשבו את מקדם המתאם של פירסון. (ב) האם הערך ישתנה אם ההידרוקרבונים יימדדו במיליגרמים? (ג) בלי לדעת את x, מה הניבוי הטוב ביותר ל־y, ומה טעות הניבוי? (ד) מה טעות הניבוי אם x ידוע בכל תהליך? (ה) תהליך עם 1.6% הידרוקרבונים: מה הניבוי, מה טעות התקן ומה רווח הסמך ב־90%?</div>
+<p><span class="part">א.</span>ממוצעים: <span class="m" dir="ltr">x̄ = 12.32/10 = 1.232</span>, <span class="m" dir="ltr">ȳ = 925.44/10 = 92.544</span>.</p>
+<div class="mb" dir="ltr">Sₓₓ = 0.4424, &nbsp; S<sub>yy</sub> = 81.02, &nbsp; Sₓ<sub>y</sub> = 5.760</div>
+<div class="mb" dir="ltr">r = 5.760/√(0.4424·81.02) = 0.962</div>
+<p><span class="ans">א. r ≈ 0.962: קשר ליניארי חיובי חזק מאוד</span></p>
+<p><span class="part">ב.</span>מקדם המתאם לא תלוי ביחידות המדידה. מעבר ממיליגרמים לאחוזים הוא רק הכפלה בקבוע חיובי, והוא מצטמצם במונה ובמכנה.</p>
+<p><span class="ans">ב. לא, r נשאר 0.962</span></p>
+<p><span class="part">ג.</span>בלי מידע על x, הניבוי הטוב ביותר הוא הממוצע, וטעות הניבוי היא סטיית התקן של y:</p>
+<div class="mb" dir="ltr">ŷ = ȳ = 92.54, &nbsp; S<sub>y</sub> = √(81.02/9) = 3.00</div>
+<p><span class="ans">ג. ניבוי 92.54%, טעות ניבוי כ־3.00</span></p>
+<p><span class="part">ד.</span>עם x משתמשים בקו הרגרסיה:</p>
+<div class="mb" dir="ltr">b = 5.760/0.4424 = 13.02, &nbsp; a = 92.544 − 13.02·1.232 = 76.50</div>
+<div class="mb" dir="ltr">ŷ = 76.50 + 13.02·x</div>
+<div class="mb" dir="ltr">SSE = 81.02 − 13.02·5.760 = 6.01, &nbsp; Sₑ = √(6.01/8) = 0.867</div>
+<p><span class="ans">ד. טעות ניבוי כ־0.87, פחות משליש מ־3.00</span></p>
+<p class="mut">הסבר: x מסביר <span class="m" dir="ltr">r² = 92.6%</span> מהשונות של y, ולכן הפיזור סביב הקו קטן בהרבה מהפיזור סביב הממוצע. בגרסה של <span class="m">n</span> במכנה: <span class="m" dir="ltr">S<sub>y</sub>√(1 − r²) = 0.78</span>.</p>
+<p><span class="part">ה.</span><span class="m" dir="ltr">ŷ(1.6) = 76.50 + 13.02·1.6 = 97.34</span>. זה תהליך <b>בודד</b>, ולכן משתמשים בטעות התקן של ניבוי לתצפית:</p>
+<div class="mb" dir="ltr">S<sub>pred</sub> = 0.867·√(1 + 1/10 + (1.6 − 1.232)²/0.4424) = 1.028</div>
+<div class="mb" dir="ltr">97.34 ∓ t<sub>0.95</sub><sup>8</sup>·1.028 = 97.34 ∓ 1.860·1.028</div>
+<p><span class="ans">ה. ניבוי 97.34%, טעות תקן 1.03, רווח סמך 90%: <span dir="ltr">(95.42, 99.25)</span></span></p>
+<p class="mut">אם שואלים על <b>ממוצע</b> הטוהר בכל התהליכים עם 1.6%: <span class="m" dir="ltr">S = 0.553</span> והרווח <span class="m" dir="ltr">(96.31, 98.36)</span>. שימו לב ש־1.6 מחוץ לטווח הנתונים (המקסימום 1.55), כלומר זו אקסטרפולציה קלה.</p>
+</div><div class="side"><div class="fig" data-sc='{"x":[0.99,1.02,1.15,1.29,1.46,1.36,0.87,1.23,1.55,1.4],"y":[90.51,89.05,91.43,93.74,96.74,94.85,87.59,91.77,96.11,93.65],"a":76.5014,"b":13.0216,"x0":1.6,"pi":[95.42,99.25],"xd":[0.8,1.7],"yd":[86,100],"xl":"x (%)","yl":"y (%)"}'><svg></svg></div><p class="cap">הנקודות כמעט על קו ישר. בכחול: הניבוי ל־x = 1.6 ורווח הסמך שלו.</p></div></article>
+
+<article class="qs" id="t12-q2"><div>
+<h2>שאלה 2: מכירות אלקטרו אספקה</h2>
+<div class="given">מכירות (מיליוני ₪) בשנים 2004–2009: 57.06, 54.33, 58.12, 56.74, 62.80, 66.35. (א) חשבו את מקדם המתאם של פירסון. מהו רווח הסמך של המקדם? (ב) מה ההנחה הנדרשת כדי לנבא את המכירות בשנים הבאות? (ג) שרטטו דיאגרמת פיזור וקו רגרסיה. (ד) מה אחוז השונות שמוסבר על ידי קו הרגרסיה? מה טעות הניבוי? (ה) מהו רווח הסמך לשיפוע ב־5%? (ו) מה תחזית המכירות ל־2012, ומהו רווח הסמך ב־10%?</div>
+<p>מקודדים את השנים: <span class="m" dir="ltr">x = 1</span> ל־2004 ועד <span class="m" dir="ltr">x = 6</span> ל־2009. זה לא משנה את r ואת השיפוע, ורק מקל על החישוב.</p>
+<p><span class="part">א.</span><span class="m" dir="ltr">x̄ = 3.5</span>, <span class="m" dir="ltr">ȳ = 355.4/6 = 59.23</span>.</p>
+<div class="mb" dir="ltr">Sₓₓ = 17.5, &nbsp; S<sub>yy</sub> = 99.59, &nbsp; Sₓ<sub>y</sub> = 35.24</div>
+<div class="mb" dir="ltr">r = 35.24/√(17.5·99.59) = 0.844</div>
+<p>רווח סמך ל־<span class="m">ρ</span> מחשבים בהתמרת פישר, <span class="m" dir="ltr">z = ½·ln((1 + r)/(1 − r)) = 1.235</span>, עם טעות תקן <span class="m" dir="ltr">1/√(n − 3) = 0.577</span>:</p>
+<div class="mb" dir="ltr">1.235 ∓ 1.96·0.577 = (0.104, 2.366)</div>
+<div class="mb" dir="ltr">ρ ∈ (tanh 0.104, tanh 2.366) = (0.10, 0.98)</div>
+<p><span class="ans">א. r ≈ 0.844, רווח סמך 95% בערך <span dir="ltr">(0.10, 0.98)</span></span></p>
+<p class="mut">הרווח רחב מאוד כי יש רק 6 שנים. הוא לא כולל 0, וזה מתיישב עם המבחן לשיפוע בסעיף ה. אם בקורס "רווח הסמך של המקדם" פירושו רווח לשיפוע, ראו סעיף ה.</p>
+<p><span class="part">ב.</span>מניחים שהמגמה הליניארית שנמדדה ב־2004–2009 <b>תימשך</b>, כלומר שהתנאים בשוק לא ישתנו. מניחים גם שהסטיות סביב הקו מתפלגות נורמלית, בלתי תלויות, ובשונות קבועה.</p>
+<p><span class="ans">ב. הקשר הליניארי בין השנה למכירות נשמר גם בשנים הבאות</span></p>
+<p><span class="part">ג.</span></p>
+<div class="mb" dir="ltr">b = 35.24/17.5 = 2.014, &nbsp; a = 59.23 − 2.014·3.5 = 52.19</div>
+<p><span class="ans" dir="ltr">ŷ = 52.19 + 2.014·x</span> &nbsp;(הגרף משמאל, או למעלה בטלפון)</p>
+<p><span class="part">ד.</span><span class="m" dir="ltr">r² = 0.844² = 0.713</span>. <span class="m" dir="ltr">SSE = 99.59 − 2.014·35.24 = 28.63</span>, <span class="m" dir="ltr">Sₑ = √(28.63/4) = 2.675</span>.</p>
+<p><span class="ans">ד. 71.3% מהשונות מוסברים, וטעות הניבוי כ־2.68 מיליון ₪</span></p>
+<p><span class="part">ה.</span></p>
+<div class="mb" dir="ltr">S<sub>b</sub> = 2.675/√17.5 = 0.6395</div>
+<div class="mb" dir="ltr">2.014 ∓ t<sub>0.975</sub><sup>4</sup>·0.6395 = 2.014 ∓ 2.776·0.6395</div>
+<p><span class="ans">ה. <span dir="ltr">(0.24, 3.79)</span> מיליון ₪ לשנה</span></p>
+<p>0 לא בתוך הרווח, ולכן ב־5% המגמה מובהקת: המכירות עולות.</p>
+<p><span class="part">ו.</span>2012 היא <span class="m" dir="ltr">x = 9</span>:</p>
+<div class="mb" dir="ltr">ŷ(9) = 52.19 + 2.014·9 = 70.31</div>
+<div class="mb" dir="ltr">S<sub>pred</sub> = 2.675·√(1 + 1/6 + (9 − 3.5)²/17.5) = 4.552</div>
+<div class="mb" dir="ltr">70.31 ∓ t<sub>0.95</sub><sup>4</sup>·4.552 = 70.31 ∓ 2.132·4.552</div>
+<p><span class="ans">ו. תחזית 70.31 מיליון ₪, רווח סמך 90%: <span dir="ltr">(60.60, 80.01)</span></span></p>
+<p class="mut">הרווח רחב כי מנבאים 3 שנים קדימה, מחוץ לטווח הנתונים: <span class="m" dir="ltr">(x₀ − x̄)²</span> גדול. לממוצע (ולא לשנה בודדת) הרווח הוא <span class="m" dir="ltr">(62.46, 78.16)</span>.</p>
+</div><div class="side"><div class="fig" data-sc='{"x":[1,2,3,4,5,6],"y":[57.06,54.33,58.12,56.74,62.8,66.35],"a":52.1853,"b":2.01371,"x0":9,"pi":[60.6,80.01],"xd":[0,10],"yd":[50,82],"xl":"שנה","yl":"מכירות","ticks":[[1,"2004"],[3,"2006"],[6,"2009"],[9,"2012"]]}'><svg></svg></div><p class="cap">דיאגרמת פיזור וקו רגרסיה. בכחול: התחזית ל־2012 ורווח הסמך שלה ב־90%.</p></div></article>
+
+</div></section>
+
+<section class="band tint" id="t12-tbl"><div class="wrap">
+<h2>ערכי טבלה שהשתמשנו בהם</h2>
+<div class="scroll"><table>
+<thead><tr><th>ערך</th><th>שאלה</th></tr></thead>
+<tbody>
+<tr><td class="m" dir="ltr">t<sub>0.95</sub><sup>8</sup> = 1.860</td><td>1</td></tr>
+<tr><td class="m" dir="ltr">t<sub>0.975</sub><sup>4</sup> = 2.776, t<sub>0.95</sub><sup>4</sup> = 2.132, Z<sub>0.975</sub> = 1.96</td><td>2</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:16px">הערות: במודל עדיין אין פתרון רשמי לנושא 12. לא הצלחתי לפתוח את עמוד הרגרסיה בדף הנוסחאות, כי ההתחברות למודל פגה. לכן השתמשנו בנוסחאות המקובלות, וכדאי לבדוק מול דף הנוסחאות שני דברים: איך הקורס מגדיר "טעות ניבוי" (עם <span class="m">n − 2</span> או עם <span class="m">n</span>), ומה הכוונה ב"רווח הסמך של המקדם" בשאלה 2א.</p>
+</div></section>
+</section>
+</main>
+<footer class="band"><div class="wrap">
+<p>לנושאים 8–12 אין במודל פתרונות רשמיים. לנושאים 1–7 יש במודל פתרונות. התשובות לנושאים 1–2 הושוו לתשובון שבסוף קובץ התרגילים. אלה לא הפתרונות הרשמיים. ייתכנו הבדלים קטנים בעיגול ערכי הטבלה.</p>
+</div></footer>
+<script>
+{
+const qn=p=>{const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)};
+const f=(v,se)=>(+v).toFixed(se<0.1?3:2);
+let uid=0;
+const zcrit=o=>o.t==='L'?(o.zc?-Math.abs(o.zc):qn(o.a)):o.t==='R'?(o.zc!=null?o.zc:qn(1-o.a)):(o.zc||qn(1-o.a/2));
+function draw(el){
+ const o=el._o,s=el.querySelector('svg');if(!o||!s)return;
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const id='h'+(el._id||(el._id=++uid));
+ const m={l:16,r:16,t:o.sl?34:(o.multi?30:12),b:58};
+ const lo=o.dom?o.dom[0]:o.c-4*o.se,hi=o.dom?o.dom[1]:o.c+4*o.se;
+ const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),base=H-m.b;
+ const curves=o.multi||[o];
+ let g=`<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="var(--blue)"/></pattern></defs>`;
+ curves.forEach((k,ci)=>{
+  const hs=k.hs||1,Y=v=>base-hs*Math.exp(-(((v-k.c)/k.se)**2)/2)*(base-m.t);
+  const area=(a,b)=>{a=Math.max(a,lo);b=Math.min(b,hi);if(b<=a)return'';let p=`M${X(a)},${base}`;for(let i=0;i<=60;i++){const v=a+(b-a)*i/60;p+=`L${X(v).toFixed(1)},${Y(v).toFixed(1)}`}return p+`L${X(b)},${base}Z`};
+  const zc=zcrit(k),K=k.t==='T'?[k.c-zc*k.se,k.c+zc*k.se]:[k.c+zc*k.se];
+  const rej=k.t==='L'?[[lo,K[0]]]:k.t==='R'?[[K[0],hi]]:[[lo,K[0]],[K[1],hi]];
+  rej.forEach(r=>g+=`<path d="${area(r[0],r[1])}" fill="${k.fill||'var(--red)'}" fill-opacity="${k.ro||.22}"/>`);
+  if(k.s!=null&&!k.np){const pa=(k.t==='L'||(k.t==='T'&&k.s<k.c))?[lo,k.s]:[k.s,hi];g+=`<path d="${area(pa[0],pa[1])}" fill="url(#${id})" opacity=".75"/>`}
+  let d='';for(let i=0;i<=160;i++){const v=lo+(hi-lo)*i/160;d+=(i?'L':'M')+X(v).toFixed(1)+','+Y(v).toFixed(1)}
+  g+=`<path d="${d}" fill="none" stroke="${k.stroke||'var(--ink)'}" stroke-width="2"/>`;
+  g+=`<line x1="${X(k.c)}" x2="${X(k.c)}" y1="${base}" y2="${Y(k.c)}" stroke="var(--mut)" stroke-dasharray="4 4"/>`;
+  if(k.lab)g+=`<text x="${X(k.c)}" y="${m.t-10}" text-anchor="middle" style="direction:ltr;font-weight:700;fill:${k.stroke||'var(--ink)'}">${k.lab}</text>`;
+  if(!k.noK)K.forEach((v,i)=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${base}" y2="${Y(v)-6}" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 3"/>`;
+   const lab=k.kl?k.kl[i]:'K = '+f(v,k.se);
+   g+=`<text x="${X(v)}" y="${base+18}" text-anchor="middle" style="direction:ltr;fill:var(--red);font-weight:700">${lab}</text>`});
+  g+=`<text x="${X(k.c)}" y="${base+(ci?38:18)}" text-anchor="middle" style="direction:ltr;fill:var(--mut)">${k.cl??f(k.c,k.se)}</text>`;
+  if(!o.multi){const acc=k.t==='L'?[K[0],hi]:k.t==='R'?[lo,K[0]]:[K[0],K[1]];
+   rej.forEach(r=>g+=`<text x="${(X(Math.max(r[0],lo))+X(Math.min(r[1],hi)))/2}" y="${base+42}" text-anchor="middle" style="direction:rtl;fill:var(--red)">דחייה</text>`);
+   g+=`<text x="${(X(acc[0])+X(acc[1]))/2}" y="${base+42}" text-anchor="middle" style="direction:rtl;fill:var(--mut)">קבלת H₀</text>`}
+ });
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${base}" y2="${base}" stroke="var(--ink)"/>`;
+ if(o.s!=null&&o.sl){const xs=X(o.s);const tx=Math.min(Math.max(xs,50),W-50);
+  g+=`<line x1="${xs}" x2="${xs}" y1="${base}" y2="${m.t-8}" stroke="var(--blue)" stroke-width="3"/><circle cx="${xs}" cy="${base}" r="5" fill="var(--blue)"/>`;
+  g+=`<text x="${tx}" y="${m.t-14}" text-anchor="middle" style="direction:ltr;fill:var(--blue);font-weight:700">${o.sl}</text>`}
+ s.innerHTML=g;
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
+document.querySelectorAll('.fig[data-o]').forEach(el=>{el._o=JSON.parse(el.dataset.o);ro.observe(el)});
+const pw=document.getElementById('pow');
+pw._o={dom:[46,57],multi:[{c:50,se:1,t:'R',a:0.025,zc:1.96,kl:['K = 51.96'],cl:'50'},{c:53,se:1,t:'R',zc:-1.04,noK:1,stroke:'var(--red)',fill:'var(--red)',ro:.3,cl:'53'}]};
+ro.observe(pw);
+const pb=document.getElementById('pois');let pk=Math.exp(-8),fac=1,rows=[];
+for(let k=0;k<=16;k++){if(k>0){fac*=k}const p=Math.exp(-8)*8**k/fac;rows.push([k,p])}
+const mx=Math.max(...rows.map(r=>r[1]));
+pb.innerHTML=rows.map(([k,p])=>`<div class="${k<=5?'on':''}" style="height:${(p/mx*100).toFixed(1)}%" title="P(Y=${k}) = ${p.toFixed(4)}"><span>${k}</span></div>`).join('');
+const topics=[...document.querySelectorAll('.topic')];
+function show(h){const el=h&&h.length>1?document.getElementById(decodeURIComponent(h.slice(1))):null;const t=(el&&el.closest('.topic'))||topics[0];topics.forEach(x=>x.hidden=x!==t);document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===t.id?'page':'false'));document.querySelectorAll('.qnav').forEach(n=>n.hidden=n.dataset.t!==t.id);if(el)requestAnimationFrame(()=>el===t?scrollTo(0,0):el.scrollIntoView())}
+addEventListener('hashchange',()=>show(location.hash));show(location.hash);
+}
+</script>
+<script>
+{
+function drawChi(el){
+ const o=el._c,s=el.querySelector('svg');const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const m={l:16,r:16,t:34,b:58},base=H-m.b,hi=Math.max(o.crit*1.55,o.s*1.15),k=o.df;
+ const f=x=>Math.pow(x,k/2-1)*Math.exp(-x/2),N=240,pts=[];let mx=0;
+ for(let i=0;i<=N;i++){const x=hi*i/N,y=f(x);pts.push([x,y]);if(y>mx)mx=y}
+ const X=x=>m.l+x/hi*(W-m.l-m.r),Y=y=>base-Math.min(y/mx,1)*(base-m.t);
+ let a=`M${X(o.crit)},${base}`;pts.filter(p=>p[0]>=o.crit).forEach(p=>a+=`L${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`);a+=`L${X(hi)},${base}Z`;
+ let d='';pts.forEach((p,i)=>d+=(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1));
+ const xs=X(o.s),tx=Math.min(Math.max(xs,50),W-50);
+ s.innerHTML=`<path d="${a}" fill="var(--red)" fill-opacity=".22"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+
+ `<line x1="${m.l}" x2="${W-m.r}" y1="${base}" y2="${base}" stroke="var(--ink)"/>`+
+ `<line x1="${X(o.crit)}" x2="${X(o.crit)}" y1="${base}" y2="${m.t}" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 3"/>`+
+ `<text x="${X(o.crit)}" y="${base+18}" text-anchor="middle" style="direction:ltr;fill:var(--red);font-weight:700">${o.kl}</text>`+
+ `<text x="${X(0)}" y="${base+18}" text-anchor="middle" style="direction:ltr;fill:var(--mut)">0</text>`+
+ `<text x="${(X(0)+X(o.crit))/2}" y="${base+42}" text-anchor="middle" style="direction:rtl;fill:var(--mut)">קבלת H₀</text>`+
+ `<text x="${(X(o.crit)+X(hi))/2}" y="${base+42}" text-anchor="middle" style="direction:rtl;fill:var(--red)">דחייה</text>`+
+ `<line x1="${xs}" x2="${xs}" y1="${base}" y2="${m.t-8}" stroke="var(--blue)" stroke-width="3"/><circle cx="${xs}" cy="${base}" r="5" fill="var(--blue)"/>`+
+ `<text x="${tx}" y="${m.t-14}" text-anchor="middle" style="direction:ltr;fill:var(--blue);font-weight:700">${o.sl}</text>`;
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>drawChi(e.target)));
+document.querySelectorAll('.fig[data-chi]').forEach(el=>{el._c=JSON.parse(el.dataset.chi);ro.observe(el)});
+}
+</script>
+<script>
+{
+function drawSc(el){
+ const o=el._s,s=el.querySelector('svg');const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const m={l:44,r:14,t:14,b:42},[x0,x1]=o.xd,[y0,y1]=o.yd;
+ const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+ let g=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--ink)"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)"/>`;
+ const yt=[];const st=(y1-y0)/4;for(let i=0;i<=4;i++)yt.push(y0+st*i);
+ yt.forEach(v=>g+=`<text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" style="direction:ltr;fill:var(--mut);font-size:11px">${+v.toFixed(1)}</text><line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`);
+ const xt=o.ticks||[0,1,2,3,4].map(i=>{const v=x0+(x1-x0)*i/4;return[v,+v.toFixed(2)]});
+ xt.forEach(([v,l])=>g+=`<text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle" style="direction:ltr;fill:var(--mut);font-size:11px">${l}</text>`);
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--mut);font-size:12px">${o.xl}</text>`;
+ const xe=Math.max(o.x0,Math.max(...o.x)),xs=Math.min(...o.x);
+ g+=`<line x1="${X(xs)}" x2="${X(xe)}" y1="${Y(o.a+o.b*xs)}" y2="${Y(o.a+o.b*xe)}" stroke="var(--red)" stroke-width="2"/>`;
+ g+=`<line x1="${X(Math.max(...o.x))}" x2="${X(xe)}" y1="${Y(o.a+o.b*Math.max(...o.x))}" y2="${Y(o.a+o.b*xe)}" stroke="var(--bg)" stroke-width="2" stroke-dasharray="3 4"/>`;
+ o.x.forEach((v,i)=>g+=`<circle cx="${X(v)}" cy="${Y(o.y[i])}" r="4.5" fill="var(--ink)"/>`);
+ const yh=o.a+o.b*o.x0;
+ g+=`<line x1="${X(o.x0)}" x2="${X(o.x0)}" y1="${Y(o.pi[0])}" y2="${Y(o.pi[1])}" stroke="var(--blue)" stroke-width="3"/>`;
+ [o.pi[0],o.pi[1]].forEach(v=>g+=`<line x1="${X(o.x0)-7}" x2="${X(o.x0)+7}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--blue)" stroke-width="3"/>`);
+ g+=`<circle cx="${X(o.x0)}" cy="${Y(yh)}" r="6" fill="var(--blue)"/><text x="${X(o.x0)-10}" y="${Y(yh)+4}" text-anchor="end" style="direction:ltr;fill:var(--blue);font-weight:700">ŷ = ${yh.toFixed(2)}</text>`;
+ g+=`<text x="${X(xs)+4}" y="${m.t+12}" text-anchor="start" style="direction:ltr;fill:var(--red);font-weight:700">ŷ = ${o.a.toFixed(2)} + ${o.b.toFixed(2)}x</text>`;
+ s.innerHTML=g;
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>drawSc(e.target)));
+document.querySelectorAll('.fig[data-sc]').forEach(el=>{el._s=JSON.parse(el.dataset.sc);el.style.minHeight='300px';ro.observe(el)});
+}
+</script>
+</body>
+</html>
