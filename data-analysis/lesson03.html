@@ -4664,7 +4664,7 @@ L 705.143125 22.318125
  </defs>
 </svg>
 </div></div></div>
-  <p>קשה להשוות את שני הגרפים: לכל אחד <b>טווחים ברוחב אחר</b> וציר אופקי אחר, כי <code>seaborn</code> בוחר את הטווחים לפי הנתונים של כל קבוצה בנפרד. גם הציר האנכי שונה. זו בדיוק הנקודה: כשקבע לשתי הקבוצות טווחים שווים, האחוזים היו "ברי השוואה". נקבע לשתיהן אותו רוחב:</p>
+  <p>קשה להשוות את שני הגרפים: לכל אחד <b>טווחים ברוחב אחר</b> וציר אופקי אחר, כי <code>seaborn</code> בוחר את הטווחים לפי הנתונים של כל קבוצה בנפרד. גם הציר האנכי שונה. זו בדיוק הנקודה: כשקובעים לשתי הקבוצות טווחים שווים, האחוזים הם "ברי השוואה". נקבע לשתיהן אותו רוחב:</p>
 <div class="cell"><pre class="code" dir="ltr">fig, axes = plt.subplots(<span class="tn">1</span>, <span class="tn">2</span>, figsize=(<span class="tn">10</span>, <span class="tn">3</span>))
 sns.histplot(data=clean[clean[<span class="ts">&quot;vehicle&quot;</span>] == <span class="ts">&quot;bike&quot;</span>], x=<span class="ts">&quot;minutes&quot;</span>, stat=<span class="ts">&quot;percent&quot;</span>, binwidth=<span class="tn">5</span>, ax=axes[<span class="tn">0</span>])
 axes[<span class="tn">0</span>].set_title(<span class="ts">&quot;Bike&quot;</span>)
