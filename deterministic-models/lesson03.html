@@ -48,6 +48,12 @@
 <div class="eq">x ≥ 100y</div>
 <p>אם <span class="m">x = 80</span> אז <span class="m">y</span> לא יכול להיות 1. אם <span class="m">x = 130</span>, המודל יבחר 1 לבד, כי זה מרוויח.</p>
 <div class="exam-note"><p><b>מבחן תשפ"ג מועד א:</b> "אם מספר הפרסומות למבוגרים גדול או שווה למספר לילדים, הערוץ ירוויח 2 ₪ נוספים". זה בונוס, והפתרון הרשמי הוא אילוץ אחד: <span class="m">x<sub>t</sub> − y<sub>t</sub> ≥ M(k<sub>t</sub> − 1)</span>.</p></div>
+<h3>כל המקרים עם סף, במקום אחד</h3>
+<p>הסף כאן הוא 30. שואלים "מה <span class="m">y</span> רוצה?", וכותבים אילוץ <b>רק לכיוון השני</b>. הכיוון שהוא רוצה ממילא יקרה לבד.</p>
+<div class="scroll"><table class="data wrap"><tr><th>הסיפור</th><th><span class="m">y</span> רוצה</th><th>מכריחים</th><th>האילוץ</th></tr><tr><td>קנס אם <span class="m">x</span> גדול מ־0</td><td>0</td><td>להיות 1</td><td><span class="m">x ≤ My</span></td></tr><tr><td>קנס אם <span class="m">x</span> גדול מ־30</td><td>0</td><td>להיות 1</td><td><span class="m">x ≤ 30 + My</span></td></tr><tr><td>קנס אם <span class="m">x</span> קטן מ־30</td><td>0</td><td>להיות 1</td><td><span class="m">x ≥ 30 − My</span></td></tr><tr><td>בונוס אם <span class="m">x</span> לפחות 30</td><td>1</td><td>להיות 0</td><td><span class="m">x ≥ 30y</span></td></tr><tr><td>בונוס אם <span class="m">x</span> לכל היותר 30</td><td>1</td><td>להיות 0</td><td><span class="m">x ≤ 30 + M(1 − y)</span></td></tr></table></div>
+<p><b>נבדוק את השורה האחרונה, שמבלבלת את כולם:</b> אם <span class="m">x = 50</span>, אז <span class="m">y = 1</span> ייתן <span class="m">50 ≤ 30</span>, וזה לא נכון. לכן <span class="m">y</span> חייב להיות 0, ואין בונוס. אם <span class="m">x = 20</span>, גם <span class="m">y = 0</span> וגם <span class="m">y = 1</span> מותרים, והמודל יבחר 1 כי זה מרוויח.</p>
+<div class="tip"><p><b>איך בודקים אילוץ עם <span class="m">y</span>?</b> מציבים שני מספרים, אחד בכל צד של הסף, ולכל אחד את שני הערכים של <span class="m">y</span>. ארבע הצבות קצרות, ורואים מיד אם הכיוון נכון.</p></div>
+<div class="warn"><p><b>כמה גדול <span class="m">M</span>?</b> גדול יותר מכל ערך ש־<span class="m">x</span> יכול לקבל, אבל לא סתם מיליארד. מספר מוגזם גורם למחשב לטעויות עיגול. אם הקיבולת היא 400, <span class="m">M = 400</span> מספיק.</p></div>
 </section>
 <section id="lab"><h2>מעבדה: קנס או בונוס</h2>
 <p>הזיזי את הייצור וראי אילו ערכים של <span class="m">y</span> מותרים, ומה המודל בוחר.</p>
@@ -118,6 +124,18 @@
 <p>שלושה משקיעים. אסור לקבל כסף מכל השלושה, אבל חייבים לפחות אחד. ואם מקבלים ממשקיע 1, אסור לקבל ממשקיע 2.</p>
 <details><summary>פתרון</summary>
 <div class="eq">y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub> ≤ 2<br>y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub> ≥ 1<br>y<sub>1</sub> + y<sub>2</sub> ≤ 1</div>
+</details>
+<h3>תרגיל 4: שיבוץ עם מי שלא מסתדרים</h3>
+<p>ארבעה רופאים (1 עד 4) משובצים לארבעה חדרים, רופא אחד בכל חדר. חדרים 2 ו־3 צמודים. רופאים 1 ו־4 לא מוכנים לשבת בחדרים צמודים. בחדר 1 חייב לשבת רופא 2 או רופא 3.</p>
+<details><summary>פתרון</summary>
+<p><span class="m">x<sub>ij</sub> = 1</span> אם רופא <span class="m">i</span> בחדר <span class="m">j</span>, ו־0 אם לא. <span class="m">i = 1, 2, 3, 4</span>, <span class="m">j = 1, 2, 3, 4</span>.</p>
+<p>כל רופא בחדר אחד, ובכל חדר רופא אחד:</p>
+<div class="eq">x<sub>i1</sub> + x<sub>i2</sub> + x<sub>i3</sub> + x<sub>i4</sub> = 1,  i = 1, 2, 3, 4<br>x<sub>1j</sub> + x<sub>2j</sub> + x<sub>3j</sub> + x<sub>4j</sub> = 1,  j = 1, 2, 3, 4</div>
+<p>"לא צמודים" הם <b>שני</b> אילוצים, כי יש שתי דרכים לשבת צמוד:</p>
+<div class="eq">x<sub>12</sub> + x<sub>43</sub> ≤ 1<br>x<sub>13</sub> + x<sub>42</sub> ≤ 1</div>
+<p>וחדר 1:</p>
+<div class="eq">x<sub>21</sub> + x<sub>31</sub> = 1</div>
+<p>למה <span class="m">≤ 1</span> ולא <span class="m">= 1</span>? כי מותר ששניהם לא יהיו בחדרים האלה בכלל.</p>
 </details>
 </section>
 <section id="mist"><h2>טעויות נפוצות</h2>

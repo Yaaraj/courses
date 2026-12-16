@@ -15,7 +15,7 @@
  <div class="wrap">
   <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a> · <a class="crumb" href="sheet.html">דף הנוסחאות</a>
   <h1>שיעור 4: עיבוד נתונים: תאריכים וקיבוץ</h1>
-  <p>השיעור מבוסס על המחברת <span dir="ltr">unit04_manipulations</span> של הקורס, על תרגולים 4 ו־5 ועל החזרה שלו על יחידה 4. נלמד לחבר שני קבצים, להפוך טקסט לתאריך ולהוציא ממנו חודש ויום, ובעיקר לענות על שאלות של "לכל..." בעזרת <code>groupby</code>. זה הכלי שהכי הרבה סעיפים במבחן צריכים.</p>
+  <p>השיעור מבוסס על הרצאה 6, על המחברת <span dir="ltr">unit04_manipulations</span> של הקורס, על תרגולים 4 ו־5 ועל החזרה שלו על יחידה 4. נלמד לחבר שני קבצים, להפוך טקסט לתאריך ולהוציא ממנו חודש ויום, ובעיקר לענות על שאלות של "לכל..." בעזרת <code>groupby</code>. זה הכלי שהכי הרבה סעיפים במבחן צריכים.</p>
  </div>
 </header>
 
@@ -201,6 +201,13 @@ df[[<span class="ts">&quot;order_date&quot;</span>, <span class="ts">&quot;date&
 date          datetime64[ns]
 dtype: object</pre></div></div>
   <p>ב־<code>format</code>, <code>%d</code> הוא יום, <code>%m</code> חודש ו־<code>%Y</code> שנה בארבע ספרות. <code>dayfirst=True</code> אומר רק "היום בא קודם". ההרצאה משתמשת ב־<code>format</code>. השורה עם <code>min</code> ו־<code>max</code> היא עוד בדיקת שפיות: התאריכים צריכים להיות בין 1 בינואר ל־31 בדצמבר 2025.</p>
+  <h3>למה התאריך הגיע כטקסט</h3>
+  <p>קובץ <code>csv</code> שומר רק תווים. מספר קל לזהות, ולכן <code>pandas</code> הופך אותו למספר. כל דבר אחר, גם תאריך, נשאר טקסט. לכן ההמרה היא הדבר <b>הראשון</b> שעושים אחרי קריאה של קובץ עם תאריכים.</p>
+  <p>המלכודת: על טקסט <code>min</code> ו־<code>max</code> <b>עובדות בלי שגיאה</b>, אבל הן משוות לפי סדר התווים, כמו במילון.</p>
+<div class="cell"><pre class="code" dir="ltr">print(few.min())
+print(pd.to_datetime(few, dayfirst=True).min())</pre><div class="outs"><pre class="out">02/04/2025
+2025-03-05 00:00:00</pre></div></div>
+  <p>כטקסט, "02/04" בא לפני "05/03" כי 0 ואז 2 קטן מ־0 ואז 5. אבל 5 במרץ מוקדם מ־2 באפריל. רק אחרי ההמרה מתקבלת התשובה הנכונה.</p>
   <h3>להוציא חלקים מתאריך</h3>
   <p>מעמודה של תאריכים מוציאים חלקים בעזרת <code>.dt</code>. בהרצאה השתמשנו ב־<code>pd.DatetimeIndex(df["date"]).month</code>, וכותבים <code>df["date"].dt.month</code>. התוצאה זהה.</p>
 <div class="cell"><pre class="code" dir="ltr">df[<span class="ts">&quot;month&quot;</span>] = df[<span class="ts">&quot;date&quot;</span>].dt.month
@@ -243,6 +250,9 @@ df[[<span class="ts">&quot;date&quot;</span>, <span class="ts">&quot;month&quot;
   </tbody>
 </table></div></div></div>
   <p><code>day_name()</code> נותנת את שם היום באנגלית, עם סוגריים כי זו פעולה. <code>strftime</code> כותבת את התאריך כטקסט בצורה שבוחרים: <code>"%Y-%m"</code> נותן שנה ומקף וחודש, ו־<code>"%A"</code> נותן את שם היום, כמו <code>day_name()</code>. <code>.all()</code> בודקת שכל ערכי המסכה הם אמת: שתי הדרכים לחודש נתנו אותו דבר ב־420 השורות.</p>
+  <p><b>עם סוגריים או בלי?</b> חלק שהוא מספר כותבים בלי סוגריים: <code>.dt.year</code>, <code>.dt.month</code>, <code>.dt.day</code>, <code>.dt.dayofyear</code> (היום ה־כמה בשנה, 1 עד 366). שם או טקסט הם פעולה, ולכן עם סוגריים: <code>.dt.day_name()</code>, <code>.dt.strftime("%Y-%m")</code>.</p>
+  <div class="box"><p style="margin:0"><b><code>strftime</code> מחזירה טקסט, לא תאריך.</b> היא טובה להצגה ולקיבוץ. לחישובים, כמו חיסור או סינון לפי טווח, חוזרים לעמודת התאריך עצמה. אם כותבים <code>.dt</code> על עמודה שעוד לא הומרה, מקבלים שגיאה: <span dir="ltr">Can only use .dt accessor with datetimelike values</span>.</p></div>
+  <div class="box"><p style="margin:0"><b>יש שגיאה אדומה וארוכה? קוראים שתי שורות.</b> הראשונה אומרת באיזו שורה שלך הבעיה. האחרונה אומרת מה הבעיה, ולפעמים גם מה לכתוב במקום, כמו <code>format</code> בשגיאה שלמעלה. כל מה שבאמצע הוא קוד פנימי של הספרייה.</p></div>
   <h3>חיסור של תאריכים</h3>
   <p>כמה ימים עברו מההזמנה עד המסירה? מחסרים. התוצאה היא <b>משך זמן</b>, ו־<code>.dt.days</code> הופך אותו למספר ימים. רואים בתרגול את <code>.dt.total_seconds()</code>, שנותן שניות, ואז מחלקים ב־60 כדי לקבל דקות.</p>
 <div class="cell"><pre class="code" dir="ltr">df[<span class="ts">&quot;days&quot;</span>] = (df[<span class="ts">&quot;delivered&quot;</span>] - df[<span class="ts">&quot;date&quot;</span>]).dt.days
@@ -302,6 +312,22 @@ df[[<span class="ts">&quot;goods&quot;</span>, <span class="ts">&quot;shipping&q
 shipping     8635
 dtype: int64</pre></div></div>
   <p>בלי <code>axis=1</code> מקבלים שני מספרים: סך מחירי הצמחים בשנה וסך דמי המשלוח. ההבדל בין <code>sum(axis=1)</code> ל־<code>+</code>: <code>sum</code> מדלגת על ערכים חסרים, ו־<code>+</code> מחזיר ערך חסר אם אחד מהם חסר.</p>
+  <h3>כשחסר ערך: האם חסר פירושו אפס?</h3>
+  <p>בחנות רשמו לכל הזמנה כמה עציצים נשברו (<code>broken</code>) וכמה הגיעו באיחור (<code>late</code>), אבל מילאו רק כשקרה משהו. חברו בשתי הדרכים:</p>
+<div class="cell"><pre class="code" dir="ltr">bad = pd.DataFrame({&quot;broken&quot;: [1, 1, 2, None], &quot;late&quot;: [None, 3, 1, None]})
+bad[&quot;plus&quot;] = bad[&quot;broken&quot;] + bad[&quot;late&quot;]
+bad[&quot;total&quot;] = bad[[&quot;broken&quot;, &quot;late&quot;]].sum(axis=1)
+bad</pre><div class="outs"><pre class="out">   broken  late  plus  total
+0     1.0   NaN   NaN    1.0
+1     1.0   3.0   4.0    4.0
+2     2.0   1.0   3.0    3.0
+3     NaN   NaN   NaN    0.0</pre></div></div>
+  <p>אין שגיאה באף דרך, אבל התוצאות שונות. <code>sum</code> התייחסה לחסר כאל 0, גם בשורה 3 שבה אין שום מידע. האם זה נכון? תלוי <b>למה</b> הערך חסר:</p>
+  <ul class="mist">
+   <li><b>חסר פירושו "לא קרה":</b> לא נשבר שום עציץ, ולכן לא רשמו. כאן 0 הוא הערך הנכון, ועדיף לכתוב אותו במפורש לפני החישוב: <code>bad[["broken", "late"]] = bad[["broken", "late"]].fillna(0)</code>.</li>
+   <li><b>חסר פירושו "לא יודעים":</b> מחיר שלא נרשם הוא לא 0 ש"ח. מילוי ב־0 יוריד את הממוצע בלי סיבה. משאירים חסר, או מורידים את השורות האלה: <code>df.dropna(subset=["goods"])</code>. <code>subset</code> אומר באילו עמודות לחפש את החסרים.</li>
+  </ul>
+  <p>ועוד בדיקה לפני שבונים עמודה: <b>כמה ערכים יש בה בכלל?</b> <code>bad["broken"].count()</code>. אם מתוך עשרות אלפי שורות רק כמה עשרות מלאות, אין על מה לבנות ניתוח, ועדיף לבחור עמודה אחרת.</p>
  </section>
 
  <!-- ===================== groupby ===================== -->
@@ -386,6 +412,7 @@ Name: rating, dtype: int64</pre></div></div>
   <p>בהרצאה ספרו עם <code>count</code> על עמודה בלי ערכים חסרים, ולכן זה יצא כמו מספר השורות. ב"כמה הזמנות" עדיף <code>size</code>, ובשאלה "כמה לקוחות נתנו ציון" צריך <code>count</code>.</p>
   <div class="box key"><p style="margin:0"><b>חסר שמתחפש למילה.</b> בעמודת הערוץ יש 34 הזמנות שכתוב בהן <code>Unknown</code>. זה מידע חסר, אבל הוא כתוב כטקסט ולא כתא ריק, ולכן <code>count</code> ו־<code>size</code> סופרים אותו כקבוצה רגילה. ראינו את אותו דבר בנתוני הציפורים, שבהם ב־72% מהשורות כתוב <code>Unknown</code>. לפני שמקבצים, בודקים את הערכים עם <code>value_counts</code>, ומחליטים אם להוציא אותם.</p></div>
   <p>ועוד דבר ש־<code>groupby</code> עושה בשקט: שורות שבהן <b>עמודת הקיבוץ</b> חסרה לא נכנסות לאף קבוצה. אם מקבצים לפי עמודה עם הרבה חוסרים, הטבלה מדברת רק על חלק מהנתונים. כדאי לכתוב את זה במשפט.</p>
+  <p><b>הקשר ל־<code>value_counts</code>:</b> <code>df["channel"].value_counts()</code> ו־<code>df.groupby("channel").size()</code> נותנות אותם מספרים. <code>value_counts</code> יודעת רק לספור, וממיינת מהגדול לקטן. <code>groupby</code> יודעת כל חישוב, וממיינת לפי שם הקבוצה.</p>
  </section>
 
  <!-- ===================== result ===================== -->
@@ -853,6 +880,15 @@ L 450.290625 22.318125
 </svg>
 </div></div></div>
   <p>אלה בדיוק המספרים של <code>df.groupby("month")["total"].sum()</code>. ברירת המחדל של <code>estimator</code> היא ממוצע. <code>errorbar=None</code> מוריד את הקווים השחורים שמעל העמודות, שמראים עד כמה הממוצע בטוח. בקורס הזה בדרך כלל מורידים אותם. בהרצאה מראים גם <code>lineplot</code> עם <code>estimator</code>, שמתאים כשציר האופקי הוא זמן, כמו חודשים.</p>
+  <h3>העמודה בגובה 1.5: כמה, סכום או ממוצע?</h3>
+  <p>בחנות היו ב־2023 שתי תקלות: באחת נשבר עציץ אחד, ובשנייה נשברו שניים. גרף <code>barplot</code> רגיל יראה עמודה בגובה 1.5. איך נשבר עציץ וחצי? לא נשבר. זה <b>ממוצע לתקלה</b>. אותם נתונים נותנים שלוש תשובות, לשלוש שאלות:</p>
+  <div class="scroll"><table class="data">
+   <tr><th>השאלה</th><th>חישוב</th><th>תוצאה</th></tr>
+   <tr><td>כמה תקלות היו?</td><td><code>count</code></td><td>2</td></tr>
+   <tr><td>כמה עציצים נשברו בסך הכול?</td><td><code>sum</code></td><td>3</td></tr>
+   <tr><td>כמה נשברו בממוצע בכל תקלה?</td><td><code>mean</code>, ברירת המחדל</td><td>1.5</td></tr>
+  </table></div>
+  <p>לכן בכל <code>barplot</code> כותבים <code>estimator</code> במפורש, ובכותרת הציר אומרים מה נמדד. וכשמספר נראה מוזר, בודקים אותו מול <code>groupby</code> עם <code>agg(["count", "sum", "mean"])</code>.</p>
   <p>מתי בכל זאת צריך לקבץ לפני הגרף? כשרוצים להציג רק חלק מהקבוצות, למשל "שלוש הקטגוריות עם הכי הרבה הזמנות". אז מקבצים, ממיינים, לוקחים <code>head(3)</code>, ומציירים את טבלת הסיכום, אחרי <code>reset_index()</code>.</p>
  </section>
 
@@ -1067,6 +1103,7 @@ per_city[per_city &gt; <span class="tn">100</span>]</pre><div class="outs"><pre 
 Jerusalem    112
 Tel Aviv     140
 dtype: int64</pre></div></div>
+  <div class="box"><p style="margin:0"><b>מספיק לדעת את דרך 1.</b> בהרצאה 6 נאמר ש־<code>filter</code> עם <code>lambda</code> לא יהיה במבחן. דרך 2 כאן כדי שתדעי לקרוא קוד כזה כשפוגשים אותו.</p></div>
   <p><b>דרך 2: <code>filter</code>, כמו בהרצאה.</b> <code>filter</code> מקבלת פונקציה קצרה, <code>lambda</code>. <code>x</code> הוא קבוצה אחת, כל השורות של עיר אחת, והפונקציה מחזירה אמת אם להשאיר אותה:</p>
 <div class="cell"><pre class="code" dir="ltr">big = df.groupby(<span class="ts">&quot;city&quot;</span>).filter(<span class="tk">lambda</span> x: <span class="tb">len</span>(x) &gt; <span class="tn">100</span>)
 <span class="tb">print</span>(<span class="tb">len</span>(big))
@@ -2045,6 +2082,8 @@ by_days</pre><div class="outs"><div class="out tbl"><table class="dataframe df">
    <li><b>לא לבדוק <code>value_counts</code> לפני קיבוץ.</b> <code>Unknown</code> או <code>-</code> הם חוסרים שנספרים כקבוצה.</li>
    <li><b>לצפות ש־<code>max</code> יחזיר את השורה.</b> הוא מחזיר ערך. לשורה: <code>idxmax</code> ו־<code>loc</code>.</li>
    <li><b>לשכוח את סוגריים המרובעים הכפולים כשצריך טבלה.</b> <code>["c"]</code> נותן סדרה.</li>
+   <li><b>למלא חסרים ב־0 בלי לחשוב.</b> "לא קרה" הוא 0. "לא יודעים" הוא לא 0.</li>
+   <li><b>לקרוא ממוצע כאילו הוא סכום</b> ב־<code>barplot</code> בלי <code>estimator</code>.</li>
    <li><b>לקבץ לפי חודש כשיש כמה שנים.</b> ינואר של שנים שונות מתערבב. השתמשי ב־<code>"%Y-%m"</code>.</li>
    <li><b>להסיק מסקנה מהשוואה של ממוצעים בלי לבדוק משתנה מבלבל.</b> שאלי: הקבוצות שונות במשהו נוסף?</li>
    <li><b>ממוצע של קבוצה קטנה מאוד.</b> כתבי כמה שורות יש בכל קבוצה, עם <code>size</code> לצד הממוצע.</li>

@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="wrap"><a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a><h1>שיעור 7: רווח סמך לשתי אוכלוסיות</h1><p>שתי מכונות, שתי שיטות, לפני ואחרי: רוב ההחלטות הן השוואה. בונים רווח סמך להפרש, והשאלה המרכזית היא אם האפס נמצא בתוכו.</p></div></header>
 <div class="wrap">
-<nav class="nav" aria-label="ניווט בדף"><a href="#why">למה זה חשוב</a><a href="#case">זיהוי המקרה</a><a href="#prop">הפרש פרופורציות</a><a href="#known">תוחלות, σ ידועות</a><a href="#pooled">תוחלות, σ לא ידועות</a><a href="#paired">מדגם מזווג</a><a href="#sis">תרגיל אח</a><a href="#mist">טעויות נפוצות</a><a href="#rem">מה לזכור</a><a href="#quiz">שאלות</a></nav>
+<nav class="nav" aria-label="ניווט בדף"><a href="#why">למה זה חשוב</a><a href="#case">זיהוי המקרה</a><a href="#prop">הפרש פרופורציות</a><a href="#known">תוחלות, σ ידועות</a><a href="#pooled">תוחלות, σ לא ידועות</a><a href="#read">לקרוא את הרווח</a><a href="#paired">מדגם מזווג</a><a href="#sis">תרגיל אח</a><a href="#mist">טעויות נפוצות</a><a href="#rem">מה לזכור</a><a href="#quiz">שאלות</a></nav>
 <section id="why"><h2>למה זה חשוב</h2>
 <p class="lead">אותו מבנה כמו בשיעור 6, עם טעות תקן אחרת. רוב הנקודות הולכות על <b>בחירת המקרה</b>: פרופורציות או תוחלות, תלויים או לא.</p>
 <div class="box key"><p><b>כל האינפורמציה באפס.</b> הרווח הוא להפרש <span class="m">μ<sub>x</sub> − μ<sub>y</sub></span>. הפרש 0 פירושו שאין הבדל.</p></div>
@@ -32,6 +32,12 @@
 <p><b>ובביטחון 99%?</b> <span class="m">0.08 ± 2.58 · 0.0357</span>, בין −0.012 ל־0.172.</p>
 <div class="fig"><svg viewBox="0 0 560 170" role="img" aria-label="רווח סמך שמכיל את האפס"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs><line x1="16.0" y1="70.0" x2="544.0" y2="70.0" stroke="var(--ink)" stroke-width="1.5"/><rect x="101.8" y="62" width="376.8" height="16" rx="8" fill="var(--grn)" fill-opacity=".35"/><line x1="101.8" y1="54.0" x2="101.8" y2="86.0" stroke="var(--grn)" stroke-width="3"/><text x="101.8" y="108.0" text-anchor="middle" style="fill:var(--grn);font-size:19px;font-weight:700" >−0.012</text><text x="101.8" y="42.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:16px;font-weight:400" >גבול תחתון</text><line x1="478.7" y1="54.0" x2="478.7" y2="86.0" stroke="var(--grn)" stroke-width="3"/><text x="478.7" y="108.0" text-anchor="middle" style="fill:var(--grn);font-size:19px;font-weight:700" >0.172</text><text x="478.7" y="42.0" text-anchor="middle" direction="rtl" style="fill:var(--soft);font-size:16px;font-weight:400" >גבול עליון</text><circle cx="290.2" cy="70.0" r="7" fill="var(--mag)" stroke="none" stroke-width="1.5"/><text x="290.2" y="132.0" text-anchor="middle" style="fill:var(--mag);font-size:19px;font-weight:700" >0.08</text><line x1="126.4" y1="48.0" x2="126.4" y2="92.0" stroke="var(--blu)" stroke-width="2.5" stroke-dasharray="5 4"/><text x="126.4" y="158.0" text-anchor="middle" style="fill:var(--blu);font-size:19px;font-weight:700" >0</text></svg></div>
 <p>עכשיו 0 בפנים, ואי אפשר לקבוע. <b>אותם נתונים, רמת ביטחון אחרת, מסקנה אחרת.</b></p>
+<div class="warn"><p><b>הסימן אומר מי גדול, לא מי טוב.</b> אם <span class="m">p</span> הוא אחוז <b>פגומים</b> והרווח ל־<span class="m">p<sub>A</sub> − p<sub>B</sub></span> כולו שלילי, אז לקו א יש פחות פגומים, ולכן <b>הוא</b> העדיף. תמיד לשאול: גדול זה טוב או רע?</p></div>
+<details><summary>מאיפה מגיעה טעות התקן</summary>
+<p><span class="m">X</span> ו־<span class="m">Y</span> בינומיים ובלתי תלויים. <span class="mw"><span class="m long">V(p̂<sub>x</sub>) = V(X/n<sub>x</sub>) = (1/n<sub>x</sub><sup>2</sup>) · n<sub>x</sub>·p<sub>x</sub>(1 − p<sub>x</sub>) = p<sub>x</sub>(1 − p<sub>x</sub>)/n<sub>x</sub></span>,</span> ואותו דבר ל־<span class="m">Y</span>. בהפרש <b>מחברים</b> שונויות, כי כל מדגם מוסיף אי־ודאות משלו:</p>
+<div class="eq">V(p̂<sub>x</sub> − p̂<sub>y</sub>) = <span class="fr"><span>p<sub>x</sub>(1−p<sub>x</sub>)</span><span>n<sub>x</sub></span></span> + <span class="fr"><span>p<sub>y</sub>(1−p<sub>y</sub>)</span><span>n<sub>y</sub></span></span></div>
+<p><span class="m">SE</span> היא השורש.</p>
+</details>
 </section>
 <section id="known"><h2>הפרש תוחלות כששתי סטיות התקן ידועות</h2>
 <div class="eq">(X̄ − Ȳ) ± Z<sub>1−α/2</sub> · <span class="rt">√<span><span class="fr"><span>σ<sub>x</sub><sup>2</sup></span><span>n</span></span> + <span class="fr"><span>σ<sub>y</sub><sup>2</sup></span><span>m</span></span></span></span></div>
@@ -55,6 +61,17 @@
 <div class="tip"><p><b>כתוב "הניחי שוויון שונויות"?</b> מדלגים על מבחן F. <b>לא כתוב?</b> דף הנוסחאות דורש לבדוק. <b>יצא שהן לא שוות?</b> בקורס אי אפשר לפתור ביד, וכותבים את זה.</p></div>
 <h3>מעבדה: מתי האפס נכנס</h3>
 <div class="lab"><div class="ctl"><label for="d1">הפרש הממוצעים</label><input type="range" id="d1" min="-8" max="8" step="0.5" value="5"><label for="d2">גודל כל מדגם</label><input type="range" id="d2" min="3" max="40" step="1" value="9"></div><svg class="mini" id="ds" viewBox="0 0 560 130" role="img" aria-label="רווח סמך להפרש מול האפס"></svg><div class="read"><div><small>הרווח</small><b id="di" dir="ltr"></b></div></div><p class="cap" id="dc" aria-live="polite"></p></div>
+</section>
+<section id="read"><h2>מה אפשר להסיק מהרווח</h2>
+<p>נמשיך עם מסלולי הנסיעה: הרווח הוא בין 1.20 ל־8.80 דקות, בביטחון 95%.</p>
+<h3>"מקובל לחשוב שההפרש הוא 6 דקות". האם זה סביר?</h3>
+<p>6 נמצא בתוך הרווח, ולכן הטענה <b>מתיישבת</b> עם הנתונים. זו לא הוכחה: גם 3 וגם 8 נמצאים בפנים. טענה מחוץ לרווח, למשל 10 דקות, לא מתיישבת ברמת הביטחון הזאת.</p>
+<h3>מעלים את הביטחון ל־99%</h3>
+<p><span class="m">t<sub>0.995</sub>(16) = 2.921</span>, <span class="m">5 ± 2.921 · 1.791 = 5 ± 5.23</span>, בין −0.23 ל־10.23. <b>האפס נכנס פנימה.</b> אותם נתונים, אבל עכשיו כבר אי אפשר לקבוע איזה מסלול ארוך יותר. יותר ביטחון פירושו רווח רחב יותר ומסקנה זהירה יותר.</p>
+<h3>מישהו פרסם רווח. באיזו רמת ביטחון?</h3>
+<p>לפי אותם נתונים פורסם הרווח 2.60 עד 7.40. הוא קצר יותר, ולכן רמת הביטחון <b>נמוכה</b> מ־95%. כמה בדיוק?</p>
+<ol class="steps"><li>חצי האורך: <span class="m">(7.40 − 2.60)/2 = 2.40</span>. זה <span class="m">t · SE</span>.</li><li><span class="m">t = 2.40/1.791 = 1.34</span>.</li><li>בשורה 16 של טבלת t, הערך הקרוב הוא 1.337, בעמודה 0.90. לכן <span class="m">1 − α/2 = 0.90</span>.</li><li><span class="m">α = 0.20</span>, ורמת הביטחון היא <b>80%</b>.</li></ol>
+<div class="tip"><p>הרווח מדבר על <b>הממוצעים</b>. ייתכן בהחלט שנסיעה אחת במסלול ב תהיה ארוכה מנסיעה במסלול א.</p></div>
 </section>
 <section id="paired"><h2>מדגם מזווג</h2>
 <p>אותו פריט נמדד פעמיים. במקום שני מדגמים מחשבים <b>הפרש לכל זוג</b>, ומקבלים מדגם <b>אחד</b> של הפרשים. מכאן זה בדיוק שיעור 6.</p>

@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="wrap"><a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a><h1>שיעור 5: אומד נראות מקסימלית</h1><p>יש מדגם, ויש כמה ערכים אפשריים לפרמטר. איזה מהם מסביר את המדגם הכי טוב? זה אומד נראות מקסימלית, ויש לו מתכון קבוע של ארבעה צעדים.</p></div></header>
 <div class="wrap">
-<nav class="nav" aria-label="ניווט בדף"><a href="#why">למה זה חשוב</a><a href="#idea">נראות</a><a href="#disc">כמה ערכים אפשריים</a><a href="#recipe">המתכון</a><a href="#geo">דוגמה מלאה</a><a href="#proofs">עוד שלוש הוכחות</a><a href="#own">צפיפות לא מוכרת</a><a href="#unif">המקרה שבו לא גוזרים</a><a href="#list">רשימת התוצאות</a><a href="#sis">תרגיל אח</a><a href="#mist">טעויות נפוצות</a><a href="#rem">מה לזכור</a><a href="#quiz">שאלות</a></nav>
+<nav class="nav" aria-label="ניווט בדף"><a href="#why">למה זה חשוב</a><a href="#idea">נראות</a><a href="#disc">כמה ערכים אפשריים</a><a href="#recipe">המתכון</a><a href="#geo">דוגמה מלאה</a><a href="#proofs">עוד שלוש הוכחות</a><a href="#two">שני מדגמים שונים</a><a href="#inv">אומד לפונקציה</a><a href="#own">צפיפות לא מוכרת</a><a href="#unif">המקרה שבו לא גוזרים</a><a href="#list">רשימת התוצאות</a><a href="#sis">תרגיל אח</a><a href="#mist">טעויות נפוצות</a><a href="#rem">מה לזכור</a><a href="#quiz">שאלות</a></nav>
 <section id="why"><h2>למה זה חשוב</h2>
 <p class="lead">זו שיטה כללית: היא עובדת לכל התפלגות, גם כשאין רעיון לאומד. במבחן זו שאלה טכנית עם צעדים קבועים, ולכן אפשר לקבל בה את מלוא הנקודות.</p>
 <div class="story"><p>מצאת עוגייה עם 12 שבבי שוקולד. במאפייה א יש בממוצע 5 שבבים, ובמאפייה ב יש 11. מאיפה העוגייה? בחרת בב, כי שם התוצאה שראית <b>סבירה יותר</b>. זו כל השיטה.</p></div>
@@ -70,10 +70,27 @@
 <p><b>דוגמה:</b> ב־3 ימים נבדקו 20 מוצרים ביום, ונמצאו 2, 1 ו־4 פגומים. <span class="m">p̂ = 7 / 60 = 0.117</span>.</p>
 </details>
 </section>
+<section id="two"><h2>שני מדגמים עם זמנים שונים</h2>
+<p>פניות מגיעות למוקד לפי פואסון, בקצב <span class="m">λ</span> <b>לשעה</b>. בשעה הראשונה נספרו <span class="m">X = 5</span> פניות. בספירה הבאה שכחו לאפס את המונה, ולכן <span class="m">Y = 19</span> הוא המספר של <b>שלוש</b> שעות. מהו אומד הנראות המקסימלית ל־<span class="m">λ</span>?</p>
+<div class="warn"><p><b>אי אפשר לקחת את התוצאה המוכרת, ממוצע.</b> הממוצע של 5 ו־19 הוא 12, וזה לא קצב לשעה. <span class="m">X ~ P(λ)</span>, אבל <span class="m">Y ~ P(3λ)</span>. כשהפרמטר לא זהה בשתי התצפיות, עוברים את כל ארבעת הצעדים.</p></div>
+<ol class="steps"><li><b>נראות:</b> כופלים את שתי ההסתברויות.<div class="eq">L(λ) = <span class="fr"><span>e<sup>−λ</sup>·λ<sup>X</sup></span><span>X!</span></span> · <span class="fr"><span>e<sup>−3λ</sup>·(3λ)<sup>Y</sup></span><span>Y!</span></span></div></li><li><b>לוגריתם:</b> כל מה שלא תלוי ב־<span class="m">λ</span> נכנס ל"קבוע".<div class="eq">ln L = −4λ + (X + Y)·ln(λ) + <span class="h">קבוע</span></div></li><li><b>נגזרת:</b><div class="eq">−4 + <span class="fr"><span>X + Y</span><span>λ</span></span> = 0   ⟹   λ̂ = <span class="fr"><span>X + Y</span><span>4</span></span> = <span class="fr"><span>24</span><span>4</span></span> = 6</div></li><li><b>נגזרת שנייה:</b> <span class="m">−(X + Y)/λ<sup>2</sup> < 0</span>, מקסימום.</li></ol>
+<p><b>היגיון:</b> 24 פניות ב־4 שעות הן 6 לשעה.</p>
+<p><b>האם הוא חסר הטיה?</b> <span class="m">E(λ̂) = (λ + 3λ)/4 = λ</span>. כן.</p>
+<p><b>והאם הוא עדיף על <span class="m">X</span> לבדו?</b> <span class="m">V(λ̂) = (λ + 3λ)/16 = λ/4</span>, לעומת <span class="m">V(X) = λ</span>. השונות קטנה פי 4, כי יש מידע של 4 שעות במקום שעה אחת.</p>
+</section>
+<section id="inv"><h2>חוק השמירה: אומד לפונקציה של הפרמטר</h2>
+<div class="box key"><p><b>אם <span class="m">θ̂</span> הוא אומד נראות מקסימלית ל־<span class="m">θ</span>, אז <span class="m">g(θ̂)</span> הוא אומד נראות מקסימלית ל־<span class="m">g(θ)</span>.</b> מה שעושים לפרמטר, עושים גם לאומד. לא חוזרים על כל הגזירה.</p></div>
+<ul class="mist"><li><b>קצב לשעתיים במוקד:</b> <span class="m">2λ̂ = 12</span> פניות.</li><li><b>תוחלת השיחות עד מכירה:</b> בדוגמה הגיאומטרית <span class="m">p̂ = 4/15</span>. התוחלת היא <span class="m">1/p</span>, ולכן האומדן שלה הוא <span class="m">15/4 = 3.75</span> שיחות.</li></ul>
+<div class="warn"><p><b>החוק הזה לא נכון לחוסר הטיה.</b> ראינו בשיעור 4 ש־<span class="m">θ̂<sup>2</sup></span> מוטה גם כש־<span class="m">θ̂</span> חסר הטיה. חוסר הטיה נשמר רק בשינוי ליניארי, ונראות מקסימלית נשמרת תמיד.</p></div>
+</section>
 <section id="own"><h2>צפיפות לא מוכרת</h2>
 <p>זמן יחסי לסיום משימה: <span class="m">f(x) = θ·x<sup>θ−1</sup></span> עבור <span class="m">0 < x < 1</span>. במדגם: 0.5, 0.8, 0.9.</p>
 <ol class="steps"><li><span class="m">L(θ) = θ<sup>n</sup> · (Πx<sub>i</sub>)<sup>θ−1</sup></span></li><li><span class="mw"><span class="m long">ln L = n·ln(θ) + (θ − 1)·Σln(x<sub>i</sub>)</span></span></li><li><span class="m">n/θ + Σln(x<sub>i</sub>) = 0</span>, ולכן<div class="eq">θ̂ = − <span class="fr"><span>n</span><span>Σ ln(x<sub>i</sub>)</span></span></div></li><li><span class="m">−n/θ<sup>2</sup> < 0</span>, מקסימום.</li></ol>
 <p><b>הצבה:</b> <span class="mw"><span class="m long">ln(0.5) + ln(0.8) + ln(0.9) = −0.693 − 0.223 − 0.105 = −1.022</span>,</span> ולכן <span class="m">θ̂ = 3 / 1.022 = 2.94</span>.</p>
+<h3>שני אומדים לאותו דבר לא חייבים להסכים</h3>
+<p>בהתפלגות הזאת <span class="m">E(X) = θ/(θ + 1)</span>. נאמוד את <b>התוחלת</b> בשתי דרכים:</p>
+<ul class="mist"><li><b>אומד חסר הטיה:</b> הממוצע, בכל התפלגות. <span class="m">(0.5 + 0.8 + 0.9)/3 = 0.733</span>.</li><li><b>אומד נראות מקסימלית:</b> לפי חוק השמירה מציבים את <span class="m">θ̂</span>: <span class="m">2.94/3.94 = 0.746</span>.</li></ul>
+<div class="box key"><p><b>שתי שאלות שונות.</b> "חסר הטיה" היא <b>תכונה</b> שבודקים באומד. "נראות מקסימלית" היא <b>שיטה</b> לייצר אומד. לכן ייתכן שיתקבלו שני מספרים, ושניהם נכונים.</p></div>
 </section>
 <section id="unif"><h2>אחידה: המקרה שבו לא גוזרים</h2>
 <p><span class="m">X ~ U(0, b)</span>, ובמדגם: 3.1, 9, 5.5, 6.2, 7.2. מהו <span class="m">b̂</span>?</p>

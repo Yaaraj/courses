@@ -39,7 +39,8 @@
    <li><span class="n">4</span><span><a href="lesson04.html">תעריף העמסה מפעלי ומחלקתי</a><span class="sub">תעריף אחד לכל המפעל מול תעריף לכל מחלקה · בחירת בסיס לכל מחלקה · השפעה על עלות המוצר</span></span><span class="st ready">מוכן</span></li>
    <li><span class="n">5</span><span><a href="lesson05.html">מערכת תמחיר הזמנה</a><span class="sub">כרטיס הזמנה · מלאי פתיחה · חלוקת הסטייה לפי מהותיות · עלות המכר מול מלאי סגירה</span></span><span class="st ready">מוכן</span></li>
    <li><span class="n">6</span><span><a href="lesson06.html">תמחיר הזמנה עם מחלקות, ואחוז הסטייה</a><span class="sub">הזמנות שעוברות כמה מחלקות · אחוז הסטייה · תרגילים מלאים</span></span><span class="st ready">מוכן</span></li>
-   <li><span class="n">7</span><span><a href="lesson07.html">מחלקות שירות</a><span class="sub">השיטה הישירה · שיטת המדרגות · השיטה האלגברית · תעריף מחלקתי אחרי ההעמסה</span></span><span class="st ready">מוכן</span></li>
+   <li><span class="n">7</span><span><a href="lesson07.html">מחלקות שירות</a><span class="sub">השיטה הישירה · השיטה המדורגת · השיטה האלגברית · תעריף מחלקתי אחרי ההעמסה</span></span><span class="st ready">מוכן</span></li>
+   <li><span class="n">8</span><span><a href="lesson08.html">ניתוח נקודת איזון</a><span class="sub">תרומה ליחידה · איזון ביחידות ובהכנסות · מרווח ביטחון · רווח מטרה · מס וכמה מוצרים</span></span><span class="st ready">מוכן</span></li>
    <li><span class="n">★</span><span><a href="review.html">פרק חזרה למבחן</a><span class="sub">מבנה המבחן ואסטרטגיה · כל סוגי השאלות עם פתרון מלא · מבחן תרגול שלם עם בדיקה אוטומטית</span></span><span class="st ready">מוכן</span></li>
   </ul>
   <h3>נושאים שעוד לא נלמדו בכיתה</h3>
@@ -49,7 +50,6 @@
    <li><span class="n">·</span><span><b>מוצרים משותפים ומוצרי לוואי</b><span class="sub">נושא 5 בסילבוס</span></span><span class="st soon">אחרי ההרצאה</span></li>
    <li><span class="n">·</span><span><b>תמחיר תהליך, עם פחת ובלעדיו</b><span class="sub">נושא 6 בסילבוס</span></span><span class="st soon">אחרי ההרצאה</span></li>
    <li><span class="n">·</span><span><b>ניתוח סטיות בתמחיר תקן</b><span class="sub">נושא 7 בסילבוס</span></span><span class="st soon">אחרי ההרצאה</span></li>
-   <li><span class="n">·</span><span><b>נקודת איזון, למוצר אחד ולכמה מוצרים</b><span class="sub">נושא 8 בסילבוס</span></span><span class="st soon">אחרי ההרצאה</span></li>
    <li><span class="n">·</span><span><b>מודלים לקבלת החלטות</b><span class="sub">נושא 9 בסילבוס</span></span><span class="st soon">אחרי ההרצאה</span></li>
    <li><span class="n">·</span><span><b>תמחיר ישיר מול תמחיר ספיגה</b><span class="sub">נושא 10 בסילבוס</span></span><span class="st soon">אחרי ההרצאה</span></li>
   </ul>
@@ -59,7 +59,7 @@
   <h2>על המבחן</h2>
   <div class="rules">
    <div class="box"><h3>מתי</h3><p>מועד א: יום רביעי, <b>13.1.2027</b>, 14:30 עד 16:00. מועד ב: <b>14.2.2027</b>.</p></div>
-   <div class="box"><h3>מבנה</h3><p>מבחן אמריקאי. שעה וחצי, בערך <b>20 שאלות</b> בחמישה או שישה תרחישים. בכל תרחיש 3 או 4 שאלות, ויש גם שאלות עיוניות (מהרצאה 4 ומתרגול 2).</p></div>
+   <div class="box"><h3>מבנה</h3><p>מבחן אמריקאי, שעה וחצי. לפי הרצאה 8: <b>5 שאלות</b>, אחת לכל נושא, ובכל אחת <b>3 סעיפים</b>. יחד 15 סעיפים, בערך 6.67 נקודות לסעיף.</p></div>
    <div class="box"><h3>חומר עזר</h3><p><b>אין דף נוסחאות.</b> דף אישי רק באישור מראש. מחשבון מותר. את החישובים כותבים במחברת (מתרגול 5).</p></div>
    <div class="box key"><h3>הציון</h3><p>המבחן הוא <b>90%</b> מהציון, וצריך לפחות 60 בו. "ניתוח אירוע תמחיר" הוא 10%. המטלות הן 0% מהציון (לפי הסילבוס).</p></div>
   </div>
@@ -87,7 +87,7 @@
   document.getElementById('days').textContent=d>0?d:'היום';
   const lis=[...document.querySelectorAll('#lessons .lessons:first-of-type li')];
   let n=0; lis.forEach(li=>{ if(li.querySelector('.st.ready')){li.classList.add('is-ready'); if(li.querySelector('a[href^="lesson"]')) n++;} });
-  document.getElementById('ready').textContent=`${n} מתוך 7`;
+  document.getElementById('ready').textContent=`${n} מתוך 8`;
 })();
 
 </script>

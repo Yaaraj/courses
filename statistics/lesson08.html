@@ -40,6 +40,11 @@
 <div class="scroll"><table class="lp"><tr><th>df</th><th class="">0.025</th><th class="">0.05</th><th class="">0.95</th><th class="cv">0.975</th></tr><tr><td class="bn">8</td><td class="">2.18</td><td class="">2.733</td><td class="">15.507</td><td class="cv">17.535</td></tr><tr><td class="bn cv">9</td><td class="cv">2.7</td><td class="cv">3.325</td><td class="cv">16.919</td><td class="pv">19.023</td></tr><tr><td class="bn">10</td><td class="">3.247</td><td class="">3.94</td><td class="">18.307</td><td class="cv">20.483</td></tr></table></div>
 <ol class="steps" start="3" style="counter-reset:s 2"><li><span class="m">324 / 19.023 = 17.03</span>, <span class="m">324 / 2.700 = 120</span></li><li>לשונות: <span class="m">17.03 ≤ σ<sup>2</sup> ≤ 120</span>. לסטיית התקן מוציאים שורש לשני הצדדים: <span class="m">4.13 ≤ σ ≤ 10.95</span></li></ol>
 <div class="tip"><p>האומדן <span class="m">S = 6</span> <b>לא באמצע</b> הרווח. זה תקין, כי ההתפלגות לא סימטרית.</p></div>
+<h3>החלטה לפי סף</h3>
+<p>הנוהל אומר: "עוצרים את המערכת אם סטיית התקן גדולה מ־5, בביטחון 95%". הרווח שלנו ל־<span class="m">σ</span> הוא בין 4.13 ל־10.95. האם לעצור?</p>
+<div class="scroll"><table class="data wrap"><tr><th>איפה הרווח ביחס ל־5</th><th>ההחלטה</th></tr><tr><td>כולו מעל 5</td><td>עוצרים</td></tr><tr><td>כולו מתחת ל־5</td><td>לא עוצרים</td></tr><tr><td><b>5 נמצא בתוכו</b>, כמו כאן</td><td>אי אפשר לקבוע ברמת הביטחון הזאת</td></tr></table></div>
+<p>זה אותו היגיון כמו האפס בשיעור 7, עם סף אחר.</p>
+<div class="warn"><p><b>שתי בדיקות לפני שמשווים לסף:</b> (1) הסף הוא על <b>סטיית התקן</b>? צריך קודם שורש. (2) אותן יחידות? מטרים מול סנטימטרים זו טעות קלה.</p></div>
 <h3>מעבדה: כמה קשה לאמוד שונות</h3>
 <div class="lab"><div class="ctl"><label for="k1">גודל המדגם n</label><input type="range" id="k1" min="3" max="100" step="1" value="10"><label for="k2">רמת ביטחון, באחוזים</label><input type="range" id="k2" min="80" max="99" step="1" value="95"></div><svg class="mini" id="ks" viewBox="0 0 560 260" role="img" aria-label="התפלגות חי בריבוע עם שני הערכים הקריטיים"></svg><div class="read"><div><small>רווח ל־σ כש־S = 6</small><b id="kr" dir="ltr"></b></div></div><p class="cap" id="kc" aria-live="polite"></p></div>
 </section>

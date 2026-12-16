@@ -31,6 +31,8 @@
 <div class="eq">I<sub>t</sub> = I<sub>t−1</sub> + x<sub>t</sub> − D<sub>t</sub></div>
 <div class="box key"><p><b>שלושה דברים שחייבים לכתוב בבעיית זמן:</b> (1) משוואת המלאי לכל תקופה. (2) מלאי הפתיחה <span class="m">I<sub>0</sub></span>. (3) מלאי הסיום, אם ביקשו. ואז <span class="m">I<sub>t</sub> ≥ 0</span> מבטיח שלא יהיו חוסרים.</p></div>
 <div class="warn"><p><b>משתנה עזר הוא משתנה לכל דבר.</b> אסור להכפיל אותו במשתנה אחר.</p></div>
+<div class="tip"><p><b>למה אין אילוץ נפרד של "לעמוד בביקוש"?</b> הוא כבר נמצא בתוך <span class="m">I<sub>t</sub> ≥ 0</span>. אם מה שהיה ועוד מה שנכנס קטן מהביקוש, <span class="m">I<sub>t</sub></span> יוצא שלילי, וזה אסור. לכן <span class="m">I<sub>t</sub> ≥ 0</span> הוא בדיוק "אין חוסרים".</p></div>
+<div class="warn"><p><b><span class="m">I<sub>0</sub></span> לא נתון?</b> כותבים <span class="m">I<sub>0</sub> = 0</span>. בלי השורה הזאת המודל יבחר לבד מלאי פתיחה, כמה שנוח לו, וזה חינם.</p></div>
 <h3>דוגמה מלאה: חנות נרות</h3>
 <div class="story"><p>חנות מזמינה נרות לשלושה חודשים. הביקוש: 60, 90, 120. מחיר הקנייה ליחידה: 4, 6, 5 ₪. החזקת יחידה במלאי בסוף חודש עולה 1 ₪. יש כרגע 10 נרות, והחנות רוצה לסיים עם 20. המחסן מכיל עד 50. רוצים עלות מינימלית.</p></div>
 <ol class="steps"><li><b>משתני החלטה:</b> <span class="m">x<sub>t</sub></span> = כמות נרות שנזמין בתחילת חודש <span class="m">t</span>. <span class="m">I<sub>t</sub></span> = כמות הנרות במלאי בסוף חודש <span class="m">t</span>. <span class="m">t = 1, 2, 3</span>.</li><li><b>מטרה במילים:</b> עלות קנייה ועוד עלות החזקת מלאי.<div class="eq">min  z = 4x<sub>1</sub> + 6x<sub>2</sub> + 5x<sub>3</sub> + 1 · (I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub>)</div></li><li><b>משוואת המלאי, חודש חודש:</b><div class="eq">I<sub>1</sub> = 10 + x<sub>1</sub> − 60</div><div class="eq">I<sub>2</sub> = I<sub>1</sub> + x<sub>2</sub> − 90</div><div class="eq">I<sub>3</sub> = I<sub>2</sub> + x<sub>3</sub> − 120</div></li><li><b>סיום וקיבולת:</b><div class="eq">I<sub>3</sub> = 20</div><div class="eq">I<sub>t</sub> ≤ 50,  t = 1, 2, 3</div></li><li><b>אילוצים טבעיים:</b><div class="eq">x<sub>t</sub> ≥ 0,  I<sub>t</sub> ≥ 0,  t = 1, 2, 3</div></li></ol>
@@ -59,6 +61,15 @@
 <p><b>מטרה:</b> הכנסה ממה שנמכר פחות עלות הנפט.</p>
 <div class="eq">max  z = 7(x<sub>11</sub> + x<sub>21</sub>) + 9(x<sub>12</sub> + x<sub>22</sub>) − 4(x<sub>11</sub> + x<sub>12</sub>) − 6(x<sub>21</sub> + x<sub>22</sub>)<br>s.t.<br>x<sub>11</sub> + x<sub>12</sub> ≤ 1000<br>x<sub>21</sub> + x<sub>22</sub> ≤ 800<br>90x<sub>11</sub> + 98x<sub>21</sub> ≥ 92(x<sub>11</sub> + x<sub>21</sub>)<br>90x<sub>12</sub> + 98x<sub>22</sub> ≥ 96(x<sub>12</sub> + x<sub>22</sub>)<br>x<sub>ij</sub> ≥ 0,  i = 1, 2,  j = 1, 2</div>
 <div class="warn"><p><b>הטעות הקלאסית:</b> לכתוב <span class="m">90x<sub>11</sub> + 98x<sub>21</sub> ≥ 92</span>. מימין חסרה הכמות הכוללת. הדירוג הוא ממוצע, ולכן כופלים במספר הליטרים.</p></div>
+<h3>הטבלה שמונעת טעויות</h3>
+<p>לפני שכותבים אילוצים, מציירים טבלה: שורה לכל חומר, עמודה לכל מוצר, ובתוכה המשתנים.</p>
+<div class="scroll"><table class="data wrap"><tr><th></th><th>דלק רגיל</th><th>דלק מיוחד</th><th>הסכום בשורה</th></tr><tr><td>נפט א</td><td><span class="m">x<sub>11</sub></span></td><td><span class="m">x<sub>12</sub></span></td><td>כמה קנינו מנפט א</td></tr><tr><td>נפט ב</td><td><span class="m">x<sub>21</sub></span></td><td><span class="m">x<sub>22</sub></span></td><td>כמה קנינו מנפט ב</td></tr><tr><td>הסכום בעמודה</td><td>כמה דלק רגיל יצא</td><td>כמה דלק מיוחד יצא</td><td></td></tr></table></div>
+<p>כל דרישה בשאלה היא סכום של <b>שורה</b> (מלאי של חומר, עלות קנייה) או של <b>עמודה</b> (ביקוש, ריכוז, הכנסה). אם לא ברור איזה סכום לכתוב, מסתכלים על הטבלה.</p>
+<div class="warn"><p><b>יחידות בדרישת ריכוז:</b> אם הריכוז נתון במיליגרם לליטר והחומר בגרמים, ממירים קודם ליחידה אחת, ורק אז כותבים את האילוץ.</p></div>
+<h3>ביקוש שתלוי בהחלטה שלנו</h3>
+<p>"הביקוש לדלק רגיל הוא 3,000 ליטר, וכל יום פרסום מוסיף 20." מגדירים משתנה <span class="m">w</span> = מספר ימי הפרסום. הביקוש הוא ביטוי ולא מספר:</p>
+<div class="eq">x<sub>11</sub> + x<sub>21</sub> = 3000 + 20w</div>
+<p>הסימן הוא <span class="m">=</span> אם חייבים לספק בדיוק את הביקוש, ו־<span class="m">≤</span> אם אפשר למכור עד הביקוש. את עלות הפרסום לא שוכחים להחסיר במטרה.</p>
 </section>
 <section id="cover"><h2>בעיות כיסוי</h2>
 <p>"להקים כמה שפחות תחנות, כך שלכל שכונה תהיה תחנה קרובה." כאן המשתנה הוא כן או לא: <span class="m">x<sub>i</sub> = 1</span> אם מקימים תחנה באתר <span class="m">i</span>, ו־0 אם לא. זה משתנה <b>בינארי</b>, ונרחיב עליו בשיעור הבא.</p>

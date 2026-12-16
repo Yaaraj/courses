@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 8: ניתוח נקודת איזון</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+  <h1>שיעור 8: ניתוח נקודת איזון</h1>
+  <p>השיעור מבוסס על חלק ב של ההרצאה מ־14.12.26 ועל התרגול שאחריה, על הסיכום "ניתוח נקודת איזון", על הלשונית של אותו יום בקובץ האקסל ועל חוברת התרגילים של הנושא. נלמד כמה צריך למכור כדי לא להפסיד, כמה כדי להגיע לרווח מסוים, וכמה העסק רחוק מהפסד.</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="nav" aria-label="ניווט בדף">
+  <a href="#why">למה זה חשוב</a><a href="#terms">המושגים</a><a href="#formula">הנוסחה</a><a href="#ratio">שיעור התרומה</a><a href="#mos">מרווח ביטחון</a><a href="#target">רווח מטרה</a><a href="#lab">מעבדה</a><a href="#tax">מס ורווח כאחוז</a><a href="#multi">כמה מוצרים</a><a href="#more">עוד שלושה כלים</a><a href="#examples">דוגמאות פתורות</a><a href="#booklet">מול החוברת</a><a href="#sheet">מה לזכור בעל פה</a><a href="#mistakes">טעויות נפוצות</a><a href="#exam">שאלות מבחן</a>
+ </nav>
+
+ <section id="why">
+  <h2>למה זה חשוב</h2>
+  <div class="story"><p>פיצרייה מתחילה כל חודש בחוב. עוד לפני שיצא מגש אחד מהתנור, היא כבר צריכה לשלם שכירות, ארנונה, רישיון וביטוח, נגיד 8,000 ₪. המגשים הראשונים של החודש לא מרוויחים כלום. הם רק מכסים את הסכום הזה. השאלה הראשונה של כל בעל עסק היא כמה מגשים כאלה יש.</p></div>
+  <p class="lead"><b>נקודת איזון</b> היא הכמות שבה ההכנסות שוות לכל העלויות, המשתנות והקבועות יחד. הרווח בה הוא <b>אפס</b>: לא מרוויחים ולא מפסידים.</p>
+  <p>אף עסק לא רוצה להישאר שם. נקודת האיזון היא סימן דרך, לא מטרה. היא עוזרת להחליט:</p>
+  <ul class="mist">
+   <li><b>אם בכלל להיכנס לעסק.</b> אם צריך למכור 350 כוסות תה ביום ויש בקמפוס אלפי סטודנטים, זה אפשרי. אם צריך 15,000 כוסות, כנראה שלא.</li>
+   <li><b>איך לתמחר מבצע</b> או הצעה ללקוח גדול, בלי לרדת מתחת לעלות.</li>
+   <li><b>כמה אוויר יש במשבר.</b> כמה המכירות יכולות לרדת עד שמתחיל הפסד.</li>
+   <li><b>מה יעד המכירות</b> לחודש, לרבעון או לשנה.</li>
+  </ul>
+  <div class="exam-note"><b>ומה מזה במבחן?</b> שאלה אחת נותנת סיפור עם עלויות ומחיר, ואחריו כמה סעיפים קבועים: נקודת איזון ביחידות, נקודת איזון בהכנסות, שיעור תרומה, כמות לרווח מטרה ומרווח ביטחון. בחוברת אותם סעיפים חוזרים בתרגילים 1 ו־2, רק עם מספרים אחרים.</div>
+ </section>
+
+ <section id="terms">
+  <h2>המושגים</h2>
+  <p>כל הנושא עומד על כמה אותיות. המיון למשתנה ולקבועה הוא אותו מיון משיעור 1.</p>
+  <div class="scroll"><table class="data wrap">
+   <tr><th>סימון</th><th>שם</th><th>מה זה</th></tr>
+   <tr><td><span class="m">P</span></td><td>מחיר מכירה ליחידה</td><td>כמה הלקוח משלם על יחידה אחת</td></tr>
+   <tr><td><span class="m">V</span></td><td>עלות משתנה ליחידה</td><td>מה שמשלמים רק כשמוכרים עוד יחידה: חומר גלם, אריזה, עמלה</td></tr>
+   <tr><td><span class="m">FC</span></td><td>עלויות קבועות</td><td>סכום כולל לתקופה, שמשלמים גם אם לא נמכר כלום</td></tr>
+   <tr><td><span class="m">Q</span></td><td>כמות</td><td>מספר היחידות שנמכרו</td></tr>
+   <tr><td><span class="m">T = P − V</span></td><td><b>תרומה ליחידה</b></td><td>מה שנשאר מכל יחידה אחרי העלות המשתנה שלה</td></tr>
+  </table></div>
+  <p>למה זה נקרא "תרומה"? כי הסכום הזה <b>תורם</b> קודם לכיסוי העלויות הקבועות, ואחרי שהן כוסו, לרווח.</p>
+  <h3>הדוח התמחירי</h3>
+  <p>הדוח הזה מסדר את העלויות לפי התנהגות, ולכן אפשר לקרוא ממנו את התרומה. הוא גם כלי הבקרה של כל הנושא:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>שורה</th><th>איך מחשבים</th><th>דוגמה (₪)</th></tr>
+   <tr><td>מכירות (הכנסות)</td><td><span class="m">P × Q</span></td><td class="n">10,000</td></tr>
+   <tr><td>פחות עלויות משתנות</td><td><span class="m">V × Q</span></td><td class="n">8,000</td></tr>
+   <tr class="sum"><td>תרומה</td><td><span class="m">T × Q</span></td><td class="n">2,000</td></tr>
+   <tr><td>פחות עלויות קבועות</td><td><span class="m">FC</span></td><td class="n">2,000</td></tr>
+   <tr class="sum"><td>רווח תפעולי</td><td>תרומה פחות קבועות</td><td class="n">0</td></tr>
+  </table></div>
+  <p>בדוגמה התרומה שווה בדיוק לקבועות, ולכן הרווח אפס. זו נקודת האיזון.</p>
+ </section>
+
+ <section id="formula">
+  <h2>הנוסחה: שני נתונים ודי</h2>
+  <p>חברה מוכרת יחידה ב־15 ₪, העלות המשתנה ליחידה 5 ₪, והקבועות 20,000 ₪. אפשר לחפש את נקודת האיזון בניסוי וטעייה:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th>כמות</th><th>משתנות</th><th>קבועות</th><th>סך עלויות</th><th>הכנסות</th><th>רווח</th></tr>
+   <tr><td class="n">1,000</td><td class="n">5,000</td><td class="n">20,000</td><td class="n">25,000</td><td class="n">15,000</td><td class="n"><span class="m">−10,000</span></td></tr>
+   <tr><td class="n">1,999</td><td class="n">9,995</td><td class="n">20,000</td><td class="n">29,995</td><td class="n">29,985</td><td class="n"><span class="m">−10</span></td></tr>
+   <tr class="sum"><td class="n">2,000</td><td class="n">10,000</td><td class="n">20,000</td><td class="n">30,000</td><td class="n">30,000</td><td class="n">0</td></tr>
+   <tr><td class="n">2,001</td><td class="n">10,005</td><td class="n">20,000</td><td class="n">30,005</td><td class="n">30,015</td><td class="n">10</td></tr>
+   <tr><td class="n">3,000</td><td class="n">15,000</td><td class="n">20,000</td><td class="n">35,000</td><td class="n">45,000</td><td class="n">10,000</td></tr>
+  </table></div>
+  <p>שימי לב לשורות 1,999 ו־2,001. יחידה אחת פחות מפסידה 10 ₪, ויחידה אחת יותר מרוויחה 10 ₪. ה־10 האלה הם <b>התרומה ליחידה</b>, <span class="m">15 − 5</span>. מכאן הנוסחה: כל יחידה מכסה 10 ₪ מהקבועות, ולכן שואלים כמה פעמים 10 נכנס ב־20,000.</p>
+  <div class="eq">Q<sub>BE</sub> = FC / T = FC / (P − V)<br><span class="h">בדוגמה:</span> 20,000 / 10 = 2,000</div>
+  <p><b>נקודת האיזון בהכנסות</b> היא הסכום בקופה באותה כמות. אפשר לחשב אותה בשתי דרכים:</p>
+  <div class="eq">R<sub>BE</sub> = Q<sub>BE</sub> × P = FC / (T / P)<br><span class="h">בדוגמה:</span> 2,000 × 15 = 30,000</div>
+  <div class="tip"><b>הבקרה:</b> אחרי כל תשובה, הציבי אותה בדוח התמחירי. בנקודת איזון הרווח חייב לצאת 0. ברווח מטרה הוא חייב לצאת בדיוק היעד.</div>
+  <p><b>ואם יוצא מספר לא שלם?</b> בחישוב משאירים אותו כמו שהוא, למשל 213.33. במציאות אי אפשר למכור שליש כוס, ולכן צריך לעגל <b>למעלה</b>: 213 כוסות עוד בהפסד קטן, ו־214 כבר ברווח.</p>
+ </section>
+
+ <section id="ratio">
+  <h2>שיעור התרומה</h2>
+  <p>התרומה כאחוז מהמכירות. אפשר לחשב אותה ליחידה או לסך הכול, והתוצאה זהה:</p>
+  <div class="eq"><span class="h">שיעור התרומה</span> = T / P = <span class="h">סך התרומה</span> / <span class="h">סך ההכנסות</span></div>
+  <p>בדוגמה: <span class="m">10 / 15 = 66.67%</span>. ובכמות של 3,000 יחידות: <span class="m">30,000 / 45,000 = 66.67%</span>. המשמעות: מכל שקל שנכנס לקופה, בערך 67 אגורות נשארות לכיסוי הקבועות, ואחר כך לרווח. השיעור לא תלוי בכמות.</p>
+  <p>הוא שימושי כששואלים על שקלים ולא על יחידות. אם הקבועות 20,000, צריך הכנסות של <span class="m">20,000 / 0.6667 = 30,000</span>.</p>
+ </section>
+
+ <section id="mos">
+  <h2>מרווח הביטחון</h2>
+  <p>כמה המכירות הצפויות רחוקות מנקודת האיזון? זה <b>מרווח הביטחון</b>. הכמות הצפויה (<span class="m">Q<sub>E</sub></span>) מגיעה מסקר שוק או מנתוני העבר. אפשר למדוד אותו בשלוש דרכים:</p>
+  <div class="scroll"><table class="data wrap">
+   <tr><th>איך</th><th>חישוב</th></tr>
+   <tr><td>ביחידות</td><td><span class="m">Q<sub>E</sub> − Q<sub>BE</sub></span></td></tr>
+   <tr><td>בהכנסות</td><td><span class="m">(Q<sub>E</sub> − Q<sub>BE</sub>) × P</span></td></tr>
+   <tr><td>באחוזים</td><td><span class="m">(Q<sub>E</sub> − Q<sub>BE</sub>) / Q<sub>E</sub></span></td></tr>
+  </table></div>
+  <p><b>האחוז הוא המדד הכי שימושי.</b> "16 יחידות" לא אומר הרבה. "7%" אומר שירידה של יותר מ־7% במכירות כבר מביאה להפסד.</p>
+  <p>פיצרייה שנקודת האיזון שלה 3,300 מגשים בחודש וצופה למכור 3,500 נמצאת במרווח של <span class="m">200 / 3,500 = 5.7%</span>. כמה ימי גשם, והיא בהפסד. אם היא צופה 8,300, המרווח הוא <span class="m">5,000 / 8,300 = 60%</span>, ואז גם חודש חלש לא מפיל אותה. זה חשוב במיוחד כשיש קבועות שאי אפשר לצאת מהן, כמו חוזה שכירות לשנה.</p>
+  <div class="tip"><b>קיצור דרך:</b> הרווח בכמות הצפויה הוא מרווח הביטחון ביחידות כפול התרומה ליחידה. היחידות עד נקודת האיזון כיסו את הקבועות, וכל יחידה אחריהן היא רווח.</div>
+ </section>
+
+ <section id="target">
+  <h2>רווח מטרה</h2>
+  <p>בדרך כלל לא שואלים "איך לא להפסיד" אלא "כמה למכור כדי להרוויח סכום מסוים". הרעיון: הרווח הרצוי הוא עוד סכום שהתרומה צריכה לכסות, בדיוק כמו הקבועות. לכן מוסיפים אותו <b>למונה</b>, והמכנה לא משתנה.</p>
+  <div class="eq">Q<sub>m</sub> = (FC + <span class="h">רווח מטרה</span>) / T</div>
+  <p>בדוגמה, לרווח של 15,000 ₪: <span class="m">(20,000 + 15,000) / 10 = 3,500</span> יחידות. <b>מחזור המכירות</b> הנדרש הוא <span class="m">3,500 × 15 = 52,500</span>.</p>
+  <p>אחרי שיש תשובה, שואלים אם היא מציאותית. יעד שדורש פי שלושה מהביקוש בשוק הוא סימן לשנות מחיר, עלויות או תוכנית.</p>
+ </section>
+
+ <section id="lab">
+  <h2>מעבדה: להזיז את נקודת האיזון</h2>
+  <div class="lab">
+   <p>הנתונים של דוגמה 1. הזיזי את המחיר, את העלות המשתנה, את הקבועות ואת הכמות הצפויה, וראי לאן זזה נקודת האיזון ומה קורה לרווח.</p>
+   <div class="fig"><svg id="bev" role="img" aria-label="גרף נקודת איזון: קו ההכנסות וקו סך העלויות נפגשים בנקודת האיזון"></svg></div>
+   <div class="legend"><span><i style="background:var(--grn)"></i>הכנסות</span><span><i style="background:var(--mag)"></i>סך עלויות</span><span><i style="background:var(--soft)"></i>קבועות (מקווקו)</span><span><i style="background:var(--blu)"></i>הכמות הצפויה</span></div>
+   <div class="ctl">
+    <label for="bp">מחיר ליחידה: <span id="op"></span></label><input id="bp" type="range" min="55" max="120" step="1" value="80">
+    <label for="bv">משתנה ליחידה: <span id="ov"></span></label><input id="bv" type="range" min="20" max="70" step="1" value="50">
+    <label for="bf">קבועות: <span id="of"></span></label><input id="bf" type="range" min="6000" max="48000" step="1000" value="24000">
+    <label for="bq">כמות צפויה: <span id="oq"></span></label><input id="bq" type="range" min="100" max="2400" step="50" value="1000">
+   </div>
+   <div class="read">
+    <div><small>תרומה ליחידה</small><b id="o1"></b></div>
+    <div><small>נקודת איזון</small><b class="d" id="o2"></b></div>
+    <div><small>רווח בכמות הצפויה</small><b id="o3" dir="ltr"></b></div>
+    <div><small>מרווח ביטחון</small><b id="o4" dir="ltr"></b></div>
+   </div>
+   <p id="bsay" class="cap" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+ </section>
+
+ <section id="tax">
+  <h2>מס, ורווח כאחוז מהמכירות</h2>
+  <div class="warn"><b>מכאן ועד הדוגמאות:</b> הנושאים האלה מופיעים בסיכום ובחוברת, אבל ב־14.12 הכיתה עוד לא הגיעה אליהם. ההסבר לפי הסיכום.</div>
+  <h3>רווח מטרה אחרי מס</h3>
+  <p>התרומה מכסה את הקבועות ואת הרווח <b>לפני</b> מס. אם היעד נתון אחרי מס, קודם חוזרים אחורה לרווח לפני מס. כששיעור המס הוא <span class="m">t</span>, נשאר אחרי המס <span class="m">1 − t</span> מהרווח. לכן <b>מחלקים</b>:</p>
+  <div class="eq">Q<sub>m</sub> = (FC + <span class="h">רווח אחרי מס</span> / (1 − t)) / T</div>
+  <p>נקודת האיזון עצמה לא מושפעת ממס, כי כשהרווח אפס אין על מה לשלם מס.</p>
+  <h3>רווח שהוא אחוז מהמכירות</h3>
+  <p>כשהיעד הוא "רווח של 12.5% מהמכירות", הרווח בשקלים תלוי בכמות, ולכן אי אפשר להציב מספר. כותבים משוואה: בצד אחד הרווח לפי הדוח, ובצד השני האחוז כפול המחיר כפול <span class="m">Q</span>. דוגמה 2 מראה את זה.</p>
+ </section>
+
+ <section id="multi">
+  <h2>נקודת איזון לכמה מוצרים: שיטת הסל</h2>
+  <p>כשחברה מוכרת כמה מוצרים, לכל אחד יש תרומה אחרת. אם ידוע <b>יחס המכירות</b> ביניהם, והוא קבוע, אורזים אותם בסל דמיוני אחד ומחשבים נקודת איזון של סלים.</p>
+  <ol class="steps">
+   <li><b>התרומה ליחידה</b> של כל מוצר בנפרד.</li>
+   <li><b>תרומת הסל:</b> כופלים כל תרומה במספר היחידות שלה בסל, ומחברים.</li>
+   <li><b>מספר הסלים</b> באיזון: הקבועות חלקי תרומת הסל.</li>
+   <li><b>חוזרים ליחידות ולשקלים:</b> מספר הסלים כפול היחידות של כל מוצר בסל, ואז כפול המחיר שלו.</li>
+  </ol>
+  <p>רווח מטרה עובד באותה דרך: מוסיפים אותו לקבועות בשלב 3.</p>
+ </section>
+
+ <section id="more">
+  <h2>עוד שלושה כלים מהסיכום</h2>
+  <div class="rules">
+   <div class="box"><h3>מנוף תפעולי</h3><p>סך התרומה חלקי הרווח התפעולי. הוא אומר פי כמה ישתנה הרווח, באחוזים, כשהמכירות משתנות. מנוף של 5 פירושו שעלייה של 10% במכירות מעלה את הרווח ב־50%. וגם הפוך: ירידה של 10% מורידה אותו ב־50%. הוא גבוה ככל שהעסק קרוב יותר לנקודת האיזון.</p></div>
+   <div class="box"><h3>נקודת אדישות</h3><p>הכמות שבה שתי חלופות עולות אותו דבר, למשל עבודה ידנית מול מכונה. פותרים <span class="m">FC₁ + V₁Q = FC₂ + V₂Q</span>. מתחתיה עדיפה החלופה עם הקבועות הנמוכות, ומעליה זו עם המשתנה הנמוכה.</p></div>
+   <div class="box"><h3>משאב מוגבל</h3><p>כשאין מספיק שעות מכונה לכל המוצרים, לא מסתכלים על התרומה ליחידה אלא על <b>התרומה לשעת מכונה</b>, ומייצרים קודם את המוצר שבו היא הגבוהה ביותר.</p></div>
+  </div>
+  <h3>ההנחות של המודל</h3>
+  <p>לפי הסיכום, המודל נכון רק אם: המחיר והעלות המשתנה ליחידה לא משתנים עם הכמות, אפשר להפריד בין קבועות למשתנות בטווח הפעילות, כל מה שמיוצר נמכר, תמהיל המוצרים קבוע, ולא מתחשבים בערך הזמן של הכסף.</p>
+ </section>
+
+ <section id="examples">
+  <h2>דוגמאות פתורות</h2>
+
+  <h3>דוגמה 1: קונדיטוריית "ונילה", כל הסעיפים הקבועים</h3>
+  <p>"ונילה" מוכרת עוגות ב־<b>80 ₪</b> לעוגה. חומרי גלם 34 ₪ לעוגה, אריזה 12 ₪, ועמלה לאתר ההזמנות 5% ממחיר המכירה. שכירות 9,000 ₪ בחודש, שכר קבוע 12,000 ₪, ביטוח ורישיון 3,000 ₪. המכירות הצפויות: 1,000 עוגות בחודש.</p>
+  <ol class="steps">
+   <li><b>ממיינים.</b> משתנה לעוגה: <span class="m long">34 + 12 + 5% × 80 = 34 + 12 + 4 = 50</span>. קבועות: <span class="m long">9,000 + 12,000 + 3,000 = 24,000</span>. העמלה היא משתנה, כי משלמים אותה רק כשמוכרים.</li>
+   <li><b>תרומה לעוגה:</b> <span class="m">80 − 50 = 30</span>. שיעור התרומה: <span class="m">30 / 80 = 37.5%</span>.</li>
+   <li><b>נקודת איזון ביחידות:</b> <span class="m">24,000 / 30 = 800</span> עוגות.</li>
+   <li><b>נקודת איזון בהכנסות:</b> <span class="m">800 × 80 = 64,000</span>. ובדרך השנייה: <span class="m">24,000 / 0.375 = 64,000</span>.</li>
+   <li><b>מרווח ביטחון:</b> ביחידות <span class="m">1,000 − 800 = 200</span>. בהכנסות <span class="m">200 × 80 = 16,000</span>. באחוזים <span class="m">200 / 1,000 = 20%</span>.</li>
+   <li><b>רווח צפוי:</b> <span class="m">200 × 30 = 6,000</span>.</li>
+   <li><b>רווח מטרה של 15,000 ₪:</b> <span class="m">(24,000 + 15,000) / 30 = 1,300</span> עוגות, ומחזור מכירות של <span class="m">1,300 × 80 = 104,000</span>.</li>
+  </ol>
+  <p><b>בקרה</b> בדוח התמחירי:</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th></th><th>איזון (800)</th><th>צפוי (1,000)</th><th>מטרה (1,300)</th></tr>
+   <tr><td>מכירות</td><td class="n">64,000</td><td class="n">80,000</td><td class="n">104,000</td></tr>
+   <tr><td>משתנות</td><td class="n">40,000</td><td class="n">50,000</td><td class="n">65,000</td></tr>
+   <tr class="sum"><td>תרומה</td><td class="n">24,000</td><td class="n">30,000</td><td class="n">39,000</td></tr>
+   <tr><td>קבועות</td><td class="n">24,000</td><td class="n">24,000</td><td class="n">24,000</td></tr>
+   <tr class="sum"><td>רווח תפעולי</td><td class="n">0</td><td class="n">6,000</td><td class="n">15,000</td></tr>
+  </table></div>
+  <details><summary>בדקי את עצמך: מה קורה אם חומרי הגלם מתייקרים ב־6 ₪ לעוגה?</summary>
+   <p>המשתנה עולה ל־56, והתרומה יורדת ל־24. נקודת האיזון עולה ל־<span class="m">24,000 / 24 = 1,000</span> עוגות. זו בדיוק הכמות הצפויה, ולכן הרווח ומרווח הביטחון יורדים לאפס. התייקרות של 12% בעלות המשתנה מחקה את כל הרווח.</p>
+  </details>
+
+  <h3>דוגמה 2: "ונילה" עם מס ועם אחוז מהמכירות</h3>
+  <ul class="calc">
+   <li><b>רווח של 18,000 ₪ אחרי מס של 25%:</b> לפני מס <span class="m">18,000 / 0.75 = 24,000</span>. כמות <span class="m">(24,000 + 24,000) / 30 = 1,600</span> עוגות. בקרה: תרומה 48,000, רווח לפני מס 24,000, מס 6,000, נשאר 18,000.</li>
+   <li><b>רווח לפני מס של 12.5% מהמכירות:</b> 12.5% מ־80 ₪ הם 10 ₪ לעוגה. המשוואה: <span class="m">30Q − 24,000 = 10Q</span>, ולכן <span class="m">Q = 24,000 / 20 = 1,200</span>. בקרה: מכירות 96,000, רווח <span class="m">36,000 − 24,000 = 12,000</span>, שהם 12.5%.</li>
+   <li><b>רווח אחרי מס של 10% מהמכירות:</b> 10% הם 8 ₪ לעוגה. המשוואה: <span class="m">(30Q − 24,000) × 0.75 = 8Q</span>, כלומר <span class="m">14.5Q = 18,000</span>, ולכן <span class="m">Q = 1,241.4</span>.</li>
+  </ul>
+
+  <h3>דוגמה 3: שלושה מוצרים בסל</h3>
+  <p>סטודיו "להבה" מוכר נרות בשלושה גדלים, ביחס קבוע של 3 קטנים, 2 בינוניים ו־1 גדול. הקבועות 116,000 ₪.</p>
+  <div class="scroll"><table class="ledger">
+   <tr><th></th><th>קטן</th><th>בינוני</th><th>גדול</th></tr>
+   <tr><td>מחיר</td><td class="n">40</td><td class="n">60</td><td class="n">100</td></tr>
+   <tr><td>משתנה</td><td class="n">25</td><td class="n">35</td><td class="n">50</td></tr>
+   <tr class="sum"><td>תרומה ליחידה</td><td class="n">15</td><td class="n">25</td><td class="n">50</td></tr>
+   <tr><td>יחידות בסל</td><td class="n">3</td><td class="n">2</td><td class="n">1</td></tr>
+   <tr><td>תרומה לסל</td><td class="n">45</td><td class="n">50</td><td class="n">50</td></tr>
+  </table></div>
+  <ol class="steps">
+   <li><b>תרומת הסל:</b> <span class="m">45 + 50 + 50 = 145</span>.</li>
+   <li><b>סלים באיזון:</b> <span class="m">116,000 / 145 = 800</span>.</li>
+   <li><b>יחידות:</b> קטנים 2,400, בינוניים 1,600, גדולים 800.</li>
+   <li><b>הכנסות:</b> <span class="m">2,400 × 40 = 96,000</span>, <span class="m">1,600 × 60 = 96,000</span> ו־<span class="m">800 × 100 = 80,000</span>. יחד 272,000.</li>
+   <li><b>רווח מטרה של 29,000 ₪:</b> <span class="m">(116,000 + 29,000) / 145 = 1,000</span> סלים.</li>
+  </ol>
+
+  <h3>דוגמה 4: שלושת הכלים הנוספים</h3>
+  <ul class="calc">
+   <li><b>מנוף תפעולי</b> של "ונילה" ב־1,000 עוגות: <span class="m">30,000 / 6,000 = 5</span>. אם המכירות יעלו ב־10% ל־1,100, הרווח יהיה <span class="m">33,000 − 24,000 = 9,000</span>, כלומר 50% יותר.</li>
+   <li><b>נקודת אדישות:</b> תנור חדש יעלה את הקבועות ל־44,000 ויוריד את המשתנה ל־40. <span class="m">24,000 + 50Q = 44,000 + 40Q</span>, ולכן <span class="m">Q = 2,000</span>. ב־1,000 עוגות עדיף להישאר עם התנור הישן.</li>
+   <li><b>משאב מוגבל:</b> מוצר א תורם 30 ₪ ודורש שעתיים במכונה, כלומר 15 ₪ לשעה. מוצר ב תורם 24 ₪ ודורש שעה, כלומר 24 ₪ לשעה. כשחסרות שעות מכונה, ב קודם, אף שהתרומה שלו ליחידה נמוכה יותר.</li>
+  </ul>
+ </section>
+
+ <section id="booklet">
+  <h2>לבדוק את עצמך מול החוברת</h2>
+  <p>תרגילים 1 ו־2 בחוברת נפתרו בכיתה. כדאי לפתור לבד ורק אז לפתוח:</p>
+  <details><summary>תרגיל 1, "העץ הנוצץ": התוצאות</summary>
+   <p>קבועות 150,000, תרומה ליחידה <span class="m">650 − 400 = 250</span>. נקודת איזון 600 שולחנות, או 390,000 ₪. שיעור תרומה 38.46%. לרווח של 60,000: 840 שולחנות. לרווח של 80,000: 920 שולחנות ומחזור של 598,000 ₪. ב־750 שולחנות: רווח 37,500, מרווח ביטחון 150 יחידות, 97,500 ₪, או 20%.</p></details>
+  <details><summary>תרגיל 2, מכונת הקפה של איתי: התוצאות</summary>
+   <p>קבועות 1,600, תרומה לכוס <span class="m">6 − 0.2 = 5.8</span>. נקודת איזון 275.86, כלומר 276 כוסות, ובהכנסות 1,655.17 ₪. לרווח של 2,000: 620.69 כוסות ומחזור של 3,724.14 ₪. ב־450 כוסות: מרווח ביטחון 174.14 כוסות, 1,044.83 ₪, או 38.7%. שיעור תרומה 96.67%.</p></details>
+ </section>
+
+ <section id="sheet">
+  <h2>מה לזכור בעל פה</h2>
+  <div class="scroll"><table class="data wrap sheet">
+   <tr><th>מה</th><th>מה לזכור</th></tr>
+   <tr><td>תרומה ליחידה</td><td><span class="m">T = P − V</span></td></tr>
+   <tr><td>איזון ביחידות</td><td><span class="m">FC / T</span></td></tr>
+   <tr><td>איזון בהכנסות</td><td><span class="m">Q<sub>BE</sub> × P = FC / (T / P)</span></td></tr>
+   <tr><td>שיעור תרומה</td><td><span class="m">T / P</span></td></tr>
+   <tr><td>רווח מטרה לפני מס</td><td><span class="m">(FC + R) / T</span></td></tr>
+   <tr><td>רווח מטרה אחרי מס</td><td><span class="m">(FC + R / (1 − t)) / T</span></td></tr>
+   <tr><td>מרווח ביטחון באחוזים</td><td><span class="m">(Q<sub>E</sub> − Q<sub>BE</sub>) / Q<sub>E</sub></span></td></tr>
+   <tr><td>כמה מוצרים</td><td>סל לפי יחס המכירות, קבועות חלקי תרומת הסל, ואז חזרה ליחידות</td></tr>
+   <tr><td>בקרה</td><td>להציב בדוח התמחירי: מכירות, משתנות, תרומה, קבועות, רווח</td></tr>
+  </table></div>
+  <p class="cap">בטבלה, <span class="m">R</span> הוא רווח המטרה ו־<span class="m">t</span> הוא שיעור המס.</p>
+ </section>
+
+ <section id="mistakes">
+  <h2>טעויות נפוצות</h2>
+  <ul class="mist">
+   <li><b>לחלק את הקבועות במחיר</b> או בעלות המשתנה. מחלקים רק בתרומה ליחידה.</li>
+   <li><b>לשכוח עלות משתנה שנתונה כאחוז,</b> כמו עמלה או זיכיון. אחוז מהמחיר הוא עלות משתנה ליחידה.</li>
+   <li><b>לרשום בדוח את התרומה בשורה של העלויות המשתנות.</b> בשורה הזו בא <span class="m">V × Q</span>.</li>
+   <li><b>לחלק את מרווח הביטחון בנקודת האיזון.</b> מחלקים בכמות הצפויה.</li>
+   <li><b>להכפיל במקום לחלק</b> כשעוברים מרווח אחרי מס לרווח לפני מס.</li>
+   <li><b>בסל, לענות במספר הסלים</b> כששאלו על יחידות של מוצר אחד.</li>
+   <li><b>לערבב תקופות.</b> אם הקבועות חודשיות, גם הכמות שיצאה היא לחודש.</li>
+  </ul>
+ </section>
+
+ <section id="exam">
+  <h2>שאלות בסגנון המבחן</h2>
+  <p>שאלות 1 עד 5 ושאלה 7 הן על <b>"הדפס"</b>, שמוכרת חולצות מודפסות ב־<b>60 ₪</b>. חולצה חלקה עולה 24 ₪, ההדפסה 6 ₪, ועמלת המשווק היא 10% ממחיר המכירה. בכל חודש משלמים שכירות 8,000 ₪, שכר קבוע 22,000 ₪, וביטוח ורישיונות 6,000 ₪. אין מס, אלא אם כתוב אחרת.</p>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 1</div>
+   <p class="qt">מהי נקודת האיזון של "הדפס" ביחידות?</p>
+   <label><input type="radio" name="q1">600 חולצות</label>
+   <label><input type="radio" name="q1">1,000 חולצות</label>
+   <label><input type="radio" name="q1">1,500 חולצות</label>
+   <label><input type="radio" name="q1">1,200 חולצות</label>
+   <label><input type="radio" name="q1">1,250 חולצות</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">עלות משתנה ליחידה: <span class="m">24 + 6 + 10% × 60 = 36</span>. תרומה ליחידה: <span class="m">60 − 36 = 24</span>. קבועות: <span class="m long">8,000 + 22,000 + 6,000 = 36,000</span>. נקודת האיזון: <span class="m">36,000 / 24 = 1,500</span>.<ul><li>600: חילקת במחיר המכירה במקום בתרומה.</li><li>1,000: חילקת בעלות המשתנה.</li><li>1,200: שכחת את העמלה, שהיא עלות משתנה.</li><li>1,250: שכחת את הביטוח והרישיונות בקבועות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 2</div>
+   <p class="qt">מהי נקודת האיזון בהכנסות?</p>
+   <label><input type="radio" name="q2">90,000 ₪</label>
+   <label><input type="radio" name="q2">36,000 ₪</label>
+   <label><input type="radio" name="q2">54,000 ₪</label>
+   <label><input type="radio" name="q2">72,000 ₪</label>
+   <label><input type="radio" name="q2">60,000 ₪</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">1,500 × 60 = 90,000</span>. או דרך שיעור התרומה: <span class="m">36,000 / 0.4 = 90,000</span>.<ul><li>36,000: אלה העלויות הקבועות. ההכנסות צריכות לכסות גם את המשתנות.</li><li>54,000: סך העלויות המשתנות בנקודת האיזון.</li><li>72,000: נקודת איזון בלי העמלה.</li><li>60,000: חילקת את הקבועות בעלות המשתנה ואז הכפלת במחיר.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 3</div>
+   <p class="qt">החברה צופה למכור 2,000 חולצות בחודש. מהו מרווח הביטחון באחוזים?</p>
+   <label><input type="radio" name="q3">33.3%</label>
+   <label><input type="radio" name="q3">75%</label>
+   <label><input type="radio" name="q3">40%</label>
+   <label><input type="radio" name="q3">25%</label>
+   <label><input type="radio" name="q3">37.5%</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why"><span class="m">(2,000 − 1,500) / 2,000 = 25%</span>. המכירות יכולות לרדת ברבע לפני שמתחיל הפסד.<ul><li>33.3%: חילקת בנקודת האיזון. מחלקים בכמות הצפויה.</li><li>75%: זה החלק של נקודת האיזון מתוך הצפוי.</li><li>40%: זה שיעור התרומה.</li><li>37.5%: נקודת איזון בלי הביטוח והרישיונות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 4</div>
+   <p class="qt">כמה חולצות צריך למכור כדי להרוויח 18,000 ₪ בחודש לפני מס?</p>
+   <label><input type="radio" name="q4">750</label>
+   <label><input type="radio" name="q4">2,250</label>
+   <label><input type="radio" name="q4">900</label>
+   <label><input type="radio" name="q4">1,500</label>
+   <label><input type="radio" name="q4">1,800</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">מוסיפים את הרווח הרצוי לקבועות: <span class="m">(36,000 + 18,000) / 24 = 2,250</span>.<ul><li>750: אלה רק החולצות שמעל נקודת האיזון.</li><li>900: חילקת במחיר המכירה.</li><li>1,500: זו נקודת האיזון, רווח אפס.</li><li>1,800: תרומה בלי העמלה.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 5</div>
+   <p class="qt">ואם שיעור המס הוא 25%, ורוצים <b>18,000 ₪ אחרי מס</b>?</p>
+   <label><input type="radio" name="q5">2,250</label>
+   <label><input type="radio" name="q5">2,437.5</label>
+   <label><input type="radio" name="q5">2,062.5</label>
+   <label><input type="radio" name="q5">1,500</label>
+   <label><input type="radio" name="q5">2,500</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">קודם עוברים לרווח לפני מס: <span class="m">18,000 / (1 − 0.25) = 24,000</span>. אחר כך <span class="m">(36,000 + 24,000) / 24 = 2,500</span>.<ul><li>2,250: התעלמת מהמס.</li><li>2,437.5: הכפלת ב־1.25. צריך לחלק ב־0.75.</li><li>2,062.5: הכפלת ב־0.75. זה מקטין את היעד במקום להגדיל אותו.</li><li>1,500: נקודת האיזון.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+   <div class="qn">שאלה 6</div>
+   <p class="qt">עסק כבר עבר את נקודת האיזון, ומוכר עוד יחידה אחת. בכמה גדל הרווח התפעולי?</p>
+   <label><input type="radio" name="q6">במחיר המכירה ליחידה</label>
+   <label><input type="radio" name="q6">בעלות המשתנה ליחידה</label>
+   <label><input type="radio" name="q6">בתרומה ליחידה</label>
+   <label><input type="radio" name="q6">בעלות הקבועה ליחידה</label>
+   <label><input type="radio" name="q6">הרווח לא משתנה</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">הקבועות כבר כוסו, ולכן מכל יחידה נוספת נשארת כל התרומה: המחיר פחות העלות המשתנה.<ul><li>מהמחיר צריך עוד לשלם את העלות המשתנה.</li><li>זו עלות, לא רווח.</li><li>הקבועות לא גדלות עם יחידה נוספת.</li><li>הוא לא משתנה רק אם התרומה היא אפס.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+   <div class="qn">שאלה 7</div>
+   <p class="qt">בעל הנכס מעלה ל"הדפס" את השכירות ב־2,400 ₪ בחודש. מה קורה לנקודת האיזון?</p>
+   <label><input type="radio" name="q7">לא משתנה, כי התרומה ליחידה לא השתנתה</label>
+   <label><input type="radio" name="q7">עולה ב־100 חולצות</label>
+   <label><input type="radio" name="q7">עולה ב־40 חולצות</label>
+   <label><input type="radio" name="q7">יורדת ב־100 חולצות</label>
+   <label><input type="radio" name="q7">עולה ב־2,400 חולצות</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">כל תוספת לקבועות מתחלקת בתרומה ליחידה: <span class="m">2,400 / 24 = 100</span>.<ul><li>התרומה לא השתנתה, אבל המונה השתנה.</li><li>40: חילקת במחיר.</li><li>יותר עלויות פירושן שצריך למכור יותר, לא פחות.</li><li>2,400 הם שקלים, לא יחידות.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+   <div class="qn">שאלה 8</div>
+   <p class="qt">חברה מוכרת על כל יחידה של ב שתי יחידות של א. מוצר א: מחיר 50 ₪, משתנה 30 ₪. מוצר ב: מחיר 120 ₪, משתנה 60 ₪. הקבועות 70,000 ₪. כמה יחידות של <b>א</b> נמכרות בנקודת האיזון?</p>
+   <label><input type="radio" name="q8">700</label>
+   <label><input type="radio" name="q8">2,100</label>
+   <label><input type="radio" name="q8">875</label>
+   <label><input type="radio" name="q8">1,400</label>
+   <label><input type="radio" name="q8">1,750</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">תרומת הסל: <span class="m">2 × 20 + 1 × 60 = 100</span>. סלים: <span class="m">70,000 / 100 = 700</span>. בכל סל שתי יחידות של א: <span class="m">700 × 2 = 1,400</span>.<ul><li>700: זה מספר הסלים, וגם מספר היחידות של ב.</li><li>2,100: זה סך כל היחידות, משני המוצרים.</li><li>875: חיברת את התרומות בלי להכפיל ביחס המכירה.</li><li>1,750: אותה טעות, ואז הכפלת ב־2.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+   <div class="qn">שאלה 9</div>
+   <p class="qt">לעסק אחד מרווח ביטחון של 5%, ולעסק שני של 40%. מה נכון?</p>
+   <label><input type="radio" name="q9">העסק הראשון בסיכון גבוה יותר, כי ירידה של יותר מ־5% במכירות תכניס אותו להפסד</label>
+   <label><input type="radio" name="q9">העסק הראשון בטוח יותר, כי הוא קרוב יותר לנקודת האיזון</label>
+   <label><input type="radio" name="q9">העסק השני מפסיד כרגע</label>
+   <label><input type="radio" name="q9">לעסק השני יש בהכרח עלויות קבועות נמוכות יותר</label>
+   <label><input type="radio" name="q9">אי אפשר ללמוד מהנתון על סיכון</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">מרווח הביטחון הוא המרחק מההפסד. ככל שהוא קטן, העסק רגיש יותר לחודש חלש.<ul><li>קרבה לנקודת האיזון היא קרבה להפסד.</li><li>מרווח חיובי פירושו רווח.</li><li>המרווח תלוי גם בתרומה ובכמות הצפויה, לא רק בקבועות.</li><li>זה בדיוק מה שהמדד מודד.</li></ul></div>
+  </div>
+
+  <div class="mcq" data-ans="4">
+   <div class="qn">שאלה 10</div>
+   <p class="qt">שיעור התרומה של מוצר הוא 40%. מה המשמעות?</p>
+   <label><input type="radio" name="q10">הרווח התפעולי הוא 40% מהמכירות</label>
+   <label><input type="radio" name="q10">העלויות הקבועות הן 40% מהמכירות</label>
+   <label><input type="radio" name="q10">העלות המשתנה היא 40% מהמחיר</label>
+   <label><input type="radio" name="q10">צריך למכור 40% יותר כדי להגיע לאיזון</label>
+   <label><input type="radio" name="q10">מכל שקל מכירות נשארות 40 אגורות לכיסוי הקבועות, ואחר כך לרווח</label>
+   <p class="fb" aria-live="polite"></p>
+   <div class="why">שיעור התרומה הוא <span class="m">T / P</span>: החלק מכל שקל שנשאר אחרי העלות המשתנה.<ul><li>רווח תפעולי מחשבים אחרי הקבועות. התרומה היא לפניהן.</li><li>השיעור לא אומר כלום על גודל הקבועות.</li><li>המשתנה היא 60% מהמחיר.</li><li>אין קשר כזה.</li></ul></div>
+  </div>
+
+  <p class="score" id="score" aria-live="polite"></p>
+ </section>
+
+ <footer>
+
+  <p><a href="lesson07.html">→ שיעור 7: מחלקות שירות</a> &nbsp;·&nbsp; <a href="index.html">חזרה לדף הקורס</a> &nbsp;·&nbsp; <a href="review.html">פרק חזרה למבחן ←</a></p>
+ </footer>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id), s = $('bev');
+  if (!s) return;
+  const f = n => Math.round(n).toLocaleString('en-US');
+  function upd() {
+    const P = +$('bp').value, V = +$('bv').value, F = +$('bf').value, Q = +$('bq').value, T = P - V;
+    const W = Math.max(280, Math.min(720, s.parentNode.clientWidth - 12)), H = W < 480 ? 270 : 320;
+    const L = 12, R = 14, B = 34, Tp = 26, qm = 2400, ym = Math.max(P * qm, F + V * qm);
+    const x = q => L + (W - L - R) * q / qm, y = v => H - B - (H - B - Tp) * v / ym;
+    const be = T > 0 ? F / T : Infinity, pr = T * Q - F;
+    s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const ln = (a, b, c, d, col, w, da) => '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="' + col + '" stroke-width="' + w + '"' + (da ? ' stroke-dasharray="5 5"' : '') + '/>';
+    let h = ln(x(0), y(0), x(qm), y(0), 'var(--ink)', 1.5) + ln(x(0), y(0), x(0), Tp - 8, 'var(--ink)', 1.5);
+    for (let q = 600; q <= 2400; q += 600) h += ln(x(q), y(0), x(q), y(0) + 5, 'var(--ink)', 1) + '<text x="' + x(q) + '" y="' + (y(0) + 21) + '" text-anchor="' + (q === 2400 ? 'end' : 'middle') + '" style="fill:var(--soft);font-size:13px">' + f(q) + '</text>';
+    h += ln(x(0), y(F), x(qm), y(F), 'var(--soft)', 1.5, 1) + ln(x(0), y(0), x(qm), y(P * qm), 'var(--grn)', 3) + ln(x(0), y(F), x(qm), y(F + V * qm), 'var(--mag)', 3);
+    h += ln(x(Q), y(0), x(Q), y(Math.max(P * Q, F + V * Q)), 'var(--blu)', 2, 1);
+    if (be <= qm) {
+      const lo = be < 1200;
+      h += '<circle cx="' + x(be) + '" cy="' + y(P * be) + '" r="6" fill="var(--ink)"/><text x="' + (x(be) + (lo ? 12 : -12)) + '" y="' + (y(P * be) + (lo ? 24 : -14)) + '" text-anchor="' + (lo ? 'start' : 'end') + '" style="fill:var(--ink);font-weight:700;font-size:14px">' + f(be) + '</text>';
+    }
+    s.innerHTML = h;
+    $('op').textContent = P + ' ₪'; $('ov').textContent = V + ' ₪'; $('of').textContent = f(F) + ' ₪'; $('oq').textContent = f(Q);
+    $('o1').textContent = T > 0 ? T + ' ₪' : 'אין';
+    $('o2').textContent = T > 0 ? f(Math.ceil(be - 1e-9)) + " יח'" : 'אין';
+    $('o3').textContent = (pr < 0 ? '−' : '') + f(Math.abs(pr)) + ' ₪';
+    $('o4').textContent = T > 0 ? (be > Q ? '−' : '') + (Math.abs((Q - be) / Q) * 100).toFixed(1) + '%' : '—';
+    $('bsay').textContent = T <= 0 ? 'המחיר לא מכסה אפילו את העלות המשתנה. אין כמות שמביאה לאיזון, ורק שינוי במחיר או בעלות יעזור.'
+      : be > qm ? 'נקודת האיזון מחוץ לגרף: ' + f(Math.ceil(be)) + ' יחידות, הרבה מעל הכמות הצפויה.'
+      : pr > 0 ? 'מעל נקודת האיזון: ' + f(Q - be) + ' יחידות × ' + T + ' ₪ תרומה = רווח של ' + f(pr) + ' ₪.'
+      : pr === 0 ? 'בדיוק בנקודת האיזון. הרווח אפס.'
+      : 'מתחת לנקודת האיזון: חסרות ' + f(be - Q) + ' יחידות × ' + T + ' ₪ תרומה = הפסד של ' + f(-pr) + ' ₪.';
+  }
+  ['bp', 'bv', 'bf', 'bq'].forEach(i => $(i).addEventListener('input', upd));
+  window.addEventListener('resize', upd); upd();
+})();
+
+// ---------- quiz ----------
+(function(){
+  const qs=[...document.querySelectorAll('.mcq')]; if(!qs.length) return;
+  const score=document.getElementById('score'); let right=0, answered=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.ans, labels=[...q.querySelectorAll('label')], fb=q.querySelector('.fb');
+    labels.forEach((l,i)=>{
+      l.querySelector('input').addEventListener('change',()=>{
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); answered++;
+        labels.forEach(x=>x.querySelector('input').disabled=true);
+        labels[ans].classList.add('right');
+        if(i===ans){fb.textContent='נכון!';fb.className='fb ok';right++}
+        else{l.classList.add('wrong');fb.textContent='לא בדיוק. התשובה הנכונה מסומנת בירוק, וההסבר למטה.';fb.className='fb no'}
+        if(answered===qs.length) score.textContent=`ענית נכון על ${right} מתוך ${qs.length} שאלות. ציון: ${Math.round(100*right/qs.length)}.`;
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

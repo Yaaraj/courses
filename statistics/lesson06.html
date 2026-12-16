@@ -51,12 +51,22 @@
 <div class="warn"><p><b>שתי מלכודות:</b> "טעות של עד 3%" פירושה <span class="m">d = 6%</span>, לא 3%. ותמיד <b>מעגלים למעלה</b>, גם 1067.1.</p></div>
 <h3>הכיוון ההפוך: מהרווח לנתונים</h3>
 <p>נתון רווח <span class="m">0.642 ≤ p ≤ 0.758</span>. <span class="m">p̂</span> הוא <b>האמצע</b>: 0.7. חצי האורך הוא <span class="m">Z·SE = 0.058</span>. אם <span class="m">Z = 1.96</span>, אז <span class="m">SE = 0.0296</span>, ומכאן <span class="m">n = 0.21 / 0.0296<sup>2</sup> ≈ 240</span>.</p>
+<h3>ואם יודעים מראש ש־p קטן?</h3>
+<p>הנוסחה <span class="m">(Z/d)<sup>2</sup></span> מניחה את המקרה הגרוע, <span class="m">p = 0.5</span>, שבו <span class="m">p(1 − p) = 0.25</span>. אם ידוע ש־<span class="m">p</span> לא עולה על 0.2, המקרה הגרוע הוא <span class="m">0.2 · 0.8 = 0.16</span>. חוזרים לנוסחת האורך <span class="m">d = 2·Z·SE</span> ומבודדים:</p>
+<div class="eq">n ≥ <span class="fr"><span>4·Z<sub>1−α/2</sub><sup>2</sup>·p(1−p)</span><span>d<sup>2</sup></span></span> = <span class="fr"><span>4 · 1.96<sup>2</sup> · 0.16</span><span>0.06<sup>2</sup></span></span> = 682.95</div>
+<p>כלומר 683 במקום 1068. ידע מוקדם חוסך דגימה.</p>
+<div class="warn"><p><b>גבול תחתון שלילי?</b> פרופורציה לא יכולה להיות שלילית. רושמים 0 במקומו. זה גם סימן לחזור ולבדוק את התנאי <span class="m">n·p̂ ≥ 5</span>, שכנראה לא התקיים.</p></div>
+<div class="tip"><p><b>רווח רחב מדי לא אומר כלום.</b> "בין 19% ל־89%" נכון ברמת הביטחון שלו, אבל לא עוזר להחליט. הדרך לקצר בלי לוותר על ביטחון היא מדגם גדול יותר.</p></div>
 </section>
 <section id="mean"><h2>רווח סמך לתוחלת כש־σ ידועה</h2>
 <div class="eq">X̄ ± Z<sub>1−α/2</sub> · <span class="fr"><span>σ</span><span>√n</span></span></div>
 <p><b>דוגמה:</b> זמן ייבוש של צבע מתפלג נורמלית עם סטיית תקן <b>ידועה</b> של 6 דקות. ב־25 לוחות הממוצע היה 48. רווח סמך 95%:</p>
 <p><span class="m">SE = 6/5 = 1.2</span>, <span class="m">48 ± 1.96 · 1.2 = 48 ± 2.35</span>. התוצאה: <span class="m">45.65 ≤ μ ≤ 50.35</span>.</p>
 <p><b>כמה לוחות צריך כדי שאורך הרווח יהיה לכל היותר 3 דקות?</b> <span class="mw"><span class="m long">(2 · 1.96 · 6 / 3)<sup>2</sup> = 7.84<sup>2</sup> = 61.5</span>,</span> ולכן 62.</p>
+<h3>הכיוון ההפוך: מהי רמת הביטחון?</h3>
+<p>נשארים עם 25 לוחות, ורוצים רווח באורך 3 דקות בדיוק. באיזו רמת ביטחון מותר להגיד זאת?</p>
+<ol class="steps"><li>חצי האורך הוא <span class="m">Z · SE</span>: <span class="m">1.5 = Z · 1.2</span>, ולכן <span class="m">Z = 1.25</span>.</li><li>מחפשים 1.25 בטבלה: השטח הוא 0.8944. זה <span class="m">1 − α/2</span>.</li><li><span class="m">α/2 = 0.1056</span>, <span class="m">α = 0.2112</span>, ורמת הביטחון היא <span class="m">1 − α = 0.7888</span>, בערך 79%.</li></ol>
+<div class="warn"><p><b>לא לעצור ב־0.8944.</b> זה השטח משמאל ל־<span class="m">Z</span>, לא רמת הביטחון. צריך לעבור דרך <span class="m">α/2</span>.</p></div>
 </section>
 <section id="t"><h2>כש־σ לא ידועה: התפלגות t</h2>
 <p>בדרך כלל לא יודעים את <span class="m">σ</span>, ומחליפים אותה ב־<span class="m">S</span> מהמדגם. זה מוסיף אי־ודאות, ולכן משתמשים בהתפלגות <b>t</b>: פעמון דומה עם זנבות עבים יותר.</p>

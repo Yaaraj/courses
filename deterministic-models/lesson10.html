@@ -13,8 +13,7 @@
 <body>
 <header class="top"><div class="wrap"><a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="../index.html">לכל הקורסים</a><h1>שיעור 10: ניתוח רגישות</h1><p>הפתרון כבר ביד, ופתאום נתון אחד משתנה. ניתוח רגישות מוצא את התשובה החדשה בשורה או שתיים, בלי לפתור הכול מחדש. כל השיעור בנוי על חמש נוסחאות מדף הנוסחאות.</p></div></header>
 <div class="wrap">
-<nav class="nav" aria-label="ניווט בדף"><a href="#why">למה זה חשוב</a><a href="#mul">כפל מטריצות</a><a href="#two">שתי טבלאות</a><a href="#five">חמש הנוסחאות</a><a href="#fill">השלמת טבלה</a><a href="#b">שינוי בצד ימין</a><a href="#lab">מעבדה</a><a href="#best">בחירה בין הצעות</a><a href="#c">שינוי ברווח</a><a href="#both">δ בשני מקומות</a><a href="#unknown">לא ניתן לדעת</a><a href="#sis">תרגיל אח</a><a href="#mist">טעויות נפוצות</a><a href="#rem">מה לזכור</a><a href="#check">בדקי את עצמך</a></nav>
-<p class="soonbar">עוד לא נלמד בכיתה (נכון ל־12.12). נבנה לפי דף הנוסחאות והפתרונות הרשמיים, ויעודכן אחרי ההרצאה.</p>
+<nav class="nav" aria-label="ניווט בדף"><a href="#why">למה זה חשוב</a><a href="#mul">כפל מטריצות</a><a href="#two">שתי טבלאות</a><a href="#five">חמש הנוסחאות</a><a href="#first">הבדיקה הראשונה</a><a href="#mean">מה כל חלק אומר</a><a href="#four">ארבע שאלות על הסדנה</a><a href="#fill">השלמת טבלה</a><a href="#b">שינוי בצד ימין</a><a href="#lab">מעבדה</a><a href="#best">בחירה בין הצעות</a><a href="#c">שינוי ברווח</a><a href="#both">δ בשני מקומות</a><a href="#unknown">לא ניתן לדעת</a><a href="#sis">תרגיל אח</a><a href="#mist">טעויות נפוצות</a><a href="#rem">מה לזכור</a><a href="#check">בדקי את עצמך</a></nav>
 <section id="why"><h2>למה זה חשוב</h2>
 <p class="lead">זה הלב של שאלה 2: בדרך כלל שלושה או ארבעה סעיפים מתוך חמישה, 8 נקודות כל אחד. בכל סעיף עושים כפל קצר של שורה בעמודה.</p>
 </section>
@@ -32,7 +31,8 @@
 <div class="scroll"><table class="data wrap"><tr><th>הסימן</th><th>מה זה</th><th>איפה בטבלה</th></tr><tr><td><span class="m">A</span></td><td>המקדמים המקוריים של האילוצים</td><td>בטבלה הראשונה, מתחת ל־<span class="m">x</span></td></tr><tr><td><span class="m">b</span></td><td>צד ימין המקורי</td><td>בטבלה הראשונה</td></tr><tr><td><span class="m">c</span></td><td>הרווחים המקוריים</td><td>בבעיה עצמה</td></tr><tr><td><span class="m">S*</span></td><td>המספרים מתחת ל־<span class="m">s</span>, בלי שורת המטרה</td><td>בטבלה האחרונה</td></tr><tr><td><span class="m">y*</span></td><td>מחירי הצל: שורת המטרה מתחת ל־<span class="m">s</span></td><td>בטבלה האחרונה</td></tr><tr><td><span class="m">c<sub>B</sub></span></td><td>הרווחים של המשתנים הבסיסיים, <b>לפי סדר השורות</b></td><td>בבעיה עצמה</td></tr></table></div>
 </section>
 <section id="five"><h2>חמש הנוסחאות</h2>
-<div class="scroll"><table class="data wrap"><tr><th>מה מחשבים</th><th>הנוסחה</th></tr><tr><td>צד ימין החדש</td><td><span class="m">b* = S*·b</span></td></tr><tr><td>עמודה של משתנה <span class="m">j</span></td><td><span class="m">A<sub>j</sub>* = S*·A<sub>j</sub></span></td></tr><tr><td>מחירי הצל</td><td><span class="m">y* = c<sub>B</sub>·S*</span></td></tr><tr><td>ערך המטרה</td><td><span class="m">z* = y*·b</span></td></tr><tr><td>שורת המטרה של <span class="m">x<sub>j</sub></span></td><td><span class="m">−c<sub>j</sub>* = y*·A<sub>j</sub> − c<sub>j</sub></span></td></tr></table></div>
+<p>המספור הוא של דף הנוסחאות. כל נוסחה מחברת משהו מהטבלה הראשונה למשהו מהאחרונה.</p>
+<div class="scroll"><table class="data wrap"><tr><th>מספר</th><th>מה מחשבים</th><th>הנוסחה</th></tr><tr><td>1</td><td>העמודה של משתנה <span class="m">j</span></td><td><span class="m">A<sub>j</sub>* = S*·A<sub>j</sub></span></td></tr><tr><td>2</td><td>צד ימין, ערכי הפתרון</td><td><span class="m">b* = S*·b</span></td></tr><tr><td>3</td><td>ערך המטרה</td><td><span class="m">z* = y*·b</span></td></tr><tr><td>4</td><td>שורת המטרה של <span class="m">x<sub>j</sub></span></td><td><span class="m">−c<sub>j</sub>* = y*·A<sub>j</sub> − c<sub>j</sub></span></td></tr><tr><td>5</td><td>מחירי הצל</td><td><span class="m">y* = c<sub>B</sub>·S*</span></td></tr></table></div>
 <p>נבדוק כל אחת על הטבלה שלנו:</p>
 <div class="eq mxq"><div><span class="mm"><span class="m">b* = S*·b =</span></span> <span class="mx"><span><i>2</i><i>−1</i></span><span><i>−1</i><i>1</i></span></span> <span class="mx"><span><i>30</i></span><span><i>40</i></span></span> <span class="mm"><span class="m">=</span></span> <span class="mx"><span><i>20</i></span><span><i>10</i></span></span></div></div>
 <div class="eq mxq"><div><span class="mm"><span class="m">A<sub>1</sub>* = S*·A<sub>1</sub> =</span></span> <span class="mx"><span><i>2</i><i>−1</i></span><span><i>−1</i><i>1</i></span></span> <span class="mx"><span><i>1</i></span><span><i>4</i></span></span> <span class="mm"><span class="m">=</span></span> <span class="mx"><span><i>−2</i></span><span><i>3</i></span></span></div></div>
@@ -41,6 +41,45 @@
 <div class="eq mxq"><div><span class="mm"><span class="m">−c<sub>1</sub>* = y*·A<sub>1</sub> − c<sub>1</sub> =</span></span> <span class="mx"><span><i>5</i><i>4</i></span></span> <span class="mx"><span><i>1</i></span><span><i>4</i></span></span> <span class="mm"><span class="m">− 8 =</span></span> <span class="mm"><span class="m">13</span></span></div></div>
 <p>הכול תואם לטבלה האחרונה. כך פותרים את הסעיף "<b>השלימי את הטבלה</b>".</p>
 <div class="warn"><p><b>הסדר ב־<span class="m">c<sub>B</sub></span> חשוב.</b> השורה הראשונה בטבלה היא של <span class="m">x<sub>2</sub></span> והשנייה של <span class="m">x<sub>3</sub></span>, לכן <span class="m">c<sub>B</sub> = (9, 13)</span>. לא לפי גודל ולא לפי הסדר בבעיה.</p></div>
+</section>
+<section id="first"><h2>הבדיקה שפותחת כל סעיף</h2>
+<p>לפני שמחשבים משהו, עונים על שאלה אחת: <b>האם הפתרון הבסיסי משתנה?</b> "לא משתנה" פירושו שאותם משתנים נשארים בבסיס. הערכים שלהם כן יכולים להשתנות.</p>
+<div class="box key"><p><b>הבסיס נשאר אם שלושת אלה לא שליליים:</b> <span class="m">b* ≥ 0</span>, <span class="m">−c* ≥ 0</span>, <span class="m">y* ≥ 0</span>. אפס נחשב תקין. מספיק איבר שלילי אחד כדי שהבסיס ישתנה.</p></div>
+<p>לא צריך לבדוק תמיד את שלושתם. בודקים רק את מה שהושפע מהשינוי. מוצאים אותו בנוסחאות:</p>
+<div class="scroll"><table class="data wrap"><tr><th>מה השתנה</th><th>מה מושפע</th><th>מה בודקים</th></tr><tr><td>צד ימין <span class="m">b</span></td><td><span class="m">b*</span> ו־<span class="m">z*</span></td><td><span class="m">b* ≥ 0</span></td></tr><tr><td>רווח <span class="m">c</span> של משתנה <b>לא בסיסי</b></td><td>רק ה־<span class="m">−c<sub>j</sub>*</span> שלו</td><td><span class="m">−c<sub>j</sub>* ≥ 0</span></td></tr><tr><td>רווח <span class="m">c</span> של משתנה <b>בסיסי</b></td><td><span class="m">c<sub>B</sub></span>, ולכן <span class="m">y*</span>, <span class="m">−c*</span> ו־<span class="m">z*</span></td><td><span class="m">y* ≥ 0</span> וגם <span class="m">−c* ≥ 0</span></td></tr></table></div>
+<ul class="mist"><li><b>נשאר?</b> ממשיכים לחשב עם הנוסחאות, והתשובה מוכנה תוך דקה.</li><li><b>השתנה?</b> הנוסחאות כבר לא תקפות. כותבים: "הבסיס משתנה, ולכן לא ניתן לדעת את הפתרון החדש בלי לפתור מחדש".</li></ul>
+<div class="exam-note"><p><b>בלי הבדיקה הזאת אין נקודות על הסעיף</b>, גם אם המספר הסופי נכון. לכן היא תמיד השורה הראשונה בתשובה.</p></div>
+</section>
+<section id="mean"><h2>מה כל חלק אומר על העסק</h2>
+<div class="scroll"><table class="data wrap"><tr><th>החלק</th><th>המשמעות</th></tr><tr><td><span class="m">b*</span></td><td>כמה לייצר מכל מוצר, וכמה נשאר לא מנוצל (הערך של כל <span class="m">s</span>)</td></tr><tr><td><span class="m">y*</span></td><td>מחירי הצל: בכמה יגדל הרווח אם נוסיף יחידה אחת לצד ימין</td></tr><tr><td><span class="m">−c*</span></td><td>המחירים המצומצמים: בכמה צריך להעלות את הרווח של מוצר כדי שיהיה כדאי לייצר אותו</td></tr><tr><td><span class="m">z*</span></td><td>הרווח המקסימלי</td></tr></table></div>
+<p><b>שני הכיוונים של אותו דבר:</b> אם <span class="m">s<sub>i</sub> > 0</span> נשארה קיבולת פנויה, ולכן מחיר הצל שלה 0. אם מחיר הצל חיובי, המשאב נוצל עד הסוף. ואותו דבר במוצרים: מוצר שמייצרים, המחיר המצומצם שלו 0.</p>
+</section>
+<section id="four"><h2>ארבע שאלות על סדנת הקרמיקה</h2>
+<p>זו הטבלה האופטימלית משיעור 6. הבסיס לפי סדר השורות הוא <span class="m">x<sub>2</sub></span>, <span class="m">x<sub>1</sub></span>, <span class="m">s<sub>3</sub></span>, עם הערכים 20, 30, 15, ו־<span class="m">z = 2300</span>.</p>
+<div class="eq">S* = (2, −1, 0) ; (−1, 1, 0) ; (−2, 1, 1)<br>y* = (30, 10, 0),  b = (50, 80, 35)</div>
+<p><b>שאלה א: התנור גדל ב־5, מ־50 ל־55. מה הפתרון החדש?</b></p>
+<details><summary>פתרון</summary>
+<p>השתנה <span class="m">b</span>, ולכן בודקים <span class="m">b*</span>:</p>
+<div class="eq">x<sub>2</sub> = 2 · 55 − 80 = 30<br>x<sub>1</sub> = −55 + 80 = 25<br>s<sub>3</sub> = −2 · 55 + 80 + 35 = 5</div>
+<p>הכול חיובי, לכן הבסיס לא משתנה. מייצרים 25 קערות ו־30 ספלים. <span class="m">z = 30 · 55 + 10 · 80 = 2450</span>. פחות קערות, יותר ספלים, והרווח עלה ב־150, בדיוק <span class="m">5 · 30</span>.</p>
+</details>
+<p><b>שאלה ב: התנור גדל ב־10, ל־60. מה הפתרון החדש?</b></p>
+<details><summary>פתרון</summary>
+<div class="eq">s<sub>3</sub> = −2 · 60 + 80 + 35 = −5</div>
+<p>יש שלילי. <b>הבסיס משתנה, ולכן לא ניתן לדעת בלי לפתור מחדש.</b> זו תשובה מלאה.</p>
+</details>
+<p><b>שאלה ג: הרווח מקערה עלה מ־50 ל־60. מה הפתרון החדש?</b></p>
+<details><summary>פתרון</summary>
+<p><span class="m">x<sub>1</sub></span> בסיסי, לכן גם <span class="m">c<sub>B</sub></span> משתנה. לפי סדר השורות: <span class="m">c<sub>B</sub> = (40, 60, 0)</span>.</p>
+<div class="eq">y<sub>1</sub> = 40 · 2 − 60 · 1 = 20<br>y<sub>2</sub> = −40 + 60 = 20<br>y<sub>3</sub> = 0</div>
+<p>בודקים גם <span class="m">−c*</span>: בשני המוצרים יוצא 0, כי שניהם בסיסיים (<span class="m">20 + 2 · 20 − 60 = 0</span>, <span class="m">20 + 20 − 40 = 0</span>). הכול <span class="m">≥ 0</span>, הבסיס לא משתנה.</p>
+<p><span class="m">b*</span> לא הושפע, ולכן <b>מייצרים בדיוק אותו דבר</b>: 30 קערות ו־20 ספלים. רק הרווח משתנה: <span class="m">z = 20 · 50 + 20 · 80 = 2600</span>.</p>
+</details>
+<p><b>שאלה ד: הביקוש לספלים עלה ב־10. בכמה יעלה הרווח?</b></p>
+<details><summary>פתרון</summary>
+<p>מחיר הצל של הביקוש הוא 0, כי נשאר חוסר של 15. <span class="m">s<sub>3</sub></span> יגדל ל־25, והרווח לא ישתנה.</p>
+</details>
+<div class="tip"><p><b>שני סוגי שינוי, שתי תוצאות הפוכות.</b> שינוי ב<b>קיבולת</b> מזיז את הכמויות ואת הרווח, ומחירי הצל נשארים. שינוי ב<b>רווח</b> ליחידה משאיר את הכמויות, ומזיז את מחירי הצל ואת <span class="m">z</span>.</p></div>
 </section>
 <section id="fill"><h2>סעיף קלאסי: השלימי את הטבלה</h2>
 <p>נתונים רק הבעיה ו־<span class="m">S*</span>. צריך להשלים את כל החורים:</p>
@@ -54,8 +93,10 @@
 <div class="box key"><p><b>הבדיקה:</b> מחשבים <span class="m">b* = S*·b</span> עם הקיבולת החדשה. אם הכול <span class="m">≥ 0</span>, הבסיס נשאר והתשובה מוכנה.</p></div>
 <h3>באיזה תחום מותר לקיבולת הראשונה לזוז?</h3>
 <p>במקום 30 כותבים <span class="m">30 + δ</span>:</p>
+<p>(במצגת התרגול השינוי בצד ימין מסומן <span class="m">β</span>, והשינוי במקדם המטרה <span class="m">α</span>. זה אותו רעיון. <span class="m">β</span> יכול להיות גם שלילי.)</p>
 <div class="eq">x<sub>2</sub> = 2(30 + δ) − 40 = 20 + 2δ ≥ 0   ⟶   δ ≥ −10<br>x<sub>3</sub> = −(30 + δ) + 40 = 10 − δ ≥ 0   ⟶   δ ≤ 10</div>
 <p>לכן <span class="m">−10 ≤ δ ≤ 10</span>, כלומר הקיבולת יכולה להיות בין 20 ל־40.</p>
+<div class="tip"><p><b>תחום או הצבה?</b> אם נתון מספר, אפשר להציב אותו ישר. אם הסעיף מבקש "טווח שינוי מותר", חייבים לחשב עם <span class="m">δ</span>. התחום שווה את העבודה גם כששואלים על כמה שינויים באותו נתון. אלה בדיוק העמודות <span class="m">ALLOWABLE INCREASE</span> ו־<span class="m">DECREASE</span> בלינדו.</p></div>
 <h3>מה יקרה אם תגדל ל־34?</h3>
 <p><span class="m">δ = 4</span>: <span class="m">x<sub>2</sub> = 28</span>, <span class="m">x<sub>3</sub> = 6</span>, <span class="m">z = 310 + 5 · 4 = 330</span>.</p>
 </section>
@@ -89,7 +130,7 @@
 </details>
 </section>
 <section id="unknown"><h2>מתי התשובה היא "לא ניתן לדעת"</h2>
-<ul class="mist"><li><b>השינוי יוצא מהתחום.</b> מחירי הצל כבר לא תקפים. צריך לפתור מחדש (בשיעור 11 נלמד איך בקיצור).</li><li><b>חסר נתון.</b> למשל מוצר חדש, בלי לומר כמה משאבים הוא צורך.</li></ul>
+<ul class="mist"><li><b>השינוי יוצא מהתחום.</b> מחירי הצל כבר לא תקפים. צריך לפתור מחדש (בשיעור 11 יש קיצור דרך).</li><li><b>חסר נתון.</b> למשל מוצר חדש, בלי לומר כמה משאבים הוא צורך.</li></ul>
 <div class="exam-note"><p>כותבים <b>למה</b> לא ניתן לדעת: איזה נתון חסר, או איזה תנאי נשבר. בלי הסבר אין נקודות.</p></div>
 </section>
 <section id="sis"><h2>תרגיל אח עם פתרון</h2>
@@ -100,7 +141,7 @@
 <details><summary>פתרון</summary>
 <p><b>(א)</b> שורה 1: <span class="m">1 · 4 − 0.5 · 5 = 1.5</span>. שורה 2: <span class="m">−1 · 4 + 1 · 5 = 1</span>. שורת המטרה: <span class="m">3 · 4 + 4 · 5 − 8 = 24</span>.</p>
 <p><b>(ב)</b> עד <span class="m">8 + 24 = 32</span>.</p>
-<p><b>(ג)</b> <span class="m long">x<sub>2</sub> = 55 − 0.5(70 + δ) = 20 − 0.5δ ≥ 0</span>, לכן <span class="m">δ ≤ 40</span>. <span class="m">x<sub>3</sub> = −55 + 70 + δ = 15 + δ ≥ 0</span>, לכן <span class="m">δ ≥ −15</span>. הקיבולת בין 55 ל־110.</p>
+<p><b>(ג)</b> <span class="mw"><span class="m long">x<sub>2</sub> = 55 − 0.5(70 + δ) = 20 − 0.5δ ≥ 0</span>,</span> לכן <span class="m">δ ≤ 40</span>. <span class="m">x<sub>3</sub> = −55 + 70 + δ = 15 + δ ≥ 0</span>, לכן <span class="m">δ ≥ −15</span>. הקיבולת בין 55 ל־110.</p>
 <p><b>(ד)</b> <span class="m">δ = 10</span>: <span class="m">x<sub>2</sub> = 15</span>, <span class="m">x<sub>3</sub> = 25</span>, <span class="m">z = 445 + 4 · 10 = 485</span>. בדיקה: <span class="m">14 · 15 + 11 · 25 = 485</span>.</p>
 </details>
 </section>
