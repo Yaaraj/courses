@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>פתרון מטלה 7: מהלכי כוחות ומומנטים, חלק ב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="hw.html">לכל המטלות</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+ <h1>מטלה 7: מהלכי כוחות ומומנטים, חלק ב</h1>
+ <p>ארבע קורות. בכל אחת משרטטים את הגרפים ומוצאים את הערך המוחלט הגדול ביותר של הגזירה ושל המומנט.</p>
+</div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#q1">קורה עם קצה בולט</a><a href="#q2">קורה שלוחה מקיר</a><a href="#q3">קורה עם כבל על זרוע</a><a href="#q4">קורה עם שתי זרועות</a></nav>
+<div class="box key" style="margin-top:24px"><b>כלל הסימנים כאן הוא של הקורס:</b> מסתכלים על החלק השמאלי, <span class="m">V</span> חיובי <b>למעלה</b> ו־<span class="m">M</span> חיובי <b>נגד השעון</b> (חיוך). מבקשים ערכים מוחלטים, ולכן התשובות זהות גם בסימון של הספר.</div><div class="part" id="q1"><h2>שאלה 1: קורה עם קצה בולט</h2>
+<p>כוחות למטה: <span class="m">1.5 kN</span> בקצה <span class="m">A</span>, <span class="m">1.2 kN</span> ב־<span class="m">D</span> ו־<span class="m">1.8 kN</span> ב־<span class="m">E</span>. הסמכים ב־<span class="m">C</span> וב־<span class="m">B</span>. המרחקים במ"מ: 100, 75, 100, 125.</p>
+<div id="b1"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את הגרפים ואת שני המקסימומים.</p>
+<h3>צעד 1: תגובות</h3>
+<p>מומנטים סביב <span class="m">C</span>, נגד השעון חיובי. הכוח ב־<span class="m">A</span> נמצא בצד השני של <span class="m">C</span>, ולכן הסימן שלו הפוך:</p>
+<div class="eq">1.5·0.1 − 1.2·0.075 − 1.8·0.175 + B·0.3 = 0 &nbsp;⟹ &nbsp;B = 0.85 kN<br>C = 1.5 + 1.2 + 1.8 − 0.85 = 3.65 kN</div>
+<h3>צעד 2: כוח הגזירה בכל קטע</h3>
+<p>מתחילים משמאל ומוסיפים כוח אחד בכל פעם:</p>
+<div class="eq">AC: &nbsp; −1.5 + V = 0 &nbsp;⟹ &nbsp;V = 1.5<br>CD: &nbsp; −1.5 + 3.65 + V = 0 &nbsp;⟹ &nbsp;V = −2.15<br>DE: &nbsp; V = −2.15 + 1.2 = −0.95<br>EB: &nbsp; V = −0.95 + 1.8 = 0.85</div>
+<h3>צעד 3: המומנט בנקודות</h3>
+<div class="eq">M<sub>C</sub> = −1.5·0.1 = −0.15 kN·m<br>M<sub>D</sub> = −1.5·0.175 + 3.65·0.075 = 0.011 kN·m<br>M<sub>E</sub> = 0.85·0.125 = 0.106 kN·m <span class="h">(קל יותר מימין)</span><br><span class="ok">|V|<sub>max</sub> = 2.15 kN</span> <span class="h">בין C ל־D</span><br><span class="ok">|M|<sub>max</sub> = 0.15 kN·m = 150 N·m</span> <span class="h">בסמך C</span></div>
+<p><b>שימו לב:</b> המומנט הגדול ביותר הוא דווקא שלילי, מעל הסמך. לכן חייבים לבדוק ערך מוחלט.</p>
+</details>
+</div>
+<div class="part" id="q2"><h2>שאלה 2: קורה שלוחה מקיר</h2>
+<p>הקורה מרותכת לקיר ב־<span class="m">A</span>. הכוחות: <span class="m">200 N</span> למטה ב־<span class="m">C</span>, <span class="m">200 N</span> למטה ב־<span class="m">D</span>, <span class="m">500 N</span> <b>למעלה</b> ב־<span class="m">E</span>, <span class="m">200 N</span> למטה ב־<span class="m">B</span>. המרחקים במ"מ: 300, 225, 300, 225.</p>
+<div id="b2"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את הגרפים ואת שני המקסימומים. הקיר מחזיק גם כוח וגם מומנט.</p>
+<h3>צעד 1: תגובות הקיר</h3>
+<div class="eq">A = 200 + 200 − 500 + 200 = 100 N <span class="h">(למעלה)</span></div>
+<p>מומנטים סביב <span class="m">A</span>, נגד השעון חיובי:</p>
+<div class="eq">M<sub>A</sub> − 200·0.3 − 200·0.525 + 500·0.825 − 200·1.05 = 0<br>M<sub>A</sub> = −37.5 N·m <span class="h">(המינוס: עם השעון)</span></div>
+<h3>צעד 2: כוח הגזירה</h3>
+<div class="eq">AC: &nbsp; V = −100<br>CD: &nbsp; V = −100 + 200 = 100<br>DE: &nbsp; V = 100 + 200 = 300<br>EB: &nbsp; V = 300 − 500 = −200</div>
+<h3>צעד 3: המומנט</h3>
+<p>מומנט של הקיר עם השעון נותן בתחילת הגרף ערך <b>חיובי</b>, 37.5. משם:</p>
+<div class="eq">M<sub>C</sub> = 37.5 + 100·0.3 = 67.5 N·m<br>M<sub>D</sub> = 67.5 − 100·0.225 = 45 N·m<br>M<sub>E</sub> = 45 − 300·0.3 = −45 N·m<br>M<sub>B</sub> = −45 + 200·0.225 = 0<br><span class="ok">|V|<sub>max</sub> = 300 N</span> <span class="h">בין D ל־E</span><br><span class="ok">|M|<sub>max</sub> = 67.5 N·m</span> <span class="h">ב־C</span></div>
+<p><b>דרך מהירה לבדוק:</b> בין שתי נקודות המומנט משתנה במינוס <span class="m">V</span> כפול המרחק. וגם: בקצה חופשי המומנט חייב לצאת אפס.</p>
+</details>
+</div>
+<div class="part" id="q3"><h2>שאלה 3: קורה עם כבל על זרוע</h2>
+<p>הקורה מחוברת לקיר בציר <span class="m">A</span> ובכבל אופקי <span class="m">EF</span>, שקשור לזרוע בגובה <span class="m">75 mm</span> מעל <span class="m">D</span>. כוחות של <span class="m">300 N</span> למטה ב־<span class="m">C</span> וב־<span class="m">B</span>. כל מרחק <span class="m">200 mm</span>.</p>
+<div id="b3"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את הגרפים ואת שני המקסימומים. קודם את הכוח בכבל.</p>
+<h3>צעד 1: הכבל והתגובות</h3>
+<p>הכבל מושך שמאלה בגובה 0.075. מומנטים סביב <span class="m">A</span>:</p>
+<div class="eq">F<sub>EF</sub>·0.075 = 300·0.2 + 300·0.6 = 240 &nbsp;⟹ &nbsp;F<sub>EF</sub> = 3200 N<br>A<sub>x</sub> = 3200 N , &nbsp;A<sub>y</sub> = 600 N <span class="h">(למעלה)</span></div>
+<h3>צעד 2: מעבירים את הכבל אל הקורה</h3>
+<p>הכבל אופקי, ולכן הוא לא משנה את <span class="m">V</span>. הוא כן מוסיף ב־<span class="m">D</span> מומנט מרוכז, נגד השעון:</p>
+<div class="eq">3200 · 0.075 = 240 N·m</div>
+<h3>צעד 3: גזירה</h3>
+<div class="eq">AC: &nbsp; V = −600<br>CD: &nbsp; V = −600 + 300 = −300<br>DB: &nbsp; V = −300</div>
+<h3>צעד 4: מומנט</h3>
+<div class="eq">M<sub>C</sub> = 600·0.2 = 120 N·m<br>M<sub>D</sub> = 120 + 300·0.2 = 180 N·m <span class="h">(רגע לפני הזרוע)</span><br>M<sub>D</sub> = 180 − 240 = −60 N·m <span class="h">(רגע אחרי הזרוע)</span><br>M<sub>B</sub> = −60 + 300·0.2 = 0<br><span class="ok">|V|<sub>max</sub> = 600 N</span> <span class="h">בין A ל־C</span><br><span class="ok">|M|<sub>max</sub> = 180 N·m</span> <span class="h">ב־D, משמאל לזרוע</span></div>
+<div class="box key"><b>הטעות הנפוצה:</b> לשכוח את הקפיצה ב־<span class="m">D</span>. אם הגרף לא חוזר לאפס בקצה החופשי <span class="m">B</span>, כנראה ששכחתם מומנט.</div>
+</details>
+</div>
+<div class="part" id="q4"><h2>שאלה 4: קורה עם שתי זרועות</h2>
+<p>מהקורה יוצאות שתי זרועות, ב־<span class="m">C</span> וב־<span class="m">D</span>. על כל אחת פועל כוח של <span class="m">120 N</span> למטה, במרחק <span class="m">60 mm</span> <b>ימינה</b> מנקודת החיבור. כל מרחק לאורך הקורה <span class="m">240 mm</span>.</p>
+<div id="b4"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את הגרפים ואת שני המקסימומים.</p>
+<h3>צעד 1: תגובות</h3>
+<p>לתגובות משתמשים במקום האמיתי של הכוחות, 300 ו־540 מ"מ מ־<span class="m">A</span>:</p>
+<div class="eq">B·0.72 = 120·0.3 + 120·0.54 = 100.8 &nbsp;⟹ &nbsp;B = 140 N<br>A = 240 − 140 = 100 N</div>
+<h3>צעד 2: מעבירים את הכוחות אל הקורה</h3>
+<p>הכוח נכנס לקורה רק דרך נקודת החיבור. בכל אחת מהן יש <span class="m">120 N</span> למטה, ומומנט עם השעון:</p>
+<div class="eq">120 · 0.06 = 7.2 N·m</div>
+<h3>צעד 3: גזירה</h3>
+<div class="eq">AC: &nbsp; V = −100<br>CD: &nbsp; V = −100 + 120 = 20<br>DB: &nbsp; V = 20 + 120 = 140</div>
+<h3>צעד 4: מומנט</h3>
+<p>מומנט עם השעון מקפיץ את הגרף <b>למעלה</b>:</p>
+<div class="eq">M<sub>C</sub> = 100·0.24 = 24 N·m <span class="h">(לפני הקפיצה)</span><br>M<sub>C</sub> = 24 + 7.2 = 31.2 N·m <span class="h">(אחריה)</span><br>M<sub>D</sub> = 31.2 − 20·0.24 = 26.4 N·m <span class="h">(לפני הקפיצה)</span><br>M<sub>D</sub> = 26.4 + 7.2 = 33.6 N·m <span class="h">(אחריה)</span><br>M<sub>B</sub> = 33.6 − 140·0.24 = 0<br><span class="ok">|V|<sub>max</sub> = 140 N</span> <span class="h">בין D ל־B</span><br><span class="ok">|M|<sub>max</sub> = 33.6 N·m</span> <span class="h">ב־D, מימין לזרוע</span></div>
+</details>
+</div>
+<p class="cap" style="margin-top:26px">רקע לנושא: <a href="lesson07.html" style="color:var(--blu)">שיעור 7: מהלכי כוחות ומומנטים בקורה</a></p>
+<div class="hwnav"><a href="hw6.html">→ מטלה 6</a><a href="hw.html">לכל המטלות</a><a href="hw8.html">מטלה 8 ←</a></div>
+</div>
+<script src="hw.js"></script>
+<script>
+beam('b1',()=>({L:.4,u:'m',fu:'kN',mu:'kN·m',dv:2,dm:3,dx:3,sup:[{x:.1,t:'pin'},{x:.4,t:'roller'}],pts:[{x:0,n:'A',dx:-18},{x:.1,n:'C',dx:26},{x:.175,n:'D'},{x:.275,n:'E'},{x:.4,n:'B',dx:26}],ev:[{x:0,F:-1.5,l:'1.5'},{x:.1,F:3.65,l:'3.65',r:1,dx:34},{x:.175,F:-1.2,l:'1.2'},{x:.275,F:-1.8,l:'1.8'},{x:.4,F:.85,l:'0.85',r:1,dx:34}]}),{at:350});
+beam('b2',()=>({L:1.05,u:'m',fu:'N',mu:'N·m',dv:0,dm:1,dx:3,sup:[{x:0,t:'wall'}],pts:[{x:.3,n:'C'},{x:.525,n:'D'},{x:.825,n:'E'},{x:1.05,n:'B',dx:18}],ev:[{x:0,F:100,M:-37.5,l:'100',r:1,free:1,rm:1,ml:'37.5',my:-12,mx:-14},{x:.3,F:-200,l:'200'},{x:.525,F:-200,l:'200'},{x:.825,F:500,l:'500'},{x:1.05,F:-200,l:'200'}]}),{at:150});
+beam('b3',()=>({L:.6,u:'m',fu:'N',mu:'N·m',dv:0,dm:1,dx:3,sup:[{x:0,t:'wall'}],pts:[{x:0,n:'A',dx:16},{x:.2,n:'C'},{x:.4,n:'D'},{x:.6,n:'B',dx:18}],extra:(X,y)=>rect(X(.4)-6,y-59,12,50)+line([X(0),y-59],[X(.4),y-59],'var(--soft)',2)+arrow(X(.4)-8,y-59,X(.4)-110,y-59,'mag')+T(X(.4)-60,y-70,'3200')+pin([X(.4),y-59]),ev:[{x:0,F:600,l:'600',r:1,free:1},{x:.2,F:-300,l:'300',below:1},{x:.4,M:240,hideM:1},{x:.6,F:-300,l:'300',below:1}]}),{at:500});
+beam('b4',()=>({L:.72,u:'m',fu:'N',mu:'N·m',dv:0,dm:1,dx:3,sup:[{x:0,t:'pin'},{x:.72,t:'roller'}],pts:[{x:0,n:'A',dx:-18},{x:.24,n:'C',dx:-16},{x:.48,n:'D',dx:-16},{x:.72,n:'B',dx:18}],extra:(X,y)=>[.24,.48].map(x=>rect(X(x)-6,y+9,12,36)+rect(X(x)-6,y+35,X(x+.06)-X(x)+12,11)+arrow(X(x+.06),y+46,X(x+.06),y+92,'mag')+T(X(x+.06)+28,y+86,'120')).join(''),ev:[{x:0,F:100,l:'100',r:1,dx:-30},{x:.24,F:-120,M:-7.2,hide:1,hideM:1},{x:.48,F:-120,M:-7.2,hide:1,hideM:1},{x:.72,F:140,l:'140',r:1,dx:30}]}),{at:700});
+</script>
+</body>
+</html>
