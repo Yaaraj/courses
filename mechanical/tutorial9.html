@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>תרגול 9: מאמצים והתארכויות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="hw.css">
+<style>
+.fbd{max-width:760px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blu)}
+.part>h3:first-child{font-size:25px;margin-top:0}
+.eq .fr{font-size:.95em}
+ol.qs{padding-inline-start:22px;margin:0}
+ol.qs li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="hw.html">לכל הפתרונות</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+ <h1>תרגול 9: מאמצים והתארכויות</h1>
+ <p>שתי שאלות, המוט והקיר ושני הגלילים. בכל אחת מזיזים קודם את הכוחות ורואים מה קורה, ואחר כך קוראים את הפתרון המלא צעד אחרי צעד.</p>
+</div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#idea">הרעיון והשיטה</a><a href="#q1">המוט והקיר</a><a href="#s1a">פתרון המוט</a><a href="#q2">שני הגלילים</a><a href="#s2a">פתרון הגלילים</a><a href="#sum">תשובות וטעויות</a></nav>
+
+<section id="idea">
+ <h2>הרעיון והשיטה</h2>
+ <div class="two">
+  <div class="box"><h3 style="margin-top:0">מאמץ: כמה כוח נופל על כל מילימטר רבוע</h3>
+   <div class="eq">σ = <span class="fr"><span>F</span><span>A</span></span></div>
+   <p>אפשר להגדיל מאמץ בלי לגעת בכוח, רק על ידי הקטנת השטח. לכן הגאומטריה חשובה כאן כמו הכוחות. משווים את המאמץ למאמץ המותר, שהוא המאמץ שהחומר מסוגל לשאת חלקי מקדם הביטחון.</p></div>
+  <div class="box"><h3 style="margin-top:0">התארכות: בכמה המוט נמתח</h3>
+   <div class="eq">ΔL = <span class="fr"><span>F · L</span><span>A · E</span></span></div>
+   <p>יותר כוח או יותר אורך: מתארך יותר. יותר שטח או חומר קשיח יותר: מתארך פחות. <span class="m">E</span> הוא מודול יאנג, תכונה של החומר. כאן זו פלדה, <span class="m">200 GPa</span>.</p></div>
+ </div>
+ <h3>השיטה בארבעה צעדים</h3>
+ <ol class="steps">
+  <li><b>דיאגרמת גוף חופשי לכל המוט.</b><br>מוצאים את התגובה בריתוך. כל הכוחות על ציר אחד, ולכן אין כוח בניצב ואין מומנט.</li>
+  <li><b>חותכים.</b><br>חתך חדש בכל מקום שבו משתנה <b>הכוח</b> או משתנה <b>השטח</b>. בכל חתך מוצאים את הכוח הפנימי <span class="m">N</span>.</li>
+  <li><b>מחשבים לכל חלק בנפרד</b> התארכות או מאמץ, עם הכוח, האורך והשטח שלו.</li>
+  <li><b>מחברים ומשווים לנתון.</b><br>סכום ההתארכויות שווה למה שהשאלה אומרת, למשל 2 מ"מ.</li>
+ </ol>
+ <div class="box key"><b>יחידות, המקום שבו נופלים.</b> עובדים במטרים ובניוטונים, או במילימטרים ובקילו־ניוטונים, ולא מערבבים. שטח במילימטר רבוע הופך למטר רבוע בכפל של <span class="m">10⁻⁶</span> ולא <span class="m">10⁻³</span>, כי ההמרה עצמה בריבוע:
+  <div class="eq" style="margin-bottom:0">200 mm² = 200 · (10⁻³ m)² = 200 · 10⁻⁶ m²</div></div>
+</section>
+
+<section id="q1">
+ <h2>שאלה 3 בדף: המוט והקיר</h2>
+ <p>מוט מרותך לקיר בצד שמאל, והקצה הימני שלו חופשי. בינו לבין הקיר הימני יש רווח של <span class="m">2 mm</span>. שני כוחות מושכים ימינה: <span class="m">P/2</span> במקום שבו המוט נעשה דק, ו־<span class="m">P</span> באמצע החלק הדק. השטחים <span class="m">200 mm²</span> ו־<span class="m">100 mm²</span>, ומודול יאנג <span class="m">200 GPa</span>.</p>
+ <ol class="qs" style="list-style:hebrew">
+  <li>מצאו את <span class="m">P</span> שבו המוט רק נוגע בקיר, בלי כוח תגובה.</li>
+  <li>הכוח גדל, הקצה נלחץ לקיר, ומתפתח כוח נגדי <span class="m">P</span> מהקיר. מהו <span class="m">P</span> כעת?</li>
+  <li>בלי חישוב: אם בצד ימין יש קפיץ עם קבוע <span class="m">20 kN/mm</span>, והמוט מתארך עד כדי נגיעה בקיר, מהו <span class="m">P</span>?</li>
+ </ol>
+ <h3>מזיזים את הכוח</h3>
+ <div class="fig"><svg id="lab1" viewBox="0 0 800 400" role="img" aria-label="מוט מדורג שמתארך לעבר קיר, ומתחתיו גרף הכוח הפנימי"></svg></div>
+ <p class="cap">האותיות <span class="m">A, B, C, D</span> נוספו כאן ואינן בדף, כדי שיהיה קל לדבר על הנקודות. התזוזות והרווח מוגדלים פי כמה עשרות.</p>
+ <div class="ctl"><label for="p1">הכוח <span class="m">P</span></label><input type="range" id="p1" min="0" max="200" step="0.8" value="32"><output id="p1o"></output></div>
+ <div class="btns" id="b1"><button data-p="32">לפני הנגיעה</button><button data-p="64">סעיף א: רק נוגע</button><button data-p="100">אחרי הנגיעה: נלחץ לקיר</button></div>
+ <label class="chk"><input type="checkbox" id="cutOn"> לחתוך את המוט ולראות את הכוח הפנימי</label>
+ <div class="ctl" id="cutRow" hidden><label for="cx">מקום החתך</label><input type="range" id="cx" min="20" max="980" step="10" value="250"><output id="cxo"></output></div>
+ <div class="eq" id="cutEq" hidden></div>
+ <div class="read" id="r1"></div>
+ <p class="say" id="say1" aria-live="polite"></p>
+ <div class="box good"><b>מה לחפש כאן.</b> עד 64 הקטע האחרון, <span class="m">CD</span>, רק נסחב ימינה ולא נמתח, כי אין אחריו שום כוח. אחרי 64 הקצה תקוע, הקיר דוחף שמאלה, והכוח הפנימי משתנה <b>בכל</b> המוט, גם בחלק שליד הריתוך.</div>
+
+ <div class="part" id="s1a">
+  <h3>סעיף א: המוט רק נוגע בקיר</h3>
+  <p><b>למה לא מציבים מיד 2 מ"מ בנוסחה?</b> כי הנוסחה נכונה רק לחלק שבו הכוח והשטח קבועים. כאן שניהם משתנים לאורך המוט. ה־2 מ"מ הם הסכום של כל החלקים, ולא ההתארכות של אחד מהם.</p>
+  <h3>צעד 1: התגובה בריתוך</h3>
+  <div class="fig fbd"><svg id="f1" viewBox="0 0 800 170"></svg></div>
+  <p>"רק נוגע" אומר שהקיר הימני עוד לא מפעיל כוח, ולכן הוא לא מופיע בשרטוט. שני הכוחות מושכים ימינה, ולכן הריתוך מושך שמאלה.</p>
+  <div class="eq">ΣF<sub>x</sub> = 0<br>−R<sub>x</sub> + <span class="fr"><span>P</span><span>2</span></span> + P = 0 &nbsp;⟹&nbsp; <span class="ok">R<sub>x</sub> = 1.5 P</span></div>
+  <h3>צעד 2: חתך ראשון, בין 0 ל־500 מ"מ</h3>
+  <div class="fig fbd"><svg id="f2" viewBox="0 0 800 170"></svg></div>
+  <div class="eq">−1.5P + N<sub>1</sub> = 0 &nbsp;⟹&nbsp; N<sub>1</sub> = 1.5P</div>
+  <p>מציבים בנוסחת ההתארכות: הכוח של החלק, האורך שלו חצי מטר, השטח שלו 200.</p>
+  <div class="eq">ΔL<sub>1</sub> = <span class="fr"><span>1.5P · 0.5</span><span>200·10⁹ · 200·10⁻⁶</span></span> = 1.875·10⁻⁸ · P</div>
+  <h3>צעד 3: חתך שני, בין 500 ל־750 מ"מ</h3>
+  <div class="fig fbd"><svg id="f3" viewBox="0 0 800 170"></svg></div>
+  <div class="eq">−1.5P + 0.5P + N<sub>2</sub> = 0 &nbsp;⟹&nbsp; N<sub>2</sub> = P</div>
+  <p><b>שימו לב לאורך:</b> לא 0.75. זה המרחק מהריתוך. אורך החלק עצמו הוא <span class="m">0.75 − 0.5 = 0.25 m</span>. וגם השטח השתנה ל־100.</p>
+  <div class="eq">ΔL<sub>2</sub> = <span class="fr"><span>P · 0.25</span><span>200·10⁹ · 100·10⁻⁶</span></span> = 1.25·10⁻⁸ · P</div>
+  <p><b>ומה עם 250 המ"מ האחרונים?</b> אחרי הכוח <span class="m">P</span> אין עוד כוחות, ולכן הכוח הפנימי שם אפס וההתארכות אפס. לכן שני חתכים מספיקים.</p>
+  <h3>צעד 4: מחברים ומשווים לרווח</h3>
+  <div class="eq">ΔL<sub>1</sub> + ΔL<sub>2</sub> = 2·10⁻³<br>1.875·10⁻⁸ P + 1.25·10⁻⁸ P = 2·10⁻³<br>3.125·10⁻⁸ P = 2·10⁻³ &nbsp;⟹&nbsp; <span class="ok">P = 64,000 N = 64 kN</span></div>
+  <p><b>בדיקה:</b> החלק הראשון מתארך <span class="m">1.2 mm</span>, השני <span class="m">0.8 mm</span>, וביחד בדיוק <span class="m">2 mm</span>.</p>
+ </div>
+
+ <div class="part" id="s1b">
+  <h3>סעיף ב: הקיר דוחף בחזרה</h3>
+
+  <h3>קודם כול: מה מחפשים?</h3>
+  <p>מחפשים את <span class="m">P</span>, הכוח שמושך את המוט. <b>שוכחים מהמספר של סעיף א.</b> שם <span class="m">P</span> היה הכוח שמספיק בדיוק לנגיעה. עכשיו מושכים חזק יותר, ולכן <span class="m">P</span> הוא שוב נעלם.</p>
+  <table><tr><th></th><th>סעיף א</th><th>סעיף ב</th></tr>
+  <tr><td><b>מה הקצה עושה</b></td><td>רק נוגע בקיר</td><td>נלחץ לקיר</td></tr>
+  <tr><td><b>כוח מהקיר</b></td><td>אין</td><td>יש, <span class="m">P</span> שמאלה. כך כתוב בשאלה</td></tr>
+  <tr><td><b>כמה המוט התארך</b></td><td><span class="m">2 mm</span></td><td>עדיין <span class="m">2 mm</span>, כי הקיר חוסם</td></tr>
+  <tr><td><b>מה מחפשים</b></td><td><span class="m">P</span></td><td><span class="m">P</span></td></tr></table>
+  <p style="margin-top:12px">כלומר הכול אותו דבר, חוץ מדבר אחד: <b>נוסף כוח</b>. לכן חוזרים על אותם צעדים, עם הכוח הנוסף.</p>
+
+  <h3>צעד 1: התגובה בריתוך</h3>
+  <div class="fig fbd"><svg id="f4" viewBox="0 0 800 170"></svg></div>
+  <p>ימינה פועלים <span class="m">P/2</span> ו־<span class="m">P</span>. שמאלה פועלים הריתוך <span class="m">R<sub>x</sub></span> והקיר <span class="m">P</span>.</p>
+  <div class="eq">−R<sub>x</sub> + <span class="fr"><span>P</span><span>2</span></span> + P − P = 0<br><span class="h">ה־P שמושך וה־P של הקיר מתבטלים:</span><br>R<sub>x</sub> = <span class="fr"><span>P</span><span>2</span></span></div>
+
+  <h3>צעד 2: חתך ראשון, בין 0 ל־500 מ"מ</h3>
+  <div class="fig fbd"><svg id="f5" viewBox="0 0 800 170"></svg></div>
+  <p>משמאל לחתך יש רק את הריתוך:</p>
+  <div class="eq">−<span class="fr"><span>P</span><span>2</span></span> + N<sub>1</sub> = 0 &nbsp;⟹&nbsp; N<sub>1</sub> = <span class="fr"><span>P</span><span>2</span></span> &nbsp; <span class="h">(מתיחה)</span></div>
+  <p>כמה החלק הזה מתארך? אורך <span class="m">0.5 m</span>, שטח <span class="m">200 mm²</span>:</p>
+  <div class="eq">ΔL<sub>1</sub> = <span class="fr"><span>0.5P · 0.5</span><span>200·10⁹ · 200·10⁻⁶</span></span> = 0.625·10⁻⁸ · P</div>
+
+  <h3>צעד 3: חתך שני, בין 500 ל־750 מ"מ</h3>
+  <div class="fig fbd"><svg id="f6" viewBox="0 0 800 170"></svg></div>
+  <p>עכשיו משמאל לחתך יש גם את <span class="m">P/2</span> שמושך ימינה:</p>
+  <div class="eq">−<span class="fr"><span>P</span><span>2</span></span> + <span class="fr"><span>P</span><span>2</span></span> + N<sub>2</sub> = 0 &nbsp;⟹&nbsp; N<sub>2</sub> = 0</div>
+  <p>אין כוח פנימי, ולכן החלק הזה לא מתארך בכלל:</p>
+  <div class="eq">ΔL<sub>2</sub> = 0</div>
+
+  <h3>צעד 4: חתך שלישי, בין 750 מ"מ לקיר</h3>
+  <p>בסעיף א לא היה צריך אותו, כי אחרי <span class="m">P</span> לא היה שום כוח. עכשיו הקיר דוחף שם, ולכן חייבים לחתוך.</p>
+  <div class="fig fbd"><svg id="f7" viewBox="0 0 800 170"></svg></div>
+  <div class="eq">−<span class="fr"><span>P</span><span>2</span></span> + <span class="fr"><span>P</span><span>2</span></span> + P + N<sub>3</sub> = 0 &nbsp;⟹&nbsp; N<sub>3</sub> = −P</div>
+  <p>המינוס אומר <b>לחיצה</b>: החלק הזה לחוץ בין הכוח שמושך לבין הקיר, ולכן הוא <b>מתקצר</b>. אורך <span class="m">0.25 m</span>, שטח <span class="m">100 mm²</span>:</p>
+  <div class="eq">ΔL<sub>3</sub> = <span class="fr"><span>−P · 0.25</span><span>200·10⁹ · 100·10⁻⁶</span></span> = −1.25·10⁻⁸ · P</div>
+
+  <h3>צעד 5: מחברים ומשווים ל־2 מ"מ</h3>
+  <div class="eq">ΔL<sub>1</sub> + ΔL<sub>2</sub> + ΔL<sub>3</sub> = 2·10⁻³<br>0.625·10⁻⁸ P + 0 − 1.25·10⁻⁸ P = 2·10⁻³<br>−0.625·10⁻⁸ P = 2·10⁻³<br>P = −320,000 N = −320 kN</div>
+
+  <h3>צעד 6: מה אומר המינוס?</h3>
+  <p>החלק הראשון מתארך, אבל האחרון מתקצר <b>פי 2</b>. בסך הכול המוט מתקצר, ולכן הוא לא יכול להגיע לקיר. המינוס אומר שזה היה עובד רק אם כל הכוחות היו הפוכים, והקיר היה <b>מושך</b> את המוט. קיר לא יכול למשוך.</p>
+  <div class="box key"><b>המסקנה: הבעיה היא בשאלה, לא בהבנה.</b> אם הקיר מחזיר בדיוק <span class="m">P</span>, אין פתרון הגיוני. חסר נתון בשאלה.<br>ייתכן שהתשובה שהתכוונו אליה היא <span class="m">320 kN</span>: זה המספר שיוצא, בלי המינוס, גם אם שוכחים את החלק השלישי. זה ניחוש בלבד.</div>
+  <details><summary>להרחבה: איזה נתון חסר?</summary>
+   <p>הגודל של הכוח מהקיר. נקרא לו <span class="m">R</span>, במקום להניח שהוא שווה ל־<span class="m">P</span>. אותם שלושה חתכים נותנים:</p>
+   <div class="eq">N<sub>1</sub> = 1.5P − R<br>N<sub>2</sub> = P − R<br>N<sub>3</sub> = −R</div>
+   <p>מחברים את שלוש ההתארכויות, משווים ל־2 מ"מ ומסדרים. בקילו־ניוטון יוצא:</p>
+   <div class="eq">P = 64 + 1.2 · R</div>
+   <p>משוואה אחת ושני נעלמים. אם נותנים את <span class="m">R</span>, מקבלים מיד את <span class="m">P</span>. למשל, אם הקיר דוחף ב־<span class="m">30 kN</span>, אז <span class="m">P = 64 + 36 = 100 kN</span>. רואים גם ש־<span class="m">P</span> תמיד גדול מ־<span class="m">R</span>, ולכן הם לא יכולים להיות שווים.</p>
+  </details>
+ </div>
+
+ <div class="part" id="s1c">
+  <h3>סעיף ג: קפיץ במקום קיר קשיח</h3>
+  <p>השאלה מבקשת רק להסביר את הדרך. ההנחה כאן היא שהקפיץ ממלא את הרווח בין קצה המוט לקיר. זה ההסבר:</p>
+  <ol class="steps">
+   <li><b>מוצאים את כוח הקפיץ.</b><br>הקצה זז <span class="m">2 mm</span> עד הקיר, ולכן הקפיץ התכווץ <span class="m">2 mm</span>. כוח הקפיץ הוא הקבוע כפול ההתכווצות: <span class="m">F = K · Δx</span>.</li>
+   <li><b>מוסיפים אותו לדיאגרמת הגוף החופשי</b> ככוח שמאלה על הקצה, בדיוק כמו הכוח מהקיר בסעיף ב.</li>
+   <li><b>שלושה חתכים</b>, ובכל אחד הכוח הפנימי. הנעלם היחיד הוא <span class="m">P</span>.</li>
+   <li><b>סכום שלוש ההתארכויות שווה ל־2 מ"מ</b>, ומחלצים את <span class="m">P</span>.</li>
+  </ol>
+  <details><summary>רוצים גם מספר, לבדיקה עצמית?</summary>
+   <div class="eq">F = 20 · 2 = 40 kN<br>(1.5P − 40) · 0.0125 + (P − 40) · 0.0125 − 40 · 0.0125 = 2<br>0.03125P = 3.5 &nbsp;⟹&nbsp; <span class="ok">P = 112 kN</span></div>
+   <p>הגיוני: יותר מ־64, כי צריך גם למתוח את המוט וגם לכווץ את הקפיץ.</p></details>
+  <p>אם קוראים את השאלה אחרת, והקיר עצמו הוא הקפיץ, אז ברגע הנגיעה הוא עוד לא התכווץ, הכוח שלו אפס, והתשובה זהה לסעיף א.</p>
+ </div>
+</section>
+
+<section id="q2">
+ <h2>שאלה 2 בדף: שני הגלילים</h2>
+ <p>שני צינורות פלדה מרותכים זה על זה ועומדים על הרצפה. בראש, ב־<span class="m">A</span>, לוחץ <span class="m">P₁ = 7.5 kN</span>. ב־<span class="m">B</span> פועל <span class="m">P₂</span>. הצינור <span class="m">BC</span> ארוך פי שניים מ־<span class="m">AB</span>.</p>
+ <table><tr><th>צינור</th><th>קוטר חיצוני</th><th>עובי דופן</th><th>קוטר פנימי</th></tr>
+ <tr><td><span class="m">AB</span></td><td><span class="m">32 mm</span></td><td><span class="m">12 mm</span></td><td><span class="m">32 − 2·12 = 8 mm</span></td></tr>
+ <tr><td><span class="m">BC</span></td><td><span class="m">57 mm</span></td><td><span class="m">9 mm</span></td><td><span class="m">57 − 2·9 = 39 mm</span></td></tr></table>
+ <ol class="qs" style="list-style:hebrew;margin-top:12px">
+  <li>מהו המאמץ בגליל <span class="m">AB</span>?</li>
+  <li>שני הגלילים התקצרו במידה שווה. מהו <span class="m">P₂</span>?</li>
+  <li>משחררים את <span class="m">P₂</span>. איזה <span class="m">P₁</span> צריך כדי שהגלילים יישארו דחוסים כמו בסעיף ב?</li>
+ </ol>
+ <h3>לוחצים על הגלילים</h3>
+ <div class="fig"><svg id="lab2" viewBox="0 0 800 440" role="img" aria-label="שני גלילים חלולים זה על זה, ולידם מבט מלמעלה על החתך"></svg></div>
+ <p class="cap">משמאל: הצינורות חתוכים לאורכם, כדי לראות שהם חלולים. מימין: מבט מלמעלה על החתך. רק הטבעת הצבועה היא חומר. ההתקצרות מוגדלת מאוד.</p>
+ <div class="ctl"><label for="pa">כוח <span class="m">P₁</span></label><input type="range" id="pa" min="0" max="15" step="0.005" value="7.5"><output id="pao"></output>
+ <label for="pb">כוח <span class="m">P₂</span></label><input type="range" id="pb" min="-5" max="10" step="0.05" value="3"><output id="pbo"></output></div>
+ <p class="cap" style="margin-top:6px"><span class="m">P₂</span> חיובי פועל למטה, כמו בציור בדף. שלילי מושך למעלה.</p>
+ <div class="btns" id="cutB"><button data-c="AB" aria-pressed="true">חתך ב־AB</button><button data-c="BC" aria-pressed="false">חתך ב־BC</button></div>
+ <div class="btns" id="b2"><button data-a="7.5" data-b="3">סעיף א</button><button data-a="7.5" data-b="-0.75">סעיף ב: התקצרות שווה</button><button data-a="7.105" data-b="0">סעיף ג: בלי P₂</button></div>
+ <div class="read" id="r2"></div>
+ <p class="say" id="say2" aria-live="polite"></p>
+ <div class="box good"><b>נסו:</b> השאירו חתך ב־<span class="m">AB</span> והזיזו רק את <span class="m">P₂</span>. המאמץ ב־<span class="m">AB</span> לא משתנה בכלל, כי מעל החתך נמצא רק <span class="m">P₁</span>.</div>
+
+ <div class="part" id="s2a">
+  <h3>סעיף א: המאמץ בגליל העליון</h3>
+  <h3>צעד 1: התגובה מהרצפה</h3>
+  <p>הכוחות לוחצים למטה, ולכן הרצפה דוחפת למעלה בכוח <span class="m">C</span>:</p>
+  <div class="eq">C − P<sub>2</sub> − P<sub>1</sub> = 0 &nbsp;⟹&nbsp; C = P<sub>1</sub> + P<sub>2</sub></div>
+  <h3>צעד 2: הכוח הפנימי ב־<span class="m">AB</span>, בשתי דרכים</h3>
+  <div class="two">
+   <div class="box"><b>מלמטה, הדרך הארוכה.</b> מסתכלים על כל מה שמתחת לחתך:
+    <div class="eq" style="margin-bottom:0">N + (P<sub>1</sub> + P<sub>2</sub>) − P<sub>2</sub> = 0<br>N = −P<sub>1</sub></div></div>
+   <div class="box good"><b>מלמעלה, הדרך הקצרה.</b> מעל החתך יש רק כוח אחד. לא צריך את הרצפה בכלל:
+    <div class="eq" style="margin-bottom:0">−P<sub>1</sub> − N = 0<br>N = −P<sub>1</sub></div></div>
+  </div>
+  <p style="margin-top:12px">המינוס אומר <b>לחיצה</b>. <span class="m">P₂</span> הצטמצם, ולכן אפשר לענות בלי לדעת אותו. בוחרים תמיד את הצד של החתך שיש בו פחות נעלמים.</p>
+  <h3>צעד 3: השטח, שהוא עיקר הסיפור</h3>
+  <p>הכוח עובר רק דרך המתכת. לוקחים את העיגול הגדול המלא, ומחסירים את החור. הקוטר של החור קטן מהקוטר החיצוני <b>בשני עוביים</b>, אחד מכל צד.</p>
+  <div class="eq">A<sub>AB</sub> = <span class="fr"><span>π</span><span>4</span></span> · [ D² − (D − 2t)² ]<br>= <span class="fr"><span>π</span><span>4</span></span> · [ 32² − (32 − 2·12)² ] = <span class="fr"><span>π</span><span>4</span></span> · (1024 − 64) = 753.98 mm²</div>
+  <p class="cap">מאיפה ה־<span class="m">π/4</span>? שטח עיגול הוא <span class="m">πR²</span>, והרדיוס הוא חצי קוטר, ולכן <span class="m">π(D/2)² = πD²/4</span>.</p>
+  <h3>צעד 4: המאמץ</h3>
+  <div class="eq">σ<sub>AB</sub> = <span class="fr"><span>N</span><span>A</span></span> = <span class="fr"><span>−7,500 N</span><span>753.98 mm²</span></span> &nbsp;⟹&nbsp; <span class="ok">σ<sub>AB</sub> ≈ −9.95 MPa</span></div>
+  <p>בשאלה כתוב "מאמץ המתיחה", אבל הכוח בציור לוחץ למטה, ולכן זה מאמץ <b>לחיצה</b> בגודל <span class="m">9.95 MPa</span>.</p>
+ </div>
+
+ <div class="part" id="s2b">
+  <h3>סעיף ב: שני הגלילים התקצרו אותו דבר</h3>
+  <p><b>צעד 1, הכוח הפנימי ב־<span class="m">BC</span>.</b> חותכים ומסתכלים מלמעלה. עכשיו שני הכוחות מעל החתך:</p>
+  <div class="eq">N<sub>BC</sub> = −(P<sub>1</sub> + P<sub>2</sub>)</div>
+  <p><b>צעד 2, השטח של <span class="m">BC</span>:</b></p>
+  <div class="eq">A<sub>BC</sub> = <span class="fr"><span>π</span><span>4</span></span> · [ 57² − (57 − 2·9)² ] = <span class="fr"><span>π</span><span>4</span></span> · (3249 − 1521) = 1357.17 mm²</div>
+  <p><b>צעד 3, משווים התקצרויות.</b> נסמן את אורך <span class="m">AB</span> ב־<span class="m">L</span>, ואז אורך <span class="m">BC</span> הוא <span class="m">2L</span>:</p>
+  <div class="eq"><span class="fr"><span>P<sub>1</sub> · L</span><span>A<sub>AB</sub> · E</span></span> = <span class="fr"><span>(P<sub>1</sub> + P<sub>2</sub>) · 2L</span><span>A<sub>BC</sub> · E</span></span></div>
+  <p>האורך <span class="m">L</span> ומודול יאנג מצטמצמים, ולכן לא היה צריך לתת אותם.</p>
+  <div class="eq">P<sub>1</sub> + P<sub>2</sub> = P<sub>1</sub> · <span class="fr"><span>A<sub>BC</sub></span><span>2 · A<sub>AB</sub></span></span> = 7.5 · <span class="fr"><span>1357.17</span><span>2 · 753.98</span></span> = 6.75 kN<br>P<sub>2</sub> = 6.75 − 7.5 &nbsp;⟹&nbsp; <span class="ok">P<sub>2</sub> = −0.75 kN</span></div>
+  <p><b>מה אומר המינוס?</b> הנחנו ש־<span class="m">P₂</span> פועל למטה, כמו בציור. המינוס אומר שהוא פועל <b>למעלה</b>, בגודל <span class="m">0.75 kN</span>. זה מתאים למילים "כוח מתיחה" שבשאלה, ולא לכיוון החצים בציור.</p>
+  <p><b>למה זה הגיוני?</b> <span class="m">BC</span> ארוך פי 2, אבל השטח שלו גדול רק פי 1.8. באותו כוח הוא היה מתקצר קצת יותר, ולכן צריך להקל עליו מעט.</p>
+ </div>
+
+ <div class="part" id="s2c">
+  <h3>סעיף ג: בלי <span class="m">P₂</span></h3>
+  <p>"דחוסים כמו בסעיף ב" פירושו שההתקצרות <b>הכוללת</b> נשארת אותו דבר. בסעיף ב שני הגלילים התקצרו שווה, ולכן הסך הוא פעמיים ההתקצרות של <span class="m">AB</span>. עכשיו אותו כוח חדש, <span class="m">P₁′</span>, עובר בשני הגלילים:</p>
+  <div class="eq"><span class="fr"><span>P<sub>1</sub>′ · L</span><span>A<sub>AB</sub> · E</span></span> + <span class="fr"><span>P<sub>1</sub>′ · 2L</span><span>A<sub>BC</sub> · E</span></span> = 2 · <span class="fr"><span>7.5 · L</span><span>A<sub>AB</sub> · E</span></span></div>
+  <p>כופלים את הכול ב־<span class="m">A<sub>AB</sub> · E / L</span>:</p>
+  <div class="eq">P<sub>1</sub>′ · ( 1 + <span class="fr"><span>2 · 753.98</span><span>1357.17</span></span> ) = 15<br>P<sub>1</sub>′ · 2.111 = 15 &nbsp;⟹&nbsp; <span class="ok">P<sub>1</sub>′ ≈ 7.1 kN</span></div>
+  <p><b>בדיקת היגיון:</b> בסעיף ב עבר ב־<span class="m">AB</span> כוח של 7.5 וב־<span class="m">BC</span> כוח של 6.75. כוח אחד שמחליף את שניהם חייב להיות ביניהם, ו־7.1 באמת ביניהם. הוא לא יכול לשמור על כל גליל בנפרד, רק על הסך הכול.</p>
+ </div>
+</section>
+
+<section id="sum">
+ <h2>תשובות וטעויות</h2>
+ <table><tr><th>סעיף</th><th>תשובה</th></tr>
+ <tr><td>מוט, א</td><td><span class="m">P = 64 kN</span></td></tr>
+ <tr><td>מוט, ב</td><td>יוצא <span class="m">P = −320 kN</span>, וזה לא אפשרי פיזית. חסר נתון</td></tr>
+ <tr><td>מוט, ג</td><td>הסבר. לפי הקפיץ ברווח: <span class="m">P = 112 kN</span></td></tr>
+ <tr><td>גלילים, א</td><td><span class="m">σ = 9.95 MPa</span>, לחיצה</td></tr>
+ <tr><td>גלילים, ב</td><td><span class="m">P₂ = 0.75 kN</span>, כלפי מעלה</td></tr>
+ <tr><td>גלילים, ג</td><td><span class="m">P₁ ≈ 7.1 kN</span></td></tr></table>
+ <h3>איפה קל לטעות</h3>
+ <ul class="mist">
+  <li><b>להציב 0.75 במקום 0.25</b> באורך החלק השני. האורך הוא של החלק, לא המרחק מהריתוך.</li>
+  <li><b>להמיר שטח ב־<span class="m">10⁻³</span></b>. שטח ממירים ב־<span class="m">10⁻⁶</span>. במבחן אמריקאי זה מוביל ישר לתשובה שגויה.</li>
+  <li><b>לשכוח את הקטע האחרון בסעיף ב.</b> בסעיף א הוא באמת לא משפיע. ברגע שהקיר דוחף, הוא נלחץ ומתקצר.</li>
+  <li><b>להחסיר עובי דופן אחד</b> במקום שניים בקוטר הפנימי.</li>
+  <li><b>לחתוך רק במקום שהשטח משתנה.</b> חותכים גם במקום שהכוח משתנה, אפילו אם הצורה נשארת זהה.</li>
+ </ul>
+</section>
+<p class="cap" style="margin-top:26px">רקע לנושא: <a href="lesson08.html" style="color:var(--blu)">שיעור 8: התארכות, מאמץ וחוק הוק</a></p>
+<div class="hwnav"><a href="hw8.html">→ מטלה 8, אותו נושא</a><a href="hw.html">לכל הפתרונות</a></div>
+</div>
+<script>
+const $=i=>document.getElementById(i), f=(v,d=1)=>{const s=(+v.toFixed(d)).toString();return s==='-0'?'0':s.replace('-','−')};
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${o}>${s}</text>`;
+const col=c=>`var(--${c})`;
+function arrow(x1,y1,x2,y2,c,w=4){const a=Math.atan2(y2-y1,x2-x1),h=13,L=Math.hypot(x2-x1,y2-y1);if(L<2)return'';
+ const p=(r,t)=>`${x2-r*Math.cos(a+t)},${y2-r*Math.sin(a+t)}`;
+ return `<line x1="${x1}" y1="${y1}" x2="${x2-9*Math.cos(a)}" y2="${y2-9*Math.sin(a)}" stroke="${col(c)}" stroke-width="${w}"/><polygon points="${x2},${y2} ${p(h,.45)} ${p(h,-.45)}" fill="${col(c)}"/>`}
+const X0=90,S=.6,EX=20,WALL=730;
+const rect=(x,y,w,h,o='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" fill="var(--beam)" stroke="var(--ink)" stroke-width="1.5" ${o}/>`;
+const wall=(x,side,y,h)=>`<rect x="${side<0?x-20:x}" y="${y}" width="20" height="${h}" fill="var(--soft)" opacity=".55"/><line x1="${x}" x2="${x}" y1="${y}" y2="${y+h}" stroke="var(--ink)" stroke-width="2.5"/>`;
+
+/* ---- static free-body diagrams ---- */
+function fbd(id,o){const y=90;let s='';const end=o.cut?X0+o.cut*S:690;
+ s+=rect(X0,y-32,Math.min(end,390)-X0,64);if(end>390)s+=rect(390,y-20,end-390,40);
+ s+=arrow(X0-4,y,X0-66,y,'grn')+T(X0-44,y-18,o.rx);
+ if(end>390)s+=arrow(392,y,448,y,'mag')+T(424,y+46,'P/2');
+ if(end>540)s+=arrow(542,y,604,y,'mag')+T(572,y+46,'P');
+ if(o.cut){s+=`<line x1="${end}" x2="${end}" y1="${y-52}" y2="${y+52}" stroke="${col('blu')}" stroke-width="2.5" stroke-dasharray="7 5"/>`+arrow(end+3,y,end+68,y,'blu')+T(end+96,y+6,o.n)}
+ if(o.r)s+=arrow(760,y,694,y,'grn')+T(730,y-18,o.r);
+ $(id).innerHTML=s}
+fbd('f1',{rx:'Rx'});fbd('f2',{rx:'1.5P',cut:250,n:'N₁'});fbd('f3',{rx:'1.5P',cut:625,n:'N₂'});fbd('f4',{rx:'Rx',r:'P'});fbd('f5',{rx:'P/2',cut:250,n:'N₁'});fbd('f6',{rx:'P/2',cut:625,n:'N₂'});fbd('f7',{rx:'P/2',cut:880,n:'N₃'});
+
+/* ---- lab 1 : kN, mm ---- */
+function rod(P){const R=P>64?(P-64)/1.2:0,N=[1.5*P-R,P-R,-R],d=[N[0]*.0125,N[1]*.0125,N[2]*.0125];return{P,R,N,d,tot:d[0]+d[1]+d[2],rx:1.5*P-R}}
+function lab1(){const P=+$('p1').value,m=rod(P),y=100,on=$('cutOn').checked,cx=+$('cx').value;
+ const B=390+m.d[0]*EX,C=540+(m.d[0]+m.d[1])*EX,D=690+m.tot*EX,k=x=>x<=500?X0+x/500*(B-X0):x<=750?B+(x-500)/250*(C-B):C+(x-750)/250*(D-C);
+ let s=wall(X0,-1,30,140)+wall(WALL,1,30,140);
+ const body=rect(X0,y-34,B-X0,68)+rect(B,y-21,D-B,42);
+ const F=[];if(P>0){F.push([500,arrow(B+2,y,B+2+16+P/2*.22,y,'mag')+T(B+22,y+52,'P/2')]);F.push([750,arrow(C+2,y,C+2+16+P*.22,y,'mag')+T(C+22,y+52,'P')])}
+ const left=P>0?arrow(X0-2,y,X0-22-m.rx*.2,y,'grn')+T(44,y-28,'Rx'):'';
+ const right=m.R>0.05?arrow(WALL+46,y,D+2,y,'grn')+T(765,y-28,'R'):'';
+ if(on){const c=k(cx);
+  s+=`<defs><clipPath id="L"><rect x="0" y="0" width="${c}" height="230"/></clipPath></defs><g opacity=".22">${body}${F.filter(a=>a[0]>=cx).map(a=>a[1]).join('')}${right}</g><g clip-path="url(#L)">${body}</g>`+left+F.filter(a=>a[0]<cx).map(a=>a[1]).join('');
+  const n=m.N[cx<=500?0:cx<=750?1:2];s+=`<line x1="${c}" x2="${c}" y1="36" y2="392" stroke="${col('blu')}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  if(Math.abs(n)>.05)s+=(n>0?arrow(c+3,y-46,c+55,y-46,'blu'):arrow(c+55,y-46,c+3,y-46,'blu'))+T(c+74,y-40,'N');
+ }else s+=body+left+F.map(a=>a[1]).join('')+right;
+ if(D<WALL-3)s+=`<line x1="${D}" x2="${WALL}" y1="152" y2="152" stroke="var(--ink)" stroke-width="1.5"/>`+T((D+WALL)/2-14,186,f(2-m.tot,2)+' mm','class="sm"');
+ [['A',X0+10],['B',B],['C',C],['D',D-16]].forEach(([t,x])=>s+=T(x,y-44-(on?14:0),t,'class="sm"'));
+ /* N diagram */
+ const z=300,q=.36,xs=[X0,B,C,D];s+=`<line x1="${X0}" x2="${WALL}" y1="${z}" y2="${z}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ m.N.forEach((n,i)=>{const h=Math.abs(n)*q;if(h>.3)s+=`<rect x="${xs[i]}" y="${n>0?z-h:z}" width="${xs[i+1]-xs[i]}" height="${h}" fill="${col(n>0?'blu':'mag')}" opacity=".28" stroke="${col(n>0?'blu':'mag')}"/>`;s+=T((xs[i]+xs[i+1])/2,n>=0?z-h-8:z+h+20,f(n)+' kN')});
+ s+=T(44,z+6,'N');$('lab1').innerHTML=s;
+ $('p1o').textContent=f(P)+' kN';$('p1').setAttribute('aria-valuetext',f(P)+' קילו ניוטון');
+ const cell=(a,b)=>`<div><small>${a}</small><b class="m">${b}</b></div>`;
+ $('r1').innerHTML=cell('התארכות AB',f(m.d[0],2)+' mm')+cell('התארכות BC',f(m.d[1],2)+' mm')+cell('התארכות CD',f(m.d[2],2)+' mm')+cell('סך הכול',f(m.tot,2)+' mm')+cell('תגובה בריתוך',f(m.rx)+' kN')+cell('כוח מהקיר',f(m.R)+' kN');
+ $('say1').textContent=P<63.9?`המוט עוד לא הגיע לקיר. חסרים ${f(2-m.tot,2)} מ"מ, ואין כוח מהקיר.`:P<64.1?'בדיוק נגיעה: ההתארכות היא 2 מ"מ, והקיר עוד לא מפעיל כוח. זה סעיף א.':`הקצה תקוע. ההתארכות נשארת 2 מ"מ, והקיר דוחף שמאלה בכוח ${f(m.R)}. הקטע האחרון נלחץ ומתקצר. כוח הקיר תמיד קטן מ־P.`;
+ $('cutRow').hidden=$('cutEq').hidden=!on;$('cxo').textContent=cx+' mm';
+ if(on){const i=cx<=500?0:cx<=750?1:2;$('cutEq').innerHTML=`−${f(m.rx)}${i>0?` + ${f(P/2)}`:''}${i>1?` + ${f(P)}`:''} + N = 0 &nbsp;⟹&nbsp; N = ${f(m.N[i])} kN <span class="h">(${Math.abs(m.N[i])<.05?'אין כוח פנימי':m.N[i]>0?'מתיחה':'לחיצה'})</span>`}
+ document.querySelectorAll('#b1 button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(b.dataset.p-P)<.05));}
+['p1','cx','cutOn'].forEach(i=>$(i).addEventListener('input',lab1));
+document.querySelectorAll('#b1 button').forEach(b=>b.onclick=()=>{$('p1').value=b.dataset.p;lab1()});
+
+/* ---- lab 2 ---- */
+const G={AB:{D:32,t:12},BC:{D:57,t:9}};for(const k in G){const g=G[k];g.d=g.D-2*g.t;g.A=Math.PI/4*(g.D**2-g.d**2)}
+let cut='AB';
+function lab2(){const a=+$('pa').value,b=+$('pb').value,nA=a,nB=a+b,ref=7.5/G.AB.A,sA=nA/G.AB.A/ref,sB=2*nB/G.BC.A/ref;
+ const cxx=210,base=400,yB=200+sB*12,yA=yB-100+sA*12;let s=`<rect x="90" y="${base}" width="240" height="16" fill="var(--soft)" opacity=".55"/><line x1="90" x2="330" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="2.5"/>`;
+ const tube=(g,y1,y2)=>{const R=g.D*1.5,r=g.d*1.5;return `<g>${rect(cxx-R,y1,R-r,y2-y1)}${rect(cxx+r,y1,R-r,y2-y1)}<rect x="${cxx-r}" y="${y1}" width="${2*r}" height="${y2-y1}" fill="var(--paper)"/></g>`};
+ const all=tube(G.BC,yB,base)+tube(G.AB,yA,yB)+rect(cxx-85.5,yB-4,171,8);
+ const yc=cut==='AB'?(yA+yB)/2:(yB+base)/2;
+ s+=`<defs><clipPath id="U"><rect x="0" y="0" width="400" height="${yc}"/></clipPath></defs><g opacity=".28">${all}</g><g clip-path="url(#U)">${all}</g>`;
+ s+=`<line x1="95" x2="345" y1="${yc}" y2="${yc}" stroke="${col('blu')}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+ const n=cut==='AB'?nA:nB;if(Math.abs(n)>.02)s+=(n>0?arrow(cxx,yc+56,cxx,yc+4,'blu'):arrow(cxx,yc+4,cxx,yc+56,'blu'))+T(cxx+24,yc+42,'N');
+ if(a>0)s+=arrow(cxx,yA-28-a*2.4,cxx,yA-2,'mag')+T(cxx+56,yA-22,'P₁');
+ if(Math.abs(b)>.02){const l=24+Math.abs(b)*2.6,op=cut==='AB'?.35:1;s+=`<g opacity="${op}">`;[-74,-60,60,74].forEach(q=>s+=b>0?arrow(cxx+q,yB-6-l,cxx+q,yB-6,'mag',3):arrow(cxx+q,yB-6,cxx+q,yB-6-l,'mag',3));s+='</g>'+T(cxx+112,yB-18,'P₂')}
+ s+=T(cxx-112,yA+10,'A')+T(cxx-112,yB+6,'B')+T(cxx-132,base-6,'C');
+ const g=G[cut],ox=590,oy=205,k=4,R=g.D/2*k,r=g.d/2*k;
+ s+=`<circle cx="${ox}" cy="${oy}" r="${R}" fill="${col('blu')}" fill-opacity=".3" stroke="var(--ink)" stroke-width="2"/><circle cx="${ox}" cy="${oy}" r="${r}" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`;
+ const dim=(x1,x2,y,t)=>`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${x1}" x2="${x1}" y1="${y-6}" y2="${y+6}" stroke="var(--ink)"/><line x1="${x2}" x2="${x2}" y1="${y-6}" y2="${y+6}" stroke="var(--ink)"/>`+T((x1+x2)/2,y+24,t);
+ s+=dim(ox-R,ox+R,oy+R+18,'D = '+g.D)+dim(ox-R,ox-r,oy,'')+T(ox-R-42,oy+6,'t = '+g.t)+T(ox,oy-R-40,'A = '+f(g.A)+' mm²')+T(ox,oy-R-16,cut,'class="sm"');
+ $('lab2').innerHTML=s;$('pao').textContent=f(a,2)+' kN';$('pbo').textContent=f(b,2)+' kN';
+ const cell=(q,v)=>`<div><small>${q}</small><b class="m">${v}</b></div>`;
+ $('r2').innerHTML=cell('כוח פנימי ב־AB',f(-nA,2)+' kN')+cell('מאמץ ב־AB',f(-nA*1000/G.AB.A,2)+' MPa')+cell('כוח פנימי ב־BC',f(-nB,2)+' kN')+cell('מאמץ ב־BC',f(-nB*1000/G.BC.A,2)+' MPa')+cell('התקצרות AB',f(sA*100,0)+'%')+cell('התקצרות BC',f(sB*100,0)+'%')+cell('התקצרות כוללת',f((sA+sB)*100,0)+'%');
+ const eq=Math.abs(sA-sB)<.005&&a>0,same=Math.abs(sA+sB-2)<.005;
+ $('say2').textContent=eq&&same?'שני הגלילים התקצרו בדיוק אותו דבר. זה סעיף ב, ו־P₂ מושך מעט למעלה.':eq?'שני הגלילים התקצרו בדיוק אותו דבר.':same&&Math.abs(b)<.02?'בלי P₂, ההתקצרות הכוללת היא שוב 200%, כמו בסעיף ב. החלוקה בין הגלילים קצת אחרת.':sB>sA?'הגליל התחתון מתקצר יותר מהעליון.':'הגליל העליון מתקצר יותר מהתחתון.';
+ $('say2').textContent+=' (100% היא ההתקצרות של AB תחת 7.5 קילו־ניוטון.)';
+ document.querySelectorAll('#cutB button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===cut));
+ document.querySelectorAll('#b2 button').forEach(x=>x.setAttribute('aria-pressed',Math.abs(x.dataset.a-a)<.003&&Math.abs(x.dataset.b-b)<.01));}
+['pa','pb'].forEach(i=>$(i).addEventListener('input',lab2));
+document.querySelectorAll('#cutB button').forEach(x=>x.onclick=()=>{cut=x.dataset.c;lab2()});
+document.querySelectorAll('#b2 button').forEach(x=>x.onclick=()=>{$('pa').value=x.dataset.a;$('pb').value=x.dataset.b;lab2()});
+lab1();lab2();
+</script>
+</body></html>
