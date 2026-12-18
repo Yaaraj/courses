@@ -18,112 +18,141 @@
  <p>ארבע שאלות על מאמץ, מקדם ביטחון והתארכות. בדף המקורי הכותרת היא "תרגיל בית 9".</p>
 </div></header>
 <div class="wrap">
-<nav class="nav" aria-label="ניווט בדף"><a href="#h1">הזרוע המעוגלת</a><a href="#h2">מקדם ביטחון במסבך</a><a href="#h3">המאמץ הגדול ביותר במוט מדורג</a><a href="#h4">לבחור קוטר לפי ההתארכות</a></nav>
-
-
- <div class="part" id="h1">
-  <h2>שאלה 1: הזרוע המעוגלת</h2>
-  <p>זרוע <span class="m">ABC</span> בצורת קשת עם רדיוס <span class="m">1.4 m</span> מחוברת בציר ב־<span class="m">C</span>, ונתמכת במוט <span class="m">BD</span>. כוח אופקי <span class="m">P</span> דוחף אותה ב־<span class="m">A</span>. שטח החתך של <span class="m">BD</span> הוא <span class="m">800 mm²</span>. מהו <span class="m">P</span> שבו המאמץ ב־<span class="m">BD</span> הוא <span class="m">50 MPa</span>?</p>
-  <div class="fig"><svg id="hs1" viewBox="0 0 800 430" role="img" aria-label="זרוע מעוגלת מחוברת בציר ונתמכת במוט אלכסוני"></svg></div>
-  <div class="ctl"><label for="hp">הכוח <span class="m">P</span></label><input type="range" id="hp" min="0" max="50" step="0.1" value="20"><output id="hpo"></output></div>
-  <div class="read" id="hr1"></div>
-  <p class="say" id="ht1" aria-live="polite"></p>
-  <details><summary>פתרון מלא</summary>
-   <p><b>הרעיון:</b> עובדים מהסוף להתחלה. המאמץ ידוע, ולכן יודעים את הכוח במוט <span class="m">BD</span>. ממנו חוזרים אל <span class="m">P</span> בעזרת שיווי משקל של הזרוע.</p>
-   <h3>צעד 1: מהמאמץ אל הכוח במוט</h3>
-   <div class="eq">F<sub>BD</sub> = σ · A = 50 · 800 = 40,000 N = 40 kN</div>
-   <h3>צעד 2: הכיוון של הכוח</h3>
-   <p>המוט <span class="m">BD</span> מחובר בשני קצותיו בצירים, ואין עליו כוחות באמצע. לכן הכוח בו פועל <b>בדיוק לאורכו</b>. מחשבים את האורך ומפרקים לרכיבים:</p>
-   <div class="eq">BD = √(0.56² + 1.92²) = 2 m<br>F<sub>x</sub> = F · <span class="fr"><span>0.56</span><span>2</span></span> = 0.28 F , &nbsp; F<sub>y</sub> = F · <span class="fr"><span>1.92</span><span>2</span></span> = 0.96 F</div>
-   <p><span class="m">P</span> מנסה לסובב את הזרוע ימינה ולמטה סביב <span class="m">C</span>. המוט חוסם אותה, ולכן הוא <b>נלחץ</b> ודוחף את <span class="m">B</span> למעלה ושמאלה.</p>
-   <h3>צעד 3: מומנטים סביב <span class="m">C</span></h3>
-   <p>בוחרים ב־<span class="m">C</span>, כי שתי התגובות של הציר עוברות דרכו ונעלמות מהמשוואה. הזרועות ביחס ל־<span class="m">C</span>:</p>
-   <ul class="mist">
-    <li>הגובה של <span class="m">A</span>: רדיוס אחד עד גובה המרכז, ועוד <span class="m">1.4 · sin30° = 0.7</span>. ביחד <span class="m">2.1 m</span>.</li>
-    <li>הנקודה <span class="m">B</span> נמצאת <span class="m">1.4 m</span> ימינה ו־<span class="m">1.4 m</span> למעלה.</li>
-   </ul>
-   <div class="eq">ΣM<sub>C</sub> = 0<br>−P · 2.1 + F<sub>y</sub> · 1.4 + F<sub>x</sub> · 1.4 = 0<br>P · 2.1 = 40 · (0.96 + 0.28) · 1.4 = 69.44<br><span class="ok">P = 33.1 kN</span></div>
-   <p><b>איפה קל לטעות:</b> לקחת רק את הרכיב האנכי של הכוח. גם הרכיב האופקי יוצר מומנט, כי <span class="m">B</span> גבוהה מ־<span class="m">C</span>.</p>
-  </details>
- </div>
-
- <div class="part" id="h2">
-  <h2>שאלה 2: מקדם ביטחון במסבך</h2>
-  <p>המוטות <span class="m">AB</span> ו־<span class="m">BE</span> עשויים מאותו חומר. הקוטר של <span class="m">AB</span> הוא <span class="m">28 mm</span>, והוא נכשל בכוח של <span class="m">300 kN</span>. (א) מהו מקדם הביטחון של <span class="m">AB</span>? (ב) איזה קוטר צריך <span class="m">BE</span> כדי שיהיה לו אותו מקדם ביטחון?</p>
-  <div class="fig"><svg id="hs2" viewBox="0 0 800 320" role="img" aria-label="מסבך עם שני כוחות כלפי מטה"></svg></div>
-  <div class="ctl"><label for="hd">קוטר <span class="m">BE</span></label><input type="range" id="hd" min="20" max="40" step="0.1" value="28"><output id="hdo"></output></div>
-  <div class="read" id="hr2"></div>
-  <p class="say" id="ht2" aria-live="polite"></p>
-  <details><summary>פתרון מלא</summary>
-   <p><b>מקדם ביטחון</b> אומר פי כמה המוט מסוגל לשאת ביחס לכוח שבאמת פועל בו. לכן קודם מוצאים את הכוחות במוטות, בשיטת הצמתים.</p>
-   <h3>צעד 1: צומת <span class="m">E</span></h3>
-   <p>מתחילים שם, כי יש רק שני מוטות. האלכסון <span class="m">BE</span> הוא משולש של 0.9 ו־1.2, ולכן אורכו <span class="m">1.5 m</span>. רק הוא יכול להחזיק את הכוח האנכי:</p>
-   <div class="eq">ΣF<sub>y</sub> = 0: &nbsp; F<sub>BE</sub> · <span class="fr"><span>0.9</span><span>1.5</span></span> − 75 = 0 &nbsp;⟹&nbsp; F<sub>BE</sub> = 125 kN &nbsp; <span class="h">(מתיחה)</span></div>
-   <h3>צעד 2: צומת <span class="m">B</span></h3>
-   <p>בכיוון האופקי פועלים רק <span class="m">AB</span> שמאלה ורכיב של <span class="m">BE</span> ימינה. הכוח <span class="m">150 kN</span> והמוט <span class="m">BD</span> אנכיים, ולכן לא משפיעים כאן:</p>
-   <div class="eq">ΣF<sub>x</sub> = 0: &nbsp; −F<sub>AB</sub> + 125 · <span class="fr"><span>1.2</span><span>1.5</span></span> = 0 &nbsp;⟹&nbsp; F<sub>AB</sub> = 100 kN &nbsp; <span class="h">(מתיחה)</span></div>
-   <h3>סעיף א: מקדם הביטחון</h3>
-   <div class="eq">n = <span class="fr"><span>300</span><span>100</span></span> &nbsp;⟹&nbsp; <span class="ok">n = 3</span></div>
-   <h3>סעיף ב: הקוטר של <span class="m">BE</span></h3>
-   <p>כדי שמקדם הביטחון יהיה 3, המוט <span class="m">BE</span> צריך להיכשל רק בכוח של:</p>
-   <div class="eq">3 · 125 = 375 kN</div>
-   <p>אותו חומר נכשל <b>באותו מאמץ</b>, לא באותו כוח. מאמץ הכשל ידוע מ־<span class="m">AB</span>:</p>
-   <div class="eq">σ<sub>u</sub> = <span class="fr"><span>300,000</span><span>(π/4) · 28²</span></span> = <span class="fr"><span>300,000</span><span>615.75</span></span> = 487.2 MPa<br>A<sub>BE</sub> = <span class="fr"><span>375,000</span><span>487.2</span></span> = 769.7 mm²<br>d = √(4 · 769.7 / π) &nbsp;⟹&nbsp; <span class="ok">d = 31.3 mm</span></div>
-   <p><b>דרך קצרה לבדיקה:</b> הכוח גדול פי 1.25, ולכן השטח פי 1.25 והקוטר רק פי השורש: <span class="m">28 · √1.25 = 31.3</span>.</p>
-  </details>
- </div>
-
- <div class="part" id="h3">
-  <h2>שאלה 3: המאמץ הגדול ביותר במוט מדורג</h2>
-  <p>מוט מחובר לקיר משמאל. פועלים עליו שלושה כוחות: <span class="m">310 kN</span> ימינה, <span class="m">90 kN</span> שמאלה ו־<span class="m">180 kN</span> ימינה בקצה. השטחים <span class="m">0.0025 m²</span> ו־<span class="m">0.0012 m²</span>. מהו המאמץ הנורמלי המקסימלי?</p>
-  <div class="fig"><svg id="hs3" viewBox="0 0 800 450" role="img" aria-label="מוט מדורג עם שלושה כוחות, ומתחתיו גרף הכוח הפנימי וגרף המאמץ"></svg></div>
-  <p class="cap">כאן רואים את החלק שמימין לחתך, כי שם הקצה חופשי ולא צריך למצוא את התגובה בקיר. האורכים בציור שרירותיים, כי הם לא נתונים.</p>
-  <div class="ctl"><label for="hc">מקום החתך</label><input type="range" id="hc" min="2" max="98" step="1" value="75"><output id="hco"></output></div>
-  <div class="eq" id="hq3"></div>
-  <details><summary>פתרון מלא</summary>
-   <p><b>כמה חתכים?</b> שלושה. בין <span class="m">310</span> ל־<span class="m">90</span> השטח לא משתנה, אבל הכוח כן. בכל חתך מסתכלים ימינה, ומחברים את הכוחות שמושכים ימינה פחות אלה שדוחפים שמאלה.</p>
-   <h3>חתך ימני</h3>
-   <div class="eq">N = 180 kN<br>σ = <span class="fr"><span>180·10³</span><span>0.0012</span></span> = 150·10⁶ Pa = 150 MPa</div>
-   <h3>חתך אמצעי</h3>
-   <div class="eq">N = 180 − 90 = 90 kN<br>σ = <span class="fr"><span>90·10³</span><span>0.0012</span></span> = 75 MPa</div>
-   <h3>חתך שמאלי, ליד הקיר</h3>
-   <div class="eq">N = 180 − 90 + 310 = 400 kN<br>σ = <span class="fr"><span>400·10³</span><span>0.0025</span></span> = 160 MPa</div>
-   <div class="eq"><span class="ok">σ<sub>max</sub> = 160 MPa</span> &nbsp; <span class="h">בחלק העבה, ליד הקיר</span></div>
-   <p><b>המסר של השאלה:</b> המאמץ המקסימלי לא חייב להיות בחלק הדק. השטח ליד הקיר גדול בערך פי 2, אבל הכוח שם גדול עוד יותר. לכן בודקים את כל החלקים ולא מנחשים.</p>
-  </details>
- </div>
-
- <div class="part" id="h4">
-  <h2>שאלה 4: לבחור קוטר לפי ההתארכות</h2>
-  <p>כוח <span class="m">P = 75 kN</span> מושך את הקצה <span class="m">C</span> של מוט פלדה, <span class="m">E = 200 GPa</span>. החלק <span class="m">AB</span> באורך <span class="m">1.2 m</span> ובקוטר <span class="m">30 mm</span>. החלק <span class="m">BC</span> באורך <span class="m">0.9 m</span>. מהו הקוטר <span class="m">d</span> של <span class="m">BC</span>, כך שהנקודה <span class="m">C</span> תזוז <span class="m">2 mm</span>?</p>
-  <div class="fig"><svg id="hs4" viewBox="0 0 800 220" role="img" aria-label="מוט בעל שני קטרים נמשך ימינה"></svg></div>
-  <p class="cap">התזוזה מוגדלת מאוד. הקו הירוק מסמן תזוזה של 2 מ"מ.</p>
-  <div class="ctl"><label for="hk">הקוטר <span class="m">d</span></label><input type="range" id="hk" min="12" max="30" step="0.05" value="24"><output id="hko"></output></div>
-  <div class="read" id="hr4"></div>
-  <p class="say" id="ht4" aria-live="polite"></p>
-  <details><summary>פתרון מלא</summary>
-   <p><b>הרעיון:</b> הנעלם הוא השטח, ולכן עובדים מההתארכות אחורה. יש כוח אחד בקצה, ולכן הכוח הפנימי זהה בשני החלקים: <span class="m">75 kN</span>. חותכים פעמיים רק בגלל השינוי בשטח.</p>
-   <p>עובדים בקילו־ניוטון ובמילימטרים, ולכן <span class="m">E = 200 kN/mm²</span>.</p>
-   <h3>צעד 1: כמה מתארך <span class="m">AB</span></h3>
-   <div class="eq">A<sub>AB</sub> = <span class="fr"><span>π</span><span>4</span></span> · 30² = 706.86 mm²<br>ΔL<sub>AB</sub> = <span class="fr"><span>75 · 1200</span><span>706.86 · 200</span></span> = 0.637 mm</div>
-   <h3>צעד 2: כמה נשאר ל־<span class="m">BC</span></h3>
-   <p>הנקודה <span class="m">C</span> זזה בסכום שתי ההתארכויות:</p>
-   <div class="eq">ΔL<sub>BC</sub> = 2 − 0.637 = 1.363 mm</div>
-   <h3>צעד 3: מחלצים את השטח, ואז את הקוטר</h3>
-   <div class="eq">A<sub>BC</sub> = <span class="fr"><span>75 · 900</span><span>1.363 · 200</span></span> = 247.5 mm²<br>d = √(4 · 247.5 / π) &nbsp;⟹&nbsp; <span class="ok">d = 17.75 mm</span></div>
-   <p><b>בדיקת היגיון:</b> <span class="m">BC</span> קצר יותר, אבל צריך להתארך פי 2 בערך. לכן הוא חייב להיות דק בהרבה, ובאמת יצא 17.75 לעומת 30.</p>
-  </details>
- </div>
-
- <h3 style="margin-top:30px">סיכום התשובות</h3>
- <table><tr><th>שאלה</th><th>התשובה שיצאה</th><th>התשובה בדף</th></tr>
- <tr><td>1, הזרוע המעוגלת</td><td><span class="m">P = 33.1 kN</span></td><td><span class="m">33.1 kN</span></td></tr>
- <tr><td>2, המסבך</td><td><span class="m">n = 3</span>, <span class="m">d = 31.3 mm</span></td><td><span class="m">3</span>, <span class="m">31.3 mm</span></td></tr>
- <tr><td>3, המוט המדורג</td><td><span class="m">160 MPa</span></td><td><span class="m">160 MPa</span></td></tr>
- <tr><td>4, הקוטר של BC</td><td><span class="m">d = 17.75 mm</span></td><td><span class="m">17.75 mm</span></td></tr></table>
-
-
-
+<nav class="nav" aria-label="ניווט בדף"><a href="#q1">הזרוע המעוגלת</a><a href="#q2">מקדם ביטחון במסבך</a><a href="#q3">המאמץ הגדול ביותר במוט מדורג</a><a href="#q4">לבחור קוטר לפי ההתארכות</a><a href="formulas.html">כל הנוסחאות</a></nav>
+<div class="box key" style="margin-top:24px"><b>יחידות, לפני הכול.</b> הכי נוח לעבוד בניוטון ובמילימטרים. ניוטון חלקי מילימטר רבוע הוא <span class="m">MPa</span>. קילו־ניוטון חלקי מילימטר רבוע הוא <span class="m">GPa</span>. שתי השורות האלה כתובות בדף הנוסחאות, בעמוד 2, מתחת לנוסחה של המאמץ.</div><div class="part" id="q1"><h2>שאלה 1: הזרוע המעוגלת</h2>
+<p>זרוע <span class="m">ABC</span> בצורת קשת עם רדיוס <span class="m">1.4 m</span> מחוברת בציר ב־<span class="m">C</span>, ונתמכת במוט <span class="m">BD</span>. כוח אופקי <span class="m">P</span> דוחף אותה ב־<span class="m">A</span>. שטח החתך של <span class="m">BD</span> הוא <span class="m">800 mm²</span>. מהו <span class="m">P</span> שבו המאמץ ב־<span class="m">BD</span> הוא <span class="m">50 MPa</span>?</p>
+<div class="fig"><svg id="hs1" viewBox="0 0 800 430" role="img" aria-label="זרוע מעוגלת מחוברת בציר ונתמכת במוט אלכסוני"></svg></div>
+<div class="ctl"><label for="hp">הכוח <span class="m">P</span></label><input type="range" id="hp" min="0" max="50" step="0.1" value="20"><output id="hpo"></output></div>
+<div class="read" id="hr1"></div><p class="say" id="ht1" aria-live="polite"></p>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> את הכוח <span class="m">P</span>.</p>
+<div class="plan"><b>הדרך</b><ol><li>מהמאמץ הנתון מוצאים את הכוח במוט <span class="m">BD</span></li><li>מפרקים אותו לרכיבים</li><li>שיווי משקל של הזרוע נותן את <span class="m">P</span></li></ol></div>
+<h3>צעד 1: מהמאמץ אל הכוח במוט</h3>
+<div class="fx"><p class="fx-h">הנוסחה: מאמץ נורמלי</p><div class="eq">σ = <span class="fr"><span>N</span><span>A</span></span></div><p class="fx-l"><span class="m">N</span> הוא הכוח הפנימי לאורך המוט, ו־<span class="m">A</span> הוא שטח החתך. ניוטון חלקי מילימטר רבוע נותן <span class="m">MPa</span>. בדף יש גם חלק שני, <span class="m">−M·y/I</span>. הוא שייך לכפיפה. כאן אין כפיפה, ולכן הוא אפס.</p><a class="fx-w" href="formulas.html#sigma"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="39.0" width="18.5" height="8.2" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 2</b>, הטור הימני, למטה, בפרק "מאמצים"</span></a></div>
+<p>המאמץ והשטח ידועים. כופלים בשטח כדי לבודד את הכוח:</p>
+<div class="eq">F<sub>BD</sub> = σ · A<br>F<sub>BD</sub> = 50 · 800 = 40,000 N<br>F<sub>BD</sub> = 40 kN</div>
+<h3>צעד 2: הכיוון של הכוח</h3>
+<p>המוט <span class="m">BD</span> מחובר בשני קצותיו בצירים, ואין עליו כוחות באמצע. לכן הכוח בו פועל <b>בדיוק לאורכו</b>.</p>
+<div class="fx"><p class="fx-h">הנוסחה: פירוק כוח אלכסוני לרכיבים</p><div class="eq">F<sub>x</sub> = F · <span class="fr"><span>dx</span><span>L</span></span> , &nbsp;F<sub>y</sub> = F · <span class="fr"><span>dy</span><span>L</span></span> , &nbsp;L = √(dx² + dy²)</div><p class="fx-l"><span class="m">dx</span> ו־<span class="m">dy</span> הם המרחק האופקי והאנכי בין שני קצות המוט או הכבל, ו־<span class="m">L</span> הוא האורך שלו. אין צורך בזווית. זו הנוסחה של וקטור היחידה, כתובה לכל רכיב בנפרד.</p><a class="fx-w" href="formulas.html#comp"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<p>בין <span class="m">B</span> ל־<span class="m">D</span> יש 0.56 מטר לרוחב ו־1.92 מטר לגובה:</p>
+<div class="eq">L = √(0.56² + 1.92²) = 2 m<br>F<sub>x</sub> = <span class="fr"><span>0.56</span><span>2</span></span> · 40 = 11.2 kN<br>F<sub>y</sub> = <span class="fr"><span>1.92</span><span>2</span></span> · 40 = 38.4 kN</div>
+<p><span class="m">P</span> מנסה לסובב את הזרוע ימינה ולמטה סביב <span class="m">C</span>. המוט חוסם אותה, ולכן הוא <b>נלחץ</b>, ודוחף את <span class="m">B</span> למעלה ושמאלה.</p>
+<h3>צעד 3: מומנטים סביב <span class="m">C</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: שיווי משקל במישור</p><div class="eq">ΣF<sub>x</sub> = 0 , &nbsp;ΣF<sub>y</sub> = 0 , &nbsp;ΣM = 0</div><p class="fx-l">הגוף עומד במקום. לכן הכוחות ימינה ושמאלה מתאזנים, הכוחות למעלה ולמטה מתאזנים, והסיבובים מתאזנים. <span class="m">Σ</span> פירושו סכום.</p><a class="fx-w" href="formulas.html#eqm"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="18.9" width="18.5" height="10.8" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 2</b>, הטור הימני, למעלה, בפרק "מבנים"</span></a></div>
+<p>בוחרים ב־<span class="m">C</span>, כי שתי התגובות של הציר עוברות דרכו ונעלמות.</p>
+<div class="fx"><p class="fx-h">הנוסחה: מומנט של כוח במישור</p><div class="eq">M = F · d</div><p class="fx-l"><span class="m">d</span> הוא המרחק <b>הניצב</b> מהנקודה אל הקו שלאורכו הכוח פועל. נגד השעון חיובי, עם השעון שלילי. בדף כתוב <span class="m">|M| = |r||F| sinα</span>. זה אותו דבר, כי <span class="m">d = r·sinα</span>.</p><a class="fx-w" href="formulas.html#arm"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="26.0" width="18.5" height="23.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, באמצע ולמטה, בפרק "מומנטים"</span></a></div>
+<p>הזרועות, במטרים. הגובה של <span class="m">A</span> מעל <span class="m">C</span> הוא רדיוס אחד עד מרכז הקשת, ועוד <span class="m">1.4 · sin30° = 0.7</span>. ביחד 2.1:</p>
+<table><tr><th>הכוח</th><th>הזרוע מ־<span class="m">C</span></th><th>לאן מסובב</th><th>המומנט</th></tr><tr><td><span class="m">P</span> ימינה, ב־<span class="m">A</span></td><td>2.1, בגובה</td><td>עם השעון</td><td><span class="m">−P · 2.1</span></td></tr><tr><td><span class="m">F<sub>y</sub></span> למעלה, ב־<span class="m">B</span></td><td>1.4, ימינה</td><td>נגד השעון</td><td><span class="m">+38.4 · 1.4</span></td></tr><tr><td><span class="m">F<sub>x</sub></span> שמאלה, ב־<span class="m">B</span></td><td>1.4, בגובה</td><td>נגד השעון</td><td><span class="m">+11.2 · 1.4</span></td></tr></table>
+<div class="eq">−P · 2.1 + 38.4 · 1.4 + 11.2 · 1.4 = 0<br>2.1P = 53.76 + 15.68 = 69.44<br><span class="ok">P = 33.1 kN</span></div>
+<div class="box key"><b>איפה קל לטעות:</b> לקחת רק את הרכיב האנכי של הכוח. גם הרכיב האופקי יוצר מומנט, כי <span class="m">B</span> גבוהה מ־<span class="m">C</span>.</div>
+</details>
+</div>
+<div class="part" id="q2"><h2>שאלה 2: מקדם ביטחון במסבך</h2>
+<p>המוטות <span class="m">AB</span> ו־<span class="m">BE</span> עשויים מאותו חומר. הקוטר של <span class="m">AB</span> הוא <span class="m">28 mm</span>, והוא נכשל בכוח של <span class="m">300 kN</span>. (א) מהו מקדם הביטחון של <span class="m">AB</span>? (ב) איזה קוטר צריך <span class="m">BE</span> כדי שיהיה לו אותו מקדם ביטחון?</p>
+<div class="fig"><svg id="hs2" viewBox="0 0 800 320" role="img" aria-label="מסבך עם שני כוחות כלפי מטה"></svg></div>
+<div class="ctl"><label for="hd">קוטר <span class="m">BE</span></label><input type="range" id="hd" min="20" max="40" step="0.1" value="28"><output id="hdo"></output></div>
+<div class="read" id="hr2"></div><p class="say" id="ht2" aria-live="polite"></p>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> בסעיף א את <span class="m">n</span>, מקדם הביטחון של <span class="m">AB</span>. בסעיף ב את <span class="m">d</span>, הקוטר של <span class="m">BE</span>.</p>
+<div class="fx"><p class="fx-h">הנוסחה: מקדם ביטחון</p><div class="eq">n = <span class="fr"><span><span class="h">כוח הכשל</span></span><span><span class="h">הכוח בפועל</span></span></span> = <span class="fr"><span><span class="h">מאמץ הכשל</span></span><span><span class="h">המאמץ בפועל</span></span></span></div><p class="fx-l">אומר פי כמה המוט מסוגל לשאת ביחס למה שפועל עליו באמת. בדף כתוב <span class="m">σ · N ≤ σ<sub>y</sub></span>, עם <span class="m">N</span> בתור מקדם הביטחון. זה אותו קשר.</p><a class="fx-w" href="formulas.html#safe"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="21.8" y="19.3" width="23.2" height="12.6" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 4</b>, הטור הימני, באמצע, בפרק "מקדם ביטחון"</span></a></div>
+<p>לכן קודם צריך לדעת איזה כוח באמת פועל בכל מוט.</p>
+<div class="plan"><b>הדרך</b><ol><li>צומת <span class="m">E</span> נותן את הכוח ב־<span class="m">BE</span></li><li>צומת <span class="m">B</span> נותן את הכוח ב־<span class="m">AB</span></li><li>סעיף א</li><li>סעיף ב</li></ol></div>
+<h3>צעד 1: צומת <span class="m">E</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: שיטת הצמתים</p><div class="eq">ΣF<sub>x</sub> = 0 , &nbsp;ΣF<sub>y</sub> = 0 <span class="h">לכל צומת בנפרד</span></div><p class="fx-l">בוחרים צומת עם שני נעלמים לכל היותר. מציירים כל מוט לא ידוע כחץ שיוצא מהצומת, כלומר במתיחה. יצא מינוס? המוט בלחיצה.</p><a class="fx-w" href="formulas.html#joint"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="5.0" y="11.9" width="21.5" height="6.7" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור השמאלי, למעלה, בפרק "מסבכים, שיטת הצמתים"</span></a></div>
+<p>מתחילים שם, כי יש רק שני מוטות: <span class="m">DE</span> אופקי, ו־<span class="m">BE</span> אלכסוני.</p>
+<div class="fig draw"><svg viewBox="0 0 420 224" role="img" aria-label="הכוחות על צומת E"><line x1="202.0" y1="106.0" x2="164.5" y2="77.7" stroke="var(--blu)" stroke-width="4"/><polygon points="157.3,72.3 163.2,83.8 170.0,74.8" fill="var(--blu)"/><text x="138.9" y="69.9" text-anchor="middle" >F<tspan dy="6" font-size="13">BE</tspan><tspan dy="-6">&#8203;</tspan></text><line x1="200.0" y1="112.0" x2="153.0" y2="112.0" stroke="var(--blu)" stroke-width="4"/><polygon points="144.0,112.0 155.7,117.7 155.7,106.3" fill="var(--blu)"/><text x="118.2" y="118.0" text-anchor="middle" >F<tspan dy="6" font-size="13">DE</tspan><tspan dy="-6">&#8203;</tspan></text><line x1="210.0" y1="122.0" x2="210.0" y2="169.0" stroke="var(--mag)" stroke-width="4"/><polygon points="210.0,178.0 215.7,166.3 204.3,166.3" fill="var(--mag)"/><text x="210.0" y="198.0" text-anchor="middle" >75</text><circle cx="210" cy="112" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><text x="228.4" y="99.6" text-anchor="middle" font-weight="700">E</text></svg></div>
+<div class="fx"><p class="fx-h">הנוסחה: פירוק כוח אלכסוני לרכיבים</p><div class="eq">F<sub>x</sub> = F · <span class="fr"><span>dx</span><span>L</span></span> , &nbsp;F<sub>y</sub> = F · <span class="fr"><span>dy</span><span>L</span></span> , &nbsp;L = √(dx² + dy²)</div><p class="fx-l"><span class="m">dx</span> ו־<span class="m">dy</span> הם המרחק האופקי והאנכי בין שני קצות המוט או הכבל, ו־<span class="m">L</span> הוא האורך שלו. אין צורך בזווית. זו הנוסחה של וקטור היחידה, כתובה לכל רכיב בנפרד.</p><a class="fx-w" href="formulas.html#comp"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<p><span class="m">BE</span> עובר 1.2 לרוחב ו־0.9 לגובה:</p>
+<div class="eq">L = √(1.2² + 0.9²) = 1.5 m</div>
+<p><b>אנכי.</b> רק <span class="m">BE</span> יכול להחזיק את הכוח 75:</p>
+<div class="eq">ΣF<sub>y</sub> = <span class="fr"><span>0.9</span><span>1.5</span></span> · F<sub>BE</sub> − 75 = 0<br>F<sub>BE</sub> = 125 kN <span class="h">(מתיחה)</span></div>
+<h3>צעד 2: צומת <span class="m">B</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: שיטת הצמתים</p><div class="eq">ΣF<sub>x</sub> = 0 , &nbsp;ΣF<sub>y</sub> = 0 <span class="h">לכל צומת בנפרד</span></div><a class="fx-w" href="formulas.html#joint"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="5.0" y="11.9" width="21.5" height="6.7" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור השמאלי, למעלה, בפרק "מסבכים, שיטת הצמתים"</span></a></div>
+<div class="fig draw"><svg viewBox="0 0 420 224" role="img" aria-label="הכוחות על צומת B"><line x1="200.0" y1="112.0" x2="153.0" y2="112.0" stroke="var(--blu)" stroke-width="4"/><polygon points="144.0,112.0 155.7,117.7 155.7,106.3" fill="var(--blu)"/><text x="118.2" y="118.0" text-anchor="middle" >F<tspan dy="6" font-size="13">AB</tspan><tspan dy="-6">&#8203;</tspan></text><line x1="218.0" y1="118.0" x2="255.5" y2="146.3" stroke="var(--ink)" stroke-width="4"/><polygon points="262.7,151.7 256.8,140.2 250.0,149.2" fill="var(--ink)"/><text x="281.1" y="166.1" text-anchor="middle" >125</text><line x1="210.0" y1="122.0" x2="210.0" y2="169.0" stroke="var(--blu)" stroke-width="4"/><polygon points="210.0,178.0 215.7,166.3 204.3,166.3" fill="var(--blu)"/><text x="210.0" y="198.0" text-anchor="middle" >F<tspan dy="6" font-size="13">BD</tspan><tspan dy="-6">&#8203;</tspan></text><line x1="210.0" y1="46.0" x2="210.0" y2="93.0" stroke="var(--mag)" stroke-width="4"/><polygon points="210.0,102.0 215.7,90.3 204.3,90.3" fill="var(--mag)"/><text x="210.0" y="38.0" text-anchor="middle" >150</text><circle cx="210" cy="112" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><text x="228.4" y="99.6" text-anchor="middle" font-weight="700">B</text></svg></div>
+<p><b>אופקי.</b> הכוח 150 והמוט <span class="m">BD</span> אנכיים, ולכן לא משתתפים. נשארים <span class="m">AB</span> שמאלה, והחלק האופקי של <span class="m">BE</span> ימינה:</p>
+<div class="eq">ΣF<sub>x</sub> = −F<sub>AB</sub> + <span class="fr"><span>1.2</span><span>1.5</span></span> · 125 = 0<br>F<sub>AB</sub> = 100 kN <span class="h">(מתיחה)</span></div>
+<h3>סעיף א: מקדם הביטחון של <span class="m">AB</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: מקדם ביטחון</p><div class="eq">n = <span class="fr"><span><span class="h">כוח הכשל</span></span><span><span class="h">הכוח בפועל</span></span></span> = <span class="fr"><span><span class="h">מאמץ הכשל</span></span><span><span class="h">המאמץ בפועל</span></span></span></div><a class="fx-w" href="formulas.html#safe"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="21.8" y="19.3" width="23.2" height="12.6" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 4</b>, הטור הימני, באמצע, בפרק "מקדם ביטחון"</span></a></div>
+<p>כוח הכשל 300, והכוח בפועל 100:</p>
+<div class="eq">n = <span class="fr"><span>300</span><span>100</span></span><br><span class="ok">n = 3</span></div>
+<h3>סעיף ב: הקוטר של <span class="m">BE</span></h3>
+<p><b>שלב ראשון: באיזה כוח <span class="m">BE</span> צריך להיכשל?</b> מקדם הביטחון צריך להיות 3, והכוח בפועל הוא 125:</p>
+<div class="eq"><span class="h">כוח הכשל</span> = 3 · 125 = 375 kN</div>
+<p><b>שלב שני: באיזה מאמץ החומר נכשל?</b> אותו חומר נכשל באותו <b>מאמץ</b>, לא באותו כוח. את המאמץ מוצאים מ־<span class="m">AB</span>, שידועים בו גם הקוטר וגם כוח הכשל.</p>
+<div class="fx"><p class="fx-h">הנוסחה: שטח של עיגול לפי קוטר</p><div class="eq">A = <span class="fr"><span>π · d²</span><span>4</span></span></div><p class="fx-l"><span class="m">d</span> הוא הקוטר. זו הנוסחה <span class="m">πr²</span>, עם רדיוס שהוא חצי קוטר.</p><p class="fx-w no">לא מופיע בדף הנוסחאות. את זה צריך לזכור.</p></div>
+<div class="eq">A<sub>AB</sub> = <span class="fr"><span>π · 28²</span><span>4</span></span> = 615.75 mm²</div>
+<div class="fx"><p class="fx-h">הנוסחה: מאמץ נורמלי</p><div class="eq">σ = <span class="fr"><span>N</span><span>A</span></span></div><p class="fx-l"><span class="m">N</span> הוא הכוח הפנימי לאורך המוט, ו־<span class="m">A</span> הוא שטח החתך. ניוטון חלקי מילימטר רבוע נותן <span class="m">MPa</span>. בדף יש גם חלק שני, <span class="m">−M·y/I</span>. הוא שייך לכפיפה. כאן אין כפיפה, ולכן הוא אפס.</p><a class="fx-w" href="formulas.html#sigma"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="39.0" width="18.5" height="8.2" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 2</b>, הטור הימני, למטה, בפרק "מאמצים"</span></a></div>
+<div class="eq">σ = <span class="fr"><span>300,000</span><span>615.75</span></span> = 487.2 MPa</div>
+<p><b>שלב שלישי: איזה שטח צריך <span class="m">BE</span>?</b> אותה נוסחה, ומבודדים את השטח:</p>
+<div class="eq">A<sub>BE</sub> = <span class="fr"><span>375,000</span><span>487.2</span></span> = 769.7 mm²</div>
+<p><b>שלב רביעי: מהשטח אל הקוטר.</b> מבודדים את <span class="m">d</span> מהנוסחה של העיגול:</p>
+<div class="eq">d² = <span class="fr"><span>4 · A</span><span>π</span></span> = <span class="fr"><span>4 · 769.7</span><span>π</span></span> = 980<br>d = √980<br><span class="ok">d = 31.3 mm</span></div>
+<p><b>בדיקה:</b> הכוח גדול פי 1.25, ולכן גם השטח פי 1.25, והקוטר רק פי השורש: <span class="m">28 · √1.25 = 31.3</span>.</p>
+</details>
+</div>
+<div class="part" id="q3"><h2>שאלה 3: המאמץ הגדול ביותר במוט מדורג</h2>
+<p>מוט מחובר לקיר משמאל. פועלים עליו שלושה כוחות: <span class="m">310 kN</span> ימינה, <span class="m">90 kN</span> שמאלה ו־<span class="m">180 kN</span> ימינה בקצה. השטחים <span class="m">0.0025 m²</span> ו־<span class="m">0.0012 m²</span>. מהו המאמץ הנורמלי המקסימלי?</p>
+<div class="fig"><svg id="hs3" viewBox="0 0 800 450" role="img" aria-label="מוט מדורג עם שלושה כוחות, ומתחתיו גרף הכוח הפנימי וגרף המאמץ"></svg></div>
+<p class="cap">כאן רואים את החלק שמימין לחתך, כי שם הקצה חופשי ולא צריך למצוא את התגובה בקיר. האורכים בציור שרירותיים, כי הם לא נתונים.</p>
+<div class="ctl"><label for="hc">מקום החתך</label><input type="range" id="hc" min="2" max="98" step="1" value="75"><output id="hco"></output></div>
+<div class="eq" id="hq3"></div>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> את המאמץ הגדול ביותר, <span class="m">σ<sub>max</sub></span>. לא יודעים מראש איפה הוא, ולכן מחשבים בכל חלק ומשווים.</p>
+<div class="fx"><p class="fx-h">הנוסחה: מאמץ נורמלי</p><div class="eq">σ = <span class="fr"><span>N</span><span>A</span></span></div><p class="fx-l"><span class="m">N</span> הוא הכוח הפנימי לאורך המוט, ו־<span class="m">A</span> הוא שטח החתך. ניוטון חלקי מילימטר רבוע נותן <span class="m">MPa</span>. בדף יש גם חלק שני, <span class="m">−M·y/I</span>. הוא שייך לכפיפה. כאן אין כפיפה, ולכן הוא אפס.</p><a class="fx-w" href="formulas.html#sigma"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="39.0" width="18.5" height="8.2" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 2</b>, הטור הימני, למטה, בפרק "מאמצים"</span></a></div>
+<p><span class="m">N</span> הוא הכוח <b>הפנימי</b> במקום שחותכים בו, ולא הכוח שכתוב ליד החץ. מוצאים אותו משיווי משקל של חלק אחד:</p>
+<div class="fx"><p class="fx-h">הנוסחה: שיווי משקל במישור</p><div class="eq">ΣF<sub>x</sub> = 0 , &nbsp;ΣF<sub>y</sub> = 0 , &nbsp;ΣM = 0</div><p class="fx-l">הגוף עומד במקום. לכן הכוחות ימינה ושמאלה מתאזנים, הכוחות למעלה ולמטה מתאזנים, והסיבובים מתאזנים. <span class="m">Σ</span> פירושו סכום.</p><a class="fx-w" href="formulas.html#eqm"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="18.9" width="18.5" height="10.8" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 2</b>, הטור הימני, למעלה, בפרק "מבנים"</span></a></div>
+<p><b>כמה חתכים?</b> שלושה. חותכים מחדש בכל פעם שהכוח או השטח משתנה. בכל חתך מסתכלים על החלק הימני, ומציירים את <span class="m">N</span> יוצא מהחתך, כלומר במתיחה.</p>
+<h3>חתך 1: בחלק הימני</h3>
+<div class="fig draw"><svg viewBox="0 0 520 144" role="img" aria-label="חלק של המוט עם הכוחות שעליו"><rect x="110" y="57.0" width="200.0" height="30.0" fill="var(--beam)" stroke="var(--ink)" stroke-width="1.5"/><line x1="110" x2="110" y1="26" y2="118" stroke="var(--blu)" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="106.0" y1="72.0" x2="61.0" y2="72.0" stroke="var(--blu)" stroke-width="4"/><polygon points="52.0,72.0 63.7,77.7 63.7,66.3" fill="var(--blu)"/><text x="34.0" y="78.0" text-anchor="middle" >N</text><line x1="310.0" y1="72.0" x2="351.0" y2="72.0" stroke="var(--mag)" stroke-width="4"/><polygon points="360.0,72.0 348.3,66.3 348.3,77.7" fill="var(--mag)"/><text x="396.0" y="78.0" text-anchor="middle" >180 kN</text></svg></div>
+<div class="eq">ΣF<sub>x</sub> = −N + 180 = 0<br>N = 180 kN = 180,000 N</div>
+<p>השטח <span class="m">0.0012 m²</span> הוא <span class="m">1200 mm²</span>:</p>
+<div class="eq">σ = <span class="fr"><span>180,000</span><span>1200</span></span> = 150 MPa</div>
+<h3>חתך 2: בין הכוח 90 לכוח 310</h3>
+<p>השטח אותו שטח, אבל עכשיו גם הכוח 90 נמצא בצד שלנו:</p>
+<div class="fig draw"><svg viewBox="0 0 520 144" role="img" aria-label="חלק של המוט עם הכוחות שעליו"><rect x="110" y="57.0" width="250.0" height="30.0" fill="var(--beam)" stroke="var(--ink)" stroke-width="1.5"/><line x1="110" x2="110" y1="26" y2="118" stroke="var(--blu)" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="106.0" y1="72.0" x2="61.0" y2="72.0" stroke="var(--blu)" stroke-width="4"/><polygon points="52.0,72.0 63.7,77.7 63.7,66.3" fill="var(--blu)"/><text x="34.0" y="78.0" text-anchor="middle" >N</text><line x1="240.0" y1="72.0" x2="199.0" y2="72.0" stroke="var(--mag)" stroke-width="4"/><polygon points="190.0,72.0 201.7,77.7 201.7,66.3" fill="var(--mag)"/><text x="215.0" y="42.0" text-anchor="middle" >90 kN</text><line x1="360.0" y1="72.0" x2="401.0" y2="72.0" stroke="var(--mag)" stroke-width="4"/><polygon points="410.0,72.0 398.3,66.3 398.3,77.7" fill="var(--mag)"/><text x="446.0" y="78.0" text-anchor="middle" >180 kN</text></svg></div>
+<div class="eq">ΣF<sub>x</sub> = −N − 90 + 180 = 0<br>N = 90 kN<br>σ = <span class="fr"><span>90,000</span><span>1200</span></span> = 75 MPa</div>
+<h3>חתך 3: בחלק העבה, ליד הקיר</h3>
+<p>עכשיו כל שלושת הכוחות בצד שלנו, והשטח הוא <span class="m">2500 mm²</span>:</p>
+<div class="fig draw"><svg viewBox="0 0 520 144" role="img" aria-label="חלק של המוט עם הכוחות שעליו"><rect x="110" y="44.0" width="80.0" height="56.0" fill="var(--beam)" stroke="var(--ink)" stroke-width="1.5"/><rect x="190.0" y="57.0" width="180.0" height="30.0" fill="var(--beam)" stroke="var(--ink)" stroke-width="1.5"/><line x1="110" x2="110" y1="26" y2="118" stroke="var(--blu)" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="106.0" y1="72.0" x2="61.0" y2="72.0" stroke="var(--blu)" stroke-width="4"/><polygon points="52.0,72.0 63.7,77.7 63.7,66.3" fill="var(--blu)"/><text x="34.0" y="78.0" text-anchor="middle" >N</text><line x1="190.0" y1="72.0" x2="231.0" y2="72.0" stroke="var(--mag)" stroke-width="4"/><polygon points="240.0,72.0 228.3,66.3 228.3,77.7" fill="var(--mag)"/><text x="215.0" y="42.0" text-anchor="middle" >310 kN</text><line x1="325.0" y1="72.0" x2="284.0" y2="72.0" stroke="var(--mag)" stroke-width="4"/><polygon points="275.0,72.0 286.7,77.7 286.7,66.3" fill="var(--mag)"/><text x="300.0" y="42.0" text-anchor="middle" >90 kN</text><line x1="370.0" y1="72.0" x2="411.0" y2="72.0" stroke="var(--mag)" stroke-width="4"/><polygon points="420.0,72.0 408.3,66.3 408.3,77.7" fill="var(--mag)"/><text x="456.0" y="78.0" text-anchor="middle" >180 kN</text></svg></div>
+<div class="eq">ΣF<sub>x</sub> = −N + 310 − 90 + 180 = 0<br>N = 400 kN<br>σ = <span class="fr"><span>400,000</span><span>2500</span></span> = 160 MPa</div>
+<h3>התוצאה</h3>
+<p>משווים בין 150, 75 ו־160:</p>
+<div class="eq"><span class="ok">σ<sub>max</sub> = 160 MPa</span> <span class="h">בחלק העבה, ליד הקיר</span></div>
+<p><b>המסר של השאלה:</b> המאמץ המקסימלי לא חייב להיות בחלק הדק. השטח ליד הקיר גדול בערך פי 2, אבל הכוח שם גדול עוד יותר. לכן בודקים את כל החלקים ולא מנחשים.</p>
+</details>
+</div>
+<div class="part" id="q4"><h2>שאלה 4: לבחור קוטר לפי ההתארכות</h2>
+<p>כוח <span class="m">P = 75 kN</span> מושך את הקצה <span class="m">C</span> של מוט פלדה, <span class="m">E = 200 GPa</span>. החלק <span class="m">AB</span> באורך <span class="m">1.2 m</span> ובקוטר <span class="m">30 mm</span>. החלק <span class="m">BC</span> באורך <span class="m">0.9 m</span>. מהו הקוטר <span class="m">d</span> של <span class="m">BC</span>, כך שהנקודה <span class="m">C</span> תזוז <span class="m">2 mm</span>?</p>
+<div class="fig"><svg id="hs4" viewBox="0 0 800 220" role="img" aria-label="מוט בעל שני קטרים נמשך ימינה"></svg></div>
+<p class="cap">התזוזה מוגדלת מאוד. הקו הירוק מסמן תזוזה של 2 מ"מ.</p>
+<div class="ctl"><label for="hk">הקוטר <span class="m">d</span></label><input type="range" id="hk" min="12" max="30" step="0.05" value="24"><output id="hko"></output></div>
+<div class="read" id="hr4"></div><p class="say" id="ht4" aria-live="polite"></p>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> את הקוטר <span class="m">d</span> של החלק <span class="m">BC</span>.</p>
+<div class="fx"><p class="fx-h">הנוסחה: התארכות של מוט</p><div class="eq">ΔL = <span class="fr"><span>F · L</span><span>A · E</span></span></div><p class="fx-l"><span class="m">F</span> כוח פנימי, <span class="m">L</span> אורך המוט, <span class="m">A</span> שטח החתך, <span class="m">E</span> מודול יאנג של החומר. הנוסחה נכונה רק לחלק שבו הכוח והשטח קבועים.</p><a class="fx-w" href="formulas.html#delta"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="5.0" y="16.8" width="21.5" height="10.7" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 3</b>, הטור השמאלי, למעלה, בפרק "התארכות"</span></a></div>
+<p>הקוטר מסתתר בתוך השטח <span class="m">A</span>. לכן הולכים אחורה: מההתארכות אל השטח, ומהשטח אל הקוטר.</p>
+<div class="plan"><b>הדרך</b><ol><li>כמה מתארך <span class="m">AB</span></li><li>כמה נשאר ל־<span class="m">BC</span></li><li>איזה שטח נותן את ההתארכות הזאת</li><li>איזה קוטר נותן את השטח הזה</li></ol></div>
+<p><b>לפני שמתחילים, הכוח הפנימי.</b> יש כוח אחד בלבד, בקצה. לכן בכל חתך שנעשה הכוח הפנימי הוא 75. היחידות: קילו־ניוטון ומילימטר, ולכן <span class="m">E = 200 kN/mm²</span>.</p>
+<h3>צעד 1: כמה מתארך <span class="m">AB</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: שטח של עיגול לפי קוטר</p><div class="eq">A = <span class="fr"><span>π · d²</span><span>4</span></span></div><p class="fx-l"><span class="m">d</span> הוא הקוטר. זו הנוסחה <span class="m">πr²</span>, עם רדיוס שהוא חצי קוטר.</p><p class="fx-w no">לא מופיע בדף הנוסחאות. את זה צריך לזכור.</p></div>
+<div class="eq">A<sub>AB</sub> = <span class="fr"><span>π · 30²</span><span>4</span></span> = 706.86 mm²</div>
+<div class="fx"><p class="fx-h">הנוסחה: התארכות של מוט</p><div class="eq">ΔL = <span class="fr"><span>F · L</span><span>A · E</span></span></div><a class="fx-w" href="formulas.html#delta"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="5.0" y="16.8" width="21.5" height="10.7" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 3</b>, הטור השמאלי, למעלה, בפרק "התארכות"</span></a></div>
+<p>הכוח 75, האורך 1200, השטח 706.86:</p>
+<div class="eq">ΔL<sub>AB</sub> = <span class="fr"><span>75 · 1200</span><span>706.86 · 200</span></span><br>ΔL<sub>AB</sub> = 0.637 mm</div>
+<h3>צעד 2: כמה נשאר ל־<span class="m">BC</span></h3>
+<p><span class="m">A</span> מחוברת לקיר ולא זזה. לכן <span class="m">C</span> זזה בסכום של שתי ההתארכויות, והסכום צריך להיות 2:</p>
+<div class="eq">ΔL<sub>AB</sub> + ΔL<sub>BC</sub> = 2<br>ΔL<sub>BC</sub> = 2 − 0.637 = 1.363 mm</div>
+<h3>צעד 3: השטח של <span class="m">BC</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: התארכות של מוט</p><div class="eq">ΔL = <span class="fr"><span>F · L</span><span>A · E</span></span></div><a class="fx-w" href="formulas.html#delta"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="5.0" y="16.8" width="21.5" height="10.7" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 3</b>, הטור השמאלי, למעלה, בפרק "התארכות"</span></a></div>
+<p>הפעם ההתארכות ידועה והשטח נעלם. כופלים ב־<span class="m">A</span> ומחלקים ב־<span class="m">ΔL</span>, כלומר השניים מתחלפים:</p>
+<div class="eq">A = <span class="fr"><span>F · L</span><span>ΔL · E</span></span><br>A<sub>BC</sub> = <span class="fr"><span>75 · 900</span><span>1.363 · 200</span></span> = 247.6 mm²</div>
+<h3>צעד 4: מהשטח אל הקוטר</h3>
+<div class="fx"><p class="fx-h">הנוסחה: שטח של עיגול לפי קוטר</p><div class="eq">A = <span class="fr"><span>π · d²</span><span>4</span></span></div><p class="fx-w no">לא מופיע בדף הנוסחאות. את זה צריך לזכור.</p></div>
+<p>מבודדים את <span class="m">d</span>:</p>
+<div class="eq">d² = <span class="fr"><span>4 · A</span><span>π</span></span> = <span class="fr"><span>4 · 247.6</span><span>π</span></span> = 315.3<br>d = √315.3<br><span class="ok">d = 17.75 mm</span></div>
+<p><b>בדיקת היגיון:</b> <span class="m">BC</span> קצר יותר, אבל צריך להתארך יותר מפי 2. לכן הוא חייב להיות דק בהרבה, ובאמת יצא 17.75 לעומת 30.</p>
+</details>
+</div>
 <p class="cap" style="margin-top:26px">רקע לנושא: <a href="lesson08.html" style="color:var(--blu)">שיעור 8: התארכות, מאמץ וחוק הוק</a></p>
 <div class="hwnav"><a href="hw7.html">→ מטלה 7</a><a href="hw.html">לכל המטלות</a><span></span></div>
 </div>

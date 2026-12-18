@@ -18,95 +18,170 @@
  <p>שבע שאלות חימום על חיבור וקטורים, אורך, מכפלה סקלרית וזווית. אלה הכלים שכל שאר הקורס נשען עליהם.</p>
 </div></header>
 <div class="wrap">
-<nav class="nav" aria-label="ניווט בדף"><a href="#q1">אורך של סכום</a><a href="#q2">חיבור, חיסור וכפל במספר</a><a href="#q3">מתי וקטור מקביל לכיוון נתון</a><a href="#q4">מכפלה סקלרית בריבוע</a><a href="#q5">חוקי המכפלה הסקלרית</a><a href="#q6">חישוב מכפלה סקלרית</a><a href="#q7">זווית בין וקטורים</a></nav>
+<nav class="nav" aria-label="ניווט בדף"><a href="#q1">אורך של סכום</a><a href="#q2">חיבור, חיסור וכפל במספר</a><a href="#q3">מתי וקטור מקביל לכיוון נתון</a><a href="#q4">מכפלה סקלרית בריבוע</a><a href="#q5">חוקי המכפלה הסקלרית</a><a href="#q6">חישוב מכפלה סקלרית</a><a href="#q7">זווית בין וקטורים</a><a href="formulas.html">כל הנוסחאות</a></nav>
 <div class="part" id="q1"><h2>שאלה 1: אורך של סכום</h2>
 <p>נתונים <span class="m">AB = 2i + 2j</span> ו־<span class="m">BC = i + 2j</span>. צריך להוכיח שהאורך של <span class="m">AC</span> הוא 5.</p>
 <div id="v1"></div>
-<details><summary>פתרון מלא</summary>
-<p class="goal"><b>מה מחפשים?</b> את הווקטור שהולך ישר מ־<span class="m">A</span> ל־<span class="m">C</span>, ואז את האורך שלו.</p>
-<p><b>הרעיון:</b> ללכת מ־<span class="m">A</span> ל־<span class="m">B</span> ואז מ־<span class="m">B</span> ל־<span class="m">C</span> זה כמו ללכת ישר מ־<span class="m">A</span> ל־<span class="m">C</span>. לכן מחברים, רכיב עם רכיב:</p>
-<div class="eq">AC = AB + BC = (2 + 1)i + (2 + 2)j = 3i + 4j</div>
-<p>האורך הוא לפי פיתגורס, כי הרכיבים ניצבים זה לזה:</p>
-<div class="eq">|AC| = √(3² + 4²) = √25 = <span class="ok">5</span></div>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> את האורך של הקו הישר מ־<span class="m">A</span> ל־<span class="m">C</span>.</p>
+<div class="plan"><b>הדרך</b><ol><li>מחברים את שני הווקטורים ומקבלים את <span class="m">AC</span></li><li>מחשבים את האורך של <span class="m">AC</span></li></ol></div>
+<h3>צעד 1: הווקטור <span class="m">AC</span></h3>
+<p>ללכת מ־<span class="m">A</span> ל־<span class="m">B</span> ואז מ־<span class="m">B</span> ל־<span class="m">C</span> זה כמו ללכת ישר מ־<span class="m">A</span> ל־<span class="m">C</span>. לכן <span class="m">AC = AB + BC</span>, וצריך לחבר.</p>
+<div class="fx"><p class="fx-h">הנוסחה: חיבור וקטורים</p><div class="eq">a + b = (a<sub>x</sub> + b<sub>x</sub>)i + (a<sub>y</sub> + b<sub>y</sub>)j</div><p class="fx-l"><span class="m">i</span> הוא צעד אחד ימינה ו־<span class="m">j</span> צעד אחד למעלה. מחברים ימינה עם ימינה ולמעלה עם למעלה, ולא מערבבים.</p><p class="fx-w no">לא מופיע בדף הנוסחאות. את זה צריך לזכור.</p></div>
+<p>הרכיבים של <span class="m">AB</span> הם 2 ו־2, והרכיבים של <span class="m">BC</span> הם 1 ו־2. מציבים:</p>
+<div class="eq">AC = (2 + 1)i + (2 + 2)j<br>AC = 3i + 4j</div>
+<h3>צעד 2: האורך של <span class="m">AC</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: אורך של וקטור</p><div class="eq">|v| = √(v<sub>x</sub>² + v<sub>y</sub>² + v<sub>z</sub>²)</div><p class="fx-l"><span class="m">v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub></span> הם הרכיבים. זה משפט פיתגורס. במישור אין <span class="m">v<sub>z</sub></span>, ולכן נשארים שני הראשונים.</p><a class="fx-w" href="formulas.html#len"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<p>הרכיבים של <span class="m">AC</span> הם 3 ו־4. מציבים:</p>
+<div class="eq">|AC| = √(3² + 4²)<br>|AC| = √(9 + 16) = √25<br><span class="ok">|AC| = 5</span></div>
 <div class="box key"><b>טעות נפוצה:</b> לחבר אורכים. האורך של <span class="m">AB</span> הוא 2.83 ושל <span class="m">BC</span> הוא 2.24, והסכום 5.06. זה אורך הדרך העוקפת, לא הדרך הישרה.</div>
 </details>
 </div>
 <div class="part" id="q2"><h2>שאלה 2: חיבור, חיסור וכפל במספר</h2>
 <p>נתונים <span class="m">a = −i + 3j</span>, <span class="m">b = 2i + 3j</span>, <span class="m">c = i − 2j</span>. חשבו: (1) <span class="m">a + b</span>, (2) <span class="m">b + c</span>, (3) <span class="m">a + b + c</span>, (4) <span class="m">a + 2b</span>, (5) <span class="m">2b − 3a</span>, (6) <span class="m">|a|</span>.</p>
-<details><summary>פתרון מלא</summary>
-<p class="goal"><b>מה מחפשים?</b> בכל סעיף, וקטור אחד. עובדים בנפרד על המספרים של <span class="m">i</span> ובנפרד על המספרים של <span class="m">j</span>.</p>
-<div class="eq">(1) &nbsp;a + b = (−1 + 2)i + (3 + 3)j = <span class="ok">i + 6j</span><br>(2) &nbsp;b + c = (2 + 1)i + (3 − 2)j = <span class="ok">3i + j</span><br>(3) &nbsp;a + b + c = (−1 + 2 + 1)i + (3 + 3 − 2)j = <span class="ok">2i + 4j</span><br>(4) &nbsp;a + 2b = (−1 + 4)i + (3 + 6)j = <span class="ok">3i + 9j</span></div>
-<p>בסעיף הבא יש מינוס לפני סוגריים, ולכן הוא משנה את שני הסימנים של <span class="m">3a = −3i + 9j</span>:</p>
-<div class="eq">(5) &nbsp;2b − 3a = (4 + 3)i + (6 − 9)j = <span class="ok">7i − 3j</span><br>(6) &nbsp;|a| = √((−1)² + 3²) = <span class="ok">√10 ≈ 3.16</span></div>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> בסעיפים 1 עד 5 וקטור, ובסעיף 6 מספר אחד, האורך של <span class="m">a</span>.</p>
+<div class="fx"><p class="fx-h">הנוסחה: חיבור וקטורים</p><div class="eq">a + b = (a<sub>x</sub> + b<sub>x</sub>)i + (a<sub>y</sub> + b<sub>y</sub>)j</div><p class="fx-l"><span class="m">i</span> הוא צעד אחד ימינה ו־<span class="m">j</span> צעד אחד למעלה. מחברים ימינה עם ימינה ולמעלה עם למעלה, ולא מערבבים.</p><p class="fx-w no">לא מופיע בדף הנוסחאות. את זה צריך לזכור.</p></div>
+<p>כדי לכפול וקטור במספר, כופלים במספר את שני הרכיבים. למשל <span class="m">2b = 4i + 6j</span>.</p>
+<h3>סעיף 1</h3>
+<div class="eq">a + b = (−1 + 2)i + (3 + 3)j<br><span class="ok">a + b = i + 6j</span></div>
+<h3>סעיף 2</h3>
+<div class="eq">b + c = (2 + 1)i + (3 − 2)j<br><span class="ok">b + c = 3i + j</span></div>
+<h3>סעיף 3</h3>
+<div class="eq">a + b + c = (−1 + 2 + 1)i + (3 + 3 − 2)j<br><span class="ok">a + b + c = 2i + 4j</span></div>
+<h3>סעיף 4</h3>
+<p>קודם הכפל, <span class="m">2b = 4i + 6j</span>, ואז החיבור:</p>
+<div class="eq">a + 2b = (−1 + 4)i + (3 + 6)j<br><span class="ok">a + 2b = 3i + 9j</span></div>
+<h3>סעיף 5</h3>
+<p>קודם שני הכפלים:</p>
+<div class="eq">2b = 4i + 6j<br>3a = −3i + 9j</div>
+<p>עכשיו מחסרים. המינוס משנה את שני הסימנים של <span class="m">3a</span>, ולכן <span class="m">−(−3)</span> הופך ל־<span class="m">+3</span>:</p>
+<div class="eq">2b − 3a = (4 + 3)i + (6 − 9)j<br><span class="ok">2b − 3a = 7i − 3j</span></div>
+<h3>סעיף 6</h3>
+<div class="fx"><p class="fx-h">הנוסחה: אורך של וקטור</p><div class="eq">|v| = √(v<sub>x</sub>² + v<sub>y</sub>² + v<sub>z</sub>²)</div><p class="fx-l"><span class="m">v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub></span> הם הרכיבים. זה משפט פיתגורס. במישור אין <span class="m">v<sub>z</sub></span>, ולכן נשארים שני הראשונים.</p><a class="fx-w" href="formulas.html#len"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<p>הרכיבים של <span class="m">a</span> הם <span class="m">−1</span> ו־3:</p>
+<div class="eq">|a| = √((−1)² + 3²) = √(1 + 9)<br><span class="ok">|a| = √10 ≈ 3.16</span></div>
 </details>
 </div>
 <div class="part" id="q3"><h2>שאלה 3: מתי וקטור מקביל לכיוון נתון</h2>
 <p><span class="m">AB = i + j</span> ו־<span class="m">CD = 2i + 3j</span>. מצאו את <span class="m">λ</span> כך ש־<span class="m">λ·AB + CD</span> יהיה (א) מקביל ל־<span class="m">i</span>, (ב) מקביל ל־<span class="m">4i + 3j</span>.</p>
 <div id="v3"></div>
-<details><summary>פתרון מלא</summary>
-<p class="goal"><b>מה מחפשים?</b> את המספר <span class="m">λ</span>. קודם כותבים את הווקטור כולו בעזרתו:</p>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> את המספר <span class="m">λ</span>.</p>
+<div class="plan"><b>הדרך</b><ol><li>כותבים את הווקטור בעזרת <span class="m">λ</span></li><li>בכל סעיף כותבים מה פירוש "מקביל"</li><li>פותרים משוואה אחת</li></ol></div>
+<h3>צעד 1: הווקטור בעזרת <span class="m">λ</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: חיבור וקטורים</p><div class="eq">a + b = (a<sub>x</sub> + b<sub>x</sub>)i + (a<sub>y</sub> + b<sub>y</sub>)j</div><p class="fx-l"><span class="m">i</span> הוא צעד אחד ימינה ו־<span class="m">j</span> צעד אחד למעלה. מחברים ימינה עם ימינה ולמעלה עם למעלה, ולא מערבבים.</p><p class="fx-w no">לא מופיע בדף הנוסחאות. את זה צריך לזכור.</p></div>
+<p>קודם הכפל, <span class="m">λ·AB = λi + λj</span>. אחר כך מוסיפים את <span class="m">CD</span>:</p>
 <div class="eq">λ·AB + CD = (λ + 2)i + (λ + 3)j</div>
-<h3>סעיף א</h3>
-<p>מקביל ל־<span class="m">i</span> פירושו שאין בכלל רכיב <span class="m">j</span>:</p>
-<div class="eq">λ + 3 = 0 &nbsp;⟹ &nbsp;<span class="ok">λ = −3</span></div>
-<p><b>בדיקה:</b> הווקטור יוצא <span class="m">−i</span>, ובאמת הוא שוכב על הציר.</p>
-<h3>סעיף ב</h3>
-<p>שני וקטורים מקבילים כשהיחס בין הרכיבים שלהם זהה:</p>
+<h3>סעיף א: מקביל ל־<span class="m">i</span></h3>
+<p>הווקטור <span class="m">i</span> הוא אופקי. וקטור אופקי לא עולה ולא יורד, ולכן הרכיב של <span class="m">j</span> שלו הוא אפס:</p>
+<div class="eq">λ + 3 = 0<br><span class="ok">λ = −3</span></div>
+<p><b>בדיקה:</b> מציבים בחזרה ומקבלים <span class="m">−i + 0j</span>. באמת וקטור אופקי.</p>
+<h3>סעיף ב: מקביל ל־<span class="m">4i + 3j</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: מתי שני וקטורים מקבילים</p><div class="eq"><span class="fr"><span>a<sub>x</sub></span><span>a<sub>y</sub></span></span> = <span class="fr"><span>b<sub>x</sub></span><span>b<sub>y</sub></span></span></div><p class="fx-l">ליחס בין הרכיבים קוראים שיפוע. שני וקטורים מקבילים כשהשיפוע שלהם זהה.</p><p class="fx-w no">לא מופיע בדף הנוסחאות. את זה צריך לזכור.</p></div>
+<p>הרכיבים של הווקטור שלנו הם <span class="m">λ + 2</span> ו־<span class="m">λ + 3</span>. הרכיבים של הכיוון הנתון הם 4 ו־3:</p>
 <div class="eq"><span class="fr"><span>λ + 2</span><span>λ + 3</span></span> = <span class="fr"><span>4</span><span>3</span></span></div>
 <p>כופלים בהצלבה:</p>
-<div class="eq">3(λ + 2) = 4(λ + 3)<br>3λ + 6 = 4λ + 12 &nbsp;⟹ &nbsp;<span class="ok">λ = −6</span></div>
+<div class="eq">3(λ + 2) = 4(λ + 3)</div>
+<p>פותחים סוגריים:</p>
+<div class="eq">3λ + 6 = 4λ + 12</div>
+<p>מעבירים אגפים:</p>
+<div class="eq">6 − 12 = 4λ − 3λ<br><span class="ok">λ = −6</span></div>
 <p><b>בדיקה:</b> הווקטור יוצא <span class="m">−4i − 3j</span>. הוא מצביע לכיוון ההפוך, אבל עדיין מקביל.</p>
 </details>
 </div>
 <div class="part" id="q4"><h2>שאלה 4: מכפלה סקלרית בריבוע</h2>
-<p><span class="m">ABCD</span> ריבוע עם צלע <span class="m">2a</span>. הנקודות <span class="m">M</span> ו־<span class="m">N</span> הן אמצעי הצלעות <span class="m">BC</span> ו־<span class="m">CD</span>. מצאו את <span class="m">AB·AD</span>, את <span class="m">AB·AM</span> ואת הזווית <span class="m">MAB</span>, ואת <span class="m">AB·MN</span>.</p>
+<p><span class="m">ABCD</span> ריבוע עם צלע <span class="m">2a</span>. הנקודות <span class="m">M</span> ו־<span class="m">N</span> הן אמצעי הצלעות <span class="m">BC</span> ו־<span class="m">CD</span>. מצאו (א) את <span class="m">AB·AD</span>, (ב) את <span class="m">AB·AM</span> ואת הזווית <span class="m">MAB</span>, (ג) את <span class="m">AB·MN</span>.</p>
 <div id="v4"></div>
-<details><summary>פתרון מלא</summary>
-<p class="goal"><b>מה מחפשים?</b> מכפלות סקלריות. הדרך הקלה היא לשים את הריבוע על צירים, ואז לכפול רכיבים.</p>
-<h3>שלב ראשון: נקודות</h3>
-<div class="eq">A = (0, 0) , &nbsp;B = (2a, 0) , &nbsp;C = (2a, 2a) , &nbsp;D = (0, 2a)<br>M = (2a, a) , &nbsp;N = (a, 2a)</div>
-<h3>סעיף א</h3>
-<div class="eq">AB·AD = (2a, 0)·(0, 2a) = <span class="ok">0</span></div>
-<p>אפס, כי הצלעות ניצבות.</p>
-<h3>סעיף ב</h3>
-<div class="eq">AB·AM = (2a, 0)·(2a, a) = <span class="ok">4a²</span></div>
-<p>למכפלה סקלרית יש גם כתיבה עם זווית, <span class="m">AB·AM = |AB||AM|cosθ</span>. כאן <span class="m">|AB| = 2a</span> ו־<span class="m">|AM| = √(4a² + a²) = √5 a</span>:</p>
-<div class="eq">cosθ = <span class="fr"><span>4a²</span><span>2a · √5 a</span></span> = <span class="fr"><span>2</span><span>√5</span></span> = 0.894 &nbsp;⟹ &nbsp;<span class="ok">θ = 26.6°</span></div>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> שלוש מכפלות סקלריות וזווית אחת.</p>
+<div class="plan"><b>הדרך</b><ol><li>שמים את הריבוע על צירים וכותבים נקודות</li><li>הופכים נקודות לווקטורים</li><li>כופלים רכיב ברכיב</li></ol></div>
+<h3>צעד 1: הנקודות</h3>
+<p>שמים את <span class="m">A</span> בראשית, את <span class="m">AB</span> ימינה ואת <span class="m">AD</span> למעלה:</p>
+<div class="eq">A = (0, 0) , &nbsp;B = (2a, 0)<br>C = (2a, 2a) , &nbsp;D = (0, 2a)</div>
+<p><span class="m">M</span> היא אמצע הצלע הימנית, ו־<span class="m">N</span> היא אמצע הצלע העליונה:</p>
+<div class="eq">M = (2a, a) , &nbsp;N = (a, 2a)</div>
+<h3>צעד 2: הווקטורים</h3>
+<div class="fx"><p class="fx-h">הנוסחה: וקטור בין שתי נקודות</p><div class="eq">AB = B − A</div><p class="fx-l">ראש פחות זנב: הנקודה שאליה מגיעים, פחות הנקודה שממנה יוצאים. בדף זה המונה של הנוסחה של וקטור היחידה.</p><a class="fx-w" href="formulas.html#head"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<div class="eq">AB = (2a, 0) − (0, 0) = (2a, 0)<br>AD = (0, 2a) − (0, 0) = (0, 2a)<br>AM = (2a, a) − (0, 0) = (2a, a)<br>MN = N − M = (a − 2a, 2a − a) = (−a, a)</div>
+<h3>סעיף א: <span class="m">AB·AD</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: מכפלה סקלרית, לפי רכיבים</p><div class="eq">v · p = v<sub>x</sub>p<sub>x</sub> + v<sub>y</sub>p<sub>y</sub> + v<sub>z</sub>p<sub>z</sub></div><p class="fx-l">כופלים כל רכיב ברכיב המתאים לו ומחברים. התוצאה היא מספר ולא וקטור.</p><a class="fx-w" href="formulas.html#dot"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<div class="eq">AB·AD = 2a · 0 + 0 · 2a<br><span class="ok">AB·AD = 0</span></div>
+<p>המכפלה אפס, כי הצלעות ניצבות.</p>
+<h3>סעיף ב: <span class="m">AB·AM</span> והזווית</h3>
+<p>אותה נוסחה:</p>
+<div class="eq">AB·AM = 2a · 2a + 0 · a<br><span class="ok">AB·AM = 4a²</span></div>
+<p>עכשיו הזווית. משתמשים בכתיבה השנייה של אותה מכפלה:</p>
+<div class="fx"><p class="fx-h">הנוסחה: מכפלה סקלרית, לפי זווית</p><div class="eq">v · p = |v| · |p| · cosα</div><p class="fx-l"><span class="m">α</span> היא הזווית בין שני הווקטורים. אם המכפלה אפס, הזווית היא 90°. בדף שתי הנוסחאות כתובות באותה שורה.</p><a class="fx-w" href="formulas.html#dotcos"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<p>מחלקים בשני האורכים כדי לבודד את הקוסינוס:</p>
+<div class="eq">cosθ = <span class="fr"><span>AB·AM</span><span>|AB| · |AM|</span></span></div>
+<p>צריך את שני האורכים:</p>
+<div class="fx"><p class="fx-h">הנוסחה: אורך של וקטור</p><div class="eq">|v| = √(v<sub>x</sub>² + v<sub>y</sub>² + v<sub>z</sub>²)</div><p class="fx-l"><span class="m">v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub></span> הם הרכיבים. זה משפט פיתגורס. במישור אין <span class="m">v<sub>z</sub></span>, ולכן נשארים שני הראשונים.</p><a class="fx-w" href="formulas.html#len"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<div class="eq">|AB| = √((2a)² + 0²) = 2a<br>|AM| = √((2a)² + a²) = √(5a²) = √5 · a</div>
+<p>מציבים. ה־<span class="m">a²</span> מצטמצם:</p>
+<div class="eq">cosθ = <span class="fr"><span>4a²</span><span>2a · √5 · a</span></span> = <span class="fr"><span>2</span><span>√5</span></span> = 0.894<br><span class="ok">θ = 26.6°</span></div>
 <p><b>בדיקה:</b> במשולש <span class="m">ABM</span> מתקיים <span class="m">tanθ = a / 2a = 0.5</span>, וגם זה נותן 26.6°.</p>
-<h3>סעיף ג</h3>
-<div class="eq">MN = N − M = (a − 2a, 2a − a) = (−a, a)<br>AB·MN = (2a, 0)·(−a, a) = <span class="ok">−2a²</span></div>
-<p>המינוס אומר ש־<span class="m">MN</span> פונה במידה מסוימת נגד הכיוון של <span class="m">AB</span>.</p>
+<h3>סעיף ג: <span class="m">AB·MN</span></h3>
+<div class="fx"><p class="fx-h">הנוסחה: מכפלה סקלרית, לפי רכיבים</p><div class="eq">v · p = v<sub>x</sub>p<sub>x</sub> + v<sub>y</sub>p<sub>y</sub> + v<sub>z</sub>p<sub>z</sub></div><a class="fx-w" href="formulas.html#dot"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<div class="eq">AB·MN = 2a · (−a) + 0 · a<br><span class="ok">AB·MN = −2a²</span></div>
+<p>המינוס אומר שהזווית בין <span class="m">AB</span> ל־<span class="m">MN</span> גדולה מ־90°.</p>
 </details>
 </div>
 <div class="part" id="q5"><h2>שאלה 5: חוקי המכפלה הסקלרית</h2>
 <p>נתון <span class="m">a·b = 3</span> ו־<span class="m">a·c = 2</span>. חשבו בלי לדעת את הווקטורים עצמם: (1) <span class="m">(2a)·(3b)</span>, (2) <span class="m">a·(b + c)</span>, (3) <span class="m">a·(2b − 3c)</span>.</p>
-<details><summary>פתרון מלא</summary>
-<p class="goal"><b>מה מחפשים?</b> מספרים. מוציאים מספרים החוצה ופותחים סוגריים, כמו בכפל רגיל.</p>
-<div class="eq">(1) &nbsp;(2a)·(3b) = 2·3·(a·b) = 6·3 = <span class="ok">18</span><br>(2) &nbsp;a·(b + c) = a·b + a·c = 3 + 2 = <span class="ok">5</span><br>(3) &nbsp;a·(2b − 3c) = 2(a·b) − 3(a·c) = 6 − 6 = <span class="ok">0</span></div>
-<p>הסעיף האחרון אומר ש־<span class="m">a</span> ניצב לווקטור <span class="m">2b − 3c</span>.</p>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> שלושה מספרים. אין רכיבים, ולכן אי אפשר להציב בנוסחה של המכפלה. משתמשים בחוקים שלה.</p>
+<p><b>שני החוקים, כמו בכפל רגיל:</b> מותר להוציא מספרים החוצה, ומותר לפתוח סוגריים. הם לא כתובים בדף הנוסחאות, וצריך לזכור אותם.</p>
+<h3>סעיף 1</h3>
+<p>מוציאים את 2 ואת 3 החוצה:</p>
+<div class="eq">(2a)·(3b) = 2 · 3 · (a·b)<br>6 · 3 = <span class="ok">18</span></div>
+<h3>סעיף 2</h3>
+<p>פותחים סוגריים:</p>
+<div class="eq">a·(b + c) = a·b + a·c<br>3 + 2 = <span class="ok">5</span></div>
+<h3>סעיף 3</h3>
+<p>פותחים סוגריים ומוציאים את המספרים:</p>
+<div class="eq">a·(2b − 3c) = 2(a·b) − 3(a·c)<br>2 · 3 − 3 · 2 = <span class="ok">0</span></div>
+<p>יצא אפס, ולכן <span class="m">a</span> ניצב לווקטור <span class="m">2b − 3c</span>.</p>
 </details>
 </div>
 <div class="part" id="q6"><h2>שאלה 6: חישוב מכפלה סקלרית</h2>
 <p>חשבו את המכפלה הסקלרית של כל זוג: (1) <span class="m">(2, 3)</span> ו־<span class="m">(4, −5)</span>. (2) <span class="m">(1, −2, −3)</span> ו־<span class="m">(1, 2, −1)</span>. (3) <span class="m">(3, 4, 0)</span> ו־<span class="m">(3, 4, −1)</span>. (4) <span class="m">(3, 2)</span> ו־<span class="m">(−2, 3)</span>.</p>
-<details><summary>פתרון מלא</summary>
-<p class="goal"><b>מה מחפשים?</b> מספר אחד לכל זוג: כופלים <span class="m">i</span> עם <span class="m">i</span>, <span class="m">j</span> עם <span class="m">j</span>, <span class="m">k</span> עם <span class="m">k</span>, ומחברים.</p>
-<div class="eq">(1) &nbsp;(2, 3)·(4, −5) = 8 − 15 = <span class="ok">−7</span><br>(2) &nbsp;(1, −2, −3)·(1, 2, −1) = 1 − 4 + 3 = <span class="ok">0</span><br>(3) &nbsp;(3, 4, 0)·(3, 4, −1) = 9 + 16 + 0 = <span class="ok">25</span><br>(4) &nbsp;(3, 2)·(−2, 3) = −6 + 6 = <span class="ok">0</span></div>
-<div class="box key">בסעיף 3 לווקטור הראשון אין <span class="m">k</span>, ולכן הרכיב השלישי שלו הוא אפס. זוגות שיצא להם אפס הם ניצבים.</div>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> מספר אחד לכל זוג.</p>
+<div class="fx"><p class="fx-h">הנוסחה: מכפלה סקלרית, לפי רכיבים</p><div class="eq">v · p = v<sub>x</sub>p<sub>x</sub> + v<sub>y</sub>p<sub>y</sub> + v<sub>z</sub>p<sub>z</sub></div><p class="fx-l">כופלים כל רכיב ברכיב המתאים לו ומחברים. התוצאה היא מספר ולא וקטור.</p><a class="fx-w" href="formulas.html#dot"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<h3>סעיף 1</h3>
+<div class="eq">(2, 3)·(4, −5) = 2 · 4 + 3 · (−5)<br>8 − 15 = <span class="ok">−7</span></div>
+<h3>סעיף 2</h3>
+<div class="eq">(1, −2, −3)·(1, 2, −1) = 1 · 1 + (−2) · 2 + (−3) · (−1)<br>1 − 4 + 3 = <span class="ok">0</span></div>
+<h3>סעיף 3</h3>
+<p>לווקטור הראשון אין <span class="m">k</span>, ולכן הרכיב השלישי שלו הוא אפס:</p>
+<div class="eq">(3, 4, 0)·(3, 4, −1) = 3 · 3 + 4 · 4 + 0 · (−1)<br>9 + 16 + 0 = <span class="ok">25</span></div>
+<h3>סעיף 4</h3>
+<div class="eq">(3, 2)·(−2, 3) = 3 · (−2) + 2 · 3<br>−6 + 6 = <span class="ok">0</span></div>
+<p>בסעיפים 2 ו־4 יצא אפס, ולכן הווקטורים שם ניצבים זה לזה.</p>
 </details>
 </div>
 <div class="part" id="q7"><h2>שאלה 7: זווית בין וקטורים</h2>
 <p>מצאו את הזווית בין כל זוג: (א) <span class="m">2i + j</span> ו־<span class="m">3i − 2j</span>. (ב) <span class="m">i − 3j</span> ו־<span class="m">2i − j</span>. (ג) <span class="m">(3, 4)</span> ו־<span class="m">(4, −3)</span>. (ד) <span class="m">(1, 2, 1)</span> ו־<span class="m">(1, 0, 2)</span>.</p>
-<details><summary>פתרון מלא</summary>
-<p class="goal"><b>מה מחפשים?</b> זווית. מבודדים אותה מתוך שתי הכתיבות של המכפלה הסקלרית:</p>
-<div class="eq">cosθ = <span class="fr"><span>a·b</span><span>|a| · |b|</span></span></div>
+<details><summary>פתרון מלא, צעד אחרי צעד</summary>
+<p class="goal"><b>מה מחפשים?</b> את הזווית <span class="m">α</span> בכל סעיף.</p>
+<div class="fx"><p class="fx-h">הנוסחה: מכפלה סקלרית, לפי זווית</p><div class="eq">v · p = |v| · |p| · cosα</div><p class="fx-l"><span class="m">α</span> היא הזווית בין שני הווקטורים. אם המכפלה אפס, הזווית היא 90°. בדף שתי הנוסחאות כתובות באותה שורה.</p><a class="fx-w" href="formulas.html#dotcos"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<p>הזווית מופיעה בנוסחה בתוך <span class="m">cosα</span>. מחלקים בשני האורכים כדי לבודד אותו:</p>
+<div class="eq">cosα = <span class="fr"><span>v · p</span><span>|v| · |p|</span></span></div>
+<div class="plan"><b>הדרך</b><ol><li>מחשבים את המכפלה, לפי רכיבים</li><li>מחשבים שני אורכים</li><li>מחלקים ומוצאים את הזווית במחשבון</li></ol></div>
+<p>אלה הנוסחאות לשני הצעדים הראשונים:</p>
+<div class="fx"><p class="fx-h">הנוסחה: מכפלה סקלרית, לפי רכיבים</p><div class="eq">v · p = v<sub>x</sub>p<sub>x</sub> + v<sub>y</sub>p<sub>y</sub> + v<sub>z</sub>p<sub>z</sub></div><p class="fx-l">כופלים כל רכיב ברכיב המתאים לו ומחברים. התוצאה היא מספר ולא וקטור.</p><a class="fx-w" href="formulas.html#dot"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
+<div class="fx"><p class="fx-h">הנוסחה: אורך של וקטור</p><div class="eq">|v| = √(v<sub>x</sub>² + v<sub>y</sub>² + v<sub>z</sub>²)</div><p class="fx-l"><span class="m">v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub></span> הם הרכיבים. זה משפט פיתגורס. במישור אין <span class="m">v<sub>z</sub></span>, ולכן נשארים שני הראשונים.</p><a class="fx-w" href="formulas.html#len"><svg class="map" viewBox="0 0 50 62" aria-hidden="true"><rect x="1" y="1" width="48" height="60" rx="2" fill="var(--paper)" stroke="var(--soft)"/><path d="M5 10H45V57H5ZM26 10V57" fill="none" stroke="var(--line)"/><rect x="26.5" y="11.9" width="18.5" height="14.1" fill="var(--mag)"/></svg><span>בדף הנוסחאות: <b>עמוד 1</b>, הטור הימני, למעלה, בפרק "וקטורים"</span></a></div>
 <h3>סעיף א: <span class="m">2i + j</span> ו־<span class="m">3i − 2j</span></h3>
-<div class="eq">cosθ = <span class="fr"><span>6 − 2</span><span>√5 · √13</span></span> = 0.496 &nbsp;⟹ &nbsp;<span class="ok">θ = 60.3°</span></div>
+<div class="eq">v · p = 2 · 3 + 1 · (−2) = 4<br>|v| = √(2² + 1²) = √5 , &nbsp;|p| = √(3² + 2²) = √13<br>cosα = <span class="fr"><span>4</span><span>√5 · √13</span></span> = 0.496<br><span class="ok">α = 60.3°</span></div>
 <h3>סעיף ב: <span class="m">i − 3j</span> ו־<span class="m">2i − j</span></h3>
-<div class="eq">cosθ = <span class="fr"><span>2 + 3</span><span>√10 · √5</span></span> = 0.707 &nbsp;⟹ &nbsp;<span class="ok">θ = 45°</span></div>
+<div class="eq">v · p = 1 · 2 + (−3) · (−1) = 5<br>|v| = √(1² + 3²) = √10 , &nbsp;|p| = √(2² + 1²) = √5<br>cosα = <span class="fr"><span>5</span><span>√10 · √5</span></span> = 0.707<br><span class="ok">α = 45°</span></div>
 <h3>סעיף ג: <span class="m">(3, 4)</span> ו־<span class="m">(4, −3)</span></h3>
-<div class="eq">cosθ = <span class="fr"><span>12 − 12</span><span>5 · 5</span></span> = 0 &nbsp;⟹ &nbsp;<span class="ok">θ = 90°</span></div>
+<div class="eq">v · p = 3 · 4 + 4 · (−3) = 0</div>
+<p>המכפלה אפס, ולכן אין צורך להמשיך:</p>
+<div class="eq">cosα = 0<br><span class="ok">α = 90°</span></div>
 <h3>סעיף ד: <span class="m">(1, 2, 1)</span> ו־<span class="m">(1, 0, 2)</span></h3>
-<div class="eq">cosθ = <span class="fr"><span>1 + 0 + 2</span><span>√6 · √5</span></span> = 0.548 &nbsp;⟹ &nbsp;<span class="ok">θ = 56.8°</span></div>
+<div class="eq">v · p = 1 · 1 + 2 · 0 + 1 · 2 = 3<br>|v| = √(1² + 2² + 1²) = √6 , &nbsp;|p| = √(1² + 0² + 2²) = √5<br>cosα = <span class="fr"><span>3</span><span>√6 · √5</span></span> = 0.548<br><span class="ok">α = 56.8°</span></div>
 </details>
 </div>
 <p class="cap" style="margin-top:26px">רקע לנושא: <a href="lesson01.html" style="color:var(--blu)">שיעור 1: וקטורים</a></p>
