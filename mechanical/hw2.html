@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>פתרון מטלה 2: מכפלה וקטורית ומומנט</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="hw.html">לכל המטלות</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+ <h1>מטלה 2: מכפלה וקטורית ומומנט</h1>
+ <p>מכפלה וקטורית, ומה היא נותנת: שטח, כיוון ניצב, ומומנט של כוח במרחב.</p>
+</div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#q1">מכפלה וקטורית ראשונה</a><a href="#q2">מכפלה וקטורית שנייה</a><a href="#q3">שני וקטורים במישור</a><a href="#q4">שטח משולש</a><a href="#q5">מומנט במרחב</a><a href="#q6">דטרמיננטה, ובדיקה</a><a href="#q7">וקטורי יחידה ניצבים</a><a href="#q8">מומנט של כוח על תיבה</a></nav>
+<div class="part" id="q1"><h2>שאלה 1: מכפלה וקטורית ראשונה</h2>
+<p>חשבו <span class="m">a × b</span> עבור <span class="m">a = 3i − 2j + 5k</span> ו־<span class="m">b = 7i + 4j − 8k</span>.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> וקטור חדש, שניצב גם ל־<span class="m">a</span> וגם ל־<span class="m">b</span>. כל רכיב מחושב משני הרכיבים <b>האחרים</b>:</p>
+<div class="eq">a × b = (a<sub>y</sub>b<sub>z</sub> − a<sub>z</sub>b<sub>y</sub>)i − (a<sub>x</sub>b<sub>z</sub> − a<sub>z</sub>b<sub>x</sub>)j + (a<sub>x</sub>b<sub>y</sub> − a<sub>y</sub>b<sub>x</sub>)k</div>
+<h3>רכיב רכיב</h3>
+<div class="eq">i: &nbsp; (−2)(−8) − 5·4 = 16 − 20 = −4<br>j: &nbsp; −[ 3·(−8) − 5·7 ] = −[ −24 − 35 ] = 59<br>k: &nbsp; 3·4 − (−2)·7 = 12 + 14 = 26<br><span class="ok">a × b = −4i + 59j + 26k</span></div>
+<p><b>בדיקה:</b> התוצאה צריכה להיות ניצבת ל־<span class="m">a</span>, כלומר המכפלה הסקלרית אפס: <span class="m">3·(−4) + (−2)·59 + 5·26 = −12 − 118 + 130 = 0</span>.</p>
+<div class="box key"><b>המקום שבו טועים:</b> המינוס לפני רכיב <span class="m">j</span>. כדאי לכתוב אותו לפני שמתחילים לחשב.</div>
+</details>
+</div>
+<div class="part" id="q2"><h2>שאלה 2: מכפלה וקטורית שנייה</h2>
+<p>חשבו את המכפלה הווקטורית של <span class="m">a = 3i − 4j + 2k</span> ו־<span class="m">b = 9i − 6j + 2k</span>.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> שוב וקטור ניצב, באותה נוסחה.</p>
+<div class="eq">i: &nbsp; (−4)·2 − 2·(−6) = −8 + 12 = 4<br>j: &nbsp; −[ 3·2 − 2·9 ] = −[ 6 − 18 ] = 12<br>k: &nbsp; 3·(−6) − (−4)·9 = −18 + 36 = 18<br><span class="ok">a × b = 4i + 12j + 18k</span></div>
+<p><b>בדיקה:</b> <span class="m">3·4 + (−4)·12 + 2·18 = 12 − 48 + 36 = 0</span>.</p>
+</details>
+</div>
+<div class="part" id="q3"><h2>שאלה 3: שני וקטורים במישור</h2>
+<p>חשבו את המכפלה הווקטורית של <span class="m">p = 3i + 5j</span> ו־<span class="m">q = 2i − j</span>.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> וקטור ניצב. שני הווקטורים שוכבים על הדף, ולכן התוצאה חייבת לצאת מהדף או להיכנס אליו, כלומר רק <span class="m">k</span>.</p>
+<div class="eq">k: &nbsp; 3·(−1) − 5·2 = −3 − 10 = −13<br><span class="ok">p × q = −13k</span></div>
+<p>המינוס אומר שהתוצאה נכנסת לתוך הדף. זה בדיוק המצב בכל שאלות המומנט במישור.</p>
+</details>
+</div>
+<div class="part" id="q4"><h2>שאלה 4: שטח משולש</h2>
+<p>שטח משולש הוא <span class="m">½ · b · c · sinα</span>. הראו שזה שווה ל־<span class="m">½ |AB × AC|</span>.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> להראות ששני הביטויים זהים. מספיק להשתמש בהגדרה של גודל המכפלה הווקטורית:</p>
+<div class="eq">|AB × AC| = |AB| · |AC| · sinα</div>
+<p>בשרטוט האורך של <span class="m">AB</span> הוא <span class="m">c</span> והאורך של <span class="m">AC</span> הוא <span class="m">b</span>, ו־<span class="m">α</span> היא הזווית ביניהם:</p>
+<div class="eq">|AB × AC| = c · b · sinα</div>
+<p>כופלים את שני הצדדים בחצי:</p>
+<div class="eq"><span class="ok">½ |AB × AC| = ½ · b · c · sinα = A<sub>T</sub></span></div>
+<p><b>למה זה הגיוני:</b> <span class="m">c·sinα</span> הוא הגובה לצלע <span class="m">b</span>. גודל המכפלה הוא שטח המקבילית, והמשולש הוא חצי ממנה.</p>
+</details>
+</div>
+<div class="part" id="q5"><h2>שאלה 5: מומנט במרחב</h2>
+<p>כוח <span class="m">T</span> פועל בנקודה <span class="m">E</span> לאורך הקו <span class="m">EF</span>. חשבו את המומנט שלו סביב <span class="m">A</span> וסביב <span class="m">D</span>.</p>
+<div id="s5"></div>
+<p class="cap">הציר <span class="m">j</span> הוא כלפי מעלה. אפשר לסובב את המבט כדי לראות איפה כל נקודה.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> שני וקטורים של מומנט. לכל אחד צריך שני דברים: את הכוח כווקטור, ואת הזרוע מהנקודה אל <span class="m">E</span>.</p>
+<h3>צעד 1: נקודות מתוך השרטוט</h3>
+<p>הראשית באמצע בין <span class="m">B</span> ל־<span class="m">C</span>:</p>
+<div class="eq">A = (−2a, 0, 0) , &nbsp;D = (0, 4a, 0)<br>E = (2a, 3a, 0) , &nbsp;F = (3a, 0, 2a)</div>
+<p><span class="m">E</span> נמוכה מ־<span class="m">D</span> ב־<span class="m">a</span>, ולכן הגובה שלה הוא <span class="m">3a</span>.</p>
+<h3>צעד 2: הכוח כווקטור</h3>
+<p>ידוע רק הגודל <span class="m">T</span> והכיוון, מ־<span class="m">E</span> ל־<span class="m">F</span>. וקטור יחידה הוא ראש פחות זנב, חלקי האורך:</p>
+<div class="eq">EF = F − E = a(1, −3, 2) , &nbsp;|EF| = a√(1 + 9 + 4) = a√14<br>T = <span class="fr"><span>T</span><span>√14</span></span> (i − 3j + 2k)</div>
+<h3>צעד 3: מומנט סביב <span class="m">A</span></h3>
+<div class="eq">r = E − A = a(4, 3, 0)<br>r × (1, −3, 2):<br>i: &nbsp; 3·2 − 0·(−3) = 6<br>j: &nbsp; −[ 4·2 − 0·1 ] = −8<br>k: &nbsp; 4·(−3) − 3·1 = −15<br><span class="ok">M<sub>A</sub> = <span class="fr"><span>aT</span><span>√14</span></span> (6i − 8j − 15k)</span></div>
+<h3>צעד 4: מומנט סביב <span class="m">D</span></h3>
+<p>הכוח אותו כוח. רק הזרוע משתנה:</p>
+<div class="eq">r = E − D = a(2, −1, 0)<br>i: &nbsp; (−1)·2 − 0·(−3) = −2<br>j: &nbsp; −[ 2·2 − 0·1 ] = −4<br>k: &nbsp; 2·(−3) − (−1)·1 = −5<br><span class="ok">M<sub>D</sub> = <span class="fr"><span>aT</span><span>√14</span></span> (−2i − 4j − 5k)</span></div>
+<p>בגודל: <span class="m">|M<sub>A</sub>| = 4.82·aT</span> ו־<span class="m">|M<sub>D</sub>| = 1.79·aT</span>. סביב <span class="m">D</span> המומנט קטן יותר, כי קו הכוח עובר קרוב יותר אליה.</p>
+<div class="box key">הסדר חשוב: קודם הזרוע ואחר כך הכוח, <span class="m">r × F</span>. בסדר ההפוך כל הסימנים מתהפכים.</div>
+</details>
+</div>
+<div class="part" id="q6"><h2>שאלה 6: דטרמיננטה, ובדיקה</h2>
+<p>(א) חשבו <span class="m">i × (i + j + k)</span> בעזרת דטרמיננטה. (ב) בדקו על ידי פתיחת סוגריים.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> וקטור אחד, בשתי דרכים שצריכות להסכים.</p>
+<h3>סעיף א</h3>
+<p>הווקטורים הם <span class="m">(1, 0, 0)</span> ו־<span class="m">(1, 1, 1)</span>:</p>
+<div class="eq">i: &nbsp; 0·1 − 0·1 = 0<br>j: &nbsp; −[ 1·1 − 0·1 ] = −1<br>k: &nbsp; 1·1 − 0·1 = 1<br><span class="ok">i × (i + j + k) = −j + k</span></div>
+<h3>סעיף ב</h3>
+<p>וקטור כפול עצמו נותן אפס. השאר לפי הסדר המעגלי <span class="m">i → j → k → i</span>. נגד הסדר יש מינוס:</p>
+<div class="eq">i × i = 0 , &nbsp;i × j = k , &nbsp;i × k = −j<br>0 + k − j = −j + k</div>
+<p>אותה תוצאה.</p>
+</details>
+</div>
+<div class="part" id="q7"><h2>שאלה 7: וקטורי יחידה ניצבים</h2>
+<p>מצאו שני וקטורי יחידה שניצבים גם ל־<span class="m">u = −7i + 3j + k</span> וגם ל־<span class="m">v = 2i + 4k</span>.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> וקטורים באורך 1 שניצבים לשניהם. המכפלה הווקטורית כבר ניצבת לשניהם, ונשאר רק לתקן את האורך.</p>
+<div class="eq">i: &nbsp; 3·4 − 1·0 = 12<br>j: &nbsp; −[ (−7)·4 − 1·2 ] = 30<br>k: &nbsp; (−7)·0 − 3·2 = −6<br>u × v = 12i + 30j − 6k = 6(2i + 5j − k)</div>
+<p>האורך של <span class="m">2i + 5j − k</span> הוא <span class="m">√(4 + 25 + 1) = √30</span>. מחלקים בו:</p>
+<div class="eq"><span class="ok">n = ± <span class="fr"><span>1</span><span>√30</span></span> (2i + 5j − k)</span></div>
+<p>למה שניים? כי אם כיוון אחד ניצב, גם הכיוון ההפוך לו ניצב.</p>
+<p><b>בדיקה:</b> <span class="m">u·(2, 5, −1) = −14 + 15 − 1 = 0</span>, וגם <span class="m">v·(2, 5, −1) = 4 − 4 = 0</span>.</p>
+</details>
+</div>
+<div class="part" id="q8"><h2>שאלה 8: מומנט של כוח על תיבה</h2>
+<p>כוח של <span class="m">1000 N</span> פועל בפינה <span class="m">Q</span> של תיבה, לאורך האלכסון של הפאה. מצאו את המומנט שלו סביב <span class="m">P</span>.</p>
+<div id="s8"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> וקטור מומנט, ושוב <span class="m">r × F</span>.</p>
+<h3>צעד 1: נקודות</h3>
+<p>הציר <span class="m">x</span> פונה אלינו, <span class="m">y</span> ימינה ו־<span class="m">z</span> למעלה. מידות התיבה 1, 2 ו־1 מטר:</p>
+<div class="eq">P = (1, 0, 1) , &nbsp;Q = (1, 2, 0)</div>
+<p>הכוח פונה מ־<span class="m">Q</span> אל הפינה הנגדית של הפאה, <span class="m">(0, 2, 1)</span>.</p>
+<h3>צעד 2: הכוח</h3>
+<div class="eq">F = 1000 · <span class="fr"><span>(−1, 0, 1)</span><span>√2</span></span> = 707.1 · (−i + k) &nbsp;N</div>
+<h3>צעד 3: הזרוע והמכפלה</h3>
+<div class="eq">r = Q − P = (0, 2, −1)<br>i: &nbsp; 2·1 − (−1)·0 = 2<br>j: &nbsp; −[ 0·1 − (−1)·(−1) ] = 1<br>k: &nbsp; 0·0 − 2·(−1) = 2<br><span class="ok">M<sub>P</sub> = 707.1 · (2i + j + 2k) = 1414i + 707j + 1414k &nbsp;N·m</span></div>
+<p>הגודל: <span class="m">707.1 · √(4 + 1 + 4) = 2121 N·m</span>.</p>
+</details>
+</div>
+<p class="cap" style="margin-top:26px">רקע לנושא: <a href="lesson02.html" style="color:var(--blu)">שיעור 2: הגדרת המומנט</a></p>
+<div class="hwnav"><a href="hw1.html">→ מטלה 1</a><a href="hw.html">לכל המטלות</a><a href="hw3.html">מטלה 3 ←</a></div>
+</div>
+<script src="hw.js"></script>
+<script>
+space('s5',{alt:'מבנה מרחבי עם כוח בנקודה E לכיוון F',k:62,c:[.6,0,1.9],yaw:-18,tilt:16,h:440,draw:(P,g)=>{const q=(x,y,z)=>[x,-z,y],A=q(-2,0,0),B=q(0,0,1),C=q(0,0,-1),D=q(0,4,0),E=q(2,3,0),F=q(3,0,2),O=q(0,0,0);
+ return g.l(q(2,0,0),E,'var(--soft)',1.5,DASH)+g.l(O,q(3,0,0),'var(--soft)',1.5,DASH)+g.l(q(3,0,0),F,'var(--soft)',1.5,DASH)+g.l(q(0,0,2),F,'var(--soft)',1.5,DASH)+g.l(E,F,'var(--mag)',1.5,DASH)+[[A,B],[A,C],[B,C],[A,D],[B,D],[C,D],[D,E],[B,E],[C,E]].map(m=>g.l(m[0],m[1],'var(--soft)',6)).join('')+g.a(O,q(1,0,0),'grn',3)+g.a(O,q(0,1,0),'grn',3)+g.a(O,q(0,0,1.7),'grn',3)+g.t(q(1,0,0),'i',8,-8)+g.t(q(0,1,0),'j',-14,0)+g.t(q(0,0,1.7),'k',-14,8)+g.a(E,q(2.45,1.65,.9),'mag',6)+g.t(q(2.45,1.65,.9),'T',22,0)+[A,B,C,D,E,F].map(g.p).join('')+g.t(A,'A',-18,4)+g.t(B,'B',16,22)+g.t(C,'C',-18,-6)+g.t(D,'D',-18,-4)+g.t(E,'E',18,-6)+g.t(F,'F',20,6)}});
+space('s8',{alt:'תיבה עם כוח בפינה',k:130,c:[1,-.5,.5],yaw:-25,tilt:22,h:380,draw:(P,g)=>{const q=(x,y,z)=>[y,-x,z];let s='';const e=(a,b,d)=>s+=g.l(q(...a),q(...b),d?'var(--soft)':'var(--ink)',d?1.5:3,d?DASH:'');
+ e([0,0,0],[1,0,0],1);e([0,0,0],[0,2,0],1);e([0,0,0],[0,0,1],1);e([1,0,0],[1,2,0]);e([1,0,1],[1,2,1]);e([0,0,1],[0,2,1]);e([1,0,0],[1,0,1]);e([1,2,0],[1,2,1]);e([0,2,0],[0,2,1]);e([1,0,1],[0,0,1]);e([1,2,1],[0,2,1]);e([1,2,0],[0,2,0]);
+ s+=g.a(q(1,0,0),q(1.55,0,0),'grn',3)+g.t(q(1.55,0,0),'x',-12,8)+g.a(q(0,2,0),q(0,2.4,0),'grn',3)+g.t(q(0,2.4,0),'y',14,4)+g.a(q(0,0,1),q(0,0,1.4),'grn',3)+g.t(q(0,0,1.4),'z',14,4);
+ s+=g.l(q(1,0,1),q(1,2,0),'var(--blu)',3,DASH)+g.t(q(1,1,.5),'r',0,-10)+g.a(q(1,2,0),q(0,2,1),'mag',6)+g.t(q(.4,2,.6),'1000 N',56,0)+g.p(q(1,0,1))+g.p(q(1,2,0))+g.t(q(1,0,1),'P',-18,-4)+g.t(q(1,2,0),'Q',8,26);return s}});
+</script>
+</body>
+</html>

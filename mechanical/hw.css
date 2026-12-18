@@ -1,0 +1,25 @@
+/* דפי הפתרונות: תוספות ל-course.css */
+[hidden]{display:none!important}
+.fig{overflow-x:auto}
+.fig svg{min-width:480px}
+.fig.small{max-width:620px}
+.fig.small svg{min-width:0}
+svg text{font-size:18px;font-weight:600}
+svg .sm{font-size:15px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btns button{font:600 16px Assistant,sans-serif;padding:8px 16px;min-height:44px;border-radius:8px;border:1px solid var(--blu);background:var(--bg);color:var(--blu);cursor:pointer}
+.btns button:hover:not(:disabled),.btns button[aria-pressed=true]{background:var(--blu);color:var(--bg)}
+.btns button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.say{font-weight:600;font-size:18px;margin:12px 0 0;min-height:3.3em}
+.ctl{grid-template-columns:auto minmax(0,1fr) 5.6em}
+.ctl output{font-weight:700;direction:ltr;text-align:left;white-space:nowrap}
+.part{margin-top:34px;padding-top:22px;border-top:3px solid var(--ink)}
+.part>h2{font-size:25px}
+.goal{border-inline-start:4px solid var(--blu);padding:4px 14px;margin:12px 0}
+details h3{margin-top:18px}
+details .box{margin:12px 0}
+.hwnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:24px 0}
+.hwnav a{color:var(--blu);font-weight:700}
+@media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr) auto;grid-auto-flow:dense}.ctl input{grid-column:1/-1}.ctl label{grid-column:1}.ctl output{grid-column:2}.ctl label,.ctl output{align-self:end}}
+@media(max-width:540px){.fig:not(.small)::before{content:"אפשר להחליק את הציור לצדדים";display:block;position:sticky;inset-inline-start:0;width:max-content;font-size:14px;color:var(--soft);padding:4px 10px}}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>פתרון מטלה 6: מהלכי כוחות ומומנטים, חלק א</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="hw.html">לכל המטלות</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+ <h1>מטלה 6: מהלכי כוחות ומומנטים, חלק א</h1>
+ <p>שלוש קורות. בכל אחת מזיזים את החתך ורואים את כוח הגזירה ואת המומנט באותה נקודה, ואת הגרפים המלאים.</p>
+</div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#q1">קורה עם כוח אחד, באותיות</a><a href="#q2">קורה תלויה בכבל ובציר</a><a href="#q3">קורה עם מומנטים בקצוות</a></nav>
+<div class="box key" style="margin-top:24px"><b>כלל הסימנים כאן הוא של הקורס:</b> מסתכלים על החלק השמאלי, <span class="m">V</span> חיובי <b>למעלה</b> ו־<span class="m">M</span> חיובי <b>נגד השעון</b> (חיוך). בספר של בר וג'ונסטון <span class="m">V</span> בסימן הפוך. המומנטים זהים בשתי השיטות.</div><div class="part" id="q1"><h2>שאלה 1: קורה עם כוח אחד, באותיות</h2>
+<p>קורה באורך <span class="m">L</span> על שני סמכים. כוח <span class="m">P</span> פועל במרחק <span class="m">a</span> מ־<span class="m">A</span> ובמרחק <span class="m">b</span> מ־<span class="m">C</span>. שרטטו את גרף הגזירה והמומנט.</p>
+<div id="b1"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> שתי נוסחאות, <span class="m">V(x)</span> ו־<span class="m">M(x)</span>, לכל אחד משני הקטעים.</p>
+<h3>צעד 1: תגובות</h3>
+<div class="eq">ΣM<sub>A</sub> = 0: &nbsp; C·L = P·a &nbsp;⟹ &nbsp;C = <span class="fr"><span>Pa</span><span>L</span></span><br>ΣF<sub>y</sub> = 0: &nbsp; A = P − C = <span class="fr"><span>Pb</span><span>L</span></span></div>
+<h3>צעד 2: חתך בין <span class="m">A</span> ל־<span class="m">B</span></h3>
+<p>משמאל לחתך יש רק את <span class="m">A</span>:</p>
+<div class="eq"><span class="fr"><span>Pb</span><span>L</span></span> + V = 0 &nbsp;⟹ &nbsp;<span class="ok">V = −<span class="fr"><span>Pb</span><span>L</span></span></span><br>M − <span class="fr"><span>Pb</span><span>L</span></span>·x = 0 &nbsp;⟹ &nbsp;<span class="ok">M = <span class="fr"><span>Pb</span><span>L</span></span>·x</span></div>
+<h3>צעד 3: חתך בין <span class="m">B</span> ל־<span class="m">C</span></h3>
+<p>עכשיו גם <span class="m">P</span> נמצא משמאל:</p>
+<div class="eq"><span class="fr"><span>Pb</span><span>L</span></span> − P + V = 0 &nbsp;⟹ &nbsp;<span class="ok">V = <span class="fr"><span>Pa</span><span>L</span></span></span><br>M = <span class="fr"><span>Pb</span><span>L</span></span>·x − P(x − a) &nbsp;⟹ &nbsp;<span class="ok">M = <span class="fr"><span>Pa</span><span>L</span></span>·(L − x)</span></div>
+<h3>צעד 4: המקסימום</h3>
+<p>המומנט עולה עד הכוח ויורד אחריו. ב־<span class="m">x = a</span>:</p>
+<div class="eq"><span class="ok">M<sub>max</sub> = <span class="fr"><span>Pab</span><span>L</span></span></span></div>
+<p><b>בדיקה:</b> כשהכוח באמצע, <span class="m">a = b = L/2</span>, יוצא <span class="m">PL/4</span>, התוצאה המוכרת. המומנט בשני הקצוות אפס, כי סמכים כאלה לא מחזיקים מומנט.</p>
+</details>
+</div>
+<div class="part" id="q2"><h2>שאלה 2: קורה תלויה בכבל ובציר</h2>
+<p>הקורה <span class="m">AB</span> מחוברת בכבל <span class="m">DC</span> ובציר <span class="m">H</span>, שניהם דרך זרועות קצרות. כוחות למטה: <span class="m">50 lb</span> ב־<span class="m">A</span>, <span class="m">100 lb</span> ב־<span class="m">F</span> ו־<span class="m">50 lb</span> ב־<span class="m">B</span>. המרחקים לאורך הקורה באינצ'ים: 6, 10, 10, 6. <span class="m">D</span> נמצאת 4 מעל <span class="m">E</span>, <span class="m">H</span> נמצאת 8 מעל <span class="m">G</span>, ו־<span class="m">C</span> גבוהה מהקורה ב־18. שרטטו את הגרפים.</p>
+<div id="b2"></div>
+<p class="cap">המידות באינצ'ים. הזרועות והכוחות שעליהן מצוירים מעל הקורה, במקום שבו הם פועלים.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את הגרפים של הקורה עצמה. קודם צריך את הכוח בכבל ואת התגובות בציר, ואז להעביר אותם <b>מהזרועות אל הקורה</b>.</p>
+<h3>צעד 1: הכיוון של הכבל</h3>
+<p>מ־<span class="m">D</span> ל־<span class="m">C</span>: 20 ימינה, ו־<span class="m">18 − 4 = 14</span> למעלה. האורך 24.41.</p>
+<div class="eq">T<sub>x</sub> = <span class="fr"><span>20</span><span>24.41</span></span> T , &nbsp;T<sub>y</sub> = <span class="fr"><span>14</span><span>24.41</span></span> T</div>
+<h3>צעד 2: מומנטים סביב <span class="m">H</span></h3>
+<p>הנקודה <span class="m">D</span> נמצאת 20 שמאלה ו־4 למטה מ־<span class="m">H</span>. המשקלים משמאל מסובבים נגד השעון. הרכיב האנכי של הכבל מסובב עם השעון, והאופקי נגד השעון:</p>
+<div class="eq">50·26 + 100·10 − 50·6 + T<sub>x</sub>·4 − T<sub>y</sub>·20 = 0<br>2000 + T·<span class="fr"><span>80 − 280</span><span>24.41</span></span> = 0 &nbsp;⟹ &nbsp;T = 244.1 lb<br>T<sub>x</sub> = 200 lb , &nbsp;T<sub>y</sub> = 140 lb</div>
+<h3>צעד 3: התגובה ב־<span class="m">H</span></h3>
+<div class="eq">H<sub>x</sub> = −200 lb , &nbsp;H<sub>y</sub> = 200 − 140 = 60 lb</div>
+<h3>צעד 4: מעבירים את הכוחות אל הקורה</h3>
+<p>כוח אופקי על זרוע שווה לאותו כוח בקורה <b>ועוד מומנט</b>:</p>
+<ul class="mist"><li>ב־<span class="m">E</span>: 140 למעלה, ומומנט <span class="m">200 · 4 = 800 lb·in</span> <b>עם</b> השעון.</li><li>ב־<span class="m">G</span>: 60 למעלה, ומומנט <span class="m">200 · 8 = 1600 lb·in</span> <b>נגד</b> השעון.</li></ul>
+<h3>צעד 5: חתכים</h3>
+<p>החץ מראה את המומנט מתחילת הקטע עד סופו:</p>
+<div class="eq">AE: &nbsp; V = 50 , &nbsp; M = −50x , &nbsp; M: 0 → −300<br>EF: &nbsp; V = −90 , &nbsp; M = −50x + 140(x − 6) + 800 , &nbsp; M: 500 → 1400<br>FG: &nbsp; V = 10 , &nbsp; M: 1400 → 1300<br>GB: &nbsp; V = −50 , &nbsp; M: −300 → 0<br><span class="ok">|V|<sub>max</sub> = 90 lb</span> &nbsp;<span class="h">בין E ל־F</span><br><span class="ok">|M|<sub>max</sub> = 1400 lb·in</span> &nbsp;<span class="h">ב־F</span></div>
+<p><b>מה רואים בגרף:</b> המומנט <b>קופץ</b> ב־<span class="m">E</span> (800 למעלה) וב־<span class="m">G</span> (1600 למטה). מומנט מרוכז עושה קפיצה בגרף <span class="m">M</span>, ולא משנה את <span class="m">V</span>.</p>
+</details>
+</div>
+<div class="part" id="q3"><h2>שאלה 3: קורה עם מומנטים בקצוות</h2>
+<p>בקצה <span class="m">A</span> מומנט של <span class="m">12 kN·m</span> נגד השעון, ובקצה <span class="m">D</span> מומנט של <span class="m">3 kN·m</span> עם השעון. כוחות למטה: <span class="m">9 kN</span> ב־<span class="m">B</span> ו־<span class="m">18 kN</span> ב־<span class="m">C</span>. המרחקים: 1, 1.5 ו־2 מטר. שרטטו את הגרפים.</p>
+<div id="b3"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את <span class="m">V</span> ו־<span class="m">M</span> בשלושה קטעים.</p>
+<h3>צעד 1: תגובות</h3>
+<p>מומנטים סביב <span class="m">A</span>, נגד השעון חיובי. המומנטים הנתונים נכנסים כמו שהם, בלי זרוע:</p>
+<div class="eq">12 − 9·1 − 18·2.5 − 3 + D·4.5 = 0 &nbsp;⟹ &nbsp;D = 10 kN<br>A = 27 − 10 = 17 kN</div>
+<h3>צעד 2: חתך בין <span class="m">A</span> ל־<span class="m">B</span></h3>
+<div class="eq">17 + V = 0 &nbsp;⟹ &nbsp;V = −17 kN<br>12 − 17x + M = 0 &nbsp;⟹ &nbsp;M = 17x − 12 , &nbsp; M: −12 → 5</div>
+<h3>צעד 3: חתך בין <span class="m">B</span> ל־<span class="m">C</span></h3>
+<div class="eq">V = −17 + 9 = −8 kN<br>M = 17x − 12 − 9(x − 1) = 8x − 3 , &nbsp; M: 5 → 17</div>
+<h3>צעד 4: חתך בין <span class="m">C</span> ל־<span class="m">D</span></h3>
+<div class="eq">V = −8 + 18 = 10 kN<br>M = 8x − 3 − 18(x − 2.5) = 42 − 10x , &nbsp; M: 17 → −3<br><span class="ok">|V|<sub>max</sub> = 17 kN , &nbsp;|M|<sub>max</sub> = 17 kN·m</span> <span class="h">המומנט המרבי ב־C</span></div>
+<p><b>בדיקה:</b> בקצה <span class="m">D</span> יוצא <span class="m">−3</span>, בדיוק המומנט שפועל שם. הגרף לא מתחיל ולא נגמר באפס, כי יש מומנטים חיצוניים בקצוות.</p>
+</details>
+</div>
+<p class="cap" style="margin-top:26px">רקע לנושא: <a href="lesson07.html" style="color:var(--blu)">שיעור 7: מהלכי כוחות ומומנטים בקורה</a></p>
+<div class="hwnav"><a href="hw5.html">→ מטלה 5</a><a href="hw.html">לכל המטלות</a><span></span></div>
+</div>
+<script src="hw.js"></script>
+<script>
+beam('b1',()=>{const e=$('ba'),a=(e?+e.value:35)/100;if(e)e.nextElementSibling.textContent='a = '+f(a,2)+'L';return{L:1,u:'L',fu:'P',mu:'PL',dv:2,dm:3,dx:2,sup:[{x:0,t:'pin'},{x:1,t:'roller'}],pts:[{x:0,n:'A',dx:-18},{x:a,n:'B'},{x:1,n:'C',dx:18}],ev:[{x:0,F:1-a,l:'Pb/L',r:1,dx:-30},{x:a,F:-1,l:'P'},{x:1,F:a,l:'Pa/L',r:1,dx:30}]}},{ctl:'<label for="ba">מקום הכוח</label><input type="range" id="ba" min="10" max="90" value="35"><output></output>',at:500});
+beam('b2',()=>({L:32,u:'in',fu:'lb',mu:'lb·in',dv:0,dm:0,dx:1,pts:[{x:0,n:'A',dx:-18},{x:6,n:'E'},{x:16,n:'F'},{x:26,n:'G'},{x:32,n:'B',dx:18}],extra:(X,y)=>rect(X(6)-6,y-39,12,30)+rect(X(26)-6,y-69,12,60)+arrow(X(6),y-39,X(6)+62,y-39,'mag')+T(X(6)+84,y-33,'200')+arrow(X(6),y-39,X(6),y-88,'mag')+T(X(6)-26,y-70,'140')+arrow(X(26),y-69,X(26)-62,y-69,'grn')+T(X(26)-84,y-63,'200')+arrow(X(26),y-69,X(26),y-104,'grn')+T(X(26)+24,y-84,'60')+T(X(6)-18,y-28,'D','class="sm"')+T(X(26)+20,y-54,'H','class="sm"')+pin([X(6),y-39])+pin([X(26),y-69]),ev:[{x:0,F:-50,l:'50',below:1},{x:6,F:140,M:-800,hide:1,hideM:1},{x:16,F:-100,l:'100',below:1},{x:26,F:60,M:1600,hide:1,hideM:1},{x:32,F:-50,l:'50',below:1}]}),{h:520,at:420});
+beam('b3',()=>({L:4.5,u:'m',fu:'kN',mu:'kN·m',dv:0,dm:1,sup:[{x:0,t:'pin'},{x:4.5,t:'roller'}],pts:[{x:0,n:'A',dx:-44},{x:1,n:'B'},{x:2.5,n:'C'},{x:4.5,n:'D',dx:44}],ev:[{x:0,F:17,M:12,l:'17',r:1,dx:-26,ml:'12',mx:-30},{x:1,F:-9,l:'9'},{x:2.5,F:-18,l:'18'},{x:4.5,F:10,M:-3,l:'10',r:1,dx:26,ml:'3',mx:30}]}),{at:400});
+</script>
+</body>
+</html>

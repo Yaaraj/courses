@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>פתרון מטלה 1: וקטורים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="hw.html">לכל המטלות</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+ <h1>מטלה 1: וקטורים</h1>
+ <p>שבע שאלות חימום על חיבור וקטורים, אורך, מכפלה סקלרית וזווית. אלה הכלים שכל שאר הקורס נשען עליהם.</p>
+</div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#q1">אורך של סכום</a><a href="#q2">חיבור, חיסור וכפל במספר</a><a href="#q3">מתי וקטור מקביל לכיוון נתון</a><a href="#q4">מכפלה סקלרית בריבוע</a><a href="#q5">חוקי המכפלה הסקלרית</a><a href="#q6">חישוב מכפלה סקלרית</a><a href="#q7">זווית בין וקטורים</a></nav>
+<div class="part" id="q1"><h2>שאלה 1: אורך של סכום</h2>
+<p>נתונים <span class="m">AB = 2i + 2j</span> ו־<span class="m">BC = i + 2j</span>. צריך להוכיח שהאורך של <span class="m">AC</span> הוא 5.</p>
+<div id="v1"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את הווקטור שהולך ישר מ־<span class="m">A</span> ל־<span class="m">C</span>, ואז את האורך שלו.</p>
+<p><b>הרעיון:</b> ללכת מ־<span class="m">A</span> ל־<span class="m">B</span> ואז מ־<span class="m">B</span> ל־<span class="m">C</span> זה כמו ללכת ישר מ־<span class="m">A</span> ל־<span class="m">C</span>. לכן מחברים, רכיב עם רכיב:</p>
+<div class="eq">AC = AB + BC = (2 + 1)i + (2 + 2)j = 3i + 4j</div>
+<p>האורך הוא לפי פיתגורס, כי הרכיבים ניצבים זה לזה:</p>
+<div class="eq">|AC| = √(3² + 4²) = √25 = <span class="ok">5</span></div>
+<div class="box key"><b>טעות נפוצה:</b> לחבר אורכים. האורך של <span class="m">AB</span> הוא 2.83 ושל <span class="m">BC</span> הוא 2.24, והסכום 5.06. זה אורך הדרך העוקפת, לא הדרך הישרה.</div>
+</details>
+</div>
+<div class="part" id="q2"><h2>שאלה 2: חיבור, חיסור וכפל במספר</h2>
+<p>נתונים <span class="m">a = −i + 3j</span>, <span class="m">b = 2i + 3j</span>, <span class="m">c = i − 2j</span>. חשבו: (1) <span class="m">a + b</span>, (2) <span class="m">b + c</span>, (3) <span class="m">a + b + c</span>, (4) <span class="m">a + 2b</span>, (5) <span class="m">2b − 3a</span>, (6) <span class="m">|a|</span>.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> בכל סעיף, וקטור אחד. עובדים בנפרד על המספרים של <span class="m">i</span> ובנפרד על המספרים של <span class="m">j</span>.</p>
+<div class="eq">(1) &nbsp;a + b = (−1 + 2)i + (3 + 3)j = <span class="ok">i + 6j</span><br>(2) &nbsp;b + c = (2 + 1)i + (3 − 2)j = <span class="ok">3i + j</span><br>(3) &nbsp;a + b + c = (−1 + 2 + 1)i + (3 + 3 − 2)j = <span class="ok">2i + 4j</span><br>(4) &nbsp;a + 2b = (−1 + 4)i + (3 + 6)j = <span class="ok">3i + 9j</span></div>
+<p>בסעיף הבא יש מינוס לפני סוגריים, ולכן הוא משנה את שני הסימנים של <span class="m">3a = −3i + 9j</span>:</p>
+<div class="eq">(5) &nbsp;2b − 3a = (4 + 3)i + (6 − 9)j = <span class="ok">7i − 3j</span><br>(6) &nbsp;|a| = √((−1)² + 3²) = <span class="ok">√10 ≈ 3.16</span></div>
+</details>
+</div>
+<div class="part" id="q3"><h2>שאלה 3: מתי וקטור מקביל לכיוון נתון</h2>
+<p><span class="m">AB = i + j</span> ו־<span class="m">CD = 2i + 3j</span>. מצאו את <span class="m">λ</span> כך ש־<span class="m">λ·AB + CD</span> יהיה (א) מקביל ל־<span class="m">i</span>, (ב) מקביל ל־<span class="m">4i + 3j</span>.</p>
+<div id="v3"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את המספר <span class="m">λ</span>. קודם כותבים את הווקטור כולו בעזרתו:</p>
+<div class="eq">λ·AB + CD = (λ + 2)i + (λ + 3)j</div>
+<h3>סעיף א</h3>
+<p>מקביל ל־<span class="m">i</span> פירושו שאין בכלל רכיב <span class="m">j</span>:</p>
+<div class="eq">λ + 3 = 0 &nbsp;⟹ &nbsp;<span class="ok">λ = −3</span></div>
+<p><b>בדיקה:</b> הווקטור יוצא <span class="m">−i</span>, ובאמת הוא שוכב על הציר.</p>
+<h3>סעיף ב</h3>
+<p>שני וקטורים מקבילים כשהיחס בין הרכיבים שלהם זהה:</p>
+<div class="eq"><span class="fr"><span>λ + 2</span><span>λ + 3</span></span> = <span class="fr"><span>4</span><span>3</span></span></div>
+<p>כופלים בהצלבה:</p>
+<div class="eq">3(λ + 2) = 4(λ + 3)<br>3λ + 6 = 4λ + 12 &nbsp;⟹ &nbsp;<span class="ok">λ = −6</span></div>
+<p><b>בדיקה:</b> הווקטור יוצא <span class="m">−4i − 3j</span>. הוא מצביע לכיוון ההפוך, אבל עדיין מקביל.</p>
+</details>
+</div>
+<div class="part" id="q4"><h2>שאלה 4: מכפלה סקלרית בריבוע</h2>
+<p><span class="m">ABCD</span> ריבוע עם צלע <span class="m">2a</span>. הנקודות <span class="m">M</span> ו־<span class="m">N</span> הן אמצעי הצלעות <span class="m">BC</span> ו־<span class="m">CD</span>. מצאו את <span class="m">AB·AD</span>, את <span class="m">AB·AM</span> ואת הזווית <span class="m">MAB</span>, ואת <span class="m">AB·MN</span>.</p>
+<div id="v4"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> מכפלות סקלריות. הדרך הקלה היא לשים את הריבוע על צירים, ואז לכפול רכיבים.</p>
+<h3>שלב ראשון: נקודות</h3>
+<div class="eq">A = (0, 0) , &nbsp;B = (2a, 0) , &nbsp;C = (2a, 2a) , &nbsp;D = (0, 2a)<br>M = (2a, a) , &nbsp;N = (a, 2a)</div>
+<h3>סעיף א</h3>
+<div class="eq">AB·AD = (2a, 0)·(0, 2a) = <span class="ok">0</span></div>
+<p>אפס, כי הצלעות ניצבות.</p>
+<h3>סעיף ב</h3>
+<div class="eq">AB·AM = (2a, 0)·(2a, a) = <span class="ok">4a²</span></div>
+<p>למכפלה סקלרית יש גם כתיבה עם זווית, <span class="m">AB·AM = |AB||AM|cosθ</span>. כאן <span class="m">|AB| = 2a</span> ו־<span class="m">|AM| = √(4a² + a²) = √5 a</span>:</p>
+<div class="eq">cosθ = <span class="fr"><span>4a²</span><span>2a · √5 a</span></span> = <span class="fr"><span>2</span><span>√5</span></span> = 0.894 &nbsp;⟹ &nbsp;<span class="ok">θ = 26.6°</span></div>
+<p><b>בדיקה:</b> במשולש <span class="m">ABM</span> מתקיים <span class="m">tanθ = a / 2a = 0.5</span>, וגם זה נותן 26.6°.</p>
+<h3>סעיף ג</h3>
+<div class="eq">MN = N − M = (a − 2a, 2a − a) = (−a, a)<br>AB·MN = (2a, 0)·(−a, a) = <span class="ok">−2a²</span></div>
+<p>המינוס אומר ש־<span class="m">MN</span> פונה במידה מסוימת נגד הכיוון של <span class="m">AB</span>.</p>
+</details>
+</div>
+<div class="part" id="q5"><h2>שאלה 5: חוקי המכפלה הסקלרית</h2>
+<p>נתון <span class="m">a·b = 3</span> ו־<span class="m">a·c = 2</span>. חשבו בלי לדעת את הווקטורים עצמם: (1) <span class="m">(2a)·(3b)</span>, (2) <span class="m">a·(b + c)</span>, (3) <span class="m">a·(2b − 3c)</span>.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> מספרים. מוציאים מספרים החוצה ופותחים סוגריים, כמו בכפל רגיל.</p>
+<div class="eq">(1) &nbsp;(2a)·(3b) = 2·3·(a·b) = 6·3 = <span class="ok">18</span><br>(2) &nbsp;a·(b + c) = a·b + a·c = 3 + 2 = <span class="ok">5</span><br>(3) &nbsp;a·(2b − 3c) = 2(a·b) − 3(a·c) = 6 − 6 = <span class="ok">0</span></div>
+<p>הסעיף האחרון אומר ש־<span class="m">a</span> ניצב לווקטור <span class="m">2b − 3c</span>.</p>
+</details>
+</div>
+<div class="part" id="q6"><h2>שאלה 6: חישוב מכפלה סקלרית</h2>
+<p>חשבו את המכפלה הסקלרית של כל זוג: (1) <span class="m">(2, 3)</span> ו־<span class="m">(4, −5)</span>. (2) <span class="m">(1, −2, −3)</span> ו־<span class="m">(1, 2, −1)</span>. (3) <span class="m">(3, 4, 0)</span> ו־<span class="m">(3, 4, −1)</span>. (4) <span class="m">(3, 2)</span> ו־<span class="m">(−2, 3)</span>.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> מספר אחד לכל זוג: כופלים <span class="m">i</span> עם <span class="m">i</span>, <span class="m">j</span> עם <span class="m">j</span>, <span class="m">k</span> עם <span class="m">k</span>, ומחברים.</p>
+<div class="eq">(1) &nbsp;(2, 3)·(4, −5) = 8 − 15 = <span class="ok">−7</span><br>(2) &nbsp;(1, −2, −3)·(1, 2, −1) = 1 − 4 + 3 = <span class="ok">0</span><br>(3) &nbsp;(3, 4, 0)·(3, 4, −1) = 9 + 16 + 0 = <span class="ok">25</span><br>(4) &nbsp;(3, 2)·(−2, 3) = −6 + 6 = <span class="ok">0</span></div>
+<div class="box key">בסעיף 3 לווקטור הראשון אין <span class="m">k</span>, ולכן הרכיב השלישי שלו הוא אפס. זוגות שיצא להם אפס הם ניצבים.</div>
+</details>
+</div>
+<div class="part" id="q7"><h2>שאלה 7: זווית בין וקטורים</h2>
+<p>מצאו את הזווית בין כל זוג: (א) <span class="m">2i + j</span> ו־<span class="m">3i − 2j</span>. (ב) <span class="m">i − 3j</span> ו־<span class="m">2i − j</span>. (ג) <span class="m">(3, 4)</span> ו־<span class="m">(4, −3)</span>. (ד) <span class="m">(1, 2, 1)</span> ו־<span class="m">(1, 0, 2)</span>.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> זווית. מבודדים אותה מתוך שתי הכתיבות של המכפלה הסקלרית:</p>
+<div class="eq">cosθ = <span class="fr"><span>a·b</span><span>|a| · |b|</span></span></div>
+<h3>סעיף א: <span class="m">2i + j</span> ו־<span class="m">3i − 2j</span></h3>
+<div class="eq">cosθ = <span class="fr"><span>6 − 2</span><span>√5 · √13</span></span> = 0.496 &nbsp;⟹ &nbsp;<span class="ok">θ = 60.3°</span></div>
+<h3>סעיף ב: <span class="m">i − 3j</span> ו־<span class="m">2i − j</span></h3>
+<div class="eq">cosθ = <span class="fr"><span>2 + 3</span><span>√10 · √5</span></span> = 0.707 &nbsp;⟹ &nbsp;<span class="ok">θ = 45°</span></div>
+<h3>סעיף ג: <span class="m">(3, 4)</span> ו־<span class="m">(4, −3)</span></h3>
+<div class="eq">cosθ = <span class="fr"><span>12 − 12</span><span>5 · 5</span></span> = 0 &nbsp;⟹ &nbsp;<span class="ok">θ = 90°</span></div>
+<h3>סעיף ד: <span class="m">(1, 2, 1)</span> ו־<span class="m">(1, 0, 2)</span></h3>
+<div class="eq">cosθ = <span class="fr"><span>1 + 0 + 2</span><span>√6 · √5</span></span> = 0.548 &nbsp;⟹ &nbsp;<span class="ok">θ = 56.8°</span></div>
+</details>
+</div>
+<p class="cap" style="margin-top:26px">רקע לנושא: <a href="lesson01.html" style="color:var(--blu)">שיעור 1: וקטורים</a></p>
+<div class="hwnav"><span></span><a href="hw.html">לכל המטלות</a><a href="hw2.html">מטלה 2 ←</a></div>
+</div>
+<script src="hw.js"></script>
+<script>
+$('v1').innerHTML='<div class="fig small"><svg viewBox="0 0 800 380" role="img" aria-label="שלושה וקטורים היוצרים משולש"></svg></div>';
+plane(document.querySelector('#v1 svg'),[-2,5,-.6,4.6],[{a:[0,0],b:[2,2],c:'blu',l:'AB',o:[26,14]},{a:[2,2],b:[3,4],c:'blu',l:'BC',o:[30,6]},{a:[0,0],b:[3,4],c:'mag',l:'AC = 3i + 4j',o:[-86,-12]}]);
+$('v3').innerHTML='<div class="fig small"><svg viewBox="0 0 800 380" role="img" aria-label="הווקטור משתנה לפי למבדה"></svg></div><div class="ctl"><label for="lam"><span class="m">λ</span></label><input type="range" id="lam" min="-7" max="2" step="0.5" value="0"><output></output></div><p class="say" aria-live="polite"></p>';
+$('lam').oninput=()=>{const l=+$('lam').value,v=[l+2,l+3];plane(document.querySelector('#v3 svg'),[-8,8,-4.2,5.2],[{a:[-5.6,-4.2],b:[6.4,4.8],c:'soft',dash:1,l:''},{a:[0,0],b:v,c:'mag',l:''}]);$('lam').nextElementSibling.textContent='λ = '+f(l);
+ document.querySelector('#v3 .say').textContent=l===-3?'אין רכיב אנכי: הווקטור מקביל לציר האופקי. זה סעיף א.':l===-6?'הווקטור שוכב בדיוק על הקו המקווקו. זה סעיף ב.':`הווקטור הוא (${f(v[0])}, ${f(v[1])}). הקו המקווקו הוא הכיוון של סעיף ב.`};$('lam').oninput();
+$('v4').innerHTML='<div class="fig small"><svg viewBox="0 0 800 380" role="img" aria-label="ריבוע ואמצעי צלעות"></svg></div>';
+{const s=document.querySelector('#v4 svg');plane(s,[-.6,2.8,-.3,2.4],[]);const X=x=>400+(x-1.1)*125.9,Y=y=>190-(y-1.05)*125.9,p=(x,y)=>[X(x),Y(y)];
+s.innerHTML=`<polygon points="${p(0,0)} ${p(2,0)} ${p(2,2)} ${p(0,2)}" fill="var(--beam)" fill-opacity=".4" stroke="var(--ink)" stroke-width="2.5"/>`+arrow(...p(0,0),...p(2,0),'blu',5)+arrow(...p(0,0),...p(2,1),'mag',5)+arrow(...p(2,1),...p(1,2),'grn',5)+[['A',0,0,-18,10],['B',2,0,18,10],['C',2,2,18,-2],['D',0,2,-18,-2],['M',2,1,20,6],['N',1,2,0,-12]].map(q=>T(X(q[1])+q[3],Y(q[2])+q[4],q[0])).join('')+T(X(.75),Y(.14),'θ')}
+</script>
+</body>
+</html>

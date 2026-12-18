@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>פתרון מטלה 4: מסבכים: שיטת הצמתים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="hw.html">לכל המטלות</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+ <h1>מטלה 4: מסבכים: שיטת הצמתים</h1>
+ <p>שלושה מסבכים, ובכל אחד מוצאים את הכוח בכל המוטות. לוחצים על "הצעד הבא" ורואים את הפתרון מתקדם צומת אחר צומת.</p>
+</div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#q1">מסבך עם חמישה מוטות</a><a href="#q2">מסבך סימטרי</a><a href="#q3">גשר עם שלושה עומסים</a></nav>
+<div class="box key" style="margin-top:24px"><b>השיטה בקצרה.</b> מוצאים תגובות, ואז עוברים לצומת עם <b>לכל היותר שני מוטות לא ידועים</b>. תמיד מניחים שכל מוט במתיחה, כלומר מושך את הצומת החוצה. יצא מינוס? המוט בלחיצה. היחידה <span class="m">kip</span> היא אלף פאונד־כוח.</div><div class="part" id="q1"><h2>שאלה 1: מסבך עם חמישה מוטות</h2>
+<p>שני כוחות של <span class="m">10.8 kips</span> פועלים למטה ב־<span class="m">B</span> וב־<span class="m">C</span>. <span class="m">A</span> סמך קבוע ו־<span class="m">D</span> גלגלת. <span class="m">AB = 22.5 ft</span>, <span class="m">BC = 35 ft</span>, והגובה <span class="m">12 ft</span>.</p>
+<div id="t1"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את הכוח בחמישה מוטות, ואם כל אחד במתיחה או בלחיצה.</p>
+<h3>צעד 1: תגובות</h3>
+<p>מומנטים סביב <span class="m">A</span>. הגלגלת <span class="m">D</span> נמצאת 22.5 ימינה, והכוחות ב־22.5 וב־57.5:</p>
+<div class="eq">D · 22.5 = 10.8 · 22.5 + 10.8 · 57.5 &nbsp;⟹ &nbsp;D = 38.4 kips <span class="h">(למעלה)</span><br>A<sub>y</sub> = 21.6 − 38.4 = −16.8 kips <span class="h">(למטה)</span> , &nbsp;A<sub>x</sub> = 0</div>
+<h3>צעד 2: אורכי האלכסונים</h3>
+<div class="eq">AD = √(22.5² + 12²) = 25.5 , &nbsp;CD = √(35² + 12²) = 37</div>
+<h3>צעד 3: צומת <span class="m">C</span></h3>
+<p>רק <span class="m">CD</span> יכול להחזיק את הכוח האנכי:</p>
+<div class="eq">ΣF<sub>y</sub>: &nbsp; −10.8 − <span class="fr"><span>12</span><span>37</span></span> F<sub>CD</sub> = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>CD</sub> = −33.3</span> <span class="h">לחיצה</span><br>ΣF<sub>x</sub>: &nbsp; −F<sub>BC</sub> − <span class="fr"><span>35</span><span>37</span></span> (−33.3) = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>BC</sub> = 31.5</span> <span class="h">מתיחה</span></div>
+<h3>צעד 4: צומת <span class="m">B</span></h3>
+<div class="eq">ΣF<sub>x</sub>: &nbsp; F<sub>BC</sub> − F<sub>AB</sub> = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>AB</sub> = 31.5</span> <span class="h">מתיחה</span><br>ΣF<sub>y</sub>: &nbsp; −10.8 − F<sub>BD</sub> = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>BD</sub> = −10.8</span> <span class="h">לחיצה</span></div>
+<h3>צעד 5: צומת <span class="m">A</span></h3>
+<div class="eq">ΣF<sub>y</sub>: &nbsp; −16.8 − <span class="fr"><span>12</span><span>25.5</span></span> F<sub>AD</sub> = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>AD</sub> = −35.7</span> <span class="h">לחיצה</span></div>
+<p><b>בדיקה</b> בכיוון האופקי של <span class="m">A</span>: <span class="m">31.5 − (22.5/25.5)·35.7 = 0</span>.</p>
+</details>
+</div>
+<div class="part" id="q2"><h2>שאלה 2: מסבך סימטרי</h2>
+<p>כוחות למטה: <span class="m">5 kN</span> ב־<span class="m">A</span>, <span class="m">20 kN</span> ב־<span class="m">B</span>, <span class="m">5 kN</span> ב־<span class="m">C</span> ו־<span class="m">12 kN</span> ב־<span class="m">E</span>. <span class="m">D</span> גלגלת ו־<span class="m">F</span> סמך קבוע. כל מפתח <span class="m">3 m</span> והגובה <span class="m">1.6 m</span>.</p>
+<div id="t2"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את הכוח בתשעה מוטות. המסבך והעומס סימטריים, ולכן מספיק לפתור חצי.</p>
+<h3>צעד 1: תגובות</h3>
+<p>סך הכוחות <span class="m">5 + 20 + 5 + 12 = 42</span>, ומתחלק שווה בשווה:</p>
+<div class="eq">D = F = 21 kN</div>
+<h3>צעד 2: צומת <span class="m">A</span></h3>
+<div class="eq">ΣF<sub>x</sub>: &nbsp; <span class="ok">F<sub>AB</sub> = 0</span> <span class="h">מוט אפס</span><br>ΣF<sub>y</sub>: &nbsp; −5 − F<sub>AD</sub> = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>AD</sub> = −5 kN</span> <span class="h">לחיצה</span></div>
+<h3>צעד 3: צומת <span class="m">D</span></h3>
+<p>האלכסון <span class="m">BD = √(3² + 1.6²) = 3.4</span>. המוט <span class="m">AD</span> לחוץ, ולכן דוחף את <span class="m">D</span> למטה ב־5:</p>
+<div class="eq">ΣF<sub>y</sub>: &nbsp; 21 − 5 + <span class="fr"><span>1.6</span><span>3.4</span></span> F<sub>BD</sub> = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>BD</sub> = −34 kN</span> <span class="h">לחיצה</span><br>ΣF<sub>x</sub>: &nbsp; F<sub>DE</sub> + <span class="fr"><span>3</span><span>3.4</span></span> (−34) = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>DE</sub> = 30 kN</span> <span class="h">מתיחה</span></div>
+<h3>צעד 4: צומת <span class="m">E</span></h3>
+<div class="eq">ΣF<sub>y</sub>: &nbsp; F<sub>BE</sub> − 12 = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>BE</sub> = 12 kN</span> <span class="h">מתיחה</span></div>
+<h3>צעד 5: הצד השני מסימטריה</h3>
+<div class="eq">F<sub>BC</sub> = 0 , &nbsp;F<sub>CF</sub> = −5 , &nbsp;F<sub>BF</sub> = −34 , &nbsp;F<sub>EF</sub> = 30 kN</div>
+<p><b>בדיקה</b> בצומת <span class="m">B</span>, כיוון אנכי: האלכסונים דוחפים למעלה <span class="m">2 · 16 = 32</span>, והכוחות למטה הם <span class="m">20 + 12 = 32</span>.</p>
+</details>
+</div>
+<div class="part" id="q3"><h2>שאלה 3: גשר עם שלושה עומסים</h2>
+<p>כוחות של <span class="m">4 kips</span> למטה ב־<span class="m">C</span>, ב־<span class="m">E</span> וב־<span class="m">G</span>. <span class="m">A</span> סמך קבוע ו־<span class="m">H</span> גלגלת. כל מפתח <span class="m">9 ft</span> והגובה <span class="m">12 ft</span>.</p>
+<div id="t3"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את הכוח בכל 13 המוטות. גם כאן יש סימטריה.</p>
+<h3>צעד 1: תגובות</h3>
+<div class="eq">A = H = <span class="fr"><span>4 + 4 + 4</span><span>2</span></span> = 6 kips</div>
+<p>כל האלכסונים הם משולש של 9, 12 ו־15. לכן הרכיב האנכי הוא 0.8 מהכוח והאופקי 0.6.</p>
+<h3>צעד 2: צומת <span class="m">A</span></h3>
+<div class="eq">ΣF<sub>y</sub>: &nbsp; 6 + 0.8F<sub>AB</sub> = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>AB</sub> = −7.5</span> <span class="h">לחיצה</span><br>ΣF<sub>x</sub>: &nbsp; F<sub>AC</sub> + 0.6·(−7.5) = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>AC</sub> = 4.5</span> <span class="h">מתיחה</span></div>
+<h3>צעד 3: צומת <span class="m">C</span></h3>
+<div class="eq">ΣF<sub>y</sub>: &nbsp; <span class="ok">F<sub>BC</sub> = 4</span> <span class="h">מתיחה</span><br>ΣF<sub>x</sub>: &nbsp; <span class="ok">F<sub>CE</sub> = 4.5</span> <span class="h">מתיחה</span></div>
+<h3>צעד 4: צומת <span class="m">B</span></h3>
+<p><span class="m">AB</span> לחוץ ודוחף את <span class="m">B</span> למעלה ב־<span class="m">0.8·7.5 = 6</span> וימינה ב־<span class="m">0.6·7.5 = 4.5</span>:</p>
+<div class="eq">ΣF<sub>y</sub>: &nbsp; 6 − 4 − 0.8F<sub>BE</sub> = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>BE</sub> = 2.5</span> <span class="h">מתיחה</span><br>ΣF<sub>x</sub>: &nbsp; 4.5 + F<sub>BD</sub> + 0.6·2.5 = 0 &nbsp;⟹ &nbsp;<span class="ok">F<sub>BD</sub> = −6</span> <span class="h">לחיצה</span></div>
+<h3>צעד 5: צומת <span class="m">D</span></h3>
+<div class="eq">ΣF<sub>y</sub>: &nbsp; <span class="ok">F<sub>DE</sub> = 0</span> <span class="h">מוט אפס</span><br>ΣF<sub>x</sub>: &nbsp; <span class="ok">F<sub>DF</sub> = −6</span> <span class="h">לחיצה</span></div>
+<h3>צעד 6: הצד השני מסימטריה</h3>
+<div class="eq">F<sub>EF</sub> = 2.5 , &nbsp;F<sub>EG</sub> = F<sub>GH</sub> = 4.5 , &nbsp;F<sub>FG</sub> = 4 , &nbsp;F<sub>FH</sub> = −7.5 &nbsp;kips</div>
+<p><b>בדיקה</b> בצומת <span class="m">E</span>: האלכסונים מרימים <span class="m">2 · 0.8 · 2.5 = 4</span>, בדיוק הכוח שתלוי שם.</p>
+</details>
+</div>
+<p class="cap" style="margin-top:26px">רקע לנושא: <a href="lesson05.html" style="color:var(--blu)">שיעור 5: מסבכים, שיטת הצמתים</a></p>
+<div class="hwnav"><a href="hw3.html">→ מטלה 3</a><a href="hw.html">לכל המטלות</a><a href="hw5.html">מטלה 5 ←</a></div>
+</div>
+<script src="hw.js"></script>
+<script>
+truss('t1',{J:{A:[0,12],B:[22.5,12],C:[57.5,12],D:[22.5,0]},F:{AB:31.5,BC:31.5,AD:-35.7,BD:-10.8,CD:-33.3},sup:{A:'w',D:'roller'},load:[{j:'B',d:'down',l:'10.8'},{j:'C',d:'down',l:'10.8'}],off:{D:[-24,2],B:[18,-12],C:[20,-8],A:[4,-20]},steps:[{j:'C',m:['CD','BC'],t:'צומת C. רק CD מחזיק את הכוח האנכי, ולכן הוא לחוץ ב־33.3. הרכיב האופקי שלו נותן את BC.'},{j:'B',m:['AB','BD'],t:'צומת B. אופקית AB שווה ל־BC. אנכית BD מחזיק לבדו את 10.8.'},{j:'A',m:['AD'],t:'צומת A. התגובה שם 16.8 כלפי מטה, ולכן AD לחוץ ב־35.7.'}]});
+truss('t2',{J:{A:[0,1.6],B:[3,1.6],C:[6,1.6],D:[0,0],E:[3,0],F:[6,0]},F:{AB:0,BC:0,AD:-5,CF:-5,BD:-34,BF:-34,DE:30,EF:30,BE:12},maxH:170,sup:{D:'roller',F:'pin'},load:[{j:'A',d:'down',l:'5 kN'},{j:'B',d:'down',l:'20 kN'},{j:'C',d:'down',l:'5 kN'},{j:'E',d:'down',tail:1,l:'12 kN'}],off:{E:[20,24],D:[-20,4],F:[22,4],B:[20,-12],C:[20,-8]},steps:[{j:'A',m:['AB','AD'],t:'צומת A. אין כוח אופקי, ולכן AB מוט אפס. AD מחזיק את 5.'},{j:'D',m:['BD','DE'],t:'צומת D. התגובה 21 פחות 5 היא 16, ואותה מאזן הרכיב האנכי של BD.'},{j:'E',m:['BE'],t:'צומת E. BE מחזיק את 12 שתלוי שם.'},{j:'B',m:['BC','CF','BF','EF'],t:'הצד הימני זהה לשמאלי, מסימטריה.'}]});
+truss('t3',{J:{A:[0,0],C:[9,0],E:[18,0],G:[27,0],H:[36,0],B:[9,12],D:[18,12],F:[27,12]},F:{AB:-7.5,AC:4.5,BC:4,CE:4.5,BE:2.5,BD:-6,DE:0,DF:-6,EF:2.5,EG:4.5,FG:4,FH:-7.5,GH:4.5},top:50,maxH:190,sup:{A:'pin',H:'roller'},load:['C','E','G'].map(j=>({j,d:'down',tail:1,l:'4'})),off:{A:[-20,-4],H:[22,-4],C:[-16,24],E:[-18,26],G:[18,24],B:[-4,-14],D:[0,-14],F:[4,-14]},steps:[{j:'A',m:['AB','AC'],t:'צומת A. התגובה 6 נותנת את AB, והרכיב האופקי שלו את AC.'},{j:'C',m:['BC','CE'],t:'צומת C. BC מחזיק את 4, ו־CE ממשיך את AC.'},{j:'B',m:['BE','BD'],t:'צומת B. נשארו שני נעלמים: BE מהכיוון האנכי, BD מהאופקי.'},{j:'D',m:['DE','DF'],t:'צומת D. אין שם כוח אנכי, ולכן DE מוט אפס.'},{j:'E',m:['EF','EG','FG','GH','FH'],t:'הצד הימני מסימטריה.'}]});
+</script>
+</body>
+</html>

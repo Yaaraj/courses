@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>פתרון מטלה 3: שיווי משקל, מומנטים ותגובות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="crumb" href="index.html">→ חזרה לדף הקורס</a> · <a class="crumb" href="hw.html">לכל המטלות</a> · <a class="crumb" href="../index.html">לכל הקורסים</a>
+ <h1>מטלה 3: שיווי משקל, מומנטים ותגובות</h1>
+ <p>ארבע שאלות, ובכולן אותה שיטה: מבודדים גוף אחד, מציירים את כל הכוחות שפועלים עליו, וכותבים שלוש משוואות.</p>
+</div></header>
+<div class="wrap">
+<nav class="nav" aria-label="ניווט בדף"><a href="#q1">מסגרת עם גלגלת וכבל</a><a href="#q2">ידית וגלגל על ציר משותף</a><a href="#q3">מוט, שני בלוקים וקפיץ</a><a href="#q4">מוט בפינה וחבל</a></nav>
+<div class="part" id="q1"><h2>שאלה 1: מסגרת עם גלגלת וכבל</h2>
+<p>הקורה <span class="m">EBF</span> מחוברת לעמוד <span class="m">ABCD</span> בפין ב־<span class="m">B</span> ובכבל <span class="m">EC</span>. משקולת של 75 פאונד תלויה על כבל שעובר על גלגלת ב־<span class="m">F</span> וקשור לעמוד ב־<span class="m">G</span>. מצאו את המתיחות ב־<span class="m">EC</span> ואת רכיבי התגובה ב־<span class="m">B</span>.</p>
+<div id="g1"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> שלושה נעלמים: <span class="m">T</span> בכבל <span class="m">EC</span>, ושני הרכיבים של הפין, <span class="m">B<sub>x</sub></span> ו־<span class="m">B<sub>y</sub></span>. שלוש משוואות מספיקות.</p>
+<h3>צעד 1: איזה גוף לבודד?</h3>
+<p>את הקורה <span class="m">EBF</span> <b>יחד עם הגלגלת</b>. כך הכוחות בין הגלגלת לקורה פנימיים, ולא צריך לחשב אותם. כל כבל שחותכים הופך לכוח שמושך החוצה:</p>
+<ul class="mist"><li>בצד ימין הכבל יורד במרחק <span class="m">10 + 2 = 12</span> רגל מ־<span class="m">B</span>, ומושך למטה ב־75.</li><li>למעלה אותו כבל הולך ל־<span class="m">G</span>, בגובה 2 רגל מעל <span class="m">B</span>, ומושך <b>שמאלה</b> ב־75. המתיחות זהה לאורך כל הכבל.</li><li>ב־<span class="m">E</span> הכבל <span class="m">EC</span> מושך לכיוון <span class="m">C</span>: 4 ימינה ו־6 למטה.</li></ul>
+<h3>צעד 2: הכיוון של <span class="m">EC</span></h3>
+<div class="eq">EC = √(4² + 6²) = 7.211<br>T<sub>x</sub> = <span class="fr"><span>4</span><span>7.211</span></span> T = 0.5547T , &nbsp;T<sub>y</sub> = <span class="fr"><span>6</span><span>7.211</span></span> T = 0.8321T <span class="h">(למטה)</span></div>
+<h3>צעד 3: מומנטים סביב <span class="m">B</span></h3>
+<p>בוחרים ב־<span class="m">B</span> כי שני הנעלמים של הפין נעלמים. נגד השעון חיובי:</p>
+<ul class="mist"><li><span class="m">T<sub>y</sub></span> מושך למטה, 4 רגל <b>משמאל</b> ל־<span class="m">B</span>: נגד השעון. <span class="m">T<sub>x</sub></span> עובר דרך הגובה של <span class="m">B</span>, ולכן אין לו זרוע.</li><li>75 למטה, 12 רגל מימין: עם השעון.</li><li>75 שמאלה, 2 רגל מעל: נגד השעון.</li></ul>
+<div class="eq">0.8321T · 4 − 75·12 + 75·2 = 0<br>3.328T = 750 &nbsp;⟹ &nbsp;<span class="ok">T = 225.3 lb</span></div>
+<h3>צעד 4: סכום כוחות</h3>
+<div class="eq">ΣF<sub>x</sub> = 0: &nbsp; B<sub>x</sub> + 0.5547·225.3 − 75 = 0<br>B<sub>x</sub> + 125 − 75 = 0 &nbsp;⟹ &nbsp;<span class="ok">B<sub>x</sub> = −50 lb</span> <span class="h">(שמאלה)</span><br>ΣF<sub>y</sub> = 0: &nbsp; B<sub>y</sub> − 0.8321·225.3 − 75 = 0<br>B<sub>y</sub> − 187.5 − 75 = 0 &nbsp;⟹ &nbsp;<span class="ok">B<sub>y</sub> = 262.5 lb</span> <span class="h">(למעלה)</span></div>
+<p>אלה הכוחות שהעמוד מפעיל על הקורה. על העמוד פועלים אותם כוחות בכיוון ההפוך.</p>
+<div class="box key"><b>שתי טעויות נפוצות:</b> לשכוח את הכבל האופקי של הגלגלת, ולמדוד 10 במקום 12. הכבל יורד מקצה הגלגלת, לא מהמרכז שלה.</div>
+</details>
+</div>
+<div class="part" id="q2"><h2>שאלה 2: ידית וגלגל על ציר משותף</h2>
+<p>ידית באורך 200 מ"מ וגלגל ברדיוס 120 מ"מ מרותכים לציר <span class="m">BE</span>, שנתמך במסבים <span class="m">C</span> ו־<span class="m">D</span>. בקצה הידית פועל כוח של <span class="m">720 N</span> כלפי מטה. מצאו את המתיחות <span class="m">T</span> ואת התגובות במסבים.</p>
+<div id="g2"></div>
+<p class="cap">הציר <span class="m">y</span> כלפי מעלה, והציר <span class="m">z</span> לאורך המוט. אפשר לסובב את המבט.</p>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את <span class="m">T</span>, ואת התגובות ב־<span class="m">C</span> וב־<span class="m">D</span>: שני רכיבים בכל מסב. אין כוחות לאורך הציר, ולכן <span class="m">C<sub>z</sub> = 0</span>.</p>
+<h3>צעד 1: מיקומים לאורך הציר</h3>
+<p>מודדים מ־<span class="m">E</span>: המסב <span class="m">D</span> במרחק 40, המסב <span class="m">C</span> במרחק <span class="m">40 + 120 = 160</span>, והידית <span class="m">B</span> במרחק <span class="m">160 + 80 = 240</span> מ"מ.</p>
+<h3>צעד 2: סיבוב סביב הציר עצמו</h3>
+<p>התגובות במסבים עוברות דרך הציר, ולכן לא מסובבות אותו. נשארים רק הידית והחבל:</p>
+<div class="eq">720 · 200 = T · 120 &nbsp;⟹ &nbsp;<span class="ok">T = 1200 N</span></div>
+<h3>צעד 3: מבט מהצד, כוחות אנכיים</h3>
+<p>עכשיו הציר הוא קורה רגילה. מומנטים סביב <span class="m">D</span>. הכוח 720 נמצא 200 מ"מ ממנו, ו־<span class="m">C</span> במרחק 120 באותו צד:</p>
+<div class="eq">C<sub>y</sub> · 120 = 720 · 200 &nbsp;⟹ &nbsp;C<sub>y</sub> = 1200 N<br>ΣF<sub>y</sub> = 0: &nbsp; 1200 + D<sub>y</sub> − 720 = 0 &nbsp;⟹ &nbsp;D<sub>y</sub> = −480 N</div>
+<h3>צעד 4: מבט מלמעלה, כוחות אופקיים</h3>
+<p><span class="m">T</span> מושך בכיוון <span class="m">x</span>, 40 מ"מ מ־<span class="m">D</span> <b>בצד השני</b>. שוב מומנטים סביב <span class="m">D</span>:</p>
+<div class="eq">C<sub>x</sub> · 120 = 1200 · 40 &nbsp;⟹ &nbsp;C<sub>x</sub> = 400 N<br>ΣF<sub>x</sub> = 0: &nbsp; 400 + D<sub>x</sub> + 1200 = 0 &nbsp;⟹ &nbsp;D<sub>x</sub> = −1600 N<br><span class="ok">C = 400i + 1200j &nbsp;N</span><br><span class="ok">D = −1600i − 480j &nbsp;N</span></div>
+<p><b>הרעיון לזכור:</b> שאלה מרחבית עם ציר מתפרקת לשלוש שאלות פשוטות: סיבוב, מבט מהצד ומבט מלמעלה.</p>
+</details>
+</div>
+<div class="part" id="q3"><h2>שאלה 3: מוט, שני בלוקים וקפיץ</h2>
+<p>מוט <span class="m">AB</span> במשקל <span class="m">W</span> ובאורך <span class="m">l</span> מחובר לבלוקים שמחליקים במסילות. הקפיץ רפוי כשהמוט אופקי. (א) מצאו קשר בין <span class="m">θ, W, l, k</span> בשיווי משקל. (ב) מצאו את <span class="m">k</span> עבור <span class="m">W = 40 N</span>, <span class="m">l = 0.8 m</span>, <span class="m">θ = 36°</span>.</p>
+<div id="g3"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> נוסחה שמתקיימת בשיווי משקל, ואז את קבוע הקפיץ <span class="m">k</span>.</p>
+<h3>צעד 1: כמה הקפיץ נמתח?</h3>
+<p>החבל הולך מ־<span class="m">B</span> לגלגלת <span class="m">C</span> ומשם למטה ל־<span class="m">A</span>. האורך הכולל של החבל והקפיץ הוא:</p>
+<div class="eq">BC + CA = l·cosθ + l·sinθ</div>
+<p>כשהמוט אופקי <span class="m">θ = 0</span>, והאורך הוא <span class="m">l</span>. אז הקפיץ רפוי. לכן ההתארכות, והכוח בחבל, הם:</p>
+<div class="eq">s = l(sinθ + cosθ − 1)<br>T = k·s = k·l(sinθ + cosθ − 1)</div>
+<h3>צעד 2: הכוחות על המוט</h3>
+<ul class="mist"><li>ב־<span class="m">A</span>: החבל מושך <b>למעלה</b> בכוח <span class="m">T</span>, והמסילה דוחפת אופקית.</li><li>ב־<span class="m">B</span>: החבל מושך <b>שמאלה</b> באותו <span class="m">T</span>, והמסילה דוחפת אנכית.</li><li>באמצע: המשקל <span class="m">W</span>.</li></ul>
+<h3>צעד 3: נקודת מומנטים חכמה</h3>
+<p>לא ביקשו את תגובות המסילות. לכן בוחרים את הנקודה שבה שתי התגובות נפגשות: מתחת ל־<span class="m">B</span>, בגובה של <span class="m">A</span>. סביבה שתיהן לא יוצרות מומנט:</p>
+<div class="eq">T·l·sinθ − T·l·cosθ + W·<span class="fr"><span>l·cosθ</span><span>2</span></span> = 0<br>T(cosθ − sinθ) = <span class="fr"><span>W·cosθ</span><span>2</span></span></div>
+<p>מחלקים ב־<span class="m">cosθ</span>:</p>
+<div class="eq">T(1 − tanθ) = <span class="fr"><span>W</span><span>2</span></span></div>
+<p>מציבים את <span class="m">T</span> מצעד 1:</p>
+<div class="eq"><span class="ok">(sinθ + cosθ − 1)(1 − tanθ) = <span class="fr"><span>W</span><span>2kl</span></span></span></div>
+<h3>סעיף ב</h3>
+<div class="eq">sin36° + cos36° − 1 = 0.5878 + 0.8090 − 1 = 0.3968<br>1 − tan36° = 0.2735<br>k = <span class="fr"><span>40</span><span>2 · 0.8 · 0.3968 · 0.2735</span></span> &nbsp;⟹ &nbsp;<span class="ok">k = 230 N/m</span></div>
+</details>
+</div>
+<div class="part" id="q4"><h2>שאלה 4: מוט בפינה וחבל</h2>
+<p>מוט <span class="m">AB</span> נשען בפינה <span class="m">A</span> וקשור בחבל <span class="m">BD</span>. באמצע המוט תלוי כוח. מצאו את המתיחות ואת התגובה ב־<span class="m">A</span> כשהכוח הוא <span class="m">200 N</span>.</p>
+<div id="g4"></div>
+<details><summary>פתרון מלא</summary>
+<p class="goal"><b>מה מחפשים?</b> את <span class="m">T</span>, ואת <span class="m">A<sub>x</sub></span> ו־<span class="m">A<sub>y</sub></span>. הפינה חוסמת גם הצידה וגם למטה, ולכן יש בה שני רכיבים.</p>
+<h3>צעד 1: כיוון החבל</h3>
+<p>מ־<span class="m">B</span> ל־<span class="m">D</span>: 600 שמאלה ו־250 למעלה.</p>
+<div class="eq">BD = √(600² + 250²) = 650<br>T<sub>x</sub> = <span class="fr"><span>600</span><span>650</span></span> T = <span class="fr"><span>12</span><span>13</span></span> T , &nbsp;T<sub>y</sub> = <span class="fr"><span>250</span><span>650</span></span> T = <span class="fr"><span>5</span><span>13</span></span> T</div>
+<h3>צעד 2: מומנטים סביב <span class="m">A</span></h3>
+<p><span class="m">B</span> נמצאת 600 ימינה ו־450 למעלה מ־<span class="m">A</span>. שני הרכיבים של החבל מסובבים נגד השעון, והמשקל עם השעון:</p>
+<div class="eq"><span class="fr"><span>5</span><span>13</span></span> T · 600 + <span class="fr"><span>12</span><span>13</span></span> T · 450 = 200 · 300<br>230.8T + 415.4T = 60,000 &nbsp;⟹ &nbsp;<span class="ok">T = 92.9 N</span></div>
+<p>בדף התשובות כתוב 92.8. ההבדל הוא עיגול בלבד.</p>
+<h3>צעד 3: התגובה ב־<span class="m">A</span></h3>
+<div class="eq">A<sub>x</sub> = <span class="fr"><span>12</span><span>13</span></span> · 92.86 = 85.7 N <span class="h">(ימינה)</span><br>A<sub>y</sub> = 200 − <span class="fr"><span>5</span><span>13</span></span> · 92.86 = 164.3 N <span class="h">(למעלה)</span><br><span class="ok">A = √(85.7² + 164.3²) = 185.3 N</span><br>tanα = <span class="fr"><span>164.3</span><span>85.7</span></span> &nbsp;⟹ &nbsp;<span class="ok">α = 62.4°</span></div>
+<p><b>בדיקה יפה:</b> יש רק שלושה כוחות על המוט, ולכן שלושתם חייבים להיפגש בנקודה אחת. בשרטוט הקווים המקווקווים מראים את זה.</p>
+</details>
+</div>
+<p class="cap" style="margin-top:26px">רקע לנושא: <a href="lesson04.html" style="color:var(--blu)">שיעור 4: סמכים ושיווי משקל</a></p>
+<div class="hwnav"><a href="hw2.html">→ מטלה 2</a><a href="hw.html">לכל המטלות</a><a href="hw4.html">מטלה 4 ←</a></div>
+</div>
+<script src="hw.js"></script>
+<script>
+$('g1').innerHTML='<div class="fig"><svg viewBox="0 0 800 470" role="img" aria-label="מסגרת עם גלגלת וכבל"></svg></div><div class="ctl"><label for="w1">המשקולת</label><input type="range" id="w1" min="0" max="150" step="5" value="75"><output></output></div><div class="read"></div>';
+$('w1').oninput=()=>{const w=+$('w1').value,r=w/75,k=24,X=x=>330+x*k,Y=y=>170-y*k;let s=line([X(0),Y(4)],[X(0),Y(-11)],'var(--ink)',15)+line([X(0),Y(4)],[X(0),Y(-11)],'var(--beam)',11)+`<rect x="${X(-2)}" y="${Y(4)-24}" width="96" height="16" fill="var(--soft)" opacity=".55"/>`+support(X(0),Y(-11),'pin')+`<circle cx="${X(10)}" cy="${Y(0)}" r="${2*k}" fill="var(--beam)" fill-opacity=".5" stroke="var(--ink)" stroke-width="2"/>`+line([X(-4),Y(0)],[X(10),Y(0)],'var(--ink)',13)+line([X(-4),Y(0)],[X(10),Y(0)],'var(--beam)',9);
+ s+=line([X(0),Y(2)],[X(10),Y(2)],'var(--soft)',2.5)+line([X(12),Y(0)],[X(12),Y(-3)],'var(--soft)',2.5)+line([X(-4),Y(0)],[X(0),Y(-6)],'var(--soft)',2.5);
+ if(w)s+=arrow(X(12),Y(-.5),X(12),Y(-1.6-w/40),'mag',5)+T(X(12)+46,Y(-2.6),w+' lb')+arrow(X(9.5),Y(2),X(7.8-w/60),Y(2),'mag',5)+T(X(6.6),Y(2)-10,w+' lb')+arrow(X(-4),Y(0),X(-4)+.5547*(30+r*50),Y(0)+.8321*(30+r*50),'blu',5)+T(X(-4)-4,Y(-3.4),'T')+arrow(X(0),Y(0)-8,X(0),Y(0)-30-r*60,'grn',5)+T(X(0)+28,Y(3.3),'By')+arrow(X(0)-8,Y(0)+18,X(0)-30-r*14,Y(0)+18,'grn',4)+T(X(0)-24,Y(0)+42,'Bx');
+ s+=[['A',0,4,-22,4],['G',0,2,-18,-4],['E',-4,0,-18,-6],['B',0,0,18,24],['C',0,-6,20,6],['D',0,-11,24,0],['F',10,0,0,-8]].map(q=>pin([X(q[1]),Y(q[2])])+T(X(q[1])+q[3],Y(q[2])+q[4],q[0])).join('')+dim(X(-4),X(0),Y(-13.3),'4 ft')+dim(X(0),X(10),Y(-8.4),'10 ft')+dim(X(10),X(12),Y(-8.4),'2 ft');
+ document.querySelector('#g1 svg').innerHTML=s;$('w1').nextElementSibling.textContent=w+' lb';document.querySelector('#g1 .read').innerHTML=cellH('מתיחות ב־EC',f(225.347*r)+' lb')+cellH('תגובה אופקית ב־B',f(-50*r)+' lb')+cellH('תגובה אנכית ב־B',f(262.5*r)+' lb')};$('w1').oninput();
+space('g2',{alt:'ציר עם ידית, שני מסבים וגלגל',k:1.15,c:[-20,-120,0],yaw:38,tilt:24,h:500,min:0,max:80,draw:(P,g)=>{const q=(x,y,z)=>[x,-z,y],E=q(0,0,0),D=q(0,0,40),C=q(0,0,160),B=q(0,0,240),A=q(-200,0,240),c=[];for(let i=0;i<=40;i++)c.push(P(q(120*Math.cos(i*Math.PI/20),120*Math.sin(i*Math.PI/20),0)));
+ return `<polygon points="${c.join(' ')}" fill="var(--beam)" fill-opacity=".6" stroke="var(--ink)" stroke-width="2"/>`+g.l(E,B,'var(--ink)',10)+g.l(E,B,'var(--beam)',6)+g.l(A,B,'var(--ink)',12)+g.l(A,B,'var(--beam)',8)+g.a(A,q(-200,-85,240),'mag',5)+g.t(q(-200,-85,240),'720 N',0,22)+g.a(q(0,120,0),q(120,120,0),'blu',5)+g.t(q(120,120,0),'T',18,0)
+ +g.a(C,q(0,80,160),'grn')+g.t(q(0,80,160),'Cy',0,-8)+g.a(C,q(45,0,160),'grn')+g.t(q(45,0,160),'Cx',18,12)+g.a(D,q(0,-50,40),'grn')+g.t(q(0,-50,40),'Dy',0,20)+g.a(D,q(-100,0,40),'grn')+g.t(q(-100,0,40),'Dx',-18,-6)+[A,B,C,D,E].map(g.p).join('')+g.t(A,'A',-16,-10)+g.t(B,'B',4,26)+g.t(C,'C',-14,20)+g.t(D,'D',18,16)+g.t(E,'E',18,-8)}});
+$('g3').innerHTML='<div class="fig"><svg viewBox="0 0 800 400" role="img" aria-label="מוט בין שתי מסילות וקפיץ"></svg></div><div class="ctl"><label for="th">הזווית <span class="m">θ</span></label><input type="range" id="th" min="5" max="44" step="0.5" value="20"><output></output><label for="kk">קבוע הקפיץ <span class="m">k</span></label><input type="range" id="kk" min="150" max="400" step="5" value="230"><output></output></div><div class="read"></div><p class="say" aria-live="polite"></p>';
+$('th').oninput=$('kk').oninput=()=>{const d=+$('th').value,k=+$('kk').value,t=d*Math.PI/180,W=40,l=.8,S=430,cx=200,cy=80,B=[cx+S*Math.cos(t),cy],A=[cx,cy+S*Math.sin(t)],M=[(A[0]+B[0])/2,(A[1]+B[1])/2],st=l*(Math.sin(t)+Math.cos(t)-1),F=k*st,up=F*l*(Math.cos(t)-Math.sin(t)),dn=W*l*Math.cos(t)/2;
+ let s=`<rect x="160" y="40" width="560" height="14" fill="var(--soft)" opacity=".4"/><rect x="160" y="40" width="14" height="345" fill="var(--soft)" opacity=".4"/>`,z='';for(let i=0;i<=12;i++)z+=`${300+i*9},${cy+(i===0||i===12?0:i%2?-10:10)} `;
+ s+=line([cx+14,cy],[300,cy],'var(--soft)',2.5)+`<polyline points="${z}" fill="none" stroke="var(--blu)" stroke-width="3"/>`+line([408,cy],B,'var(--soft)',2.5)+line([cx,cy+14],A,'var(--soft)',2.5)+`<circle cx="${cx+10}" cy="${cy+10}" r="11" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`+line(A,B,'var(--ink)',13)+line(A,B,'var(--beam)',9)+arrow(M[0],M[1],M[0],M[1]+75,'mag',5)+T(M[0]+24,M[1]+70,'W')+arrow(A[0],A[1]-8,A[0],A[1]-20-F*.6,'blu',5)+arrow(B[0]-8,B[1],B[0]-20-F*.6,B[1],'blu',5)+T(A[0]-20,A[1]-30,'T')+T(B[0]-30,B[1]-14,'T')+pin(A)+pin(B)+T(A[0]-24,A[1]+6,'A')+T(B[0]+24,B[1]+6,'B')+T(cx-6,cy-12,'C')+T(B[0]-75,B[1]+26,'θ');
+ const O=[B[0],A[1]];s+=line(A,O,'var(--grn)',1.5,DASH)+line(B,O,'var(--grn)',1.5,DASH)+`<circle cx="${O[0]}" cy="${O[1]}" r="5" fill="var(--grn)"/>`;
+ document.querySelector('#g3 svg').innerHTML=s;const o=document.querySelectorAll('#g3 output');o[0].textContent=d+'°';o[1].textContent=k+' N/m';document.querySelector('#g3 .read').innerHTML=cellH('התארכות הקפיץ',f(st*1000,0)+' mm')+cellH('כוח בחבל',f(F)+' N')+cellH('מומנט החבל',f(up,2)+' N·m')+cellH('מומנט המשקל',f(dn,2)+' N·m');
+ document.querySelector('#g3 .say').textContent=Math.abs(up-dn)<.12?'שני המומנטים שווים: שיווי משקל.':up<dn?'המשקל חזק יותר: המוט ימשיך לרדת.':'החבל חזק יותר: המוט יעלה.'};$('th').value=36;$('th').oninput();
+$('g4').innerHTML='<div class="fig"><svg viewBox="0 0 800 470" role="img" aria-label="מוט נשען בפינה וקשור בחבל"></svg></div><div class="ctl"><label for="w4">הכוח</label><input type="range" id="w4" min="0" max="400" step="10" value="200"><output></output></div><div class="read"></div>';
+$('w4').oninput=()=>{const w=+$('w4').value,r=w/200,k=.52,X=x=>230+x*k,Y=y=>425-y*k,A=[X(0),Y(0)],B=[X(600),Y(450)],C=[X(300),Y(225)],D=[X(0),Y(700)],O=[X(300),Y(575)];
+ let s=wall(X(0)-8,-1,40,393)+line([X(0)-28,Y(0)+8],[X(750),Y(0)+8],'var(--ink)',2.5)+line(D,B,'var(--soft)',2.5)+line(A,O,'var(--soft)',1.5,DASH)+line(C,O,'var(--soft)',1.5,DASH)+`<circle cx="${O[0]}" cy="${O[1]}" r="5" fill="var(--grn)"/>`+line(A,B,'var(--ink)',15)+line(A,B,'var(--beam)',11);
+ if(w)s+=arrow(C[0],C[1],C[0],C[1]+30+r*45,'mag',5)+T(C[0]+44,C[1]+60,w+' N')+arrow(B[0],B[1],B[0]-.923*(25+r*50),B[1]-.385*(25+r*50),'blu',5)+T(B[0]-34,B[1]-38,'T')+arrow(A[0],A[1],A[0]+.4625*(25+r*70),A[1]-.8866*(25+r*70),'grn',5)+T(A[0]+18,A[1]-104,'A');
+ s+=[A,B,C,D].map(pin).join('')+T(A[0]+22,A[1]-6,'A')+T(B[0]+20,B[1]+6,'B')+T(C[0]-16,C[1]-10,'C')+T(D[0]+20,D[1]-4,'D')+dim(X(0),X(300),Y(-60),'300')+dim(X(300),X(600),Y(-60),'300')+T(X(700),Y(225),'450')+T(X(700),Y(575),'250')+line([X(660),Y(0)],[X(660),Y(450)],'var(--soft)',1.5)+line([X(660),Y(450)],[X(660),Y(700)],'var(--soft)',1.5)+[0,450,700].map(y=>line([X(650),Y(y)],[X(670),Y(y)],'var(--soft)',1.5)).join('');
+ document.querySelector('#g4 svg').innerHTML=s;$('w4').nextElementSibling.textContent=w+' N';document.querySelector('#g4 .read').innerHTML=cellH('מתיחות',f(92.857*r)+' N')+cellH('תגובה ב־A',f(185.302*r)+' N')+cellH('הכיוון שלה','62.4°')};$('w4').oninput();
+</script>
+</body>
+</html>
