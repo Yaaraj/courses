@@ -125,3 +125,22 @@ ul.mist li{margin-bottom:10px}
 .mcq .chk{margin-top:8px;font:700 16px Assistant,sans-serif;padding:8px 18px;border-radius:8px;border:1px solid var(--blu);background:var(--bg);color:var(--blu);cursor:pointer;min-height:40px}
 .mcq .chk:hover{background:var(--blu);color:var(--bg)}
 .mcq.done .chk{display:none}
+
+/* ---- shared additions for lessons 13-14 ---- */
+.data{width:auto;margin:8px 0 14px;font-size:16px;direction:rtl}
+.data th,.data td{text-align:center;border:1px solid var(--line);padding:6px 10px;white-space:nowrap}
+.data th{background:var(--grid);color:var(--ink)}
+.scroll{overflow-x:auto;max-width:100%}
+.exam-note{border:2px dashed var(--blu);border-radius:10px;padding:12px 16px;margin:14px 0;background:color-mix(in srgb,var(--blu) 6%,var(--bg))}
+.exam-note b:first-child{color:var(--blu)}
+.mcq .why ul{margin:6px 0 0;padding-inline-start:20px}
+
+.m.long{white-space:normal}
+
+
+.warn,.tip{border:1px solid var(--line);border-inline-start:4px solid var(--blu);border-radius:8px;padding:10px 16px;margin:14px 0;background:var(--paper)}
+.warn{border-inline-start-color:var(--mag);background:var(--tint)}
+.data.wrap{width:100%}
+.data.wrap th,.data.wrap td{white-space:normal;text-align:right}
+.fig svg.n{display:none}
+@media(max-width:600px){.fig.dual svg.w{display:none}.fig.dual svg.n{display:block}}
