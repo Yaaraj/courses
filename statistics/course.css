@@ -197,6 +197,10 @@ a{color:var(--blu)}.lessons a{color:var(--ink)}
 .fig.wide svg{max-width:none}
 
 .wrap{max-width:900px}p{max-width:none}
+.ov,.ht{position:relative;display:inline-block;line-height:1}.ov i,.ht i{font-size:0}
+.ov::after{content:"";position:absolute;left:.06em;right:.04em;top:-.05em;border-top:.075em solid currentColor}
+.ht::after{content:"\2c6";position:absolute;left:50%;transform:translateX(-50%);top:-.2em}.ht.lo::after{top:0}
+.fr>span+span .ov{margin-top:.14em}
 table.lp{direction:ltr;width:auto;min-width:min(100%,420px);font-size:16px;margin:6px 0 4px;background:var(--bg)}
 table.lp th,table.lp td{text-align:center;padding:6px 11px;border:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
 table.lp th{background:var(--paper);color:var(--ink)}
