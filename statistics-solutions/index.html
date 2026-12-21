@@ -63,6 +63,10 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 .tt{font-size:clamp(28px,3.6vw,38px);margin:0}
 .thead{padding-bottom:0}
 [hidden]{display:none!important}
+/* letters stay display:inline, so the bidi order inside Hebrew sentences does not change */
+.ov,.ht{position:relative}.ov i,.ht i{font-size:0}.ov::after,.ht::after{position:absolute;line-height:1}
+.ov::after{content:"";left:.06em;right:.04em;top:.1em;border-top:.075em solid currentColor}
+.ht::after{content:"\2c6";left:50%;transform:translateX(-50%);top:-.05em}.ht.lo::after{top:.15em}
 </style>
 <body>
 <style>@media(max-width:600px){li .m,p .m,td .m{white-space:normal}}</style>
@@ -536,11 +540,11 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <div class="mb" dir="ltr">E(μ̂₁) = 6μ/6 = μ</div>
 <div class="mb" dir="ltr">E(μ̂₂) = (3 + 1 − 2)μ/2 = μ</div>
 <div class="mb" dir="ltr">E(μ̂₃) = (3 + 2 − 4)μ/2 = μ/2</div>
-<p><span class="ans">א. μ̂₁ ו־μ̂₂ חסרי הטיה. ההטיה של μ̂₃ היא −μ/2</span></p>
+<p><span class="ans">א. <span class="ht lo">μ<i>̂</i></span>₁ ו־<span class="ht lo">μ<i>̂</i></span>₂ חסרי הטיה. ההטיה של <span class="ht lo">μ<i>̂</i></span>₃ היא −μ/2</span></p>
 <p><span class="part">ב.</span></p>
 <div class="mb" dir="ltr">Var(μ̂₁) = 6·100/36 = 16.67</div>
 <div class="mb" dir="ltr">Var(μ̂₂) = (9 + 1 + 4)·100/4 = 350</div>
-<p><span class="ans">ב. μ̂₁ עדיף: השונות שלו קטנה בהרבה</span></p>
+<p><span class="ans">ב. <span class="ht lo">μ<i>̂</i></span>₁ עדיף: השונות שלו קטנה בהרבה</span></p>
 <p><span class="part">ג.</span><span class="m" dir="ltr">μ̂₁ = 311/6</span></p>
 <p><span class="ans">ג. 51.83 אלפי ₪</span></p>
 </div><div class="side"></div></article>
@@ -559,7 +563,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <p><span class="part">א.</span><span class="m" dir="ltr">E(μ̂) = (2 + 1 + 1 + 1)μ/5 = μ</span></p>
 <p><span class="part">ב.</span></p>
 <div class="mb" dir="ltr">Var(μ̂) = (4 + 1 + 1 + 1)σ²/25 = 0.28σ², &nbsp; Var(X̄) = σ²/5 = 0.2σ²</div>
-<p><span class="ans">שניהם חסרי הטיה. X̄ עדיף, כי השונות שלו נמוכה יותר</span></p>
+<p><span class="ans">שניהם חסרי הטיה. <span class="ov">X<i>̄</i></span> עדיף, כי השונות שלו נמוכה יותר</span></p>
 </div><div class="side"></div></article>
 
 <article class="qs" id="t3-q6"><div>
@@ -590,7 +594,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <div class="given"><span class="m" dir="ltr">X ~ exp(θ)</span>. הציעו אומד ל־<span class="m">1/θ</span> (מה מבטא הפרמטר?). האם הוא חסר הטיה?</div>
 <p>בהתפלגות מעריכית עם קצב θ, <span class="m" dir="ltr">E(X) = 1/θ</span>. כלומר <span class="m">1/θ</span> הוא <b>זמן התגובה הממוצע</b>. האומד הטבעי הוא ממוצע המדגם:</p>
 <div class="mb" dir="ltr">E(X̄) = E(X) = 1/θ</div>
-<p><span class="ans">X̄, אומד חסר הטיה לזמן התגובה הממוצע</span></p>
+<p><span class="ans"><span class="ov">X<i>̄</i></span>, אומד חסר הטיה לזמן התגובה הממוצע</span></p>
 </div><div class="side"></div></article>
 
 <article class="qs" id="t3-q9"><div>
@@ -635,7 +639,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <div class="mb" dir="ltr">E(X) = ∫<sub>−1</sub><sup>1</sup> x·(1 + θx)/2 dx = ½∫x dx + (θ/2)∫x² dx = 0 + (θ/2)·(2/3) = θ/3</div>
 <div class="mb" dir="ltr">E(2x̄) = 2θ/3 ≠ θ</div>
 <p><span class="ans">א. מוטה: ההטיה היא −θ/3</span></p>
-<p><span class="part">ב.</span><span class="ans" dir="ltr">θ̂₂ = 3x̄, &nbsp; E(θ̂₂) = 3·θ/3 = θ</span></p>
+<p><span class="part">ב.</span><span class="ans" dir="ltr"><span class="ht">θ<i>̂</i></span>₂ = 3x̄, &nbsp; E(<span class="ht">θ<i>̂</i></span>₂) = 3·θ/3 = θ</span></p>
 </div><div class="side"></div></article>
 
 <article class="qs" id="t3-q13"><div>
@@ -727,7 +731,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <div class="given">(א) הוכיחו ש־<span class="m">x̄</span> הוא אנ״מ ל־μ. (ב) האם הוא תלוי בשונות?</div>
 <div class="mb" dir="ltr">ln L = −n ln(σ√(2π)) − Σ(xᵢ − μ)²/(2σ²)</div>
 <div class="mb" dir="ltr">∂/∂μ: Σ(xᵢ − μ)/σ² = 0 ⟹ Σxᵢ = nμ ⟹ μ̂ = x̄</div>
-<p><span class="ans">ב. לא: σ² מתבטל כשמשווים ל־0, ולכן μ̂ = x̄ בכל מקרה</span></p>
+<p><span class="ans">ב. לא: σ² מתבטל כשמשווים ל־0, ולכן <span class="ht lo">μ<i>̂</i></span> = x̄ בכל מקרה</span></p>
 </div><div class="side"></div></article>
 
 <article class="qs" id="t4-q6"><div>
@@ -746,11 +750,11 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <p><span class="part">א.</span><span class="m" dir="ltr">X ~ Pois(λ)</span>, <span class="m" dir="ltr">Y ~ Pois(2λ)</span>, בלתי תלויים.</p>
 <div class="mb" dir="ltr">L(λ) = e<sup>−λ</sup>λˣ/X! · e<sup>−2λ</sup>(2λ)ʸ/Y!</div>
 <div class="mb" dir="ltr">ln L = −3λ + (X + Y) ln λ + c &nbsp; ⟹ &nbsp; −3 + (X + Y)/λ = 0</div>
-<p><span class="ans" dir="ltr">λ̂ = (X + Y)/3</span></p>
+<p><span class="ans" dir="ltr"><span class="ht">λ<i>̂</i></span> = (X + Y)/3</span></p>
 <p><span class="part">ב.</span><span class="ans">ב. 18/3 = 6 סטודנטים לשעה</span></p>
 <p><span class="part">ג.</span><span class="m" dir="ltr">E(λ̂) = (λ + 2λ)/3 = λ</span>. <span class="ans">חסר הטיה</span></p>
 <p><span class="part">ד.</span><span class="m" dir="ltr">Var(λ̂) = (λ + 2λ)/9 = λ/3</span>, לעומת <span class="m" dir="ltr">Var(X) = λ</span>.</p>
-<p><span class="ans">ד. ל־λ̂: השונות שלו קטנה פי 3</span></p>
+<p><span class="ans">ד. ל־<span class="ht">λ<i>̂</i></span>: השונות שלו קטנה פי 3</span></p>
 <p><span class="part">ה.</span><span class="m" dir="ltr">θ = 2λ</span>, ולפי אינווריאנטיות <span class="m" dir="ltr">θ̂ = 2(X + Y)/3</span>.</p>
 <p><span class="ans">ה. 12 סטודנטים בשעתיים</span></p>
 </div><div class="side"></div></article>
@@ -769,11 +773,11 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <div class="given"><span class="m" dir="ltr">f(x) = θx<sup>θ − 1</sup></span>, <span class="m" dir="ltr">0 ≤ x ≤ 1</span>, <span class="m" dir="ltr">E(X) = θ/(θ + 1)</span>. תצפיות: 0.65, 0.73, 0.82, 0.55, 0.79, 0.85. (א) אנ״מ ל־θ באופן כללי. (ב) אומדן. (ג) אומד חסר הטיה לתוחלת. (ד) אנ״מ לתוחלת. (ה) חשבו את שניהם. האם הם זהים?</div>
 <p><span class="part">א.</span></p>
 <div class="mb" dir="ltr">ln L = n ln θ + (θ − 1)Σln xᵢ &nbsp; ⟹ &nbsp; n/θ + Σln xᵢ = 0</div>
-<p><span class="ans" dir="ltr">θ̂ = −n / Σln xᵢ</span></p>
+<p><span class="ans" dir="ltr"><span class="ht">θ<i>̂</i></span> = −n / Σln xᵢ</span></p>
 <p><span class="part">ב.</span><span class="m" dir="ltr">Σln xᵢ = −1.940</span> ⟹ <span class="m" dir="ltr">θ̂ = 6/1.940</span>.</p>
 <p><span class="ans">ב. 3.093</span></p>
 <p><span class="part">ג.</span><span class="m" dir="ltr">E(x̄) = E(X)</span>. <span class="ans">ג. x̄</span></p>
-<p><span class="part">ד.</span>אינווריאנטיות: <span class="ans" dir="ltr">θ̂/(θ̂ + 1)</span></p>
+<p><span class="part">ד.</span>אינווריאנטיות: <span class="ans" dir="ltr"><span class="ht">θ<i>̂</i></span>/(<span class="ht">θ<i>̂</i></span> + 1)</span></p>
 <p><span class="part">ה.</span><span class="m" dir="ltr">x̄ = 4.39/6 = 0.7317</span>, <span class="m" dir="ltr">3.093/4.093 = 0.7557</span>.</p>
 <p><span class="ans">ה. 0.7317 לעומת 0.7557. לא זהים</span></p>
 </div><div class="side"></div></article>
@@ -783,7 +787,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <div class="given"><span class="m" dir="ltr">f(x) = 3θ³x⁻⁴</span>, <span class="m" dir="ltr">x ≥ θ</span>. (א) אנ״מ ל־θ על סמך n תצפיות. (ב) הכנסות: 1000, 2000, 3000.</div>
 <div class="mb" dir="ltr">L(θ) = 3ⁿθ³ⁿ·Πxᵢ⁻⁴, &nbsp; θ ≤ min xᵢ</div>
 <p>L עולה ב־θ, ולכן לוקחים את θ הגדול ביותר שמותר. כל תצפית חייבת להיות לפחות θ.</p>
-<p><span class="ans">א. θ̂ = min(x₁, …, xₙ) &nbsp; ב. 1000</span></p>
+<p><span class="ans">א. <span class="ht">θ<i>̂</i></span> = min(x₁, …, xₙ) &nbsp; ב. 1000</span></p>
 <p class="mut">בקובץ המעריך כתוב <span class="m" dir="ltr">−4θ</span>. רק עם <span class="m" dir="ltr">x⁻⁴</span> הפונקציה היא צפיפות (האינטגרל שלה הוא 1), ולכן פתרתי כך.</p>
 </div><div class="side"></div></article>
 
@@ -799,7 +803,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <div class="given"><span class="m" dir="ltr">f(x) = θ·x<sup>θ²</sup></span>, <span class="m" dir="ltr">0 ≤ x ≤ 1</span>. (א) אנ״מ ל־θ על סמך n תצפיות. (ב) מפעל אחד ייצר 52 מיליון מעולים לעומת 107 מיליון טובים.</div>
 <p><span class="part">א.</span></p>
 <div class="mb" dir="ltr">ln L = n ln θ + θ²Σln xᵢ &nbsp; ⟹ &nbsp; n/θ + 2θΣln xᵢ = 0</div>
-<p><span class="ans" dir="ltr">θ̂ = √( −n / (2Σln xᵢ) )</span></p>
+<p><span class="ans" dir="ltr"><span class="ht">θ<i>̂</i></span> = √( −n / (2Σln xᵢ) )</span></p>
 <p><span class="part">ב.</span>תצפית אחת: <span class="m" dir="ltr">x = 52/159 = 0.327</span>, <span class="m" dir="ltr">ln x = −1.118</span>.</p>
 <div class="mb" dir="ltr">θ̂ = √(1 / (2·1.118)) = √0.447</div>
 <p><span class="ans">ב. 0.669</span></p>
@@ -1000,7 +1004,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <article class="qs" id="t6-q1"><div>
 <h2>שאלה 1: משקל פיתות</h2>
 <div class="given">101 פיתות, ממוצע 118 גרם, S = 7. (א) אומד חסר הטיה לתוחלת ואומדן. (ב) רווח 95%. (ג) אם המשקל פחות מ־120 גרם יש קנס של 5,000 ₪. האם לדרוש קנס? (ד) בעל המאפייה טוען שצריך להוכיח ברמת 99%. האם עדיין יגיע קנס?</div>
-<p><span class="part">א.</span><span class="ans">X̄, האומדן הוא 118 גרם</span></p>
+<p><span class="part">א.</span><span class="ans"><span class="ov">X<i>̄</i></span>, האומדן הוא 118 גרם</span></p>
 <p><span class="part">ב.</span>σ לא ידועה, <span class="m" dir="ltr">t<sub>100, 0.975</sub> = 1.984</span>:</p>
 <div class="mb" dir="ltr">118 ± 1.984·7/√101 = 118 ± 1.38</div>
 <p><span class="ans">ב. (116.62, 119.38)</span></p>
@@ -1493,9 +1497,9 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <p>המבחן: דוחים את <span class="m">H₀</span> (מחליפים מכונות) אם <span class="m" dir="ltr">X̄ &lt; 38.56</span>. רמת המובהקות היא השטח משמאל ל־K תחת <span class="m">H₀</span>:</p>
 <div class="mb" dir="ltr">α = P(X̄ &lt; 38.56 | μ = 40)</div>
 <div class="mb" dir="ltr">= Φ((38.56 − 40)/0.5) = Φ(−2.88) = 1 − 0.998 = 0.002</div>
-<p><span class="ans">א. מחליפים אם <span dir="ltr">X̄ &lt; 38.56</span>, ו־<span dir="ltr">α = 0.002</span></span></p>
+<p><span class="ans">א. מחליפים אם <span dir="ltr"><span class="ov">X<i>̄</i></span> &lt; 38.56</span>, ו־<span dir="ltr">α = 0.002</span></span></p>
 <p><span class="part">ב.</span>מגדילים את אזור הדחייה: <span class="m" dir="ltr">K = 40 − Z<sub>0.99</sub>·0.5 = 40 − 2.326·0.5 = 38.84</span>.</p>
-<p><span class="ans">ב. מחליפים אם <span dir="ltr">X̄ &lt; 38.84</span></span></p>
+<p><span class="ans">ב. מחליפים אם <span dir="ltr"><span class="ov">X<i>̄</i></span> &lt; 38.84</span></span></p>
 <p><span class="part">ג.</span>"לא להחליף" זו קבלת <span class="m">H₀</span>. אם היצרנית צודקת (<span class="m">μ = 38</span>), זו טעות מסוג שני. הנציג יחשב כמה המבחן של המהנדס מועד לטעות כזו:</p>
 <div class="mb" dir="ltr">β = P(X̄ &gt; 38.56 | μ = 38)</div>
 <div class="mb" dir="ltr">= 1 − Φ((38.56 − 38)/0.5) = 1 − Φ(1.12) = 1 − 0.8686 = 0.131</div>
@@ -1505,7 +1509,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <div class="mb" dir="ltr">n ≥ ((Z<sub>0.99</sub>·σ + Z<sub>0.95</sub>·σ)/(μ₀ − μ₁))²</div>
 <div class="mb" dir="ltr">= ((2.326 + 1.645)·3/2)² = 5.957² = 35.48</div>
 <p>מעגלים למעלה: <span class="m">n = 36</span>. עם 36 חביות: <span class="m" dir="ltr">K = 38.84</span> (מסעיף ב), ועוצמה <span class="m" dir="ltr">Φ((38.84 − 38)/0.5) = Φ(1.67) = 0.953 ≥ 0.95</span>.</p>
-<p><span class="ans">ד. לדגום 36 חביות ולהחליף אם <span dir="ltr">X̄ &lt; 38.84</span></span></p>
+<p><span class="ans">ד. לדגום 36 חביות ולהחליף אם <span dir="ltr"><span class="ov">X<i>̄</i></span> &lt; 38.84</span></span></p>
 <p class="mut">יוצא שמספיק אותו גודל מדגם: הבעיה בסעיף א הייתה הערך הקריטי, לא גודל המדגם.</p>
 </div><div class="side"><div class="fig" data-o='{"dom":[36.2,41.8],"multi":[{"c":40,"se":0.5,"t":"L","zc":2.88,"kl":["K = 38.56"],"cl":"40","lab":"H₀"},{"c":38,"se":0.5,"t":"R","zc":1.12,"noK":1,"stroke":"var(--blue)","fill":"var(--blue)","ro":0.3,"cl":"38","lab":"H₁"}]}'><svg></svg></div><p class="cap">סעיפים א וג: α = 0.002 (אדום, כמעט בלתי נראה). β = 0.131 (כחול, מימין ל־K).</p><div class="fig" style="margin-top:14px" data-o='{"dom":[36.2,41.8],"multi":[{"c":40,"se":0.5,"t":"L","zc":2.326,"kl":["K = 38.84"],"cl":"40","lab":"H₀"},{"c":38,"se":0.5,"t":"R","zc":1.674,"noK":1,"stroke":"var(--blue)","fill":"var(--blue)","ro":0.3,"cl":"38","lab":"H₁"}]}'><svg></svg></div><p class="cap">סעיף ד: עם K = 38.84 האדום גדל ל־1%, והכחול קטן ל־5%.</p></div></article>
 
