@@ -96,6 +96,7 @@ th{font-weight:700;background:var(--panel)}
 .score{font-family:"Frank Ruhl Libre",serif;font-size:22px}
 footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mut);flex:none;max-width:40%}}
+svg text .mt{font-family:"STIX Two Text",Cambria,serif;font-size:1.2em;font-weight:400}
 </style>
 <style>@media(max-width:600px){li .m,p .m,td .m,.read b,.read b.m,.read b span{white-space:normal}}</style>
 </head>
@@ -452,6 +453,8 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
 <script>
 {
 const Phi=z=>{const t=1/(1+0.3275911*Math.abs(z)/Math.SQRT2);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-(z**2)/2);return z>=0?(1+y)/2:(1-y)/2};
+/* the bar over a capital is misplaced in the page font, so that letter uses the math font */
+const bar=s=>s.replace(/[A-Z]\u0304|\u0232/g,x=>`<tspan class="mt">${x}</tspan>`);
 const qn=p=>{const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)};
 const dig=se=>se<0.1?3:2;
 const f=(v,se)=>(+v).toFixed(dig(se));
@@ -488,7 +491,7 @@ function draw(el){
  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${base}" y2="${base}" stroke="var(--ink)"/>`;
  if(o.s!=null&&o.sl){const xs=X(o.s);const tx=Math.min(Math.max(xs,50),W-50);
   g+=`<line x1="${xs}" x2="${xs}" y1="${base}" y2="${m.t-8}" stroke="var(--blue)" stroke-width="3"/><circle cx="${xs}" cy="${base}" r="5" fill="var(--blue)"/>`;
-  g+=`<text x="${tx}" y="${m.t-14}" text-anchor="middle" style="direction:ltr;fill:var(--blue);font-weight:700">${o.sl}</text>`}
+  g+=`<text x="${tx}" y="${m.t-14}" text-anchor="middle" style="direction:ltr;fill:var(--blue);font-weight:700">${bar(o.sl)}</text>`}
  s.innerHTML=g;
 }
 const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
@@ -514,7 +517,7 @@ function setup(){const p=P[st.p];sl.min=p.c-4*p.se;sl.max=p.c+4*p.se;sl.step=p.s
 function render(){
  const p=P[st.p],se=p.se,c=p.c,s=st.s,t=st.t,a=st.a,z=(s-c)/se;
  press('presets',st.p);press('types',['L','R','T'].indexOf(t));press('alphas',A.indexOf(a));
- document.getElementById('slLab').textContent=`הזיזו את הסטטיסטי ${p.sym} = ${f(s,se)}`;
+ document.getElementById('slLab').innerHTML=`הזיזו את הסטטיסטי <span class="m" dir="ltr">${p.sym} = ${f(s,se)}</span>`;
  const o={c,se,t,a,s,sl:`${p.sym} = ${f(s,se)}`};main._o=o;draw(main);
  const zc=zcrit(o);let K,rej,pv,cmp,cl;
  if(t==='L'){K=[c+zc*se];rej=s<=K[0];pv=Phi(z);cmp=a;cl=`Z<sub>${a}</sub> = ${zc.toFixed(3)}`}
